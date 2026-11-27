@@ -15,6 +15,9 @@ work/release-smoke-20261023/
 work/tapplay-report/
 work/worldwalker-android/android/
 work/worldwalker-godot/runtime/
+# GodotJS editor and export templates (downloaded from github.com/godotjs/GodotJS releases)
+work/godotjs-tools/
+work/godotjs-poc/build/
 **/EBWebView/
 **/.godot/
 **/__pycache__/
