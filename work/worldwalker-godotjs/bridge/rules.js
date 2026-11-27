@@ -68,6 +68,11 @@ class RulesBridge extends godot.Node {
       case "picker_back": ctl.pickerBack(); break;
       case "picker_cancel": ctl.pickerCancel(); break;
       case "debug_setup": ctl.debugSetup(c.name); break;
+      case "relic_open": ctl.relicOpen(); break;
+      case "relic_close": ctl.relicClose(); break;
+      case "relic_use": ctl.relicUse(c.id); break;
+      case "relic_back": ctl.relicBack(); break;
+      case "relic_pick": ctl.relicPick(c.index); break;
       default: return "unknown op " + c.op;
     }
     return "";

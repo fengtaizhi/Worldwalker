@@ -325,6 +325,78 @@ class BattleController {
     };
   }
 
+  // ---------- Run relics (battle-relic-ui.js + relic-expansion-battle-ui.js) ----------
+  relicName(key) { const d = this.B.WorldwalkerRelics.DATA[key]; return d ? d[this.lang === 'en' ? 'en' : 'name'] : key; }
+  relicAvailable() {
+    const g = this.game;
+    return this.side === 0 && !g.triggerRequest && !g.orderRequest ? this.B.WorldwalkerRelicExpansion.ACTIVE.filter(id => (g.relicOptions?.(id) || []).length) : [];
+  }
+  relicOpen() {
+    this.relicResume = this.game.running; this.game.running = false;
+    this.relicDialog = { mode: 'list' };
+  }
+  relicClose() {
+    const g = this.game;
+    this.relicDialog = null;
+    if (this.relicResume && !g.ended && !this.planning && !g.triggerRequest && !g.orderRequest) g.running = true;
+  }
+  relicOptionIds(id, picks) {
+    const g = this.game;
+    let options = g.relicOptions(id);
+    if (id === 'twinDial' && picks.length) options = options.filter(x => x !== picks[0]);
+    if (id === 'lastBell' && picks[0] === 'recycle') { const used = g.exiled.find(x => x.id === picks[1]); options = g.exiled.filter(x => x.owner === 0 && x.key !== used?.key).map(x => x.id); }
+    return options;
+  }
+  relicLabel(id) {
+    const g = this.game;
+    if (id === 'damage') return this.t('造成 5 点伤害', 'Deal 5 damage');
+    if (id === 'recycle') return this.t('洗回两张并抽牌', 'Shuffle two cards and draw');
+    const u = g.locate(id)?.u || g.exiled.find(x => x.id === id);
+    if (!u) return String(id);
+    const slot = g.p[0].board.indexOf(u);
+    return g.c.cards[u.key].short + (slot >= 0 ? ` · ${this.t('格位', 'Slot')} ${slot + 1}` : '');
+  }
+  relicUse(id) { this.relicDialog = { mode: 'options', id, picks: [] }; }
+  relicBack() { this.relicDialog = { mode: 'list' }; }
+  relicPick(index) {
+    const d = this.relicDialog; if (!d || d.mode !== 'options') return;
+    const options = this.relicOptionIds(d.id, d.picks), next = [...d.picks, options[index]];
+    if (next[next.length - 1] === undefined) return;
+    if (d.id === 'twinDial' && next.length === 1 || d.id === 'lastBell' && next[0] === 'recycle' && next.length < 3) { this.relicDialog = { mode: 'options', id: d.id, picks: next }; return; }
+    const current = this.game;
+    if (!this.planning) current.running = true;
+    const result = this.issue('useRelic', 0, d.id, ...next);
+    if (!this.planning) current.running = false;
+    if (result) this.relicClose();
+    else { this.relicDialog = { mode: 'list' }; this.notice(this.t('当前目标或时机已改变。', 'That target or timing is no longer valid.')); }
+  }
+  // Reaction relics open the panel by themselves, once per situation (render() in the page).
+  relicReactions() {
+    const g = this.game;
+    if (this.planning || this.relicDialog || !g.running) return;
+    const reaction = this.relicAvailable().find(id => id === 'gapWhistle' || id === 'lockBox');
+    if (!reaction) return;
+    const signature = reaction === 'gapWhistle' ? g.events.find(e => e.owner === 1 && e.target.owner === 0 && e.target.id === 'hero')?.id : g.relicLockOffer.ids.join(',');
+    if (g.relicReactionShown?.[reaction] === signature) return;
+    (g.relicReactionShown ??= {})[reaction] = signature;
+    this.relicOpen(); this.relicUse(reaction);
+  }
+  relicView() {
+    const g = this.game, en = this.lang === 'en', ids = this.relicAvailable(), mark = this.side === 0 && g.relicDocket;
+    const button = this.t('旅程遗物', 'Run relics') + (ids.length ? ` · ${ids.length}` : mark ? ' ◉' : '');
+    const d = this.relicDialog;
+    if (!d) return { button, dialog: null };
+    if (d.mode === 'options') {
+      const hint = d.id === 'twinDial' ? (d.picks.length ? this.t('选要加快的牌', 'Choose the card to speed up') : this.t('选要延后的牌', 'Choose the card to delay')) : this.t('选择目标或效果', 'Choose a target or effect');
+      return { button, dialog: { mode: 'options', title: this.relicName(d.id), hint, options: this.relicOptionIds(d.id, d.picks).map(x => this.relicLabel(x)) } };
+    }
+    const D = this.B.WorldwalkerRelics.DATA;
+    return { button, dialog: { mode: 'list', available: ids.map(id => ({ id, name: this.relicName(id) })),
+      mark: mark ? this.t('已秘密标记', 'Privately marked') + ' · ' + g.c.cards[mark.key].short : '',
+      relics: (g.relics || []).map(id => ({ icon: D[id]?.icon || '', name: this.relicName(id), text: D[id] ? (en ? D[id].english : D[id].text) : '' })),
+      empty: (g.relics || []).length ? '' : this.t('当前对局没有战役遗物。', 'No campaign relics in this battle.') } };
+  }
+
   // ---------- Test positions (used by the Godot screenshot/input tests only) ----------
   debugSetup(name) {
     if (this.planning) this.toggleTacticalPause();
@@ -337,6 +409,10 @@ class BattleController {
     if (name === 'fx') {
       put(0, 'veteran', 1, { atk: 6, hp: 8, maxHp: 8 }); put(0, 'sacrifice', 3);
       put(1, 'shell', 2, { hp: 9, maxHp: 9 }); put(1, 'spark', 4);
+    } else if (name === 'relic') {
+      g.relics = ['core', 'twinDial', 'deadlinePendulum', 'gapWhistle'];
+      put(0, 'shell', 0, { state: 'deploying', readyAt: g.now + 6, charges: 0 }); put(0, 'spark', 1, { state: 'deploying', readyAt: g.now + 4, charges: 0 });
+      put(1, 'shell', 2);
     } else if (name === 'picker') {
       put(1, 'shell', 1); put(1, 'siegewalker', 3); put(0, 'veteran', 2);
       put(0, 'fracture', 0, { state: 'deploying', readyAt: g.now + 0.3, charges: 0 });
@@ -352,6 +428,7 @@ class BattleController {
     if (this.session) { if (this.session.game !== g || g.ended) this.pickerEnd(); else g.running = false; }
     g.tick(Math.min(dt, .25));
     this.syncRoundPause();
+    this.relicReactions();
   }
 
   // ---------- View model (page render()) ----------
@@ -481,7 +558,7 @@ class BattleController {
       desk: { tabs: field.map(x => ({ id: x.id, name: g.c.cards[x.key].short, chosen: x.id === this.inspected })), source: iu?.id ?? null, sourceName: iu ? g.c.cards[iu.key].name : '', abilities, disabled: deskDisabled, handActions },
       choices: choices.map(c => ({ id: c.id, title: g.c.cards[c.key].short + ' · ' + (this.effectNames[c.code] || c.code), timer: sec(c.until - g.now),
         options: g.choiceOptions(c).map(x => ({ value: x.value, label: x.label + ' ' + (x.value > 10 ? '#' + x.value : '') })), disabled: deskDisabled })),
-      picker: this.pickerView(), fx: this.fxView(),
+      picker: this.pickerView(), fx: this.fxView(), relics: this.relicView(),
       queue: g.effects.map(e => g.p[e.owner].name + ' · ' + g.c.cards[e.key].short + ' / ' + (this.effectNames[e.code] || e.code) + ' ' + sec(e.at - g.now))
     };
   }

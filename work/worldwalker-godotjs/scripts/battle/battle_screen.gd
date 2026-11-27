@@ -84,7 +84,7 @@ func _build() -> void:
 	pause_btn.pressed.connect(func(): _cmd({"op": "pause"}))
 	add_child(pause_btn)
 	relic_btn = UiKit.button("旅程遗物")
-	relic_btn.pressed.connect(func(): _cmd({"op": "noop"}))
+	relic_btn.pressed.connect(func(): _cmd({"op": "relic_open"}))
 	add_child(relic_btn)
 	end_btn = UiKit.primary(UiKit.button("结束我的回合"))
 	end_btn.pressed.connect(func(): _cmd({"op": "end_turn"}))
@@ -184,6 +184,9 @@ func _build() -> void:
 	result_layer = Control.new()
 	result_layer.visible = false
 	add_child(result_layer)
+	# Modal surfaces sit above the combat layer (its impact canvas uses z_index 1), like <dialog> in the page.
+	for n in [drawer, picker_panel, dialog_layer, ghost, result_layer]:
+		n.z_index = 2
 
 const TEXT_TIMELINE := Color("d8d2bf")
 
@@ -276,6 +279,7 @@ func _refresh() -> void:
 	clock_label.text = view.clock
 	pause_btn.text = view.pause
 	pause_btn.disabled = view.pauseDisabled
+	relic_btn.text = view.relics.button
 	end_btn.text = view.endTurn
 	end_btn.disabled = view.endTurnDisabled
 	turn_label.text = view.turnInfo
@@ -742,13 +746,13 @@ var trigger_rows: Array = []
 var trigger_error := ""
 
 func _refresh_dialog() -> void:
-	var kind := "order" if view.order != null else "trigger" if view.trigger != null else ""
+	var kind := "order" if view.order != null else "trigger" if view.trigger != null else "relic" if view.relics.dialog != null else ""
 	dialog_layer.visible = kind != ""
 	if kind == "":
 		dialog_key = ""
 		trigger_error = ""
 		return
-	var sig := kind + JSON.stringify(view.order if kind == "order" else view.trigger)
+	var sig := kind + JSON.stringify(view.order if kind == "order" else view.trigger if kind == "trigger" else view.relics.dialog)
 	if sig == dialog_key:
 		return
 	dialog_key = sig
@@ -771,8 +775,10 @@ func _refresh_dialog() -> void:
 	dialog_scroll.add_child(dialog_list)
 	if kind == "order":
 		_build_order(view.order)
-	else:
+	elif kind == "trigger":
 		_build_trigger(view.trigger)
+	else:
+		_build_relics(view.relics.dialog)
 	_layout_dialog()
 
 func _layout_dialog() -> void:
@@ -877,6 +883,51 @@ func _build_trigger(t: Dictionary) -> void:
 	buttons.add_child(confirm)
 	buttons.add_child(skip)
 	dialog_list.add_child(buttons)
+
+# #battleRelicDialog: available active relics, the private mark, and every carried relic.
+func _build_relics(d: Dictionary) -> void:
+	if d.mode == "options":
+		dialog_list.add_child(_wrap(d.title, 18, Color("e7d3a5")))
+		dialog_list.add_child(_wrap(d.hint, 13))
+		var picks := HFlowContainer.new()
+		picks.add_theme_constant_override("h_separation", 8)
+		picks.add_theme_constant_override("v_separation", 8)
+		for i in d.options.size():
+			var b := UiKit.button(d.options[i], 12)
+			b.custom_minimum_size.y = 36
+			var index: int = i
+			b.pressed.connect(func(): _cmd({"op": "relic_pick", "index": index}))
+			picks.add_child(b)
+		dialog_list.add_child(picks)
+		var back := UiKit.button("返回", 12)
+		back.custom_minimum_size = Vector2(90, 34)
+		back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		back.pressed.connect(func(): _cmd({"op": "relic_back"}))
+		dialog_list.add_child(back)
+	else:
+		if not d.available.is_empty():
+			dialog_list.add_child(_wrap("现在可用", 16, Color("e7d3a5")))
+			var now := HFlowContainer.new()
+			now.add_theme_constant_override("h_separation", 8)
+			for r in d.available:
+				var b := UiKit.primary(UiKit.button(r.name, 12))
+				b.custom_minimum_size.y = 36
+				var rid: String = r.id
+				b.pressed.connect(func(): _cmd({"op": "relic_use", "id": rid}))
+				now.add_child(b)
+			dialog_list.add_child(now)
+		if d.mark != "":
+			dialog_list.add_child(_wrap(d.mark, 13))
+		for r in d.relics:
+			dialog_list.add_child(_wrap("%s %s" % [r.icon, r.name], 16, Color("e7d3a5")))
+			dialog_list.add_child(_wrap(r.text, 13, Color("d0d6cf")))
+		if d.empty != "":
+			dialog_list.add_child(_wrap(d.empty, 13))
+	var close := UiKit.button("关闭", 12)
+	close.custom_minimum_size = Vector2(100, 36)
+	close.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	close.pressed.connect(func(): _cmd({"op": "relic_close"}))
+	dialog_list.add_child(close)
 
 func _trigger_confirm() -> void:
 	var ids := []
@@ -1017,6 +1068,31 @@ func run_fx_test() -> void:
 	await get_tree().create_timer(0.1).timeout
 	await _shot("fx-05-effect-damage")
 	print("PICKER open=%s eligible_has_shell=%s closed_after_tap=%s target=%s" % [picker_open, eligible.has(float(shell_id)) or eligible.has(shell_id), closed, str(view.boards[1][1].get("numbers", "destroyed"))])
+	# Run relics: open the panel, use 双针表 (two picks), check the game resumes when closed.
+	_cmd({"op": "debug_setup", "name": "relic"})
+	await get_tree().create_timer(0.2).timeout
+	var label: String = view.relics.button
+	_cmd({"op": "relic_open"})
+	await get_tree().create_timer(0.2).timeout
+	await _shot("fx-06-relics")
+	var paused: bool = not view.running
+	var avail := []
+	for r in view.relics.dialog.available:
+		avail.append(r.id)
+	var used := false
+	if "twinDial" in avail:
+		var before_a = view.boards[0][0].status
+		_cmd({"op": "relic_use", "id": "twinDial"})
+		await get_tree().create_timer(0.1).timeout
+		await _shot("fx-07-relic-pick")
+		_cmd({"op": "relic_pick", "index": 0})
+		_cmd({"op": "relic_pick", "index": 0})
+		used = view.relics.dialog == null
+		print("RELIC twinDial before=%s after=%s / %s" % [before_a, view.boards[0][0].status, view.boards[0][1].status])
+	else:
+		_cmd({"op": "relic_close"})
+	await get_tree().create_timer(0.1).timeout
+	print("RELIC button=%s paused_while_open=%s available=%s used=%s running_after=%s" % [label, paused, avail, used, view.running])
 	get_tree().quit()
 
 func _wait_until(cond: Callable, limit: float) -> void:
