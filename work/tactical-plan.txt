@@ -1,0 +1,11 @@
+// A frozen rehearsal uses the same rules as real play, without ticking clocks or AI.
+class TacticalPlan{
+ constructor(live,owner=0){if(live.ended||live.c.aiVsAi)throw Error('当前对局不能预操作');this.live=live;this.owner=owner;this.actions=[];live.running=false;this.preview=this.copy(live);}
+ copy(g){const x=Object.assign(Object.create(Game.prototype),JSON.parse(JSON.stringify(g)));x.used=new Set(g.used);x.graveLedger[x.turn]=x.graveCount;x.running=false;return x;}
+ invoke(g,method,args){if(!['play','attack','useAbility','handAbility','choose','skip'].includes(method)||args[0]!==this.owner)return false;g.running=true;try{const r=g[method](...args);return method==='skip'?true:r===true;}finally{g.running=false;}}
+ add(method,args){const trial=this.copy(this.preview),safe=JSON.parse(JSON.stringify(args));if(!this.invoke(trial,method,safe))return false;const u=this.preview.locate(args[1])?.u||this.preview.sourceOnField(args[1]);this.actions.push({method,args:safe,label:(u?this.live.c.cards[u.key].short+' · ':'')+({play:'部署',attack:'攻击',useAbility:'场上效果',handAbility:'手牌效果',choose:'触发选择',skip:'放弃触发'}[method])});this.preview=trial;return true;}
+ undo(){this.actions.pop();this.preview=this.copy(this.live);for(const a of this.actions)this.invoke(this.preview,a.method,a.args);return this.preview;}
+ clear(){this.actions=[];this.preview=this.copy(this.live);return this.preview;}
+ commit(){const trial=this.copy(this.live);for(let i=0;i<this.actions.length;i++)if(!this.invoke(trial,this.actions[i].method,this.actions[i].args))return{ok:false,index:i,error:'第'+(i+1)+'项不再满足条件，请撤销或清空后重新安排。'};
+  for(const a of this.actions)this.invoke(this.live,a.method,a.args);this.live.log('战术暂停恢复：执行 '+this.actions.length+' 项预操作');this.live.running=true;return{ok:true,count:this.actions.length,game:this.live};}
+}

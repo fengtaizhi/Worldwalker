@@ -1,0 +1,226 @@
+{
+  "staggerGauge": {
+    "name": "错齿量规",
+    "en": "Stagger Gauge",
+    "icon": "⌁",
+    "text": "每个己方回合一次，两张不同名己方场格牌先后完成部署且间隔大于 0 并不超过 3 秒时，使另一张正在部署的己方场格牌剩余部署时间减少 2 秒。自动选择剩余时间最长的一张，同值取左侧。",
+    "english": "Once on your turn, when two differently named cards in your slots complete deployment up to 3s apart, shorten another friendly slot deployment by 2s. Select the longest remaining countdown, breaking ties to the left."
+  },
+  "deadlinePendulum": {
+    "name": "压线摆锤",
+    "en": "Deadline Pendulum",
+    "icon": "⌁",
+    "text": "每战一次，己方回合剩余不超过 4 秒时，若己方有正部署的场格牌，可选择其中一张，使其剩余部署减少 4 秒。下个己方回合的基础时长减少 4 秒，最低 2 秒。",
+    "english": "Once per battle, during the last 4s of your turn, shorten a friendly slot deployment by 4s. Your next turn has 4s less base time (minimum 2s)."
+  },
+  "unalteredDial": {
+    "name": "断针刻盘",
+    "en": "Unaltered Dial",
+    "icon": "⌁",
+    "text": "每个己方回合，己方场格第一张怪物仅靠倒计时归零登场时，若其从入场至登场未受过部署时间变更，使该怪物首次攻击等待减少 1 秒，最低 0 秒。",
+    "english": "If the first friendly monster to arrive on your turn has never had its deployment time changed since it was placed, shorten its first attack wait by 1s (minimum 0s)."
+  },
+  "openSlotWeight": {
+    "name": "空格配重",
+    "en": "Open-Slot Weight",
+    "icon": "⌁",
+    "text": "每个己方回合一次，己方首张从手牌入场的怪物，在放置后若己方仍有至少三格空位，其剩余部署减少 2 秒，最低 1 秒。",
+    "english": "Each turn, the first monster you place from hand takes 2s less to deploy (minimum 1s) if at least three friendly slots remain empty."
+  },
+  "twinDial": {
+    "name": "双刻盘",
+    "en": "Twin Dial",
+    "icon": "⌁",
+    "text": "每战一次，己方回合内选择己方两张不同的、正在部署的普通场格牌。第一张剩余部署增加 3 秒，第二张减少 3 秒，最低为 0。",
+    "english": "Once per battle on your turn, add 3s to one friendly slot deployment and subtract 3s from another (minimum 0s)."
+  },
+  "silentWeight": {
+    "name": "无响秤坠",
+    "en": "Silent Weight",
+    "icon": "⌁",
+    "text": "每个己方回合结束前，若己方普通场格没有仍在部署的牌，且该回合至少有两张不同名己方场格牌完成部署，使己方下个行动回合延长 2 秒。",
+    "english": "At the end of your turn, if two differently named friendly slot cards completed deployment and no friendly slot cards are still deploying, extend your next turn by 2s."
+  },
+  "watchBell": {
+    "name": "哨楼沙铃",
+    "en": "Watchtower Sand Bell",
+    "icon": "⛨",
+    "text": "每战一次，敌方首次宣告直攻时，将这次攻击的预告延长 1.5 秒。若此前已宣告但因其他原因取消，仍消耗此次数。",
+    "english": "Once per battle, add 1.5s to the first enemy direct attack’s windup when it is declared."
+  },
+  "bladeSheath": {
+    "name": "垫刃皮套",
+    "en": "Blade Lining",
+    "icon": "⛨",
+    "text": "每个己方回合，己方首次对一只已登场敌怪发起攻击并命中时，若自身攻击低于目标攻击，攻击者本次受到的反击伤害减少 2 点，最低为 0。",
+    "english": "On your turn’s first attack that hits an enemy monster, if your attacker has lower ATK, reduce the retaliation by 2 (minimum 0)."
+  },
+  "invertedBell": {
+    "name": "倒挂警钟",
+    "en": "Inverted Alarm Bell",
+    "icon": "⛨",
+    "text": "每战一次，己方的直攻因敌人在命中前登场而取消时，令该攻击者剩余攻击冷却减少 2 秒，最低为 0。",
+    "english": "Once per battle, if a friendly direct attack is cancelled because an enemy monster arrived, shorten the attacker’s remaining cooldown by 2s."
+  },
+  "rearstep": {
+    "name": "背线踏板",
+    "en": "Rearline Treadle",
+    "icon": "⛨",
+    "text": "每个敌方回合一次，有己方怪物在自身未宣告攻击的情况下因敌方攻击受到伤害且存活时，下一次己方行动回合开始，将它的剩余攻击冷却减少 2 秒，最低为 0。",
+    "english": "Once per enemy turn, mark a friendly monster that survives damage from an enemy attack without having attacked that turn. At the start of your next turn, shorten its remaining attack cooldown by 2s if it has stayed deployed."
+  },
+  "scarBanner": {
+    "name": "刻伤军旗",
+    "en": "Scar Banner",
+    "icon": "⛨",
+    "text": "每个己方回合一次，己方第二只不同实体的怪物命中本回合已被己方怪物主动攻击过且仍合法的同一敌怪时，本次多造成 2 点攻击伤害。",
+    "english": "Once on your turn, when a different friendly attacker hits a monster previously hit by one of your attacks that turn, deal 2 extra attack damage."
+  },
+  "gapWhistle": {
+    "name": "守隙铜哨",
+    "en": "Gapkeeper’s Whistle",
+    "icon": "⛨",
+    "text": "每战一次，敌方回合有直攻预告时，若己方场上没有已登场怪物，可选一只剩余部署不超过 3 秒的己方场格怪物，使其剩余部署立即归零并处理登场。它从下个己方回合起才可宣告攻击。",
+    "english": "Once per battle, during an enemy direct attack windup, if you have no deployed monsters, finish the deployment of a friendly slot monster with up to 3s remaining. It cannot declare attacks before your next turn."
+  },
+  "unwornInk": {
+    "name": "未褪的邀请墨",
+    "en": "Unworn Invitation Ink",
+    "icon": "♨",
+    "text": "每个己方回合一次，若己方一张怪物从牌组送墓，且此前本回合有另一张不同名己方怪物因战斗从场上送墓，将当前牌组顶一张置底，然后抽一张。",
+    "english": "Once on your turn, after a friendly monster dies in combat, sending a differently named monster from deck to graveyard puts your top card on the bottom, then draws a card."
+  },
+  "ashTray": {
+    "name": "门槛收灰盘",
+    "en": "Threshold Ash Tray",
+    "icon": "♨",
+    "text": "每战一次，同一己方回合内，第一张己方怪物被己方效果从墓地除外后，若另一张已登场己方怪物因主动攻击从场上送墓，抽一张，并回复己方角色 2 点生命。",
+    "english": "Once per battle, after a friendly monster is banished from the graveyard by your effect, if another friendly monster dies on your attack in the same turn, draw one and heal 2 hero HP."
+  },
+  "nameTongs": {
+    "name": "忘名者的火钳",
+    "en": "Nameless Flame Tongs",
+    "icon": "♨",
+    "text": "每个己方回合一次，当至少两张不同名己方怪物因同一个效果同时从牌组送墓时，使己方一张正在部署的烬契魔法剩余部署减少 2 秒。自动选剩余最长者，同值取左侧。",
+    "english": "Once on your turn, when the same effect sends two differently named monsters from deck to graveyard, shorten your longest deploying Ember Covenant slot spell by 2s, breaking ties to the left."
+  },
+  "expiredLedger": {
+    "name": "过期祭簿",
+    "en": "Expired Rite Register",
+    "icon": "♨",
+    "text": "每战一次，己方有牌因回合结束被除外时，在同批除外处理结束后，将其中一张基础部署最短的牌置于牌组底。若同值，取原场格最靠左者。牌须仍在除外区。",
+    "english": "Once per battle, after turn-end banishment, put the shortest-base-deployment friendly card still banished in that batch on the bottom of your deck. Ties use the leftmost former slot."
+  },
+  "leakingCup": {
+    "name": "烧漏的双耳杯",
+    "en": "Leaking Two-Handled Cup",
+    "icon": "♨",
+    "text": "每个己方回合一次，己方怪物因自己的攻击死亡后，若其送墓或后续除外产生的己方效果在同回合实际使敌方角色失去至少 3 点生命，使己方下一张从手牌部署的怪物部署减少 2 秒，最低 1 秒。",
+    "english": "Once on your turn, when a monster that died on your attack causes at least 3 actual hero damage through its graveyard or banishment effects that turn, your next monster from hand deploys 2s faster (minimum 1s)."
+  },
+  "lastBell": {
+    "name": "失仪的末拍钟",
+    "en": "Failed Rite’s Last Bell",
+    "icon": "♨",
+    "text": "每战一次，己方回合内，若本回合至少三种不同名己方怪物进入墓地，可选择对敌方角色造成 5 点伤害，或把两张不同名己方除外牌洗回牌组并抽一张。选后者须有两个合法目标。",
+    "english": "Once per battle on your turn, after three differently named friendly monsters have gone to the graveyard this turn, deal 5 enemy hero damage or shuffle two differently named banished cards into your deck and draw one."
+  },
+  "stationTag": {
+    "name": "归岗门牌",
+    "en": "Post Return Tag",
+    "icon": "◈",
+    "text": "每个己方回合一次，己方一只已登场怪物从场上回手时，登记其原格。该回合下一张进入该格的己方怪物剩余部署减少 2 秒，最低 1 秒，随后删除登记。",
+    "english": "Once on your turn, record the slot of a deployed friendly monster returned to hand. The next friendly monster to enter that slot this turn deploys 2s faster (minimum 1s)."
+  },
+  "escortClasp": {
+    "name": "护送队袖扣",
+    "en": "Convoy Cufflink",
+    "icon": "◈",
+    "text": "每战一次，己方第一次在敌方行动回合成功让己方已登场怪物从场上回手后，将它下一次从手牌部署的时间减少 3 秒，最低 1 秒。尚未部署时一直保留到本战结束。",
+    "english": "Once per battle, when your effect returns a deployed friendly monster on the enemy turn, its next deployment from hand takes 3s less (minimum 1s)."
+  },
+  "snowNeedle": {
+    "name": "旧雪缝针",
+    "en": "Old Snow Needle",
+    "icon": "◈",
+    "text": "每个己方回合一次，本回合第一只从场上回手过的己方怪物重新登场时，若回手前曾因敌方攻击失去生命，己方角色回复 3 点生命。",
+    "english": "Once on your turn, a friendly monster that returned to hand this turn after taking enemy attack damage heals your hero for 3 when it arrives again."
+  },
+  "missingDocket": {
+    "name": "缺页号笺",
+    "en": "Missing-Page Docket",
+    "icon": "◉",
+    "text": "每战一次，敌方以手牌开始部署第 3 张牌后，将其手牌中一张随机牌仅对己方公开，并记录该实体。若对手在下个己方行动回合结束前从手牌部署这张牌，己方抽两张。",
+    "english": "Once per battle, after the enemy places its third card from hand, privately reveal one random remaining card in its hand. Draw two if it places that exact card from hand before your next turn ends."
+  },
+  "archiveMirror": {
+    "name": "归档镜",
+    "en": "Archive Mirror",
+    "icon": "◉",
+    "text": "每个敌方回合一次，敌方第一张魔法部署结束并成功结算后，若己方场上有已登场树影怪物，己方下一张从手牌部署的树影魔法部署减少 2 秒，最低 1 秒，保留至下个己方回合结束。",
+    "english": "If the enemy’s first completed spell on its turn resolves while you control a deployed Tree Shadow monster, your next Tree Shadow spell from hand deploys 2s faster (minimum 1s). Expires at the end of your next turn."
+  },
+  "fifthClasp": {
+    "name": "第五道扣环",
+    "en": "Fifth Clasp",
+    "icon": "◉",
+    "text": "每战一次，己方首次让一张武装附着到已经附有至少一件武装的怪物时，该怪物下次主动攻击的预告缩短 0.75 秒，最低 0.25 秒。直攻也消耗，宣告后取消不返还。",
+    "english": "Once per battle, when you attach equipment to a monster already carrying equipment, shorten its next attack windup by 0.75s (minimum 0.25s). Consumed on declaration.",
+    "stageTwo": true
+  },
+  "lockBox": {
+    "name": "断锁备件匣",
+    "en": "Spare Lockbox",
+    "icon": "◉",
+    "text": "每战一次，己方有一件已附着武装因为载体离场或重新部署而送墓时，可将其中一件依然在己方墓地的该批武装加入手牌。下一次部署这张牌所需时间增加 2 秒。",
+    "english": "Once per battle, return a piece of equipment from a batch sent to your graveyard because its host left or redeployed. Its next deployment takes 2s longer.",
+    "stageTwo": true
+  },
+  "blankStamp": {
+    "name": "空白行商印",
+    "en": "Blank Merchant Stamp",
+    "icon": "◇",
+    "text": "每进入一处商店，第一次购买的单卡便宜 8 结晶，最低 1。确定购买后消耗该店折扣。",
+    "english": "Your first individual card purchase at each shop costs 8 fewer crystals (minimum 1).",
+    "campaignOnly": true
+  },
+  "spareKey": {
+    "name": "织室备用钥",
+    "en": "Spare Loom Key",
+    "icon": "◇",
+    "text": "取得时立即获得 1 枚重组碎片。旅程中下一次通过编组点保存实际变更后，再获得 1 枚。远程编组和跳过编组点不触发第二枚。",
+    "english": "Gain one reassembly fragment on acquisition. Gain one more the next time you save a changed deck at a deck camp.",
+    "campaignOnly": true
+  },
+  "salvageList": {
+    "name": "回收清单",
+    "en": "Salvage List",
+    "icon": "◇",
+    "text": "每章一次，选完战斗卡包后，若本包有至少六张进入收藏，获得 1 枚重组碎片。",
+    "english": "Once per chapter, claiming a battle pack that puts at least six cards into your collection grants one reassembly fragment.",
+    "campaignOnly": true
+  },
+  "leyLantern": {
+    "name": "地脉借灯",
+    "en": "Leyline Lantern",
+    "icon": "◇",
+    "text": "进入战斗时，若牌组正好 30 张，起手完成后额外抽一张。",
+    "english": "When entering a battle with exactly 30 cards, draw one after opening hands."
+  },
+  "departureNote": {
+    "name": "动身前的便签",
+    "en": "Departure Note",
+    "icon": "◇",
+    "text": "每次战斗奖励阶段，可选一个候选卡包刷新一次。其余卡包保留，刷新敌方阵营奖励包时仍保留阵营保底。",
+    "english": "Once per battle reward, refresh one chosen pack. Other packs stay. Refreshing the enemy-faction pack preserves its faction guarantee.",
+    "campaignOnly": true
+  },
+  "duskMarker": {
+    "name": "薄暮路标",
+    "en": "Dusk Waymarker",
+    "icon": "◇",
+    "text": "每章一次，在地图可达节点至少有两个时，选定其中一个未访问的战斗节点。下一次进入的地点正是该节点且赢得战斗时，回复 5 点生命。选点后立即消耗本章机会。",
+    "english": "Once per chapter, when at least two nodes are reachable, mark one reachable battle node. Heal 5 if it is the next location you enter and you win there. A detour or defeat clears the mark.",
+    "campaignOnly": true
+  }
+}

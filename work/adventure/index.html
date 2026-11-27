@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行走异度 · 断网余响</title><link rel="stylesheet" href="adventure.css"></head><body>
+<header><div><small>WORLDWALKER · CHAPTER I</small><h1>断网余响</h1></div><div id="resources"></div><nav><button id="archive">查看卡组</button><button id="export">导出旅程</button><button id="import">导入旅程</button><input id="importFile" type="file" accept=".json" hidden><button id="newRun">新旅程</button></nav></header>
+<main id="expedition"><section class="map-panel"><div class="map-scroll"><svg id="map" viewBox="0 0 1550 650" role="img" aria-label="冒险地图：虚线连接当前可到达的地点"></svg></div></section><aside id="story"></aside></main>
+<section id="battle" hidden><div class="battle-bar"><b id="battleName"></b><span>生命会保留至下一关 · 每回合可战术暂停</span><button id="retreat">撤退并结束本局</button></div><iframe id="battleFrame" title="简化回合制冒险战斗" allow="autoplay"></iframe></section>
+<div id="toast" role="status"></div><dialog id="modal"><div class="modal-heading"><h2 id="modalTitle"></h2><button id="closeModal">关闭</button></div><div id="modalBody"></div></dialog>
+<script src="config.js"></script><script src="enemies.js"></script><script src="campaign.js"></script><script src="payload.js"></script><script src="adventure.js"></script></body></html>

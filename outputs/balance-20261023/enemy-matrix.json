@@ -1,0 +1,182 @@
+[
+  {
+    "enemy": "灰烬搜寻者",
+    "archetype": "拾灰送墓",
+    "faction": "time",
+    "type": "battle",
+    "n": 60,
+    "wins": 59,
+    "timeouts": 0,
+    "hp": 16.733333333333334
+  },
+  {
+    "enemy": "余火集会",
+    "archetype": "除外回收",
+    "faction": "time",
+    "type": "battle",
+    "n": 60,
+    "wins": 60,
+    "timeouts": 25,
+    "hp": 35.65
+  },
+  {
+    "enemy": "失控仪轨",
+    "archetype": "残炉烧血",
+    "faction": "time",
+    "type": "battle",
+    "n": 60,
+    "wins": 60,
+    "timeouts": 0,
+    "hp": 13.266666666666667
+  },
+  {
+    "enemy": "焚身守仪者",
+    "archetype": "焚身连锁",
+    "faction": "time",
+    "type": "elite",
+    "n": 60,
+    "wins": 53,
+    "timeouts": 0,
+    "hp": 11.516666666666667
+  },
+  {
+    "enemy": "残炉执仪官",
+    "archetype": "余魂循环",
+    "faction": "time",
+    "type": "elite",
+    "n": 60,
+    "wins": 59,
+    "timeouts": 0,
+    "hp": 24.2
+  },
+  {
+    "enemy": "余烬主祭",
+    "archetype": "终焉仪式",
+    "faction": "time",
+    "type": "boss",
+    "n": 60,
+    "wins": 43,
+    "timeouts": 13,
+    "hp": 15.116666666666667
+  },
+  {
+    "enemy": "雪线巡逻队",
+    "archetype": "轻装轮换",
+    "faction": "beat",
+    "type": "battle",
+    "n": 60,
+    "wins": 53,
+    "timeouts": 11,
+    "hp": 24.616666666666667
+  },
+  {
+    "enemy": "驻防哨卡",
+    "archetype": "盾墙驻防",
+    "faction": "beat",
+    "type": "battle",
+    "n": 60,
+    "wins": 53,
+    "timeouts": 12,
+    "hp": 29.433333333333334
+  },
+  {
+    "enemy": "流动补给队",
+    "archetype": "整备补给",
+    "faction": "beat",
+    "type": "battle",
+    "n": 60,
+    "wins": 60,
+    "timeouts": 0,
+    "hp": 35.96666666666667
+  },
+  {
+    "enemy": "灰垒指挥官",
+    "archetype": "连队指挥",
+    "faction": "beat",
+    "type": "elite",
+    "n": 60,
+    "wins": 43,
+    "timeouts": 2,
+    "hp": 16.5
+  },
+  {
+    "enemy": "雪线重装队",
+    "archetype": "重装反击",
+    "faction": "beat",
+    "type": "elite",
+    "n": 60,
+    "wins": 28,
+    "timeouts": 27,
+    "hp": 16.35
+  },
+  {
+    "enemy": "封锁区统领",
+    "archetype": "机动封锁",
+    "faction": "beat",
+    "type": "boss",
+    "n": 60,
+    "wins": 19,
+    "timeouts": 18,
+    "hp": 10.433333333333334
+  },
+  {
+    "enemy": "树影勘察组",
+    "archetype": "先遣勘察",
+    "faction": "spellcontrol",
+    "type": "battle",
+    "n": 60,
+    "wins": 54,
+    "timeouts": 20,
+    "hp": 30.6
+  },
+  {
+    "enemy": "残式追踪者",
+    "archetype": "时间追猎",
+    "faction": "spellcontrol",
+    "type": "battle",
+    "n": 60,
+    "wins": 54,
+    "timeouts": 14,
+    "hp": 31.433333333333334
+  },
+  {
+    "enemy": "林间情报站",
+    "archetype": "记忆回拨",
+    "faction": "spellcontrol",
+    "type": "battle",
+    "n": 60,
+    "wins": 53,
+    "timeouts": 9,
+    "hp": 30.45
+  },
+  {
+    "enemy": "封缄执行官",
+    "archetype": "终刻执行",
+    "faction": "spellcontrol",
+    "type": "elite",
+    "n": 60,
+    "wins": 52,
+    "timeouts": 12,
+    "hp": 30.083333333333332
+  },
+  {
+    "enemy": "树影监察组",
+    "archetype": "回溯监察",
+    "faction": "spellcontrol",
+    "type": "elite",
+    "n": 60,
+    "wins": 56,
+    "timeouts": 16,
+    "hp": 33.11666666666667
+  },
+  {
+    "enemy": "终刻观测者",
+    "archetype": "终刻观测",
+    "faction": "spellcontrol",
+    "type": "boss",
+    "n": 60,
+    "wins": 44,
+    "timeouts": 22,
+    "hp": 26.983333333333334
+  }
+]

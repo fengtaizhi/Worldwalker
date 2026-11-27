@@ -1,0 +1,8 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+SMOKE rules process: 72664 root: C:/Users/30639/Documents/Codex/2026-10-07/new-chat/outputs/Worldwalker-Godot/
+SMOKE battle rendered, deployment scheduled, simulation advanced
+SMOKE campaign map rendered
+SMOKE campaign battle rendered
+SMOKE settings, catalog and deck editor rendered; PASS
+

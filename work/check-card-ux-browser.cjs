@@ -1,0 +1,30 @@
+const {chromium}=require('C:/Users/30639/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('path');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('file:///'+path.resolve('work/time-pact-simple-turnbased/dist/index.html').replaceAll('\\','/'));
+ await page.locator('#openCardDebug').click();
+ await page.locator('#cardDebugSearch').fill('不存在的卡名');
+ if(await page.locator('#cardSettings > :visible').count())throw Error('Search failed');
+ await page.locator('#cardDebugSearch').fill('');
+ const input=page.locator('#cardSettings [data-key="atk"]').first();await input.fill('7');
+ await page.locator('#applyCardStatsNow').click();
+ console.log('STATUS',await page.locator('#cardDebugStatus').textContent());
+ await page.locator('#closeSettings').click();
+ await page.evaluate(()=>{
+ game.running=false;game.p[0].board.fill(null);game.p[0].hand=[];game.choices=[];
+ const put=(key,state='ready')=>{const u=game.card(0,key),d=game.c.cards[key];Object.assign(u,{state,atk:d.atk,hp:d.hp,maxHp:d.hp,readyAt:100});game.p[0].board[game.p[0].board.indexOf(null)]=u;return u;};
+ const s=put('relief','resolving');put('vanguard');put('bulwark');game.p[0].hand.push(game.card(0,'medic'),game.card(0,'veteran'));
+ game.choices.push({id:999,sourceId:s.id,owner:0,key:'relief',code:'relief1',turn:game.turn,until:100,data:{}});panelKey='';render();
+ });
+ const first=page.locator('[data-step-for="choiceTarget999"][data-step-index="0"]'),second=page.locator('[data-step-for="choiceTarget999"][data-step-index="1"]');
+ if(!await second.isDisabled())throw Error('Second stage initially enabled');
+ await first.selectOption({index:1});await second.selectOption({index:1});
+ if(!await page.locator('#choiceTarget999').inputValue())throw Error('No resolved choice');
+ await first.selectOption({index:2});
+ if(await second.inputValue()||await page.locator('#choiceTarget999').inputValue())throw Error('Downstream choice not reset');
+ if(await page.evaluate(()=>game.p[0].hand.length)!==2)throw Error('Selection paid a cost');
+ if(errors.length)throw Error(errors.join('\n'));
+ await browser.close();console.log('PASS browser startup, debug entry, search, live apply and staged choice controls');
+})().catch(e=>{console.error(e);process.exit(1)});

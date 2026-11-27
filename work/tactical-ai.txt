@@ -1,0 +1,49 @@
+aiPick(items,score){return items.map(x=>({x,score:score(x)})).filter(x=>Number.isFinite(x.score)).sort((a,b)=>b.score-a.score||(a.x.id??a.x.value??0)-(b.x.id??b.x.value??0))[0];}
+aiView(o){const p=this.p[o],field=p.board.filter(Boolean);return {p,field,ready:field.filter(u=>u.kind==='unit'&&u.state==='ready'),pending:field.filter(u=>u.state==='deploying'),budget:Math.max(0,Math.min(this.turnEndsAt,this.c.matchSeconds)-this.now),r:this.c.responseWindow};}
+aiReason(o,text){this.log(this.p[o].name+' AI：'+text);}
+aiPlan(o,key){const v=this.aiView(o),d=this.c.cards[key],duration=d.deploy*this.c.deployScale,free=v.p.hand.length<this.c.handLimit;
+ if(d.unique&&v.field.some(u=>u.key===key))return {score:-100};
+ if(d.target){const best=this.aiPick(v.pending,t=>{const rem=this.remaining(t);if(rem<=v.r+.05)return -100;
+ if(key==='ember'){if(t.kind==='unit')return 7+(rem>v.budget&&rem-3<=v.budget?8:0)+(t.key==='demon'?3:0);if(t.key==='hell')return this.graveCount[o]>0?6+this.graveCount[o]:-10;if(t.key==='ritual')return free?4:-10;return -10;}
+ if(key==='echo'){if(!['furnace','amulet','hell'].includes(t.key)||rem+3>v.budget)return -10;if(t.key==='hell')return this.graveCount[o]*3>=this.p[1-o].hp?-20:(rem<4&&v.pending.some(x=>x.kind==='unit')?4:-5);return rem<5&&v.pending.some(x=>x.kind==='unit')?7:-5;}return -100;});return best?{score:best.score,target:this.ref(o,best.x)}:{score:-100};}
+ if(duration>v.budget){const core=v.pending.find(u=>['furnace','amulet'].includes(u.key)&&this.remaining(u)>v.r+2);const noFodder=!v.pending.some(u=>u.kind==='unit');return {score:d.kind==='unit'&&core&&noFodder&&v.budget>2*v.r+2?2:-100};}
+ if(d.kind==='unit')return {score:({imp:9,sacrifice:7,rebirth:7,demon:13}[key]||5)+(v.ready.length===0?5:0)};
+ if(key==='ritual'){const found=['ember','echo'].filter(k=>v.p.deck.some(x=>x.key===k)).length;if(!found||v.p.hand.length-1+found>this.c.handLimit)return {score:-20};return {score:found*2+(v.pending.length?2:0)};}
+ if(key==='hell')return {score:this.graveCount[o]>0?7+Math.min(12,this.graveCount[o]*2):(v.p.deck.some(x=>x.kind==='unit')?5:-10)};
+ if(key==='furnace')return {score:v.pending.some(x=>x.kind==='unit')?8:v.p.hand.some(x=>x.kind==='unit')?4:-10};
+ if(key==='amulet')return {score:v.pending.some(x=>x.kind==='unit')?5:v.p.hand.some(x=>x.kind==='unit')?2:-10};return {score:-10};}
+aiMillScore(o,u){const v=this.aiView(o);if(u.key==='demon'){const need=v.pending.some(x=>this.remaining(x)>v.budget);return this.canUse(u,2,'name')?(need?15:3):-3;}
+ if(u.key==='sacrifice')return this.canUse(u,2,'name')&&v.p.hand.length<this.c.handLimit&&v.p.deck.some(x=>x.kind==='spell')?9:1;
+ if(u.key==='rebirth')return this.canUse(u,2,'name')&&v.p.hand.length<this.c.handLimit&&v.p.deck.some(x=>x.kind==='unit'&&x.id!==u.id)?8:1;
+ if(u.key==='imp')return v.p.hand.length<this.c.handLimit?6:0;return 0;}
+aiTimeChoice(o){const v=this.aiView(o),ending=this.active===o;
+ const lethalThreat=this.events.some(e=>e.target.owner===o&&e.target.id==='hero'&&(this.get(e.source)?.atk||0)>=this.p[o].hp);
+ if(!ending&&typeof this.requestEndTurn==='function')return -10;
+ if(lethalThreat&&v.budget<=10)return -10;
+ const needs=v.pending.filter(u=>this.remaining(u)>v.budget&&this.remaining(u)<=v.budget+10).length;
+ if(needs>0||ending)return 10;
+ return -10;}
+bot(o){if(!this.running||this.ended)return;
+ // Trigger choices are evaluated before ordinary actions, without reading the enemy hand/deck.
+ for(const c of [...this.choices].filter(c=>c.owner===o)){const opts=this.choiceOptions(c);if(!opts.length)continue;let pick;
+ if(c.code==='demon2')pick=opts.find(x=>x.value===this.aiTimeChoice(o));
+ else if(c.code==='imp3'){if(this.p[o].hand.length<this.c.handLimit)pick=opts[0];}
+ else if(c.code==='imp2'){pick=this.aiPick(opts,x=>this.aiMillScore(o,this.p[o].deck.find(u=>u.id===x.value)))?.x;}
+ else if(this.p[o].hand.length<this.c.handLimit){const ranked=this.aiPick(opts,x=>{const u=this.p[o].deck.find(u=>u.id===x.value);return this.aiPlan(o,u.key).score+(u.kind==='unit'&&this.aiView(o).ready.length===0?4:0);});if(ranked&&ranked.score>0)pick=ranked.x;}
+ if(pick&&this.choose(o,c.id,pick.value))this.aiReason(o,'选择 '+pick.label+'（'+this.c.cards[c.key].short+'）');}
+ // Explicit responses remain available outside the controller's turn.
+ for(const u of [...this.p[o].board].filter(Boolean))if(this.canAbility(u,3)){const v=this.aiView(o),rem=this.remaining(u);if(rem>v.r&&rem<5&&rem+5<=v.budget&&this.graveCount[o]*3<this.p[1-o].hp&&v.pending.some(x=>x.kind==='unit'))if(this.useAbility(o,u.id,3))this.aiReason(o,'延长狱火，等待己方怪物送墓');}
+ if(typeof this.requestEndTurn==='function'&&this.active!==o)return;
+ // At most one ordinary active effect per decision, avoiding mass sacrifices in one tick.
+ let used=false;
+ for(const u of [...this.p[o].board].filter(Boolean)){if(used||!this.canAbility(u,1))continue;const v=this.aiView(o);let target,reason='';
+ if(u.key==='hell'){target=this.aiPick(this.abilityTargets(u,1),x=>this.aiMillScore(o,x))?.x;reason='狱火送墓，积累伤害并触发墓地效果';}
+ if(['furnace','amulet'].includes(u.key)){const rem=this.remaining(u);const candidates=this.abilityTargets(u,1).filter(t=>t.id!==u.id&&t.kind==='unit'&&!this.effects.some(e=>e.code==='furnace1'&&e.data.target?.id===t.id));const ranked=this.aiPick(candidates,t=>{const left=this.remaining(t),doomed=left>v.budget;const trigger=t.key==='imp'||(['sacrifice','rebirth','demon'].includes(t.key)&&this.canUse(t,2,'name'));return (doomed?8:0)+(trigger?5:0)-(left<=v.r+1?8:0);});if(ranked&&ranked.score>3&&(u.key==='furnace'?rem>2+v.r:rem>v.r&&rem<5&&rem+3<=v.budget)){target=ranked.x;reason='用部署中的怪物支付代价，保留核心并获取墓地收益';}}
+ if(['sacrifice','rebirth'].includes(u.key)){const threatened=this.events.filter(e=>e.target.id===u.id).reduce((n,e)=>n+(this.get(e.source)?.atk||0),0)>=u.hp;const ranked=this.aiPick(this.abilityTargets(u,1),t=>t.state==='ready'?t.atk+(u.key==='rebirth'&&t.hp<t.maxHp?4:0):this.remaining(t)<=2?1:-10);if(ranked&&ranked.score>0&&v.ready.length>=2&&(threatened||u.charges===0)){target=ranked.x;reason='保留场面，用已攻击或受威胁的怪物强化主力';}}
+ if(u.key==='demon'){const damage=u.atk+u.hp,threatened=this.events.filter(e=>e.target.id===u.id).reduce((n,e)=>n+(this.get(e.source)?.atk||0),0)>=u.hp;if(damage>=this.p[1-o].hp||threatened){used=this.useAbility(o,u.id,1);if(used)this.aiReason(o,damage>=this.p[1-o].hp?'魔神献祭可直接斩杀':'魔神即将被击杀，先转化为伤害');}continue;}
+ if(target){used=this.useAbility(o,u.id,1,target.id);if(used)this.aiReason(o,reason);}}
+ // Assign attacks without stacking needless damage onto a target already covered by incoming attacks.
+ for(const u of [...this.p[o].board].filter(Boolean)){if(u.state!=='ready'||u.kind!=='unit'||u.charges<1)continue;const ranked=this.aiPick(this.attackTargets(o),ref=>{const t=this.get(ref);if(ref.id==='hero')return 100;const incoming=this.events.filter(e=>e.target.id===t.id).reduce((n,e)=>n+(this.get(e.source)?.atk||0),0);if(incoming>=t.hp)return -100;const kill=u.atk>=t.hp-incoming;const revenge=this.c.retaliation&&t.state==='ready'&&t.atk>=u.hp;return (kill?25:0)+t.atk*2+(t.state==='ready'?4:0)-(revenge&&!kill?20:0)-(t.hp-incoming)*.1;});if(ranked&&ranked.score>0)this.attack(o,u.id,ranked.x);}
+ if(!this.p[o].board.includes(null))return;
+ const ranked=this.aiPick(this.p[o].hand,h=>this.aiPlan(o,h.key).score);if(ranked&&ranked.score>0){const h=ranked.x,plan=this.aiPlan(o,h.key);if(this.play(o,h.id,plan.target))this.aiReason(o,'部署 '+this.c.cards[h.key].short+'，按当前回合余时与场面收益选择');}
+}

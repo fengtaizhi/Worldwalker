@@ -1,0 +1,57 @@
+[
+  {
+    "file": "work/test-card-ux.cjs",
+    "pass": true,
+    "output": "PASS staged choices: dependent roles, no partial activation, stale reset, optional/symmetric second targets, cost/search separation, live stats, chosen recall costs\n"
+  },
+  {
+    "file": "work/test-english.cjs",
+    "pass": true,
+    "output": "PASS identical Chinese/English mechanics time vs beat\nPASS identical Chinese/English mechanics beat vs spellcontrol\nPASS identical Chinese/English mechanics spellcontrol vs time\nPASS seed 42 demo: 53 damage\nPASS English UI startup, planning, apply/restart, deck details and demo\nPASS tutorial: input guards, parallel arrival, both-side banishment, timer resume, replay, early exit and plan restoration\nPASS tactical pause lesson: live field untouched, undo/clear, simultaneous commit, manual pause/resume and original plan restored\n"
+  },
+  {
+    "file": "work/test-bilingual.cjs",
+    "pass": true,
+    "output": "PASS bilingual: localized cards, editable settings, saved names, live game, tactical plan commit, tutorial/restore, pending triggers, 53-damage demo, neutral cargo/required selection and offline package\n"
+  },
+  {
+    "file": "work/test-neutral.cjs",
+    "pass": true,
+    "output": "PASS time-pact-simple-turnbased: eight neutral cards, mandatory selection, timing, zone movement, combat, discount, and mixed AI match\nPASS time-pact-simple-turnbased-en: eight neutral cards, mandatory selection, timing, zone movement, combat, discount, and mixed AI match\n"
+  },
+  {
+    "file": "work/bounce-attack-check.cjs",
+    "pass": true,
+    "output": "PASS time-pact-simple-turnbased: opposing mass bounce searches, deployment states, once-per-turn, medic targets, AI direct attacks and protection expiry\nPASS time-pact-simple-turnbased-en: opposing mass bounce searches, deployment states, once-per-turn, medic targets, AI direct attacks and protection expiry\n"
+  },
+  {
+    "file": "work/adventure/test.cjs",
+    "pass": true,
+    "output": "PASS adventure: branch gating, full chapter, packs, overflow, unrestricted copies, camp conservation, shop, health, failure and six bilingual weave cards\n"
+  },
+  {
+    "file": "work/adventure/test-random.cjs",
+    "pass": true,
+    "output": "PASS 150 seeds: deterministic saves, varied geography/branches/factions, reachable nodes, no dead ends, camp/rest on every route, complete chapter and legacy support\n"
+  },
+  {
+    "file": "work/adventure/test-expansion.cjs",
+    "pass": true,
+    "output": "PASS expansion effects, costs, owner filters, limits, skipped spells, original deck sizes and 18 enemy decks zh\nPASS expansion effects, costs, owner filters, limits, skipped spells, original deck sizes and 18 enemy decks -en\n"
+  },
+  {
+    "file": "work/adventure/test-ui.cjs",
+    "pass": true,
+    "output": "PASS UI: legacy save, randomized new run, hidden future locations, battle/reward flow, settings and saved random map\n"
+  },
+  {
+    "file": "work/adventure/test-config.cjs",
+    "pass": true,
+    "output": "PASS campaign config: validation, custom starting HP/deck, per-node rewards, reward size/options, overflow, rest; original duel UI, AI, campaign entry/return, saved cap synchronized and inherited battle rules\nPASS restore campaign defaults replaces saved and active settings\n"
+  },
+  {
+    "file": "work/adventure/test-setup.cjs",
+    "pass": true,
+    "output": "PASS default rules, configured starting hands, exact enemy inventories, reproducible shuffles and shared weave preset\n"
+  }
+]

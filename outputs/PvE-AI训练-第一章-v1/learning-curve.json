@@ -1,0 +1,29 @@
+[
+  {
+    "generation": 1,
+    "trainSeeds": [
+      94,
+      40,
+      45,
+      98,
+      64,
+      54,
+      4,
+      63
+    ],
+    "training": 108.43750000000001,
+    "validation": {
+      "meanReward": 66.71875,
+      "clears": 12,
+      "episodes": 24,
+      "battleWins": 70
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 69.33333333333333,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 62
+    }
+  }
+]

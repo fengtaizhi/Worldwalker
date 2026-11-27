@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const before=require('./engine-before-world-names.cjs'),after=require('./time-pact-turnbased/dist/engine.js');
+const stripped=d=>Object.fromEntries(Object.entries(d).filter(([k])=>!['name','short','text','legacyName','lore'].includes(k)));
+assert.deepEqual(Object.keys(before.CARDS),Object.keys(after.CARDS));for(const k of Object.keys(before.CARDS)){assert.deepEqual(stripped(before.CARDS[k]),stripped(after.CARDS[k]),k);assert.equal(after.CARDS[k].legacyName,before.CARDS[k].name);assert(after.CARDS[k].lore);}
+for(const pair of [['time','beat'],['spellcontrol','beat'],['control','time']]){const run=api=>{const g=new api.Game({deckTypes:pair,aiVsAi:true,matchSeconds:60,seed:17});g.running=true;let n=0;while(!g.ended&&n++<3000)g.tick(.1);assert(g.ended);return {p:g.p,exiled:g.exiled,metrics:g.metrics,result:g.result,now:g.now,turn:g.turn};};assert.deepEqual(run(after),run(before),pair.join('/'));}
+console.log('PASS all 30 card IDs, mechanical properties and saved names preserved; three deterministic matches identical');

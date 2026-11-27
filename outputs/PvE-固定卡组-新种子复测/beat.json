@@ -1,0 +1,27 @@
+{
+  "baseline": 127,
+  "trained": 122,
+  "trainedOnly": 28,
+  "baselineOnly": 33,
+  "both": 94,
+  "neither": 61,
+  "variants": {
+    "0": {
+      "baseline": 43,
+      "trained": 40,
+      "total": 72
+    },
+    "1": {
+      "baseline": 41,
+      "trained": 39,
+      "total": 72
+    },
+    "2": {
+      "baseline": 43,
+      "trained": 43,
+      "total": 72
+    }
+  },
+  "total": 216,
+  "generation": 1266
+}

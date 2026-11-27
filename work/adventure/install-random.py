@@ -1,0 +1,20 @@
+from pathlib import Path
+p=Path('work/adventure/campaign.js');s=p.read_text(encoding='utf-8')
+s=s.replace('function create(seed=Date.now(),raw={})','function createLegacy(seed=Date.now(),raw={})',1)
+s=s.replace('function node(id){return NODES.find(n=>n.id===id);}',Path('work/adventure/random-map.js').read_text(encoding='utf-8')+"\nfunction create(seed=Date.now(),raw={}){const r=createLegacy(seed,raw);r.nodes=generateMap(r.seed);r.frontier=[r.nodes[0].id];return r;}\nfunction node(id,r){return (r?.nodes||NODES).find(n=>n.id===id);}")
+s=s.replace('node(id).type','node(id,r).type').replace('node(r.current)','node(r.current,r)')
+s=s.replace('settings,NODES,','generateMap,createLegacy,settings,NODES,')
+p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/adventure.js');s=p.read_text(encoding='utf-8')
+s=s.replace('C.node(id))','C.node(id,r))')
+s=s.replace("new Set(['ash',...run.visited,...run.frontier])","new Set([...run.visited,...run.frontier])")
+s=s.replace('C.node(id).next','C.node(id,run).next').replace('C.node(id),','C.node(id,run),').replace('C.node(next)','C.node(next,run)').replace('const n=C.node(id),','const n=C.node(id,run),').replace('C.node(run.current)','C.node(run.current,run)').replace(':run.current);if(!n)',':run.current,run);if(!n)')
+s+='\nwindow.getCampaignNodes=()=>run.nodes||C.NODES;\n'
+p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/hub.js');s=p.read_text(encoding='utf-8')
+s=s.replace("nodeRows=Campaign.NODES.filter", "nodeRows=(campaignFrame.contentWindow?.getCampaignNodes?.()||JSON.parse(localStorage.getItem('worldwalker-adventure-v1')||'null')?.nodes||Campaign.NODES).filter")
+s=s.replace('${n.name}</td>','${n.depth!==undefined?`第${n.depth+1}段 · `:\'\'}${n.name}</td>')
+p.write_text(s,encoding='utf-8')
+for name in ['test.cjs','test-config.cjs']:
+ p=Path('work/adventure')/name;s=p.read_text(encoding='utf-8-sig').replace('C.create(', 'C.createLegacy(');p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/test-ui.cjs');s=p.read_text(encoding='utf-8').replace('storage=new Map(),doc=',"storage=new Map([['worldwalker-adventure-v1',JSON.stringify(require('./campaign.js').createLegacy(42))]]),doc=");p.write_text(s,encoding='utf-8')

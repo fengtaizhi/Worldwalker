@@ -1,0 +1,16 @@
+﻿TapPlay 启动闪退修复说明（2026-10-26）
+
+报告针对 Android APK：包名 com.worldwalker.mobile，入口 com.godot.game.GodotAppLauncher，并非 HTML ZIP。
+五款设备（Android 9、10、12、13、15）均在启动阶段因相同异常终止：
+java.lang.IllegalStateException: setPictureInPictureParams: Current activity does not support picture-in-picture.
+调用链：GodotActivity.onGodotSetupCompleted -> updatePiPParams -> Activity.setPictureInPictureParams，经 TapPlay 沙盒代理调用系统。
+
+修复：GodotApp.isPiPEnabled() 从 true 改成 false。游戏不使用画中画功能。
+已检查当前 Godot 库的字节码：启动回调、画中画能力判断与参数更新均受该开关控制。
+native/prepare.py 同步应用此修复，防止重新安装 Android 导出模板后丢失改动。
+版本更新为 0.1.2-mobile / versionCode 3。保留游戏网页、规则、包名及现有签名。
+
+本地核验不能代替 TapPlay 平台复测。尚未在 TapPlay 沙盒或上述五台手机运行修复包。
+请将新 APK 上传至安卓包入口重新检测。网页 ZIP 仍用于网页游戏入口，无需因本次画中画异常而修改。
+
+验证结果：新 APK 的 DEX 反汇编确认 isPiPEnabled 返回 0（false）；版本号 3 / 0.1.2-mobile，签名验证通过且证书与旧包一致；包内网页逐字节一致，ZIP CRC 通过。

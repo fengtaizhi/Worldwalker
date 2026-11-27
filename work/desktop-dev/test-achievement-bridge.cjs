@@ -1,0 +1,40 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+function extract(h,key){let i=h.indexOf(key)+key.length,start=i,quote=false,escape=false,depth=0;for(;i<h.length;i++){const c=h[i];if(quote){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')quote=false;}else{if(c==='"')quote=true;else if(c==='{')depth++;else if(c==='}')depth--;if(i>start&&depth===0&&!quote)break;}}if(h[start]==='"'){i=start+1;for(;i<h.length;i++){if(h[i]==='\\')i++;else if(h[i]==='"')break;}}return JSON.parse(h.slice(start,i+1));}
+const outer=fs.readFileSync('outputs/行走异度-电脑开发版.html','utf8');
+const campaign=extract(outer,'const CAMPAIGN_HTML='),battle=extract(campaign,'const BATTLE_HTML=');
+for(const page of Object.values(extract(battle,'const LOCALIZED_PAGES='))){
+ const script=[...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].find(x=>x[1].includes('const CARDS='))[1];
+ const ctx={module:{exports:{}},console};vm.runInNewContext(script,ctx);
+ const api=ctx.module.exports,Enemies=require('../adventure/enemies.js');
+ const g=Enemies.setup(api.Game,{id:'test',rules:api.config({}),seed:42,deck:Array(30).fill('spark'),enemyDeck:Array(30).fill('spark'),hp:36,maxHp:36,enemyHp:20});
+ const standard=api.config({});
+ assert(api.SCHEMA.every(([k])=>k==='seed'||g.c[k]===standard[k]));
+ assert(Object.keys(api.CARDS).every(k=>['deploy','atk','hp'].every(f=>g.c.cards[k][f]===standard.cards[k][f])));
+ const Tracker=require('./battle-achievements.js'),Relics=require('./relics.js');
+ Relics.install(api.Game);
+ Tracker.install(api.Game,api.TacticalPlan);
+ Tracker.attach(g,true);
+ Relics.attach(g,['core']);
+ const plan=new api.TacticalPlan(g,0);
+ assert(plan.add('play',[0,g.p[0].hand[0].id,null,0]));
+ assert(plan.add('play',[0,g.p[0].hand[1].id,null,1]));
+ assert(!Tracker.report(g).flags.includes('plan'),'preview must not unlock');
+ assert(plan.commit().ok);
+ assert(Tracker.report(g).flags.includes('plan'));
+ assert.equal(Tracker.report(g).played,2);
+ g.damage(g.p[0],3);
+ assert.equal(Tracker.report(g).damage,3);
+ g.endTurn();
+ assert(Tracker.report(g).flags.includes('missedDeadline'));
+ assert(page.includes('WorldwalkerBattleAchievements.report(game)'));
+ const enemy=g.p[1].hand[0];
+ assert(g.play(1,enemy.id,null,0));
+ g.resolveEffect({owner:0,sourceId:999,key:'echo',code:'echo',data:{target:{owner:1,id:enemy.id}}});
+ assert(g.achievementStats.delayed[enemy.id]);
+ g.endTurn();
+ assert(Tracker.report(g).flags.includes('delay'));
+ g.graveLedger[g.turn]=[3,0];
+ g.resolveEffect({owner:0,sourceId:1000,key:'hell',code:'hell2',data:{countTurn:g.turn}});
+ assert(Tracker.report(g).flags.includes('hell9'));
+}
+console.log('PASS real generated bilingual battle configuration and result report wiring');

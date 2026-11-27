@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "content": "- 默认回合秒数：30 秒\n- 普通对局是否有固定总时限：没有；「终刻裁决」结算后，才于本场累计 300 秒时按生命判定\n- 战役遗物总数：45 件\n- 固定卡包总数：57 包\n- 真实的第二章敌人构筑名称：雪线扣查巡逻队",
+  "usage": {
+    "prompt_tokens": 75073,
+    "completion_tokens": 81,
+    "total_tokens": 75154,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 75073
+  }
+}

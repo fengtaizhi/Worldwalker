@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('work/adventure/install-expansion.cjs');s=p.read_text(encoding='utf-8');needle="fs.writeFileSync(folder+'engine.js',s);";insert="const mandatory=['spark1','filament1','shell1','pulse1','mend1','knot1','meshling2','weaveanchor1','weaveanchor2','weaveloom1','weaveloom2','weaveseed2','lantern1','lantern2','wayfarer2','sundial1','sundial2','cinderkeeper2','ashvessel2','soulkiln1','ashharvester2','relayrider2','quartermaster2','rearguard1','rearguard2','siegewalker1','siegewalker2'];s=s.replace(\"'evacuate2'].includes(x[0].code)\",\"'evacuate2',\"+mandatory.map(x=>\"'\"+x+\"'\").join(',')+\"].includes(x[0].code)\");"
+s=s.replace(needle,insert+needle);p.write_text(s,encoding='utf-8')

@@ -1,0 +1,322 @@
+{
+  "settings": {
+    "deckMin": 30,
+    "deckMax": 60,
+    "startHp": 36,
+    "startGold": 30,
+    "packSize": 6,
+    "packChoices": 3,
+    "restHeal": 14,
+    "battleGold": 25,
+    "eliteGold": 50,
+    "bossGold": 70,
+    "chestGold": 25,
+    "shopBase": 35,
+    "shopStep": 10,
+    "nodes": {}
+  },
+  "version": 1,
+  "seed": 2,
+  "rng": 2,
+  "hp": 36,
+  "maxHp": 36,
+  "gold": 30,
+  "deck": [
+    "spark",
+    "spark",
+    "spark",
+    "filament",
+    "filament",
+    "filament",
+    "shell",
+    "shell",
+    "shell",
+    "shell",
+    "pulse",
+    "pulse",
+    "pulse",
+    "mend",
+    "mend",
+    "mend",
+    "knot",
+    "knot",
+    "knot",
+    "meshling",
+    "meshling",
+    "meshling",
+    "weaveanchor",
+    "weaveanchor",
+    "weaveanchor",
+    "weaveloom",
+    "weaveloom",
+    "weaveloom",
+    "weaveseed",
+    "weaveseed"
+  ],
+  "collection": [],
+  "visited": [],
+  "frontier": [
+    "route_0_0"
+  ],
+  "current": null,
+  "phase": "map",
+  "packs": null,
+  "shop": null,
+  "battles": 0,
+  "nodes": [
+    {
+      "id": "route_0_0",
+      "type": "battle",
+      "name": "残式追踪者",
+      "x": 75,
+      "y": 345,
+      "faction": "spellcontrol",
+      "depth": 0,
+      "next": [
+        "route_1_0",
+        "route_1_1"
+      ],
+      "story": "树影的调查者与情报人员已深入各处。他们追踪仪式残留和驻军动向，试图记录正在成形的你。"
+    },
+    {
+      "id": "route_1_0",
+      "type": "shop",
+      "name": "回声交易所",
+      "x": 251,
+      "y": 132,
+      "faction": "spellcontrol",
+      "depth": 1,
+      "next": [
+        "route_2_0"
+      ],
+      "story": "行商沿各方势力留下的道路流动，以残响结晶交换被封存的记忆。"
+    },
+    {
+      "id": "route_1_1",
+      "type": "shop",
+      "name": "流动行商",
+      "x": 235,
+      "y": 490,
+      "faction": "beat",
+      "depth": 1,
+      "next": [
+        "route_2_0",
+        "route_2_1"
+      ],
+      "story": "行商沿各方势力留下的道路流动，以残响结晶交换被封存的记忆。"
+    },
+    {
+      "id": "route_2_0",
+      "type": "shop",
+      "name": "林缘货摊",
+      "x": 400,
+      "y": 109,
+      "faction": "spellcontrol",
+      "depth": 2,
+      "next": [
+        "route_3_0",
+        "route_3_1"
+      ],
+      "story": "行商沿各方势力留下的道路流动，以残响结晶交换被封存的记忆。"
+    },
+    {
+      "id": "route_2_1",
+      "type": "rest",
+      "name": "地脉回流处",
+      "x": 378,
+      "y": 516,
+      "faction": "time",
+      "depth": 2,
+      "next": [
+        "route_3_1"
+      ],
+      "story": "地脉中尚有游离的魔力。吸收它们，可以修补你正在散逸的轮廓。"
+    },
+    {
+      "id": "route_3_0",
+      "type": "camp",
+      "name": "失联织点",
+      "x": 552,
+      "y": 128,
+      "faction": "beat",
+      "depth": 3,
+      "next": [
+        "route_4_0",
+        "route_4_1"
+      ],
+      "story": "断裂的魔网仍在此留下织构。你可以停下，将已经同化的记忆重新排列。"
+    },
+    {
+      "id": "route_3_1",
+      "type": "camp",
+      "name": "失联织点",
+      "x": 530,
+      "y": 488,
+      "faction": "spellcontrol",
+      "depth": 3,
+      "next": [
+        "route_4_1"
+      ],
+      "story": "断裂的魔网仍在此留下织构。你可以停下，将已经同化的记忆重新排列。"
+    },
+    {
+      "id": "route_4_0",
+      "type": "chest",
+      "name": "封存祭箱",
+      "x": 676,
+      "y": 114,
+      "faction": "beat",
+      "depth": 4,
+      "next": [
+        "route_5_0",
+        "route_5_1"
+      ],
+      "story": "撤离的人留下了未能带走的记忆。它们不再属于任何一方。"
+    },
+    {
+      "id": "route_4_1",
+      "type": "rest",
+      "name": "断流泉眼",
+      "x": 699,
+      "y": 518,
+      "faction": "beat",
+      "depth": 4,
+      "next": [
+        "route_5_1"
+      ],
+      "story": "地脉中尚有游离的魔力。吸收它们，可以修补你正在散逸的轮廓。"
+    },
+    {
+      "id": "route_5_0",
+      "type": "elite",
+      "name": "焚身守仪者",
+      "x": 853,
+      "y": 141,
+      "faction": "time",
+      "depth": 5,
+      "next": [
+        "route_6_0"
+      ],
+      "story": "烬契的失败仪式散落在整片遗址。循着残存火焰而来的执仪者，正在回收尚未熄灭的术式。"
+    },
+    {
+      "id": "route_5_1",
+      "type": "camp",
+      "name": "残网结点",
+      "x": 841,
+      "y": 489,
+      "faction": "spellcontrol",
+      "depth": 5,
+      "next": [
+        "route_6_0",
+        "route_6_1"
+      ],
+      "story": "断裂的魔网仍在此留下织构。你可以停下，将已经同化的记忆重新排列。"
+    },
+    {
+      "id": "route_6_0",
+      "type": "camp",
+      "name": "折光织室",
+      "x": 1000,
+      "y": 119,
+      "faction": "spellcontrol",
+      "depth": 6,
+      "next": [
+        "route_7_0"
+      ],
+      "story": "断裂的魔网仍在此留下织构。你可以停下，将已经同化的记忆重新排列。"
+    },
+    {
+      "id": "route_6_1",
+      "type": "elite",
+      "name": "雪线重装队",
+      "x": 1003,
+      "y": 507,
+      "faction": "beat",
+      "depth": 6,
+      "next": [
+        "route_7_0",
+        "route_7_1",
+        "route_7_2"
+      ],
+      "story": "雪线部队的驻守范围远超主堡。巡逻、运输与封锁线交错延伸，这里的驻军同样察觉了魔网的异常。"
+    },
+    {
+      "id": "route_7_0",
+      "type": "rest",
+      "name": "地脉回流处",
+      "x": 1143,
+      "y": 124,
+      "faction": "beat",
+      "depth": 7,
+      "next": [
+        "route_8_0",
+        "route_8_1"
+      ],
+      "story": "地脉中尚有游离的魔力。吸收它们，可以修补你正在散逸的轮廓。"
+    },
+    {
+      "id": "route_7_1",
+      "type": "rest",
+      "name": "静息魔泉",
+      "x": 1155,
+      "y": 314,
+      "faction": "time",
+      "depth": 7,
+      "next": [
+        "route_8_1"
+      ],
+      "story": "地脉中尚有游离的魔力。吸收它们，可以修补你正在散逸的轮廓。"
+    },
+    {
+      "id": "route_7_2",
+      "type": "rest",
+      "name": "静息魔泉",
+      "x": 1140,
+      "y": 520,
+      "faction": "beat",
+      "depth": 7,
+      "next": [
+        "route_8_1"
+      ],
+      "story": "地脉中尚有游离的魔力。吸收它们，可以修补你正在散逸的轮廓。"
+    },
+    {
+      "id": "route_8_0",
+      "type": "camp",
+      "name": "折光织室",
+      "x": 1300,
+      "y": 114,
+      "faction": "spellcontrol",
+      "depth": 8,
+      "next": [
+        "route_9_0"
+      ],
+      "story": "断裂的魔网仍在此留下织构。你可以停下，将已经同化的记忆重新排列。"
+    },
+    {
+      "id": "route_8_1",
+      "type": "elite",
+      "name": "封缄执行官",
+      "x": 1285,
+      "y": 487,
+      "faction": "spellcontrol",
+      "depth": 8,
+      "next": [
+        "route_9_0"
+      ],
+      "story": "树影的调查者与情报人员已深入各处。他们追踪仪式残留和驻军动向，试图记录正在成形的你。"
+    },
+    {
+      "id": "route_9_0",
+      "type": "boss",
+      "name": "余烬主祭",
+      "x": 1454,
+      "y": 306,
+      "faction": "time",
+      "depth": 9,
+      "next": [],
+      "story": "烬契的失败仪式散落在整片遗址。循着残存火焰而来的执仪者，正在回收尚未熄灭的术式。"
+    }
+  ]
+}

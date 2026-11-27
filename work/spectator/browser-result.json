@@ -1,0 +1,241 @@
+{
+  "phase": "won",
+  "seed": 42,
+  "hp": 36,
+  "battles": 4,
+  "deck": [
+    "shell",
+    "shell",
+    "shell",
+    "knot",
+    "shell",
+    "weaveseed",
+    "filament",
+    "weaveseed",
+    "filament",
+    "knot",
+    "filament",
+    "meshling",
+    "knot",
+    "meshling",
+    "knot",
+    "weaveanchor",
+    "pulse",
+    "pulse",
+    "pulse",
+    "siegewalker",
+    "mend",
+    "weaveloom",
+    "meshling",
+    "mend",
+    "weaveloom",
+    "weaveanchor",
+    "meshling",
+    "mend",
+    "weaveloom",
+    "weaveanchor",
+    "spark",
+    "weaveloom",
+    "spark",
+    "spark",
+    "shell",
+    "pulse",
+    "weaveloom",
+    "auroraimpact",
+    "tomorrow",
+    "shell",
+    "meshling",
+    "meshling",
+    "mend",
+    "tomorrow",
+    "contract",
+    "mend",
+    "spark",
+    "spark",
+    "weaveloom",
+    "auroraimpact",
+    "hasteinscription",
+    "pulse",
+    "mend",
+    "shell",
+    "knot",
+    "sundial",
+    "lantern"
+  ],
+  "relics": [
+    "core",
+    "banner",
+    "clock",
+    "dream",
+    "exile",
+    "return"
+  ],
+  "choices": [
+    {
+      "phase": "map",
+      "nodeId": null,
+      "text": "选择路线：树影勘察组（遭遇战）"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_0_0",
+      "text": "选择奖励：织线幼灵、残网重织、初生结点、游离火花、失约信使、极光冲击"
+    },
+    {
+      "phase": "relic",
+      "nodeId": "route_0_0",
+      "text": "选择遗物：断桥军旗"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_0_0",
+      "text": "选择路线：地脉回流处（回复地点）"
+    },
+    {
+      "phase": "rest",
+      "nodeId": "route_1_0",
+      "text": "在回复地点恢复生命。"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_1_0",
+      "text": "选择路线：灰垒指挥官（精英战）"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_2_0",
+      "text": "选择奖励：断后卫兵、持盾卫士、断后卫兵、负钟破城者、候场替身、逆流旅人"
+    },
+    {
+      "phase": "relic",
+      "nodeId": "route_2_0",
+      "text": "选择遗物：断流沙漏"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_2_0",
+      "text": "选择路线：失联织点（卡组调整）"
+    },
+    {
+      "phase": "camp",
+      "nodeId": "route_3_0",
+      "text": "调整卡组：保留 33 张，收藏 9 张。"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_3_0",
+      "text": "选择路线：遗落物资（宝箱）"
+    },
+    {
+      "phase": "chest",
+      "nodeId": "route_4_0",
+      "text": "开启宝箱，查看卡牌与遗物奖励。"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_4_0",
+      "text": "选择奖励：游离火花、空壳载体、断网脉冲、残网重织、极光冲击、借来的明天"
+    },
+    {
+      "phase": "relic",
+      "nodeId": "route_4_0",
+      "text": "选择遗物：梦御制残印"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_4_0",
+      "text": "选择路线：遗落物资（宝箱）"
+    },
+    {
+      "phase": "chest",
+      "nodeId": "route_5_1",
+      "text": "开启宝箱，查看卡牌与遗物奖励。"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_5_1",
+      "text": "选择奖励：空壳载体、织线幼灵、织线幼灵、回流缝合、借来的明天、未完成的契约"
+    },
+    {
+      "phase": "relic",
+      "nodeId": "route_5_1",
+      "text": "选择遗物：散逸收集瓶"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_5_1",
+      "text": "选择路线：静息魔泉（回复地点）"
+    },
+    {
+      "phase": "rest",
+      "nodeId": "route_6_0",
+      "text": "在回复地点恢复生命。"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_6_0",
+      "text": "选择路线：断流泉眼（回复地点）"
+    },
+    {
+      "phase": "rest",
+      "nodeId": "route_7_0",
+      "text": "在回复地点恢复生命。"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_7_0",
+      "text": "选择路线：残炉执仪官（精英战）"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_8_0",
+      "text": "选择奖励：回流缝合、游离火花、游离火花、残网重织、极光冲击、迅击刻印"
+    },
+    {
+      "phase": "relic",
+      "nodeId": "route_8_0",
+      "text": "选择遗物：雪线归队扣"
+    },
+    {
+      "phase": "map",
+      "nodeId": "route_8_0",
+      "text": "选择路线：封锁区统领（章末首领）"
+    },
+    {
+      "phase": "reward",
+      "nodeId": "route_9_0",
+      "text": "选择奖励：断网脉冲、回流缝合、空壳载体、初生结点、裂纹日晷、持灯者"
+    }
+  ],
+  "battleResults": [
+    {
+      "nodeId": "route_0_0",
+      "win": true,
+      "hp": 18,
+      "enemyHp": 0,
+      "seconds": 149.5
+    },
+    {
+      "nodeId": "route_2_0",
+      "win": true,
+      "hp": 24,
+      "enemyHp": 0,
+      "seconds": 137.5
+    },
+    {
+      "nodeId": "route_8_0",
+      "win": true,
+      "hp": 23,
+      "enemyHp": 0,
+      "seconds": 86.5
+    },
+    {
+      "nodeId": "route_9_0",
+      "win": true,
+      "hp": 36,
+      "enemyHp": 0,
+      "seconds": 92.5
+    }
+  ],
+  "finished": true
+}

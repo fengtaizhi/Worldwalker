@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('work/player/test-mobile-native-drag.cjs');s=p.read_text(encoding='utf-8');needle="console.log('PASS browser touch-input drag queues the second deployment and cleans up');"
+add='''await w.evaluate(()=>{for(let i=0;i<18;i++)game.p[0].hand.push(game.card(0,'spark'));handKey='';render();});const swipe=await v.locator('[data-hand]').nth(3).boundingBox(),sx=swipe.x+swipe.width/2,sy=swipe.y+swipe.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:sx,y:sy}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:sx-120,y:sy}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert((await w.evaluate(()=>$('hand').scrollLeft))>50);assert.equal(await w.evaluate(()=>planning.actions.length),2);console.log('PASS browser touch drag and horizontal hand swipe without accidental deployment');'''
+s=s.replace(needle,add);p.write_text(s,encoding='utf-8')

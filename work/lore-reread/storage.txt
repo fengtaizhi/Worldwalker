@@ -1,0 +1,10 @@
+Browser tab: 1, Title: "世界观设定整合", URL: "https://chatgpt.com/share/6ad67295-7244-83eb-8f2e-453361a30fd5".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 1080-1230, 1374
++					1374 heading 4
++					1375 container
++						1376 text 仪式兵器低作用仅仅是提升续航，并不能提升I，基于这些体系，计算魔剑士的魔力总量，自然恢复，仪式兵器储能。以及设计一些魔剑士常用魔法，消耗，雾散速度，我上文提到一些魔法是一定要设计进去的，神速，防御结界（像雯这样的强者可以维持百层）神经加速魔法
++						1377 container 你的消息操作
++							1378 button 复制消息
++									1379 text 给“ChatGPT”发送消息
+The focused UI element is 1068 button 5月3日北之黎

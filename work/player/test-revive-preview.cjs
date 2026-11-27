@@ -1,0 +1,61 @@
+const {chromium}=require('C:/Users/30639/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs');
+
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:740,height:360},isMobile:true,hasTouch:true});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const url='https://worldwalker.local/index.html';
+  await page.addInitScript(()=>{if(window===top)window.WorldwalkerNative={exit(){},fullscreen(){}};});
+  await page.route(url,route=>route.fulfill({contentType:'text/html',body:fs.readFileSync(process.argv[2])}));
+  await page.goto(url);
+  await page.evaluate(()=>localStorage.setItem('ww-player-v1:tutorial-complete','1'));
+  const start=()=>page.locator('#start').tap();
+  await start();
+  const map=page.frameLocator('#playFrame');
+  const board=map.frameLocator('#battleFrame').frameLocator('#gameFrame').locator('#board0');
+  const button=map.locator('#rewardedRevive');
+  const ad=page.locator('#rewardedAdPreview');
+  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ww-player-v1:worldwalker-adventure-v1')));
+  const die=()=>board.evaluate(()=>{game.p[0].hp=0;game.ended=true;render();});
+  await map.locator('[data-action="enter"]').tap();
+  await die();
+  const lost=await saved();
+  assert.equal(lost.phase,'lost');
+  await button.tap();
+  await page.evaluate(()=>WorldwalkerAndroid.back());
+  await ad.waitFor({state:'hidden'});
+  assert.deepEqual(await saved(),lost);
+  await page.evaluate(()=>{
+   window.restoreTestAd=WorldwalkerRewardedAds.show;
+   WorldwalkerRewardedAds.show=async()=>{throw Error('No fill');};
+  });
+  await button.tap();
+  await map.getByText('Ad unavailable. Try again later.').waitFor({state:'visible'});
+  assert.deepEqual(await saved(),lost);
+  await page.evaluate(()=>{WorldwalkerRewardedAds.show=window.restoreTestAd;});
+  await button.tap();
+  await ad.getByRole('button',{name:'Claim revival'}).tap({timeout:12000});
+  await board.waitFor({state:'visible'});
+  const revived=await saved();
+  assert.equal(revived.phase,'battle');
+  assert.equal(revived.current,lost.current);
+  assert.equal(revived.hp,Math.ceil(lost.maxHp/2));
+  assert.equal(await board.evaluate(()=>game.p[0].hp),revived.hp);
+  assert.deepEqual(revived.deck,lost.deck);
+  assert.deepEqual(revived.relics,lost.relics);
+  assert.equal(revived.adRevived,true);
+  assert.equal(revived.ach.eligible,false);
+  await page.reload();
+  await start();
+  await map.locator('[data-action="resumeBattle"]').tap();
+  await die();
+  await map.locator('[data-action="restart"]').waitFor({state:'visible'});
+  assert.equal(await button.count(),0);
+  assert.equal((await saved()).adRevived,true);
+  assert.deepEqual(errors,[]);
+  console.log('PASS preview APK: close, failed load, full playback, same-encounter retry, persisted one-use limit');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

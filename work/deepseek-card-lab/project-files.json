@@ -1,0 +1,42 @@
+{
+  "project": {
+    "path": "outputs/行走异度-项目须知.md",
+    "sha256": "6ead6a041874db3b83c6a38318b502d79ae149aa788156e2e9c77d69925d4cd2",
+    "file_id": "file-api-79698790-2e39-4d57-b603-6e81aec5248e"
+  },
+  "rules": {
+    "path": "outputs/行走异度规则书.md",
+    "sha256": "10e9d526d57109950feb8c3491b80df05302cdd6bacef9123e81a33016685ae5",
+    "file_id": "file-api-a0f78ac4-4e22-4521-a71d-b2dfec9fdd1e"
+  },
+  "cards": {
+    "path": "outputs/行走异度-卡牌图鉴编辑表-测试版同步.xlsx",
+    "sha256": "ceebf4bc11204f1886f0ab869fa886fc1a86f3d4ff66b9077985ff352cbc912c",
+    "file_id": "file-api-3ee36533-4bc3-403f-b461-0913870f6023"
+  },
+  "relics": {
+    "path": "outputs/行走异度-遗物图鉴-测试版.md",
+    "sha256": "0973bbc39b3f3de3fa14582e26d7408b090d82e744a88361dcf9bc90dc460770",
+    "file_id": "file-api-653a65ec-7c0c-4f07-ba4c-702f7643a3cb"
+  },
+  "packs": {
+    "path": "outputs/行走异度-固定卡包配方-57包.xlsx",
+    "sha256": "dac7fe0419e3994b6df0fc23c4a6e9498faf390b10b19e7301f4f8260ac88138",
+    "file_id": "file-api-a261d806-7194-4088-8879-c9b7ed6f317d"
+  },
+  "pack_sop": {
+    "path": "outputs/行走异度-固定卡包生成-SOP.md",
+    "sha256": "c559daf3f9813ba420ea07ce25100de28e3d2858a8b9a6827ff546372524767f",
+    "file_id": "file-api-d3f201db-b0e8-457b-9e5e-6bf1bd3026b0"
+  },
+  "enemies": {
+    "path": "outputs/行走异度-敌人卡组图鉴-测试版实装.md",
+    "sha256": "2bd8db7c90a416b2a45158c5acdf3d783fd12e8cdfff36558c4caccbbf5d916a",
+    "file_id": "file-api-1d508b66-0493-45d3-b8d7-1e0cc5d6c2af"
+  },
+  "chapter_two_decks": {
+    "path": "outputs/行走异度-第二章敌人构筑与难度测试.xlsx",
+    "sha256": "7d6e1baf194ed7c35fa0fe281e3ea6fbcb8717948336aa213ccce06a4dcc1060",
+    "file_id": "file-api-c3dea0eb-e848-4517-84b1-cf51ed1afde7"
+  }
+}

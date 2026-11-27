@@ -1,0 +1,283 @@
+{
+  "baseline": [
+    {
+      "policy": "baseline",
+      "seed": 200001,
+      "outcome": "won",
+      "hp": 36,
+      "gold": 265,
+      "battles": 5,
+      "wins": 5,
+      "reachedBoss": true,
+      "lastBattle": "封锁区统领",
+      "seconds": 408.5,
+      "deckSize": 57,
+      "deckFactions": {
+        "weave": 49,
+        "ember": 0,
+        "snowline": 0,
+        "shadow": 0,
+        "neutral": 8
+      },
+      "relics": [
+        "core",
+        "banner",
+        "ember",
+        "dream",
+        "return",
+        "clock"
+      ],
+      "deck": [
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "filament",
+        "weaveseed",
+        "filament",
+        "weaveseed",
+        "filament",
+        "weaveseed",
+        "filament",
+        "weaveseed",
+        "meshling",
+        "knot",
+        "knot",
+        "knot",
+        "knot",
+        "meshling",
+        "meshling",
+        "meshling",
+        "shell",
+        "meshling",
+        "pulse",
+        "pulse",
+        "pulse",
+        "pulse",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveanchor",
+        "meshling",
+        "spark",
+        "spark",
+        "shell",
+        "pulse",
+        "weaveanchor",
+        "pulse",
+        "broker",
+        "evacuate",
+        "weaveanchor",
+        "knot",
+        "weaveloom",
+        "shell",
+        "evacuate",
+        "fracture",
+        "knot",
+        "filament",
+        "knot",
+        "mend",
+        "traveler",
+        "auroraimpact",
+        "filament",
+        "pulse",
+        "knot",
+        "weaveseed",
+        "hasteinscription",
+        "contract"
+      ],
+      "route": [
+        {
+          "id": "route_0_0",
+          "name": "失控仪轨",
+          "type": "battle"
+        },
+        {
+          "id": "route_1_1",
+          "name": "流动行商",
+          "type": "shop"
+        },
+        {
+          "id": "route_2_0",
+          "name": "静息魔泉",
+          "type": "rest"
+        },
+        {
+          "id": "route_3_0",
+          "name": "遗落物资",
+          "type": "chest"
+        },
+        {
+          "id": "route_4_0",
+          "name": "失联织点",
+          "type": "camp"
+        },
+        {
+          "id": "route_5_0",
+          "name": "封缄执行官",
+          "type": "elite"
+        },
+        {
+          "id": "route_6_0",
+          "name": "雪线重装队",
+          "type": "elite"
+        },
+        {
+          "id": "route_7_0",
+          "name": "地脉回流处",
+          "type": "rest"
+        },
+        {
+          "id": "route_8_0",
+          "name": "封缄执行官",
+          "type": "elite"
+        },
+        {
+          "id": "route_9_0",
+          "name": "封锁区统领",
+          "type": "boss"
+        }
+      ]
+    }
+  ],
+  "trained": [
+    {
+      "policy": "trained",
+      "seed": 200001,
+      "outcome": "won",
+      "hp": 35,
+      "gold": 240,
+      "battles": 5,
+      "wins": 5,
+      "reachedBoss": true,
+      "lastBattle": "封锁区统领",
+      "seconds": 401.5,
+      "deckSize": 57,
+      "deckFactions": {
+        "weave": 49,
+        "ember": 0,
+        "snowline": 0,
+        "shadow": 0,
+        "neutral": 8
+      },
+      "relics": [
+        "core",
+        "banner",
+        "ember",
+        "dream",
+        "return"
+      ],
+      "deck": [
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "filament",
+        "filament",
+        "filament",
+        "weaveseed",
+        "weaveseed",
+        "weaveseed",
+        "weaveseed",
+        "meshling",
+        "meshling",
+        "meshling",
+        "meshling",
+        "meshling",
+        "knot",
+        "knot",
+        "knot",
+        "knot",
+        "pulse",
+        "pulse",
+        "pulse",
+        "pulse",
+        "spark",
+        "spark",
+        "spark",
+        "spark",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveanchor",
+        "mend",
+        "pulse",
+        "shell",
+        "weaveloom",
+        "meshling",
+        "evacuate",
+        "courier",
+        "spark",
+        "filament",
+        "shell",
+        "pulse",
+        "balanceinscription",
+        "offbeat",
+        "weaveloom",
+        "knot",
+        "weaveanchor",
+        "knot",
+        "hasteinscription",
+        "contract",
+        "pulse",
+        "mend",
+        "knot",
+        "filament",
+        "lantern",
+        "siegewalker"
+      ],
+      "route": [
+        {
+          "id": "route_0_0",
+          "name": "失控仪轨",
+          "type": "battle"
+        },
+        {
+          "id": "route_1_1",
+          "name": "流动行商",
+          "type": "shop"
+        },
+        {
+          "id": "route_2_1",
+          "name": "残网结点",
+          "type": "camp"
+        },
+        {
+          "id": "route_3_1",
+          "name": "断流泉眼",
+          "type": "rest"
+        },
+        {
+          "id": "route_4_0",
+          "name": "失联织点",
+          "type": "camp"
+        },
+        {
+          "id": "route_5_0",
+          "name": "封缄执行官",
+          "type": "elite"
+        },
+        {
+          "id": "route_6_0",
+          "name": "雪线重装队",
+          "type": "elite"
+        },
+        {
+          "id": "route_7_0",
+          "name": "地脉回流处",
+          "type": "rest"
+        },
+        {
+          "id": "route_8_0",
+          "name": "封缄执行官",
+          "type": "elite"
+        },
+        {
+          "id": "route_9_0",
+          "name": "封锁区统领",
+          "type": "boss"
+        }
+      ]
+    }
+  ]
+}

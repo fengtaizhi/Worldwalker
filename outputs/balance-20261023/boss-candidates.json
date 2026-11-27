@@ -1,0 +1,103 @@
+[
+  {
+    "i": 0,
+    "wins": 43,
+    "hp": 15.116666666666667,
+    "counts": {
+      "hell": 3,
+      "imp": 2,
+      "echo": 2,
+      "ember": 3,
+      "furnace": 2,
+      "amulet": 2,
+      "sacrifice": 2,
+      "rebirth": 2,
+      "demon": 1,
+      "guard": 2,
+      "recall": 1,
+      "reignite": 1,
+      "cinderkeeper": 2,
+      "ashvessel": 2,
+      "ashharvester": 1,
+      "soulkiln": 2
+    }
+  },
+  {
+    "i": 1,
+    "wins": 57,
+    "hp": 14.316666666666666,
+    "counts": {
+      "hell": 4,
+      "imp": 3,
+      "echo": 2,
+      "ember": 3,
+      "furnace": 3,
+      "amulet": 3,
+      "sacrifice": 3,
+      "rebirth": 2,
+      "demon": 1,
+      "guard": 2,
+      "cinderkeeper": 2,
+      "ashvessel": 2
+    }
+  },
+  {
+    "i": 2,
+    "wins": 60,
+    "hp": 15.666666666666666,
+    "counts": {
+      "hell": 3,
+      "imp": 3,
+      "echo": 3,
+      "ember": 3,
+      "furnace": 3,
+      "amulet": 3,
+      "sacrifice": 3,
+      "rebirth": 2,
+      "demon": 1,
+      "guard": 2,
+      "cinderkeeper": 2,
+      "ashvessel": 2
+    }
+  },
+  {
+    "i": 3,
+    "wins": 55,
+    "hp": 13.933333333333334,
+    "counts": {
+      "hell": 3,
+      "imp": 3,
+      "echo": 2,
+      "ember": 2,
+      "furnace": 3,
+      "amulet": 3,
+      "sacrifice": 3,
+      "rebirth": 2,
+      "demon": 2,
+      "guard": 2,
+      "cinderkeeper": 2,
+      "ashvessel": 2,
+      "soulkiln": 1
+    }
+  },
+  {
+    "i": 4,
+    "wins": 52,
+    "hp": 13.6,
+    "counts": {
+      "hell": 4,
+      "imp": 3,
+      "echo": 2,
+      "ember": 2,
+      "furnace": 3,
+      "amulet": 3,
+      "sacrifice": 2,
+      "rebirth": 2,
+      "demon": 1,
+      "guard": 3,
+      "cinderkeeper": 2,
+      "ashvessel": 2,
+      "soulkiln": 1
+    }
+  }
+]

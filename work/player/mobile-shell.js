@@ -1,0 +1,11 @@
+(function(){
+ const hint=document.createElement('div');hint.id='rotateHint';hint.innerHTML='<i>↻</i><b></b><span></span>';document.body.append(hint);
+ const full=document.createElement('button');full.id='fullScreen';full.type='button';bar.insertBefore(full,document.getElementById('playSettings'));
+ full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.textContent=prefs.language==='en'?'Use browser fullscreen':'请使用浏览器全屏';}};
+ function labelsMobile(){const en=prefs.language==='en';full.textContent=en?'Fullscreen':'全屏';hint.querySelector('b').textContent=en?'Rotate your phone':'请横屏游玩';hint.querySelector('span').textContent=en?'Turn your phone sideways for the battlefield, hand and touch controls. Unlock screen rotation if needed.':'横屏后即可使用战场、手牌和触摸操作。如无法旋转，请关闭系统方向锁定。';}
+ const baseLabels=labels;labels=function(){baseLabels();labelsMobile();};labelsMobile();
+ let held=null;
+ function orientation(){const portrait=matchMedia('(pointer:coarse) and (orientation:portrait)').matches;if(portrait&&child&&!held){held={child,was:child.PlayerView.pause()};}else if(!portrait&&held){if(held.child===child&&!settings.open)child.PlayerView.resume(held.was);held=null;}}
+ addEventListener('resize',orientation);orientation();
+})();
+(function(){const gear=document.createElement('button');gear.id='mobileGear';gear.textContent='⚙';gear.hidden=true;gear.onclick=openSettings;document.body.append(gear);const actions=document.createElement('div');actions.id='mobileSettingsActions';const homeButton=document.createElement('button'),fullscreenButton=document.createElement('button');actions.append(homeButton,fullscreenButton);settings.append(actions);homeButton.onclick=()=>{settings.close();home();};fullscreenButton.onclick=()=>document.getElementById('fullScreen').click();function sync(){const en=prefs.language==='en';gear.hidden=frame.hidden;gear.setAttribute('aria-label',en?'Settings':'设置');homeButton.textContent=en?'Main menu':'主菜单';fullscreenButton.textContent=en?'Fullscreen':'全屏';}new MutationObserver(sync).observe(frame,{attributes:true,attributeFilter:['hidden']});const old=labels;labels=function(){old();sync();};sync();})();

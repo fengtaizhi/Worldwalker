@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worldwalker · 训练模型观战</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101b20;color:#ece4cd;font:14px/1.5 'Microsoft YaHei',sans-serif}header{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap;border-bottom:1px solid #6a6249}h1{font-size:17px;margin:0 12px 0 0}button,input,select{font:inherit;color:inherit;background:#243637;border:1px solid #8c7951;border-radius:5px;padding:7px 10px}button{cursor:pointer}input[type=number]{width:115px}button:disabled{opacity:.4}#modelInfo{font-size:12px;color:#c4b69b;margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 250px;height:calc(100dvh - 110px)}iframe{width:100%;height:100%;border:0;background:#101b20}aside{overflow:auto;padding:14px;border-left:1px solid #635e49}aside h2{font-size:14px;margin:5px 0 12px}#events p{padding-bottom:10px;border-bottom:1px solid #34423d;color:#d8d2be}#status{padding:7px 16px;min-height:40px;color:#ddc58d}label{display:flex;align-items:center;gap:5px}.battle-log{font-size:12px;color:#b4c6c4}#import{display:none}@media(max-width:1000px){main{grid-template-columns:1fr}aside{display:none}#modelInfo{width:100%}main{height:calc(100dvh - 155px)}}
+body{height:100dvh;display:flex;flex-direction:column}main{flex:1;min-height:0;height:auto}#fixedControls{display:flex;flex-wrap:wrap;gap:7px}#fixedControls[hidden]{display:none}dialog{color:inherit;background:#18272c;border:1px solid #8c7951;border-radius:8px;width:min(480px,92vw);max-height:80dvh}dialog::backdrop{background:#0008}dialog ul{columns:2;padding-left:20px}dialog li{margin-bottom:6px}
+</style></head><body><header><h1>Worldwalker · AI 观战</h1>
+<select id="watchMode" aria-label="观战模式"><option value="campaign">第一章战役</option><option value="fixed">固定卡组对战</option></select>
+<div id="fixedControls" hidden>
+<select id="fixedFaction" aria-label="卡组字段"></select>
+<select id="fixedVariant" aria-label="卡组配比"><option value="0">预设</option><option value="1">变体 2</option><option value="2">变体 3</option></select>
+<select id="fixedPolicy" aria-label="己方 AI"><option value="trained">训练后 AI</option><option value="baseline">原 AI</option></select>
+<button id="showDeck" type="button">查看卡组</button>
+</div>
+<label>种子<input id="seed" type="number" min="0" max="4294967295" value="42"></label><button id="start">开始观看</button><button id="pause" disabled>暂停</button><button id="next" disabled>下一步</button><select id="speed" aria-label="播放速度"><option value="1">1 倍速</option><option value="2">2 倍速</option><option value="4">4 倍速</option><option value="8">8 倍速</option></select><button id="importButton">导入模型</button><input id="import" type="file" accept=".json"><span id="modelInfo"></span></header>
+<div id="status">点击开始，观看模型完成第一章战役。</div>
+<main><iframe id="campaign" title="AI 对战画面" allow="autoplay"></iframe><aside><h2>观战记录</h2><div id="events"></div><h2>战斗记录</h2><div id="battleLog" class="battle-log"></div></aside></main>
+<dialog id="deckDialog"><h2 id="deckTitle"></h2><ul id="deckCards"></ul><form method="dialog"><button>关闭</button></form></dialog>
+<script>/* DATA */
+/* CONTROLLER */</script></body></html>

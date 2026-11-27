@@ -1,0 +1,3 @@
+Reference: C:\Users\30639\Downloads\Advanced Practice Personal Brief.docx
+SHA256: b0245241687fd95dc6a48d826be8d3558a4ea6a3ab1dbb57b70a5d5c026099a5
+Only word/document.xml modified. Slots: body/tbl/tr[3]/tc and tr[5]/tc. Preserve logo, title, labels, table properties, row heights, page geometry, headers and all other package parts. Source: A4 portrait, margins top/bottom 720 twips, left/right 864. Single 10298-twip column. Default typography retained; filled paragraphs single-spaced with 5pt after. Reference rendering blocked: bundled LibreOffice absent, Word unavailable. Visual layout remains unverified. Local two-player scope is proposed pending user preference.

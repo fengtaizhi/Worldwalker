@@ -1,0 +1,6 @@
+from pathlib import Path
+p=Path('work/adventure/expansion-engine.js');s=p.read_text(encoding='utf-8').replace("'aiPlan','clean']","'aiPlan','aiMillScore','clean']")
+s=s.replace(' expAuto(u,n,'," aiMillScore(o,u){if(u.key==='ashvessel')return this.canUse(u,1,'name')&&this.p[o].grave.some(x=>x.kind==='spell'&&this.isEmberCard(x))&&this.p[o].hand.length<this.c.handLimit?11:1;if(u.key==='cinderkeeper')return this.canUse(u,2,'name')&&this.p[o].hp<this.p[o].maxHp?4:0;if(u.key==='ashharvester')return -3;return expBase.aiMillScore.call(this,o,u);},\n expAuto(u,n,")
+s=s.replace("return t&&(t.hp<t.maxHp||['vanguard','medic','rearguard','relayrider','bulwark'].includes(t.key)||this.remaining(t)>this.turnEndsAt-this.now);", "return t&&(t.hp<t.maxHp||['vanguard','medic','bulwark'].includes(t.key)||t.key==='rearguard'&&this.p[o].hp<=this.p[o].maxHp-3||t.key==='relayrider'&&this.p[o].hand.length<this.c.handLimit-1&&this.p[o].deck.length>0);")
+s=s.replace("if(c.code==='fracture1')", "if(['ashvessel1','snowdispatch2','weaveseed1'].includes(c.code))return this.aiPlan(o,t.key).score; if(c.code==='meshling1'){const left=this.remaining(t),budget=this.turnEndsAt-this.now;return(left>budget&&left-2<=budget?20:0)+left;}if(c.code==='fracture1')")
+p.write_text(s,encoding='utf-8')

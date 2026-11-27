@@ -1,0 +1,17 @@
+{
+  "apk": "Worldwalker-Android-20261025.apk",
+  "bytes": 103585302,
+  "sha256": "bf38e563d84365278bdd08a64c44af2111b1c62498a46abee90874aad688c024",
+  "verified": [
+    "APK ZIP CRC",
+    "APK signature v2",
+    "ARM64 and x86_64",
+    "Godot resources",
+    "byte-exact web payload after removing host bridge",
+    "browser simulated native-host hooks"
+  ],
+  "not_verified": [
+    "Android emulator launch",
+    "physical Android touch/audio/lifecycle/cutouts"
+  ]
+}

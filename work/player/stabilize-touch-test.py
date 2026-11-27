@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('work/player/test-mobile.cjs');s=p.read_text(encoding='utf-8-sig');s=s.replace("const r=await l.boundingBox();assert(r&&r.height>0,selector);", "let r;for(let i=0;i<20&&!r;i++){r=await l.boundingBox();if(!r)await p.waitForTimeout(50);}assert(r&&r.height>0,selector);");p.write_text(s,encoding='utf-8');Path('work/player/test-mobile-zh.cjs').write_text(s.replace("[['en',844,390],['zh',740,360]]","[['zh',740,360]]"),encoding='utf-8')

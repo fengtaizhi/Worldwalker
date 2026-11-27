@@ -1,0 +1,10 @@
+依据与核对记录 2026-10-25
+模板：C:/Users/30639/Downloads/privacy-policy-template.docx（只读提取正文；未修改原文件）。
+用户提供主体：陈宋豪；联系邮箱：3063900835@qq.com。
+Android 0.1.1：aapt dump permissions 仅输出包名 com.worldwalker.mobile，无 uses-permission；WebView 请求在 WorldwalkerWeb.java 拦截并读取 APK assets/web/index.html，非匹配请求返回空内容。
+源码：player/menu.js、本地存储适配、adventure/adventure.js、combat-fx.js。实际数据涵盖进度、教程、偏好及配置。针对维护的 player/dist/adventure JavaScript 搜索 fetch、XMLHttpRequest、sendBeacon、WebSocket、定位、麦克风 API、document.cookie 未发现调用。
+本次是源码与安装包静态核对，不是 Android 真机抓包或全量安全审计。
+法律核对：个人信息保护法第17条（告知）、第19条（最短保存期限）、第31条（儿童信息）、第44至50条（用户权利）。
+https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm
+https://www.miit.gov.cn/jgsj/zfs/fl/art/2022/art_515a4b20c12f430eab54bb4f56d89f56.html
+审阅重点：未承诺未实现的数据加密、无条件绝对安全、境内固定存储或自动化客服。15个工作日回复沿用用户提供模板；实际需开发者履行。网站托管尚未选择，未公开发布。

@@ -1,0 +1,4 @@
+const {spawnSync}=require('node:child_process'),fs=require('fs');
+const files=['work/test-card-ux.cjs','work/test-english.cjs','work/test-bilingual.cjs','work/test-neutral.cjs','work/bounce-attack-check.cjs','work/adventure/test.cjs','work/adventure/test-random.cjs','work/adventure/test-expansion.cjs','work/adventure/test-ui.cjs','work/adventure/test-config.cjs','work/adventure/test-setup.cjs'];const results=[];
+for(const f of files){const r=spawnSync(process.execPath,[f],{encoding:'utf8'});results.push({file:f,pass:r.status===0,output:r.stdout+r.stderr});console.log((r.status===0?'PASS ':'FAIL ')+f);if(r.status!==0)console.log(r.stdout+r.stderr);}
+fs.writeFileSync('outputs/balance-20261023/regression.json',JSON.stringify(results,null,2));if(results.some(r=>!r.pass))process.exitCode=1;

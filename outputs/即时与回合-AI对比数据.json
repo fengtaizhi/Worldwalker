@@ -1,0 +1,626 @@
+[
+  {
+    "decks": [
+      "time",
+      "time"
+    ],
+    "mode": "turnbased",
+    "seconds": 138.6,
+    "played": 47.5,
+    "hits": 47,
+    "exiled": 14.3,
+    "p0wins": 6,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 131.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 49,
+        "hits": 50,
+        "exiled": 16
+      },
+      {
+        "seed": 2,
+        "time": 177.5,
+        "turn": 8,
+        "result": "对手获胜",
+        "played": 55,
+        "hits": 69,
+        "exiled": 15
+      },
+      {
+        "seed": 3,
+        "time": 111.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 45,
+        "hits": 36,
+        "exiled": 14
+      },
+      {
+        "seed": 4,
+        "time": 97.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 42,
+        "hits": 31,
+        "exiled": 13
+      },
+      {
+        "seed": 5,
+        "time": 105.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 39,
+        "hits": 37,
+        "exiled": 11
+      },
+      {
+        "seed": 6,
+        "time": 65.5,
+        "turn": 3,
+        "result": "我方获胜",
+        "played": 31,
+        "hits": 22,
+        "exiled": 10
+      },
+      {
+        "seed": 7,
+        "time": 174.5,
+        "turn": 8,
+        "result": "对手获胜",
+        "played": 50,
+        "hits": 54,
+        "exiled": 15
+      },
+      {
+        "seed": 8,
+        "time": 180,
+        "turn": 8,
+        "result": "时间到 · 对手获胜",
+        "played": 54,
+        "hits": 55,
+        "exiled": 16
+      },
+      {
+        "seed": 9,
+        "time": 180,
+        "turn": 8,
+        "result": "时间到 · 对手获胜",
+        "played": 56,
+        "hits": 60,
+        "exiled": 16
+      },
+      {
+        "seed": 10,
+        "time": 162.5,
+        "turn": 7,
+        "result": "我方获胜",
+        "played": 54,
+        "hits": 56,
+        "exiled": 17
+      }
+    ]
+  },
+  {
+    "decks": [
+      "time",
+      "time"
+    ],
+    "mode": "current-realtime",
+    "seconds": 72.9,
+    "played": 46.3,
+    "hits": 41.8,
+    "exiled": 15.8,
+    "p0wins": 4,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 48,
+        "turn": 2,
+        "result": "对手获胜",
+        "played": 42,
+        "hits": 32,
+        "exiled": 15
+      },
+      {
+        "seed": 2,
+        "time": 84.5,
+        "turn": 5,
+        "result": "对手获胜",
+        "played": 47,
+        "hits": 49,
+        "exiled": 17
+      },
+      {
+        "seed": 3,
+        "time": 139.5,
+        "turn": 8,
+        "result": "我方获胜",
+        "played": 52,
+        "hits": 74,
+        "exiled": 16
+      },
+      {
+        "seed": 4,
+        "time": 56.5,
+        "turn": 4,
+        "result": "我方获胜",
+        "played": 46,
+        "hits": 36,
+        "exiled": 17
+      },
+      {
+        "seed": 5,
+        "time": 71.5,
+        "turn": 4,
+        "result": "我方获胜",
+        "played": 53,
+        "hits": 37,
+        "exiled": 15
+      },
+      {
+        "seed": 6,
+        "time": 37,
+        "turn": 2,
+        "result": "对手获胜",
+        "played": 39,
+        "hits": 14,
+        "exiled": 13
+      },
+      {
+        "seed": 7,
+        "time": 74.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 45,
+        "hits": 47,
+        "exiled": 13
+      },
+      {
+        "seed": 8,
+        "time": 48.5,
+        "turn": 2,
+        "result": "对手获胜",
+        "played": 39,
+        "hits": 25,
+        "exiled": 15
+      },
+      {
+        "seed": 9,
+        "time": 73.5,
+        "turn": 4,
+        "result": "我方获胜",
+        "played": 51,
+        "hits": 46,
+        "exiled": 21
+      },
+      {
+        "seed": 10,
+        "time": 95.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 49,
+        "hits": 58,
+        "exiled": 16
+      }
+    ]
+  },
+  {
+    "decks": [
+      "beat",
+      "time"
+    ],
+    "mode": "turnbased",
+    "seconds": 120.5,
+    "played": 43.6,
+    "hits": 54.9,
+    "exiled": 8.1,
+    "p0wins": 7,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 133.5,
+        "turn": 6,
+        "result": "对手获胜",
+        "played": 49,
+        "hits": 53,
+        "exiled": 13
+      },
+      {
+        "seed": 2,
+        "time": 127.5,
+        "turn": 6,
+        "result": "对手获胜",
+        "played": 47,
+        "hits": 53,
+        "exiled": 10
+      },
+      {
+        "seed": 3,
+        "time": 89.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 28,
+        "hits": 44,
+        "exiled": 5
+      },
+      {
+        "seed": 4,
+        "time": 86,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 34,
+        "hits": 38,
+        "exiled": 8
+      },
+      {
+        "seed": 5,
+        "time": 99.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 41,
+        "hits": 36,
+        "exiled": 6
+      },
+      {
+        "seed": 6,
+        "time": 85.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 29,
+        "hits": 41,
+        "exiled": 6
+      },
+      {
+        "seed": 7,
+        "time": 150.5,
+        "turn": 7,
+        "result": "我方获胜",
+        "played": 49,
+        "hits": 80,
+        "exiled": 9
+      },
+      {
+        "seed": 8,
+        "time": 85.5,
+        "turn": 5,
+        "result": "我方获胜",
+        "played": 23,
+        "hits": 39,
+        "exiled": 4
+      },
+      {
+        "seed": 9,
+        "time": 180,
+        "turn": 9,
+        "result": "时间到 · 我方获胜",
+        "played": 71,
+        "hits": 82,
+        "exiled": 12
+      },
+      {
+        "seed": 10,
+        "time": 167.5,
+        "turn": 9,
+        "result": "我方获胜",
+        "played": 65,
+        "hits": 83,
+        "exiled": 8
+      }
+    ]
+  },
+  {
+    "decks": [
+      "beat",
+      "time"
+    ],
+    "mode": "current-realtime",
+    "seconds": 53.6,
+    "played": 43,
+    "hits": 41,
+    "exiled": 10.3,
+    "p0wins": 8,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 47.5,
+        "turn": 2,
+        "result": "我方获胜",
+        "played": 40,
+        "hits": 26,
+        "exiled": 9
+      },
+      {
+        "seed": 2,
+        "time": 71.5,
+        "turn": 4,
+        "result": "我方获胜",
+        "played": 57,
+        "hits": 50,
+        "exiled": 16
+      },
+      {
+        "seed": 3,
+        "time": 51,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 42,
+        "hits": 39,
+        "exiled": 7
+      },
+      {
+        "seed": 4,
+        "time": 50.5,
+        "turn": 2,
+        "result": "我方获胜",
+        "played": 41,
+        "hits": 42,
+        "exiled": 12
+      },
+      {
+        "seed": 5,
+        "time": 35,
+        "turn": 2,
+        "result": "对手获胜",
+        "played": 36,
+        "hits": 15,
+        "exiled": 8
+      },
+      {
+        "seed": 6,
+        "time": 53.5,
+        "turn": 3,
+        "result": "我方获胜",
+        "played": 38,
+        "hits": 50,
+        "exiled": 7
+      },
+      {
+        "seed": 7,
+        "time": 53.5,
+        "turn": 2,
+        "result": "我方获胜",
+        "played": 42,
+        "hits": 38,
+        "exiled": 9
+      },
+      {
+        "seed": 8,
+        "time": 61.5,
+        "turn": 4,
+        "result": "我方获胜",
+        "played": 48,
+        "hits": 45,
+        "exiled": 11
+      },
+      {
+        "seed": 9,
+        "time": 50.5,
+        "turn": 3,
+        "result": "我方获胜",
+        "played": 42,
+        "hits": 43,
+        "exiled": 13
+      },
+      {
+        "seed": 10,
+        "time": 61.5,
+        "turn": 3,
+        "result": "我方获胜",
+        "played": 44,
+        "hits": 62,
+        "exiled": 11
+      }
+    ]
+  },
+  {
+    "decks": [
+      "spellcontrol",
+      "beat"
+    ],
+    "mode": "turnbased",
+    "seconds": 112,
+    "played": 46,
+    "hits": 31.4,
+    "exiled": 7.9,
+    "p0wins": 1,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 76.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 30,
+        "hits": 25,
+        "exiled": 5
+      },
+      {
+        "seed": 2,
+        "time": 115.5,
+        "turn": 6,
+        "result": "对手获胜",
+        "played": 49,
+        "hits": 33,
+        "exiled": 8
+      },
+      {
+        "seed": 3,
+        "time": 157.5,
+        "turn": 8,
+        "result": "对手获胜",
+        "played": 64,
+        "hits": 45,
+        "exiled": 12
+      },
+      {
+        "seed": 4,
+        "time": 76.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 29,
+        "hits": 16,
+        "exiled": 5
+      },
+      {
+        "seed": 5,
+        "time": 113.5,
+        "turn": 6,
+        "result": "对手获胜",
+        "played": 44,
+        "hits": 37,
+        "exiled": 6
+      },
+      {
+        "seed": 6,
+        "time": 180,
+        "turn": 10,
+        "result": "时间到 · 对手获胜",
+        "played": 78,
+        "hits": 49,
+        "exiled": 15
+      },
+      {
+        "seed": 7,
+        "time": 109.5,
+        "turn": 6,
+        "result": "对手获胜",
+        "played": 39,
+        "hits": 31,
+        "exiled": 7
+      },
+      {
+        "seed": 8,
+        "time": 78.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 29,
+        "hits": 21,
+        "exiled": 6
+      },
+      {
+        "seed": 9,
+        "time": 74.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 28,
+        "hits": 18,
+        "exiled": 5
+      },
+      {
+        "seed": 10,
+        "time": 138.5,
+        "turn": 7,
+        "result": "我方获胜",
+        "played": 70,
+        "hits": 39,
+        "exiled": 10
+      }
+    ]
+  },
+  {
+    "decks": [
+      "spellcontrol",
+      "beat"
+    ],
+    "mode": "current-realtime",
+    "seconds": 53.1,
+    "played": 42.6,
+    "hits": 34.5,
+    "exiled": 11.1,
+    "p0wins": 0,
+    "runs": [
+      {
+        "seed": 1,
+        "time": 64.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 56,
+        "hits": 42,
+        "exiled": 16
+      },
+      {
+        "seed": 2,
+        "time": 50.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 37,
+        "hits": 34,
+        "exiled": 10
+      },
+      {
+        "seed": 3,
+        "time": 47.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 38,
+        "hits": 28,
+        "exiled": 10
+      },
+      {
+        "seed": 4,
+        "time": 49.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 39,
+        "hits": 31,
+        "exiled": 11
+      },
+      {
+        "seed": 5,
+        "time": 55.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 44,
+        "hits": 40,
+        "exiled": 6
+      },
+      {
+        "seed": 6,
+        "time": 61.5,
+        "turn": 4,
+        "result": "对手获胜",
+        "played": 47,
+        "hits": 41,
+        "exiled": 14
+      },
+      {
+        "seed": 7,
+        "time": 53.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 44,
+        "hits": 34,
+        "exiled": 13
+      },
+      {
+        "seed": 8,
+        "time": 59.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 42,
+        "hits": 39,
+        "exiled": 13
+      },
+      {
+        "seed": 9,
+        "time": 36.5,
+        "turn": 2,
+        "result": "对手获胜",
+        "played": 33,
+        "hits": 22,
+        "exiled": 6
+      },
+      {
+        "seed": 10,
+        "time": 52.5,
+        "turn": 3,
+        "result": "对手获胜",
+        "played": 46,
+        "hits": 34,
+        "exiled": 12
+      }
+    ]
+  }
+]

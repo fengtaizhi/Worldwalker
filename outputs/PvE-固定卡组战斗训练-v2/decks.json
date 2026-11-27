@@ -1,0 +1,175 @@
+{
+  "names": {
+    "weave": "魔网",
+    "time": "烬契",
+    "beat": "雪线",
+    "spellcontrol": "树影"
+  },
+  "decks": {
+    "weave": [
+      {
+        "spark": 3,
+        "filament": 3,
+        "shell": 4,
+        "pulse": 3,
+        "mend": 3,
+        "knot": 4,
+        "meshling": 3,
+        "weaveanchor": 3,
+        "weaveloom": 2,
+        "weaveseed": 2
+      },
+      {
+        "spark": 4,
+        "filament": 3,
+        "shell": 5,
+        "pulse": 3,
+        "mend": 3,
+        "knot": 4,
+        "meshling": 3,
+        "weaveanchor": 3,
+        "weaveloom": 0,
+        "weaveseed": 1,
+        "fracture": 1
+      },
+      {
+        "spark": 2,
+        "filament": 2,
+        "shell": 4,
+        "pulse": 2,
+        "mend": 4,
+        "knot": 5,
+        "meshling": 3,
+        "weaveanchor": 3,
+        "weaveloom": 2,
+        "weaveseed": 3
+      }
+    ],
+    "time": [
+      {
+        "imp": 4,
+        "cinderkeeper": 4,
+        "sacrifice": 3,
+        "rebirth": 2,
+        "guard": 2,
+        "hell": 3,
+        "furnace": 2,
+        "soulkiln": 2,
+        "ashvessel": 2,
+        "ashharvester": 2,
+        "reignite": 2,
+        "ember": 2
+      },
+      {
+        "imp": 3,
+        "cinderkeeper": 3,
+        "sacrifice": 3,
+        "rebirth": 2,
+        "guard": 2,
+        "hell": 3,
+        "furnace": 2,
+        "soulkiln": 2,
+        "ashvessel": 2,
+        "ashharvester": 2,
+        "reignite": 2,
+        "ember": 1,
+        "fracture": 3
+      },
+      {
+        "imp": 3,
+        "cinderkeeper": 3,
+        "sacrifice": 3,
+        "rebirth": 2,
+        "guard": 3,
+        "hell": 3,
+        "furnace": 2,
+        "soulkiln": 2,
+        "ashvessel": 2,
+        "ashharvester": 3,
+        "reignite": 3,
+        "ember": 1
+      }
+    ],
+    "beat": [
+      {
+        "breaker": 4,
+        "vanguard": 4,
+        "relayrider": 3,
+        "bulwark": 3,
+        "veteran": 2,
+        "medic": 1,
+        "relief": 3,
+        "offbeat": 3,
+        "fracture": 3,
+        "snowdispatch": 2,
+        "auroraimpact": 2
+      },
+      {
+        "breaker": 4,
+        "vanguard": 4,
+        "relayrider": 2,
+        "bulwark": 4,
+        "veteran": 0,
+        "medic": 2,
+        "relief": 3,
+        "offbeat": 3,
+        "fracture": 3,
+        "snowdispatch": 2,
+        "auroraimpact": 2,
+        "rearguard": 1
+      },
+      {
+        "breaker": 4,
+        "vanguard": 4,
+        "relayrider": 3,
+        "bulwark": 3,
+        "veteran": 2,
+        "medic": 1,
+        "relief": 4,
+        "offbeat": 4,
+        "fracture": 4,
+        "snowdispatch": 1,
+        "auroraimpact": 0
+      }
+    ],
+    "spellcontrol": [
+      {
+        "patrol": 3,
+        "recorder": 3,
+        "scribe": 3,
+        "siegewalker": 5,
+        "delaynote": 3,
+        "seal": 3,
+        "ceasefire": 2,
+        "archive": 1,
+        "fracture": 4,
+        "borrowed": 1,
+        "auroraimpact": 2
+      },
+      {
+        "patrol": 4,
+        "recorder": 4,
+        "scribe": 3,
+        "siegewalker": 3,
+        "delaynote": 3,
+        "seal": 3,
+        "ceasefire": 2,
+        "archive": 1,
+        "fracture": 5,
+        "borrowed": 1,
+        "auroraimpact": 1
+      },
+      {
+        "patrol": 4,
+        "scribe": 4,
+        "rewinder": 3,
+        "arbiter": 4,
+        "edict": 4,
+        "reprieve": 3,
+        "delaynote": 2,
+        "fracture": 3,
+        "siegewalker": 3
+      }
+    ]
+  }
+}

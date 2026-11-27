@@ -1,0 +1,272 @@
+[
+  {
+    "relics": 0,
+    "faction": "time",
+    "type": "battle",
+    "time": 253.5,
+    "hp": [
+      5,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      31,
+      47
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "time",
+    "type": "elite",
+    "time": 80.5,
+    "hp": [
+      19,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      21,
+      8
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "time",
+    "type": "boss",
+    "time": 210.5,
+    "hp": [
+      6,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      34,
+      19
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "beat",
+    "type": "battle",
+    "time": 111.5,
+    "hp": [
+      0,
+      28
+    ],
+    "win": false,
+    "attacks": [
+      8,
+      34
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "beat",
+    "type": "elite",
+    "time": 119.5,
+    "hp": [
+      0,
+      10
+    ],
+    "win": false,
+    "attacks": [
+      28,
+      30
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "beat",
+    "type": "boss",
+    "time": 113.5,
+    "hp": [
+      0,
+      41
+    ],
+    "win": false,
+    "attacks": [
+      5,
+      32
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "spellcontrol",
+    "type": "battle",
+    "time": 58.5,
+    "hp": [
+      -3,
+      23
+    ],
+    "win": false,
+    "attacks": [
+      0,
+      21
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "spellcontrol",
+    "type": "elite",
+    "time": 59.5,
+    "hp": [
+      0,
+      29
+    ],
+    "win": false,
+    "attacks": [
+      0,
+      19
+    ]
+  },
+  {
+    "relics": 0,
+    "faction": "spellcontrol",
+    "type": "boss",
+    "time": 87.5,
+    "hp": [
+      34,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      25,
+      6
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "time",
+    "type": "battle",
+    "time": 257.5,
+    "hp": [
+      31,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      25,
+      40
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "time",
+    "type": "elite",
+    "time": 79.5,
+    "hp": [
+      16,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      20,
+      9
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "time",
+    "type": "boss",
+    "time": 216.5,
+    "hp": [
+      19,
+      -1
+    ],
+    "win": true,
+    "attacks": [
+      37,
+      18
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "beat",
+    "type": "battle",
+    "time": 116.5,
+    "hp": [
+      -1,
+      24
+    ],
+    "win": false,
+    "attacks": [
+      10,
+      34
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "beat",
+    "type": "elite",
+    "time": 90.5,
+    "hp": [
+      32,
+      0
+    ],
+    "win": true,
+    "attacks": [
+      30,
+      13
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "beat",
+    "type": "boss",
+    "time": 120.5,
+    "hp": [
+      0,
+      40
+    ],
+    "win": false,
+    "attacks": [
+      7,
+      34
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "spellcontrol",
+    "type": "battle",
+    "time": 60.5,
+    "hp": [
+      -1,
+      22
+    ],
+    "win": false,
+    "attacks": [
+      0,
+      21
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "spellcontrol",
+    "type": "elite",
+    "time": 112.5,
+    "hp": [
+      -1,
+      25
+    ],
+    "win": false,
+    "attacks": [
+      5,
+      31
+    ]
+  },
+  {
+    "relics": 9,
+    "faction": "spellcontrol",
+    "type": "boss",
+    "time": 86.5,
+    "hp": [
+      36,
+      -2
+    ],
+    "win": true,
+    "attacks": [
+      20,
+      6
+    ]
+  }
+]

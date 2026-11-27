@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('work/time-pact-realtime/dist/engine.js');s=p.read_text(encoding='utf-8')
+s=s.replace('this.graveCount=[0,0];this.closing=false;', 'this.graveCount=[0,0];this.graveLedger={1:this.graveCount};this.closing=false;')
+s=s.replace("{count:this.graveCount[u.owner]}","{countTurn:this.turn}")
+s=s.replace("d.count*3", "(this.graveLedger[d.countTurn]?.[o]||0)*3")
+s=s.replace("{bank:this.closing}","{targetTurn:this.turn+(u.owner===this.active?(this.closing?2:0):1)}")
+s=s.replace("if(this.active===o&&!d.bank)this.turnEndsAt+=3;", "if(this.active===o&&this.turn>=d.targetTurn)this.turnEndsAt+=3;")
+s=s.replace("this.graveCount=[0,0];this.used.clear();", "this.graveCount=[0,0];this.graveLedger[this.turn]=this.graveCount;this.used.clear();")
+p.write_text(s,encoding='utf-8')
+p=Path('work/time-pact-realtime/dist/app.js');s=p.read_text(encoding='utf-8').replace("let inspected=null,panelKey=''", "let zoneKey='',inspected=null,panelKey=''")
+s=s.replace("$('zones').innerHTML=game.p.map", "const zk=JSON.stringify(game.p.map(p=>[p.deck.map(x=>x.id),p.grave.map(x=>x.id),p.bank]));if(zk!==zoneKey){zoneKey=zk;$('zones').innerHTML=game.p.map")
+s=s.replace("join('');\n}\n$('effectControls')", "join('');}\n}\n$('effectControls')")
+p.write_text(s,encoding='utf-8')

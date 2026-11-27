@@ -1,0 +1,41 @@
+[
+  {
+    "id": "c2-N02",
+    "name": "雪线扣查巡逻队",
+    "tier": "battle",
+    "faction": "beat",
+    "counts": {
+      "vanguard": 4, "relayrider": 3, "rearguard": 4, "siegewalker": 2, "quartermaster": 2,
+      "lantern": 2, "medic": 1, "snowlinecourier": 1, "relief": 3, "snowdispatch": 2,
+      "fracture": 4, "balanceinscription": 2
+    },
+    "plan": "踏雪斥候入场找号角，接力骑手轮换轻兵；断后卫兵接班挡刀，断章冲击打断对手建立前排。双衡刻印和两张破城者兑现场面优势。",
+    "counter": "提前处理斥候和接力骑手，降低对方能回收的资源。号角撤下前卫后、接班怪物还在部署时抢一次攻击窗口。"
+  },
+  {
+    "id": "c2-N06",
+    "name": "山侧伤员接替队",
+    "tier": "elite",
+    "faction": "beat",
+    "counts": {
+      "rearguard": 5, "relayrider": 2, "medic": 1, "quartermaster": 2, "veteran": 2, "snowlinecourier": 1,
+      "vanguard": 3, "siegewalker": 3, "relief": 3, "snowdispatch": 2, "snowlinemandate": 1, "fracture": 3,
+      "casualtyroll": 1, "balanceinscription": 1
+    },
+    "plan": "断后卫兵与整备官先立护盾，短魔法撤回负伤单位；伤员册为及时回场的伤员补资源。久战剑士和破城者把前排争到的时间变成输出。",
+    "counter": "用足以击杀的伤害处理单位，减少活着回手的机会；或提前处理伤员册和整备官，阻止重复获得收益。"
+  },
+  {
+    "id": "c2-N09",
+    "name": "扣留线驻防指挥官",
+    "tier": "boss",
+    "faction": "beat",
+    "counts": {
+      "breaker": 3, "vanguard": 2, "rearguard": 3, "veteran": 2, "quartermaster": 1, "relayrider": 2,
+      "bulwark": 1, "offbeat": 2, "fracture": 4, "relief": 3, "snowlinemandate": 2,
+      "auroraimpact": 2, "siegewalker": 1, "balanceinscription": 1, "hasteinscription": 1
+    },
+    "plan": "轻兵先拦，斥候检索换防。断拍为魔剑士争取登场；魔剑士在断章、接阵密令、号角与极光冲击之间选工具，用极光惩罚集中压线。刻印给保住的进攻单位制造结算压力。",
+    "counter": "在魔剑士登场或盖下即时魔法之前干预；盖好的法术仍要按其倒计时处理。前排别同时压进低血，给极光冲击留下少量可命中的目标。"
+  }
+]

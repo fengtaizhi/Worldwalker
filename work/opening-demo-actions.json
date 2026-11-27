@@ -1,0 +1,470 @@
+[
+  {
+    "time": 0,
+    "method": "play",
+    "args": [
+      0,
+      18,
+      null
+    ],
+    "key": "ritual"
+  },
+  {
+    "time": 0.1,
+    "method": "play",
+    "args": [
+      0,
+      4,
+      null
+    ],
+    "key": "imp"
+  },
+  {
+    "time": 0.2,
+    "method": "play",
+    "args": [
+      0,
+      16,
+      null
+    ],
+    "key": "amulet"
+  },
+  {
+    "time": 0.3,
+    "method": "play",
+    "args": [
+      0,
+      14,
+      null
+    ],
+    "key": "furnace"
+  },
+  {
+    "time": 0.4,
+    "method": "play",
+    "args": [
+      0,
+      19,
+      null
+    ],
+    "key": "sacrifice"
+  },
+  {
+    "time": 1.8,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      19
+    ]
+  },
+  {
+    "time": 1.9,
+    "method": "choose",
+    "args": [
+      0,
+      65,
+      30
+    ],
+    "choiceCode": "sacrifice2",
+    "sourceId": 19
+  },
+  {
+    "time": 2,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      4
+    ]
+  },
+  {
+    "time": 2.1,
+    "method": "choose",
+    "args": [
+      0,
+      70,
+      1
+    ],
+    "choiceCode": "imp3",
+    "sourceId": 4
+  },
+  {
+    "time": 4,
+    "method": "play",
+    "args": [
+      0,
+      27,
+      null
+    ],
+    "key": "guard"
+  },
+  {
+    "time": 4.1,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      27
+    ]
+  },
+  {
+    "time": 4.1,
+    "method": "play",
+    "args": [
+      0,
+      30,
+      {
+        "zone": "exiled",
+        "id": 4,
+        "key": "guard",
+        "costIds": [
+          74
+        ]
+      }
+    ],
+    "key": "recall",
+    "costKeys": [
+      "ember",
+      "echo"
+    ]
+  },
+  {
+    "time": 7,
+    "method": "play",
+    "args": [
+      0,
+      9,
+      {
+        "owner": 0,
+        "id": 14
+      }
+    ],
+    "key": "echo"
+  },
+  {
+    "time": 8,
+    "method": "play",
+    "args": [
+      0,
+      23,
+      null
+    ],
+    "key": "rebirth"
+  },
+  {
+    "time": 8.6,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      23
+    ]
+  },
+  {
+    "time": 8.7,
+    "method": "choose",
+    "args": [
+      0,
+      82,
+      21
+    ],
+    "choiceCode": "rebirth2",
+    "sourceId": 23
+  },
+  {
+    "time": 8.9,
+    "method": "handAbility",
+    "args": [
+      0,
+      12
+    ]
+  },
+  {
+    "time": 9.1,
+    "method": "play",
+    "args": [
+      0,
+      4,
+      null
+    ],
+    "key": "imp"
+  },
+  {
+    "time": 9.7,
+    "method": "play",
+    "args": [
+      0,
+      21,
+      null
+    ],
+    "key": "sacrifice"
+  },
+  {
+    "time": 9.9,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      21
+    ]
+  },
+  {
+    "time": 10,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      4
+    ]
+  },
+  {
+    "time": 10.1,
+    "method": "choose",
+    "choiceCode": "imp3",
+    "sourceId": 4,
+    "args": [
+      0,
+      null,
+      1
+    ]
+  },
+  {
+    "time": 11.2,
+    "method": "play",
+    "key": "echo",
+    "args": [
+      0,
+      -1,
+      {
+        "owner": 0,
+        "id": 14
+      }
+    ]
+  },
+  {
+    "time": 12,
+    "method": "play",
+    "args": [
+      0,
+      25,
+      null
+    ],
+    "key": "guard"
+  },
+  {
+    "time": 12.4,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      25
+    ]
+  },
+  {
+    "time": 16.1,
+    "method": "play",
+    "args": [
+      0,
+      24,
+      null
+    ],
+    "key": "demon"
+  },
+  {
+    "time": 16.2,
+    "method": "useAbility",
+    "args": [
+      0,
+      16,
+      1,
+      24
+    ]
+  },
+  {
+    "time": 16.3,
+    "method": "choose",
+    "choiceCode": "demon2",
+    "sourceId": 24,
+    "args": [
+      0,
+      null,
+      10
+    ]
+  },
+  {
+    "time": 36.1,
+    "method": "play",
+    "key": "furnace",
+    "args": [
+      0,
+      15,
+      null
+    ]
+  },
+  {
+    "time": 36.2,
+    "method": "play",
+    "args": [
+      0,
+      5,
+      null
+    ],
+    "key": "imp"
+  },
+  {
+    "time": 36.3,
+    "method": "useAbility",
+    "args": [
+      0,
+      13,
+      1,
+      5
+    ]
+  },
+  {
+    "time": 36.4,
+    "method": "play",
+    "args": [
+      0,
+      6,
+      null
+    ],
+    "key": "imp"
+  },
+  {
+    "time": 36.5,
+    "method": "useAbility",
+    "args": [
+      0,
+      13,
+      1,
+      6
+    ]
+  },
+  {
+    "time": 38.2,
+    "method": "play",
+    "args": [
+      0,
+      2,
+      null
+    ],
+    "key": "hell"
+  },
+  {
+    "time": 40,
+    "method": "play",
+    "key": "amulet",
+    "args": [
+      0,
+      17,
+      null
+    ]
+  },
+  {
+    "time": 40,
+    "method": "choose",
+    "args": [
+      0,
+      95,
+      1
+    ],
+    "choiceCode": "imp3",
+    "sourceId": 5
+  },
+  {
+    "time": 40.05,
+    "method": "choose",
+    "args": [
+      0,
+      104,
+      1
+    ],
+    "choiceCode": "imp3",
+    "sourceId": 6
+  },
+  {
+    "time": 41,
+    "method": "play",
+    "args": [
+      0,
+      101,
+      {
+        "owner": 0,
+        "id": 13
+      }
+    ],
+    "key": "echo"
+  },
+  {
+    "time": 41.05,
+    "method": "play",
+    "args": [
+      0,
+      110,
+      {
+        "owner": 0,
+        "id": 13
+      }
+    ],
+    "key": "echo"
+  },
+  {
+    "time": 42.2,
+    "method": "play",
+    "args": [
+      0,
+      22,
+      null
+    ],
+    "key": "rebirth"
+  },
+  {
+    "time": 42.3,
+    "method": "useAbility",
+    "args": [
+      0,
+      13,
+      1,
+      22
+    ]
+  },
+  {
+    "time": 44.1,
+    "method": "play",
+    "key": "guard",
+    "args": [
+      0,
+      26,
+      null
+    ]
+  },
+  {
+    "time": 44.2,
+    "method": "useAbility",
+    "args": [
+      0,
+      15,
+      1,
+      26
+    ]
+  },
+  {
+    "time": 44.3,
+    "method": "useAbility",
+    "args": [
+      0,
+      2,
+      1,
+      20
+    ]
+  }
+]

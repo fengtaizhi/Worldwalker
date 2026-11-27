@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('work/time-pact-turnbased/dist/engine.js');s=p.read_text(encoding='utf-8');s=s.replace("g.running=true;try{const r=g[method](...args);return method==='skip'?true:r===true;}finally{g.running=false;}","const triggers=g.interactiveTriggers;g.interactiveTriggers=false;g.running=true;try{const r=g[method](...args);return method==='skip'?true:r===true;}finally{g.running=false;g.interactiveTriggers=triggers;}");p.write_text(s,encoding='utf-8')
+p=Path('work/time-pact-turnbased/dist/app.js');s=p.read_text(encoding='utf-8').replace("dialog.dataset.batch=key;$('triggerError').textContent='';","dialog.dataset.batch=key;$('triggerError').textContent='';$('triggerPreview').textContent='';");p.write_text(s,encoding='utf-8')

@@ -1,0 +1,725 @@
+{
+  "sample": 20,
+  "result": [
+    {
+      "id": "c2-N02",
+      "name": "雪线扣查巡逻队",
+      "tier": "battle",
+      "group": "snow",
+      "player": "魔网调时",
+      "win": 12,
+      "loss": 8,
+      "draw": 0,
+      "secs": 2312,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 316,
+      "proc": {
+        "relief1": 18,
+        "relayrider1": 14,
+        "snowdispatch1": 9,
+        "rearguard2": 9
+      }
+    },
+    {
+      "id": "c2-N02",
+      "name": "雪线扣查巡逻队",
+      "tier": "battle",
+      "group": "snow",
+      "player": "雪线换防",
+      "win": 16,
+      "loss": 4,
+      "draw": 0,
+      "secs": 1991,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 364,
+      "proc": {
+        "relief1": 18,
+        "snowdispatch1": 7,
+        "rearguard2": 10,
+        "relayrider1": 14
+      }
+    },
+    {
+      "id": "c2-N02",
+      "name": "雪线扣查巡逻队",
+      "tier": "battle",
+      "group": "snow",
+      "player": "烬契送墓",
+      "win": 11,
+      "loss": 9,
+      "draw": 0,
+      "secs": 2174.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 396,
+      "proc": {
+        "relief1": 19,
+        "snowdispatch1": 7,
+        "rearguard2": 10,
+        "relayrider1": 15
+      }
+    },
+    {
+      "id": "c2-N02",
+      "name": "雪线扣查巡逻队",
+      "tier": "battle",
+      "group": "snow",
+      "player": "混轴满编",
+      "win": 5,
+      "loss": 15,
+      "draw": 0,
+      "secs": 2278.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 138,
+      "proc": {
+        "relief1": 18,
+        "relayrider1": 13,
+        "snowdispatch1": 12,
+        "rearguard2": 7
+      }
+    },
+    {
+      "id": "ch2-shadow-probe",
+      "name": "树影调查员·先验小组",
+      "tier": "battle",
+      "group": "shadow",
+      "player": "魔网调时",
+      "win": 14,
+      "loss": 6,
+      "draw": 0,
+      "secs": 2646,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 431,
+      "proc": {
+        "delaynote1": 15,
+        "ceasefire2": 8,
+        "seal1": 9,
+        "patrol2": 12,
+        "archive1": 5
+      }
+    },
+    {
+      "id": "ch2-shadow-probe",
+      "name": "树影调查员·先验小组",
+      "tier": "battle",
+      "group": "shadow",
+      "player": "雪线换防",
+      "win": 15,
+      "loss": 5,
+      "draw": 0,
+      "secs": 2005,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 394,
+      "proc": {
+        "delaynote1": 18,
+        "seal1": 5,
+        "edict1": 8,
+        "ceasefire2": 5,
+        "archive1": 6,
+        "patrol2": 7
+      }
+    },
+    {
+      "id": "ch2-shadow-probe",
+      "name": "树影调查员·先验小组",
+      "tier": "battle",
+      "group": "shadow",
+      "player": "烬契送墓",
+      "win": 15,
+      "loss": 5,
+      "draw": 0,
+      "secs": 2538.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 489,
+      "proc": {
+        "delaynote1": 16,
+        "seal1": 4,
+        "ceasefire2": 4,
+        "patrol2": 12,
+        "archive1": 6
+      }
+    },
+    {
+      "id": "ch2-shadow-probe",
+      "name": "树影调查员·先验小组",
+      "tier": "battle",
+      "group": "shadow",
+      "player": "混轴满编",
+      "win": 11,
+      "loss": 9,
+      "draw": 0,
+      "secs": 3252,
+      "timeout": 2,
+      "earlyKo": 0,
+      "hp": 328,
+      "proc": {
+        "seal1": 7,
+        "patrol2": 10,
+        "ceasefire2": 10,
+        "delaynote1": 20,
+        "archive1": 10
+      }
+    },
+    {
+      "id": "c2-optional-ember-buyers",
+      "name": "带着余火的流亡买家",
+      "tier": "battle",
+      "group": "special",
+      "player": "魔网调时",
+      "win": 15,
+      "loss": 5,
+      "draw": 0,
+      "secs": 2892,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 222,
+      "proc": {
+        "hell2": 19,
+        "emptyinvitation1": 18,
+        "lingeringchant1": 8
+      }
+    },
+    {
+      "id": "c2-optional-ember-buyers",
+      "name": "带着余火的流亡买家",
+      "tier": "battle",
+      "group": "special",
+      "player": "雪线换防",
+      "win": 10,
+      "loss": 10,
+      "draw": 0,
+      "secs": 2183.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 140,
+      "proc": {
+        "emptyinvitation1": 18,
+        "hell2": 19,
+        "lingeringchant1": 7
+      }
+    },
+    {
+      "id": "c2-optional-ember-buyers",
+      "name": "带着余火的流亡买家",
+      "tier": "battle",
+      "group": "special",
+      "player": "烬契送墓",
+      "win": 13,
+      "loss": 7,
+      "draw": 0,
+      "secs": 2935.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 315,
+      "proc": {
+        "emptyinvitation1": 19,
+        "hell2": 20,
+        "lingeringchant1": 10
+      }
+    },
+    {
+      "id": "c2-optional-ember-buyers",
+      "name": "带着余火的流亡买家",
+      "tier": "battle",
+      "group": "special",
+      "player": "混轴满编",
+      "win": 13,
+      "loss": 7,
+      "draw": 0,
+      "secs": 2282.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 156,
+      "proc": {
+        "hell2": 19,
+        "emptyinvitation1": 17,
+        "lingeringchant1": 8
+      }
+    },
+    {
+      "id": "c2-N06",
+      "name": "山侧伤员接替队",
+      "tier": "elite",
+      "group": "snow",
+      "player": "魔网调时",
+      "win": 13,
+      "loss": 7,
+      "draw": 0,
+      "secs": 2407.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 368,
+      "proc": {
+        "rearguard2": 10,
+        "relief1": 19,
+        "relayrider1": 9,
+        "snowdispatch1": 10,
+        "casualtyroll1": 3
+      }
+    },
+    {
+      "id": "c2-N06",
+      "name": "山侧伤员接替队",
+      "tier": "elite",
+      "group": "snow",
+      "player": "雪线换防",
+      "win": 11,
+      "loss": 9,
+      "draw": 0,
+      "secs": 1761.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 334,
+      "proc": {
+        "relief1": 19,
+        "snowdispatch1": 6,
+        "rearguard2": 14,
+        "relayrider1": 10,
+        "casualtyroll1": 1
+      }
+    },
+    {
+      "id": "c2-N06",
+      "name": "山侧伤员接替队",
+      "tier": "elite",
+      "group": "snow",
+      "player": "烬契送墓",
+      "win": 7,
+      "loss": 13,
+      "draw": 0,
+      "secs": 2274.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 227,
+      "proc": {
+        "relief1": 19,
+        "snowdispatch1": 6,
+        "rearguard2": 11,
+        "relayrider1": 7
+      }
+    },
+    {
+      "id": "c2-N06",
+      "name": "山侧伤员接替队",
+      "tier": "elite",
+      "group": "snow",
+      "player": "混轴满编",
+      "win": 8,
+      "loss": 12,
+      "draw": 0,
+      "secs": 2871,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 252,
+      "proc": {
+        "snowdispatch1": 11,
+        "rearguard2": 15,
+        "casualtyroll1": 10,
+        "relief1": 17,
+        "relayrider1": 15
+      }
+    },
+    {
+      "id": "ch2-shadow-seal",
+      "name": "封缄复核队",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "魔网调时",
+      "win": 11,
+      "loss": 8,
+      "draw": 1,
+      "secs": 3116.5,
+      "timeout": 3,
+      "earlyKo": 0,
+      "hp": 315,
+      "proc": {
+        "delaynote1": 16,
+        "seal1": 16,
+        "archive1": 9,
+        "ceasefire2": 11,
+        "scribe1": 9
+      }
+    },
+    {
+      "id": "ch2-shadow-seal",
+      "name": "封缄复核队",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "雪线换防",
+      "win": 12,
+      "loss": 8,
+      "draw": 0,
+      "secs": 1876,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 360,
+      "proc": {
+        "delaynote1": 17,
+        "scribe1": 9,
+        "seal1": 14,
+        "archive1": 5,
+        "ceasefire2": 5
+      }
+    },
+    {
+      "id": "ch2-shadow-seal",
+      "name": "封缄复核队",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "烬契送墓",
+      "win": 9,
+      "loss": 11,
+      "draw": 0,
+      "secs": 2396,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 273,
+      "proc": {
+        "delaynote1": 16,
+        "scribe1": 9,
+        "seal1": 14,
+        "archive1": 6,
+        "ceasefire2": 5
+      }
+    },
+    {
+      "id": "ch2-shadow-seal",
+      "name": "封缄复核队",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "混轴满编",
+      "win": 9,
+      "loss": 11,
+      "draw": 0,
+      "secs": 2768,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 205,
+      "proc": {
+        "seal1": 18,
+        "ceasefire2": 9,
+        "archive1": 12,
+        "delaynote1": 14,
+        "scribe1": 6
+      }
+    },
+    {
+      "id": "ch2-shadow-blackbox",
+      "name": "黑箱转运组",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "魔网调时",
+      "win": 8,
+      "loss": 12,
+      "draw": 0,
+      "secs": 2614.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 227,
+      "proc": {
+        "seal1": 10,
+        "ceasefire2": 3,
+        "scribe1": 9
+      }
+    },
+    {
+      "id": "ch2-shadow-blackbox",
+      "name": "黑箱转运组",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "雪线换防",
+      "win": 13,
+      "loss": 7,
+      "draw": 0,
+      "secs": 2309,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 372,
+      "proc": {
+        "seal1": 10,
+        "ceasefire2": 6,
+        "scribe1": 7
+      }
+    },
+    {
+      "id": "ch2-shadow-blackbox",
+      "name": "黑箱转运组",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "烬契送墓",
+      "win": 13,
+      "loss": 7,
+      "draw": 0,
+      "secs": 2630.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 393,
+      "proc": {
+        "seal1": 10,
+        "ceasefire2": 5,
+        "scribe1": 5
+      }
+    },
+    {
+      "id": "ch2-shadow-blackbox",
+      "name": "黑箱转运组",
+      "tier": "elite",
+      "group": "shadow",
+      "player": "混轴满编",
+      "win": 7,
+      "loss": 13,
+      "draw": 0,
+      "secs": 2957.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 204,
+      "proc": {
+        "seal1": 9,
+        "ceasefire2": 10,
+        "scribe1": 4
+      }
+    },
+    {
+      "id": "c2-optional-gray-crate",
+      "name": "灰箱押运队",
+      "tier": "elite",
+      "group": "special",
+      "player": "魔网调时",
+      "win": 9,
+      "loss": 11,
+      "draw": 0,
+      "secs": 2245,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 216,
+      "proc": {
+        "brokencragguard1": 19,
+        "temperedsteelblade1": 13,
+        "bloodkindlevanguard1": 15,
+        "temperedsteelshield1": 10
+      }
+    },
+    {
+      "id": "c2-optional-gray-crate",
+      "name": "灰箱押运队",
+      "tier": "elite",
+      "group": "special",
+      "player": "雪线换防",
+      "win": 12,
+      "loss": 8,
+      "draw": 0,
+      "secs": 1600,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 341,
+      "proc": {
+        "brokencragguard1": 15,
+        "temperedsteelblade1": 11,
+        "temperedsteelshield1": 9,
+        "bloodkindlevanguard1": 12
+      }
+    },
+    {
+      "id": "c2-optional-gray-crate",
+      "name": "灰箱押运队",
+      "tier": "elite",
+      "group": "special",
+      "player": "烬契送墓",
+      "win": 11,
+      "loss": 9,
+      "draw": 0,
+      "secs": 2187.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 390,
+      "proc": {
+        "brokencragguard1": 15,
+        "bloodkindlevanguard1": 15,
+        "temperedsteelblade1": 11,
+        "temperedsteelshield1": 10
+      }
+    },
+    {
+      "id": "c2-optional-gray-crate",
+      "name": "灰箱押运队",
+      "tier": "elite",
+      "group": "special",
+      "player": "混轴满编",
+      "win": 4,
+      "loss": 16,
+      "draw": 0,
+      "secs": 2048,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 110,
+      "proc": {
+        "brokencragguard1": 16,
+        "temperedsteelblade1": 14,
+        "bloodkindlevanguard1": 14,
+        "temperedsteelshield1": 12
+      }
+    },
+    {
+      "id": "c2-optional-failed-echo",
+      "name": "废仪名册的余响",
+      "tier": "elite",
+      "group": "special",
+      "player": "魔网调时",
+      "win": 12,
+      "loss": 8,
+      "draw": 0,
+      "secs": 3020,
+      "timeout": 2,
+      "earlyKo": 0,
+      "hp": 357,
+      "proc": {
+        "emptyinvitation1": 19,
+        "finalverse1": 13
+      }
+    },
+    {
+      "id": "c2-optional-failed-echo",
+      "name": "废仪名册的余响",
+      "tier": "elite",
+      "group": "special",
+      "player": "雪线换防",
+      "win": 15,
+      "loss": 5,
+      "draw": 0,
+      "secs": 2402,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 418,
+      "proc": {
+        "emptyinvitation1": 19,
+        "finalverse1": 13
+      }
+    },
+    {
+      "id": "c2-optional-failed-echo",
+      "name": "废仪名册的余响",
+      "tier": "elite",
+      "group": "special",
+      "player": "烬契送墓",
+      "win": 9,
+      "loss": 11,
+      "draw": 0,
+      "secs": 2716.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 280,
+      "proc": {
+        "emptyinvitation1": 17,
+        "finalverse1": 12
+      }
+    },
+    {
+      "id": "c2-optional-failed-echo",
+      "name": "废仪名册的余响",
+      "tier": "elite",
+      "group": "special",
+      "player": "混轴满编",
+      "win": 10,
+      "loss": 10,
+      "draw": 0,
+      "secs": 3281.5,
+      "timeout": 3,
+      "earlyKo": 0,
+      "hp": 274,
+      "proc": {
+        "emptyinvitation1": 20,
+        "finalverse1": 15
+      }
+    },
+    {
+      "id": "c2-N09",
+      "name": "扣留线驻防指挥官",
+      "tier": "boss",
+      "group": "snow",
+      "player": "魔网调时",
+      "win": 6,
+      "loss": 14,
+      "draw": 0,
+      "secs": 2444,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 185,
+      "proc": {
+        "relief1": 19,
+        "relayrider1": 13,
+        "bulwark1": 7,
+        "breaker2": 17,
+        "rearguard2": 10
+      }
+    },
+    {
+      "id": "c2-N09",
+      "name": "扣留线驻防指挥官",
+      "tier": "boss",
+      "group": "snow",
+      "player": "雪线换防",
+      "win": 15,
+      "loss": 5,
+      "draw": 0,
+      "secs": 2465,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 406,
+      "proc": {
+        "bulwark1": 9,
+        "breaker2": 15,
+        "relief1": 14,
+        "relayrider1": 10,
+        "rearguard2": 7
+      }
+    },
+    {
+      "id": "c2-N09",
+      "name": "扣留线驻防指挥官",
+      "tier": "boss",
+      "group": "snow",
+      "player": "烬契送墓",
+      "win": 9,
+      "loss": 11,
+      "draw": 0,
+      "secs": 2823.5,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 288,
+      "proc": {
+        "bulwark1": 10,
+        "breaker2": 17,
+        "relief1": 18,
+        "relayrider1": 12,
+        "rearguard2": 10
+      }
+    },
+    {
+      "id": "c2-N09",
+      "name": "扣留线驻防指挥官",
+      "tier": "boss",
+      "group": "snow",
+      "player": "混轴满编",
+      "win": 3,
+      "loss": 17,
+      "draw": 0,
+      "secs": 3012,
+      "timeout": 0,
+      "earlyKo": 0,
+      "hp": 107,
+      "proc": {
+        "breaker2": 16,
+        "relief1": 18,
+        "relayrider1": 15,
+        "rearguard2": 9,
+        "bulwark1": 7
+      }
+    }
+  ]
+}

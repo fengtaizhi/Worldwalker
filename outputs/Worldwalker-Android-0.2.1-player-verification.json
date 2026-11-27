@@ -1,0 +1,14 @@
+{
+  "apk": "Worldwalker-Android-0.2.1-player.apk",
+  "bytes": 63620119,
+  "sha256": "82701c77a2f971378936a2f36491614f9f7a122856ade7bf025ea8e3232c4c25",
+  "web_bytes": 16664194,
+  "exact_payload_match": true,
+  "zip_crc": true,
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "device_test": "not performed",
+  "browser_preview": "connection timed out"
+}

@@ -1,0 +1,9 @@
+.hand .card .player-card-lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 0 0;font-size:11px;line-height:1.25}
+.player-effect-list{font-size:13px;line-height:1.55}
+.player-effect-line{margin:4px 0;padding:4px 6px;border-left:2px solid transparent;white-space:pre-line}
+.player-effect-line.is-ready{background:#82dbe71a;border-color:#82dbe7;color:#f4faff}
+.player-effect-ready{display:block;color:#9fe5ed;font-weight:bold}
+@media(pointer:coarse) and (max-width:1100px){
+.hand .card .player-card-lead{display:block!important;font-size:9px;white-space:nowrap;text-overflow:ellipsis}
+.hand .card .cardArt{height:35px}
+}

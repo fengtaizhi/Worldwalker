@@ -1,0 +1,6 @@
+{
+  "web_sha256": "4e20587f8595f91c684f5a8e71c7554ebd5782dc1868a501dd53d378f50fc7eb",
+  "source": "outputs/行走异度-玩家版.html",
+  "version": "0.1.1-pc",
+  "host": "Godot 4.7 + Godot WRY 1.0.2 + Microsoft WebView2"
+}

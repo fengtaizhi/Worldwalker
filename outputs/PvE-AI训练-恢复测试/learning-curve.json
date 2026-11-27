@@ -1,0 +1,42 @@
+[
+  {
+    "generation": 1,
+    "trainSeeds": [
+      4
+    ],
+    "training": 123.33333333333333,
+    "validation": {
+      "meanReward": 113.25,
+      "clears": 1,
+      "episodes": 1,
+      "battleWins": 2
+    },
+    "promoted": true,
+    "bestValidation": {
+      "meanReward": 113.25,
+      "clears": 1,
+      "episodes": 1,
+      "battleWins": 2
+    }
+  },
+  {
+    "generation": 2,
+    "trainSeeds": [
+      1
+    ],
+    "training": 125,
+    "validation": {
+      "meanReward": 113.25,
+      "clears": 1,
+      "episodes": 1,
+      "battleWins": 2
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 113.25,
+      "clears": 1,
+      "episodes": 1,
+      "battleWins": 2
+    }
+  }
+]

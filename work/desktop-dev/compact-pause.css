@@ -1,0 +1,31 @@
+.toolbar:has(> #planPanel:not([hidden])) > #pause {
+ display: none;
+}
+
+.toolbar > #planPanel {
+ position: static;
+ width: auto;
+ max-height: none;
+ overflow: visible;
+ margin: 0;
+ padding: 3px;
+ border: 1px solid rgb(197 171 112 / 32%);
+ background: rgb(24 37 36 / 48%);
+ box-shadow: none;
+}
+
+.toolbar > #planPanel > div {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+}
+
+.toolbar > #planPanel button {
+ margin: 0;
+ padding: 7px 10px;
+ white-space: nowrap;
+}
+
+.toolbar > #planPanel [hidden] {
+ display: none;
+}

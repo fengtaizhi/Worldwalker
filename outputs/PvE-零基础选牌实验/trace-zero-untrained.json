@@ -1,0 +1,8553 @@
+[
+  {
+    "battleId": "zero-untrained:3000001:route_0_0",
+    "policy": "zero-untrained",
+    "seed": 3000001,
+    "nodeId": "route_0_0",
+    "encounter": "林间情报站",
+    "faction": "spellcontrol",
+    "stage": "battle",
+    "initialSpec": {
+      "id": "route_0_0",
+      "deck": [
+        "spark",
+        "spark",
+        "spark",
+        "filament",
+        "filament",
+        "filament",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "pulse",
+        "pulse",
+        "pulse",
+        "mend",
+        "mend",
+        "mend",
+        "knot",
+        "knot",
+        "knot",
+        "meshling",
+        "meshling",
+        "meshling",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveloom",
+        "weaveloom",
+        "weaveloom",
+        "weaveseed",
+        "weaveseed"
+      ],
+      "hp": 36,
+      "maxHp": 36,
+      "seed": 3000001,
+      "faction": "spellcontrol",
+      "rules": {
+        "turnSeconds": 30,
+        "matchSeconds": 300,
+        "drawInterval": 10,
+        "cards": {
+          "breaker": {
+            "deploy": 30
+          }
+        }
+      },
+      "enemyDeck": [
+        "patrol",
+        "patrol",
+        "patrol",
+        "recorder",
+        "recorder",
+        "recorder",
+        "recorder",
+        "scribe",
+        "scribe",
+        "delaynote",
+        "delaynote",
+        "delaynote",
+        "fracture",
+        "fracture",
+        "fracture",
+        "arbiter",
+        "arbiter",
+        "arbiter",
+        "siegewalker",
+        "lantern",
+        "lantern",
+        "lantern",
+        "lantern",
+        "archive",
+        "archive",
+        "seal",
+        "wayfarer",
+        "wayfarer",
+        "wayfarer",
+        "wayfarer"
+      ],
+      "enemyHp": 28,
+      "relics": [
+        "core"
+      ]
+    },
+    "result": {
+      "win": true,
+      "hp": 36,
+      "enemyHp": 0
+    },
+    "events": [
+      {
+        "time": 1,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 63
+      },
+      {
+        "time": 2,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84
+      },
+      {
+        "time": 3,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 86
+      },
+      {
+        "time": 4,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 87
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "spark",
+        "code": "spark1",
+        "sourceId": 63,
+        "data": {}
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 67
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 87,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "source": "weaveloom"
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 86,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "weaveloom",
+        "code": "weaveloom1",
+        "sourceId": 86,
+        "data": {}
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 62
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "weaveanchor",
+        "code": "weaveanchor1",
+        "sourceId": 84,
+        "data": {}
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 62
+      },
+      {
+        "time": 12,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 68,
+        "data": {}
+      },
+      {
+        "time": 13,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 67,
+        "data": {}
+      },
+      {
+        "time": 14,
+        "turn": 1,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 14,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "spark",
+        "code": "spark1",
+        "sourceId": 62,
+        "data": {}
+      },
+      {
+        "time": 17,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 69,
+        "data": {}
+      },
+      {
+        "time": 20,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 64
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "mend",
+        "cardId": 74
+      },
+      {
+        "time": 30,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92
+      },
+      {
+        "time": 31,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "wayfarer",
+        "cardId": 117
+      },
+      {
+        "time": 32,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 98
+      },
+      {
+        "time": 33,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 99
+      },
+      {
+        "time": 34,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 110
+      },
+      {
+        "time": 35,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92,
+        "target": {
+          "owner": 0,
+          "id": 62
+        }
+      },
+      {
+        "time": 36.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "spark",
+        "amount": 1
+      },
+      {
+        "time": 36.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 2
+      },
+      {
+        "time": 38,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "scribe",
+        "code": "scribe1",
+        "sourceId": 98,
+        "data": {
+          "value": 63,
+          "targetId": 63,
+          "label": "游离火花 #63"
+        }
+      },
+      {
+        "time": 38,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "wayfarer",
+        "cardId": 117,
+        "target": {
+          "owner": 0,
+          "id": 62
+        }
+      },
+      {
+        "time": 38,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 98,
+        "target": {
+          "owner": 0,
+          "id": 67
+        }
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "source": "lantern"
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 110,
+        "data": {}
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 99,
+        "target": {
+          "owner": 0,
+          "id": 67
+        }
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 67
+        }
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97
+      },
+      {
+        "time": 39.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "wayfarer",
+        "targetOwner": 0,
+        "target": "spark",
+        "amount": 1
+      },
+      {
+        "time": 39.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "wayfarer",
+        "amount": 2
+      },
+      {
+        "time": 39.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 62,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 39.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "scribe",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 39.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "scribe",
+        "amount": 2
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101
+      },
+      {
+        "time": 40.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "scribe",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 40.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "scribe",
+        "amount": 2
+      },
+      {
+        "time": 40.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 40.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 2
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "searched",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102,
+        "source": "recorder"
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder1",
+        "sourceId": 97,
+        "data": {
+          "value": 102,
+          "targetId": 102,
+          "label": "迟滞封条 #102"
+        }
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "target": {
+          "owner": 0,
+          "id": 67
+        }
+      },
+      {
+        "time": 47,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "wayfarer",
+        "cardId": 117,
+        "target": {
+          "owner": 0,
+          "id": 67
+        }
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 2
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "wayfarer",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 2
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "wayfarer",
+        "amount": 2
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "wayfarer",
+        "cardId": 117,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 67,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 104,
+        "source": "wayfarer"
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "wayfarer",
+        "code": "wayfarer2",
+        "sourceId": 117,
+        "data": {}
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 109
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "target": {
+          "owner": 0,
+          "id": 68
+        }
+      },
+      {
+        "time": 51.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 2
+      },
+      {
+        "time": 51.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 53,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 53,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote1",
+        "sourceId": 101,
+        "data": {
+          "value": 68,
+          "targetId": 68,
+          "label": "空壳载体 #68"
+        }
+      },
+      {
+        "time": 53,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 104
+      },
+      {
+        "time": 54,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 58,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "fracture",
+        "targetOwner": 0,
+        "target": "spark",
+        "amount": 2
+      },
+      {
+        "time": 58,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 104,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 58,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "fracture",
+        "code": "fracture1",
+        "sourceId": 104,
+        "data": {
+          "value": 63,
+          "targetId": 63,
+          "label": "游离火花 #63"
+        }
+      },
+      {
+        "time": 58,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 63,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 58,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102
+      },
+      {
+        "time": 60,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113
+      },
+      {
+        "time": 60,
+        "turn": 2,
+        "type": "exiled",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102,
+        "from": "board",
+        "expired": true
+      },
+      {
+        "time": 60,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": 98
+        }
+      },
+      {
+        "time": 60,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": 99
+        }
+      },
+      {
+        "time": 60,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 64
+      },
+      {
+        "time": 60,
+        "turn": 3,
+        "type": "exiled",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 61,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol2",
+        "sourceId": 92,
+        "data": {
+          "value": 64,
+          "targetId": 64,
+          "label": "牵丝微灵 #64"
+        }
+      },
+      {
+        "time": 61,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote2",
+        "sourceId": 101,
+        "data": {
+          "value": 64,
+          "targetId": 64,
+          "label": "牵丝微灵 #64"
+        }
+      },
+      {
+        "time": 61,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "scribe",
+        "amount": 2
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "scribe",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 1
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 98,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "scribe",
+        "amount": 2
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "scribe",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 61.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "scribe",
+        "cardId": 99,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 62,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "scribe",
+        "code": "scribe2",
+        "sourceId": 98,
+        "data": {
+          "value": 1,
+          "label": "己方角色回复2点生命"
+        }
+      },
+      {
+        "time": 63,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": 92
+        }
+      },
+      {
+        "time": 64,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": 110
+        }
+      },
+      {
+        "time": 64,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": 97
+        }
+      },
+      {
+        "time": 64.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 1
+      },
+      {
+        "time": 64.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 64.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 2
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 1
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 110,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 1
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 4
+      },
+      {
+        "time": 65.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 66,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol3",
+        "sourceId": 92,
+        "data": {
+          "value": 64,
+          "targetId": 64,
+          "label": "牵丝微灵 #64"
+        }
+      },
+      {
+        "time": 67,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 68,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 68,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 68.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 69.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 69.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89
+      },
+      {
+        "time": 71,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 72,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 72,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 72.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 73.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 73.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 75,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 76,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 76,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 76.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 77.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 77.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 78,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "filament",
+        "code": "filament1",
+        "sourceId": 64,
+        "data": {}
+      },
+      {
+        "time": 78,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 64,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 79,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "weaveseed",
+        "code": "weaveseed1",
+        "sourceId": 89,
+        "data": {
+          "value": 62,
+          "targetId": 62,
+          "label": "游离火花 #62"
+        }
+      },
+      {
+        "time": 79,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 79,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 79,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 62
+      },
+      {
+        "time": 79.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 85
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 69,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 80.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 3
+      },
+      {
+        "time": 80.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 81.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 81.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      }
+    ],
+    "engineLog": [
+      {
+        "time": 0,
+        "text": "烬契 / 雪线 · 己方入墓/除外统计 · 交替回合 · 仅当前玩家主动行动"
+      },
+      {
+        "time": 1,
+        "text": "我方入场「游离火花」"
+      },
+      {
+        "time": 1,
+        "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 2,
+        "text": "我方入场「锚定构体」"
+      },
+      {
+        "time": 2,
+        "text": "我方 AI：部署 锚定构体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 3,
+        "text": "我方入场「残网重织」"
+      },
+      {
+        "time": 3,
+        "text": "我方 AI：部署 残网重织，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 4,
+        "text": "我方「游离火花」登场"
+      },
+      {
+        "time": 4,
+        "text": "我方发动「游离火花」1"
+      },
+      {
+        "time": 4,
+        "text": "我方发动顺序：1.游离火花1；逆序结算"
+      },
+      {
+        "time": 4,
+        "text": "我方入场「残网重织」"
+      },
+      {
+        "time": 4,
+        "text": "我方 AI：部署 残网重织，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 5,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 5,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 6,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 6,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 8,
+        "text": "我方发动「残网重织」1"
+      },
+      {
+        "time": 8,
+        "text": "我方发动顺序：1.残网重织1；逆序结算"
+      },
+      {
+        "time": 9,
+        "text": "我方「锚定构体」登场"
+      },
+      {
+        "time": 9,
+        "text": "我方发动「锚定构体」1"
+      },
+      {
+        "time": 9,
+        "text": "我方「残网重织」送墓"
+      },
+      {
+        "time": 9,
+        "text": "残网重织 1"
+      },
+      {
+        "time": 9,
+        "text": "我方「残网重织」送墓"
+      },
+      {
+        "time": 9,
+        "text": "我方发动顺序：1.锚定构体1；逆序结算"
+      },
+      {
+        "time": 9,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 9,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 10,
+        "text": "锚定构体 1"
+      },
+      {
+        "time": 10,
+        "text": "我方入场「游离火花」"
+      },
+      {
+        "time": 10,
+        "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 11,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 11,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 11,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 12,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 12,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 12,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 13,
+        "text": "我方「游离火花」登场"
+      },
+      {
+        "time": 13,
+        "text": "我方发动「游离火花」1"
+      },
+      {
+        "time": 13,
+        "text": "我方发动顺序：1.游离火花1；逆序结算"
+      },
+      {
+        "time": 16,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 16,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 16,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 30,
+        "text": "第 1 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 30,
+        "text": "第 2 回合 · 对手优先"
+      },
+      {
+        "time": 30,
+        "text": "对手入场「巡痕使」"
+      },
+      {
+        "time": 30,
+        "text": "对手 AI：部署 巡痕使，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 31,
+        "text": "对手入场「拾遗行者」"
+      },
+      {
+        "time": 31,
+        "text": "对手 AI：部署 拾遗行者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 32,
+        "text": "对手入场「校律书记」"
+      },
+      {
+        "time": 32,
+        "text": "对手 AI：部署 校律书记，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 33,
+        "text": "对手入场「校律书记」"
+      },
+      {
+        "time": 33,
+        "text": "对手 AI：部署 校律书记，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 34,
+        "text": "对手「巡痕使」登场"
+      },
+      {
+        "time": 34,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 34,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 37,
+        "text": "对手「校律书记」登场"
+      },
+      {
+        "time": 37,
+        "text": "对手「拾遗行者」登场"
+      },
+      {
+        "time": 37,
+        "text": "对手发动「校律书记」1"
+      },
+      {
+        "time": 38,
+        "text": "对手「校律书记」登场"
+      },
+      {
+        "time": 38,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 38,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 38,
+        "text": "结算「校律书记」1"
+      },
+      {
+        "time": 38,
+        "text": "游离火花重新部署 3s（保留属性）"
+      },
+      {
+        "time": 38,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 39,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 39,
+        "text": "对手入场「影尺执录者」"
+      },
+      {
+        "time": 39,
+        "text": "对手 AI：部署 影尺执录者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 39.5,
+        "text": "我方「游离火花」送墓"
+      },
+      {
+        "time": 45,
+        "text": "对手「影尺执录者」登场"
+      },
+      {
+        "time": 45,
+        "text": "对手发动「影尺执录者」1"
+      },
+      {
+        "time": 46,
+        "text": "结算「影尺执录者」1"
+      },
+      {
+        "time": 46,
+        "text": "对手「影尺执录者」检索成功：「迟滞封条」加入手牌"
+      },
+      {
+        "time": 48.5,
+        "text": "对手「拾遗行者」送墓"
+      },
+      {
+        "time": 48.5,
+        "text": "对手发动「拾遗行者」2"
+      },
+      {
+        "time": 48.5,
+        "text": "我方「空壳载体」送墓"
+      },
+      {
+        "time": 48.5,
+        "text": "对手发动顺序：1.拾遗行者2；逆序结算"
+      },
+      {
+        "time": 49,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 49,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 49.5,
+        "text": "拾遗行者 2"
+      },
+      {
+        "time": 52,
+        "text": "对手发动「迟滞封条」1"
+      },
+      {
+        "time": 53,
+        "text": "结算「迟滞封条」1"
+      },
+      {
+        "time": 53,
+        "text": "空壳载体延后攻击 3s"
+      },
+      {
+        "time": 53,
+        "text": "对手「迟滞封条」送墓"
+      },
+      {
+        "time": 53,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 53,
+        "text": "对手发动顺序：1.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 53,
+        "text": "对手入场「断章冲击」"
+      },
+      {
+        "time": 53,
+        "text": "对手 AI：部署 断章冲击，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 54,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 57,
+        "text": "对手发动「断章冲击」1"
+      },
+      {
+        "time": 58,
+        "text": "断章冲击 1"
+      },
+      {
+        "time": 58,
+        "text": "对手「断章冲击」送墓"
+      },
+      {
+        "time": 58,
+        "text": "我方「游离火花」送墓"
+      },
+      {
+        "time": 58,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 58,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 60,
+        "text": "对手「迟滞封条」除外"
+      },
+      {
+        "time": 60,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 60,
+        "text": "第 2 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 60,
+        "text": "第 3 回合 · 我方优先"
+      },
+      {
+        "time": 60,
+        "text": "我方入场「牵丝微灵」"
+      },
+      {
+        "time": 60,
+        "text": "我方 AI：部署 牵丝微灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 60,
+        "text": "对手「迟滞封条」除外"
+      },
+      {
+        "time": 60,
+        "text": "对手发动「迟滞封条」2"
+      },
+      {
+        "time": 60,
+        "text": "对手发动「巡痕使」2"
+      },
+      {
+        "time": 60,
+        "text": "对手发动顺序：1.影尺执录者2 → 2.迟滞封条2 → 3.巡痕使2；逆序结算"
+      },
+      {
+        "time": 61,
+        "text": "结算「巡痕使」2"
+      },
+      {
+        "time": 61,
+        "text": "牵丝微灵剩余部署 +5s"
+      },
+      {
+        "time": 61,
+        "text": "结算「迟滞封条」2"
+      },
+      {
+        "time": 61,
+        "text": "牵丝微灵剩余部署 +2s"
+      },
+      {
+        "time": 61,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 61,
+        "text": "对手发动「校律书记」2"
+      },
+      {
+        "time": 61.5,
+        "text": "对手「校律书记」送墓"
+      },
+      {
+        "time": 61.5,
+        "text": "对手「校律书记」送墓"
+      },
+      {
+        "time": 62,
+        "text": "结算「校律书记」2"
+      },
+      {
+        "time": 64.5,
+        "text": "对手「巡痕使」送墓"
+      },
+      {
+        "time": 65,
+        "text": "对手发动「巡痕使」3"
+      },
+      {
+        "time": 65.5,
+        "text": "对手「持灯者」送墓"
+      },
+      {
+        "time": 65.5,
+        "text": "对手「影尺执录者」送墓"
+      },
+      {
+        "time": 66,
+        "text": "结算「巡痕使」3"
+      },
+      {
+        "time": 66,
+        "text": "牵丝微灵剩余部署 +5s"
+      },
+      {
+        "time": 70,
+        "text": "我方入场「记忆结种」"
+      },
+      {
+        "time": 70,
+        "text": "我方 AI：部署 记忆结种，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 77,
+        "text": "我方「牵丝微灵」登场"
+      },
+      {
+        "time": 77,
+        "text": "我方发动「牵丝微灵」1"
+      },
+      {
+        "time": 77,
+        "text": "我方发动顺序：1.牵丝微灵1；逆序结算"
+      },
+      {
+        "time": 78,
+        "text": "我方「记忆结种」登场"
+      },
+      {
+        "time": 78,
+        "text": "我方发动「记忆结种」1"
+      },
+      {
+        "time": 79,
+        "text": "记忆结种 1"
+      },
+      {
+        "time": 79,
+        "text": "游离火花回到手牌"
+      },
+      {
+        "time": 79,
+        "text": "我方入场「游离火花」"
+      },
+      {
+        "time": 79,
+        "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 81.5,
+        "text": "我方获胜"
+      }
+    ]
+  },
+  {
+    "battleId": "zero-untrained:3000001:route_3_2",
+    "policy": "zero-untrained",
+    "seed": 3000001,
+    "nodeId": "route_3_2",
+    "encounter": "流动补给队",
+    "faction": "beat",
+    "stage": "battle",
+    "initialSpec": {
+      "id": "route_3_2",
+      "deck": [
+        "spark",
+        "spark",
+        "spark",
+        "filament",
+        "filament",
+        "filament",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "pulse",
+        "pulse",
+        "pulse",
+        "mend",
+        "mend",
+        "mend",
+        "knot",
+        "knot",
+        "knot",
+        "meshling",
+        "meshling",
+        "meshling",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveanchor",
+        "weaveloom",
+        "weaveloom",
+        "weaveloom",
+        "weaveseed",
+        "weaveseed",
+        "seal",
+        "ceasefire",
+        "ceasefire",
+        "courier",
+        "tomorrow",
+        "edgeinscription",
+        "borrowed",
+        "recorder",
+        "borrowed",
+        "delaynote",
+        "seal",
+        "borrowed"
+      ],
+      "hp": 36,
+      "maxHp": 36,
+      "seed": 3000992,
+      "faction": "beat",
+      "rules": {
+        "turnSeconds": 30,
+        "matchSeconds": 300,
+        "drawInterval": 10,
+        "cards": {
+          "breaker": {
+            "deploy": 30
+          }
+        }
+      },
+      "enemyDeck": [
+        "quartermaster",
+        "quartermaster",
+        "quartermaster",
+        "quartermaster",
+        "quartermaster",
+        "relayrider",
+        "relayrider",
+        "relayrider",
+        "relayrider",
+        "command",
+        "command",
+        "relief",
+        "relief",
+        "relief",
+        "relief",
+        "vanguard",
+        "vanguard",
+        "vanguard",
+        "medic",
+        "medic",
+        "medic",
+        "rearguard",
+        "rearguard",
+        "rearguard",
+        "snowdispatch",
+        "snowdispatch",
+        "snowdispatch",
+        "lantern",
+        "lantern",
+        "lantern"
+      ],
+      "enemyHp": 28,
+      "relics": [
+        "core",
+        "dream",
+        "ember"
+      ]
+    },
+    "result": {
+      "win": true,
+      "hp": 36,
+      "enemyHp": 0
+    },
+    "events": [
+      {
+        "time": 1,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81
+      },
+      {
+        "time": 2,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89
+      },
+      {
+        "time": 3,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84
+      },
+      {
+        "time": 4,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "tomorrow",
+        "cardId": 95
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 66
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "meshling",
+        "code": "meshling2",
+        "sourceId": 81,
+        "data": {}
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "tomorrow",
+        "cardId": 95,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "tomorrow",
+        "code": "tomorrow1",
+        "sourceId": 95,
+        "data": {
+          "value": 1,
+          "label": "本回合+5s，下个己方回合基础时长−5s"
+        }
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "meshling",
+        "code": "meshling1",
+        "sourceId": 81,
+        "data": {
+          "value": 89,
+          "targetId": 89,
+          "label": "记忆结种 #89"
+        }
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "pulse",
+        "cardId": 71
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "pulse",
+        "cardId": 71
+      },
+      {
+        "time": 11,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "weaveanchor",
+        "code": "weaveanchor1",
+        "sourceId": 84,
+        "data": {}
+      },
+      {
+        "time": 11,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "filament",
+        "code": "filament1",
+        "sourceId": 66,
+        "data": {}
+      },
+      {
+        "time": 12,
+        "turn": 1,
+        "type": "damage",
+        "owner": 0,
+        "card": "pulse",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 12,
+        "turn": 1,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "pulse",
+        "cardId": 71,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 12,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "pulse",
+        "code": "pulse1",
+        "sourceId": 71,
+        "data": {}
+      },
+      {
+        "time": 20,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 78
+      },
+      {
+        "time": 20,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 78
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 79
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 82,
+        "source": "knot"
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "knot",
+        "code": "knot1",
+        "sourceId": 78,
+        "data": {}
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 82
+      },
+      {
+        "time": 35,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120
+      },
+      {
+        "time": 36,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122
+      },
+      {
+        "time": 37,
+        "turn": 2,
+        "type": "searched",
+        "owner": 1,
+        "card": "relief",
+        "cardId": 114,
+        "source": "vanguard"
+      },
+      {
+        "time": 37,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "vanguard",
+        "code": "vanguard1",
+        "sourceId": 120,
+        "data": {
+          "value": 114,
+          "label": "换防号角 #114",
+          "targetId": 114
+        }
+      },
+      {
+        "time": 37,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "relief",
+        "cardId": 114
+      },
+      {
+        "time": 38,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "relayrider",
+        "cardId": 110
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "returned",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "vanguard",
+        "code": "vanguard3",
+        "sourceId": 120,
+        "data": {
+          "targetId": 81
+        }
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 130
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "returned",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "rearguard",
+        "cardId": 124
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "relief",
+        "cardId": 114,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "relief",
+        "code": "relief1",
+        "sourceId": 114,
+        "data": {
+          "value": 120000124,
+          "targetId": 120,
+          "handId": 124,
+          "label": "踏雪斥候 #120回手 → 卡组部署 断后卫兵 #124"
+        }
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120
+      },
+      {
+        "time": 41,
+        "turn": 2,
+        "type": "searched",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 123,
+        "source": "vanguard"
+      },
+      {
+        "time": 41,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "vanguard",
+        "code": "vanguard2",
+        "sourceId": 120,
+        "data": {
+          "value": 123,
+          "label": "随军医师 #123",
+          "targetId": 123
+        }
+      },
+      {
+        "time": 41,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122,
+        "target": {
+          "owner": 0,
+          "id": 66
+        }
+      },
+      {
+        "time": 41,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 123
+      },
+      {
+        "time": 42.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "medic",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 1
+      },
+      {
+        "time": 42.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "medic",
+        "amount": 2
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "returned",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "relayrider",
+        "code": "relayrider1",
+        "sourceId": 110,
+        "data": {
+          "value": 122,
+          "targetId": 122,
+          "label": "随军医师 #122"
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "relayrider",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 82
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 119,
+        "source": "lantern"
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 130,
+        "data": {}
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "returned",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "medic",
+        "code": "medic2",
+        "sourceId": 122,
+        "data": {
+          "value": 120,
+          "label": "踏雪斥候 #120",
+          "targetId": 120
+        }
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 130,
+        "target": {
+          "owner": 0,
+          "id": 82
+        }
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 119
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "relayrider",
+        "targetOwner": 0,
+        "target": "meshling",
+        "amount": 2
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "meshling",
+        "targetOwner": 1,
+        "target": "relayrider",
+        "amount": 1
+      },
+      {
+        "time": 45,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "quartermaster",
+        "cardId": 107
+      },
+      {
+        "time": 45.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "meshling",
+        "amount": 1
+      },
+      {
+        "time": 45.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "meshling",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 1
+      },
+      {
+        "time": 45.5,
+        "turn": 2,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 45.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 82,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "rearguard",
+        "code": "rearguard1",
+        "sourceId": 124,
+        "data": {}
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "rearguard",
+        "cardId": 124,
+        "target": {
+          "owner": 0,
+          "id": 78
+        }
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 123,
+        "target": {
+          "owner": 0,
+          "id": 66
+        }
+      },
+      {
+        "time": 47,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "relayrider",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 66
+        }
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "rearguard",
+        "targetOwner": 0,
+        "target": "knot",
+        "amount": 2
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "rearguard",
+        "amount": 4
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "medic",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 1
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "medic",
+        "amount": 2
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122,
+        "target": {
+          "owner": 0,
+          "id": 84
+        }
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 130,
+        "target": {
+          "owner": 0,
+          "id": 84
+        }
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "relayrider",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 2
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "relayrider",
+        "amount": 1
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 66,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "exiled",
+        "owner": 1,
+        "card": "relief",
+        "cardId": 114,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "returned",
+        "owner": 1,
+        "card": "relayrider",
+        "cardId": 110,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "medic",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 1
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "medic",
+        "amount": 2
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 1
+      },
+      {
+        "time": 49.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 2
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 118,
+        "source": "relayrider"
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "relayrider",
+        "code": "relayrider2",
+        "sourceId": 110,
+        "data": {}
+      },
+      {
+        "time": 55,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 131
+      },
+      {
+        "time": 65,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "quartermaster",
+        "cardId": 104
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": 119
+        }
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": 120
+        }
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 78,
+        "target": {
+          "owner": 1,
+          "id": 124
+        }
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81
+      },
+      {
+        "time": 66,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 79
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "vanguard",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "vanguard",
+        "targetOwner": 0,
+        "target": "weaveseed",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 119,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "vanguard",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "vanguard",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "vanguard",
+        "cardId": 120,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "rearguard",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "rearguard",
+        "targetOwner": 0,
+        "target": "knot",
+        "amount": 2
+      },
+      {
+        "time": 66.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "rearguard",
+        "cardId": 124,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 69,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": 122
+        }
+      },
+      {
+        "time": 69,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "target": {
+          "owner": 1,
+          "id": 123
+        }
+      },
+      {
+        "time": 69,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 78,
+        "target": {
+          "owner": 1,
+          "id": 130
+        }
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "meshling",
+        "code": "meshling1",
+        "sourceId": 81,
+        "data": {
+          "value": 79,
+          "targetId": 79,
+          "label": "初生结点 #79"
+        }
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "medic",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "medic",
+        "targetOwner": 0,
+        "target": "weaveseed",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 122,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveanchor",
+        "targetOwner": 1,
+        "target": "medic",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "medic",
+        "targetOwner": 0,
+        "target": "weaveanchor",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveanchor",
+        "cardId": 84,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "medic",
+        "cardId": 123,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "knot",
+        "amount": 1
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 78,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 70.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 130,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 71,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 72.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "meshling",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 73,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 74,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "meshling",
+        "code": "meshling2",
+        "sourceId": 81,
+        "data": {}
+      },
+      {
+        "time": 74,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "mend",
+        "cardId": 74,
+        "source": "knot"
+      },
+      {
+        "time": 74,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "knot",
+        "code": "knot1",
+        "sourceId": 79,
+        "data": {}
+      },
+      {
+        "time": 74,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 79,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 74.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 3
+      },
+      {
+        "time": 75,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 75.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 4
+      },
+      {
+        "time": 76.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "meshling",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 77,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 78,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 68,
+        "data": {}
+      },
+      {
+        "time": 78,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 79,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 78,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 78.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 3
+      },
+      {
+        "time": 79,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 79.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 4
+      },
+      {
+        "time": 79.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 101
+      },
+      {
+        "time": 80.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "meshling",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 81,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 89,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 82,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 79,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 82,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 68,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 3
+      },
+      {
+        "time": 83,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "meshling",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 83.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 4
+      }
+    ],
+    "engineLog": [
+      {
+        "time": 0,
+        "text": "烬契 / 雪线 · 己方入墓/除外统计 · 交替回合 · 仅当前玩家主动行动"
+      },
+      {
+        "time": 1,
+        "text": "我方入场「织线幼灵」"
+      },
+      {
+        "time": 1,
+        "text": "我方 AI：部署 织线幼灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 2,
+        "text": "我方入场「记忆结种」"
+      },
+      {
+        "time": 2,
+        "text": "我方 AI：部署 记忆结种，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 3,
+        "text": "我方入场「锚定构体」"
+      },
+      {
+        "time": 3,
+        "text": "我方 AI：部署 锚定构体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 4,
+        "text": "我方入场「借来的明天」"
+      },
+      {
+        "time": 4,
+        "text": "我方 AI：部署 借来的明天，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 5,
+        "text": "我方「织线幼灵」登场"
+      },
+      {
+        "time": 5,
+        "text": "我方发动「织线幼灵」2"
+      },
+      {
+        "time": 5,
+        "text": "我方发动顺序：1.织线幼灵2；逆序结算"
+      },
+      {
+        "time": 5,
+        "text": "我方发动「织线幼灵」1"
+      },
+      {
+        "time": 5,
+        "text": "我方发动「借来的明天」1"
+      },
+      {
+        "time": 5,
+        "text": "我方入场「牵丝微灵」"
+      },
+      {
+        "time": 5,
+        "text": "我方 AI：部署 牵丝微灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 5,
+        "text": "我方发动顺序：1.织线幼灵1 → 2.借来的明天1；逆序结算"
+      },
+      {
+        "time": 6,
+        "text": "织线幼灵 2"
+      },
+      {
+        "time": 6,
+        "text": "借来的明天 1"
+      },
+      {
+        "time": 6,
+        "text": "我方「借来的明天」送墓"
+      },
+      {
+        "time": 6,
+        "text": "织线幼灵 1"
+      },
+      {
+        "time": 10,
+        "text": "我方「牵丝微灵」登场"
+      },
+      {
+        "time": 10,
+        "text": "我方发动「牵丝微灵」1"
+      },
+      {
+        "time": 10,
+        "text": "我方「锚定构体」登场"
+      },
+      {
+        "time": 10,
+        "text": "我方发动「锚定构体」1"
+      },
+      {
+        "time": 10,
+        "text": "我方「记忆结种」登场"
+      },
+      {
+        "time": 10,
+        "text": "我方发动顺序：1.牵丝微灵1 → 2.锚定构体1；逆序结算"
+      },
+      {
+        "time": 10,
+        "text": "我方入场「断网脉冲」"
+      },
+      {
+        "time": 10,
+        "text": "我方 AI：部署 断网脉冲，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 11,
+        "text": "锚定构体 1"
+      },
+      {
+        "time": 11,
+        "text": "我方发动「断网脉冲」1"
+      },
+      {
+        "time": 11,
+        "text": "我方发动顺序：1.断网脉冲1；逆序结算"
+      },
+      {
+        "time": 12,
+        "text": "我方「断网脉冲」送墓"
+      },
+      {
+        "time": 20,
+        "text": "我方入场「初生结点」"
+      },
+      {
+        "time": 20,
+        "text": "我方 AI：部署 初生结点，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 29,
+        "text": "我方「初生结点」登场"
+      },
+      {
+        "time": 29,
+        "text": "我方发动「初生结点」1"
+      },
+      {
+        "time": 29,
+        "text": "我方发动顺序：1.初生结点1；逆序结算"
+      },
+      {
+        "time": 30,
+        "text": "我方入场「织线幼灵」"
+      },
+      {
+        "time": 30,
+        "text": "我方 AI：部署 织线幼灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 34,
+        "text": "我方「织线幼灵」登场"
+      },
+      {
+        "time": 35,
+        "text": "第 1 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 35,
+        "text": "第 2 回合 · 对手优先"
+      },
+      {
+        "time": 35,
+        "text": "对手入场「踏雪斥候」"
+      },
+      {
+        "time": 35,
+        "text": "对手 AI：部署 踏雪斥候，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 36,
+        "text": "对手发动「踏雪斥候」1"
+      },
+      {
+        "time": 36,
+        "text": "对手入场「随军医师」"
+      },
+      {
+        "time": 36,
+        "text": "对手 AI：部署 随军医师，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 37,
+        "text": "结算「踏雪斥候」1"
+      },
+      {
+        "time": 37,
+        "text": "对手「踏雪斥候」检索成功：「换防号角」加入手牌"
+      },
+      {
+        "time": 37,
+        "text": "对手入场「换防号角」"
+      },
+      {
+        "time": 37,
+        "text": "对手 AI：部署 换防号角，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 38,
+        "text": "对手「踏雪斥候」登场"
+      },
+      {
+        "time": 38,
+        "text": "对手发动「踏雪斥候」3"
+      },
+      {
+        "time": 38,
+        "text": "对手入场「接力骑手」"
+      },
+      {
+        "time": 38,
+        "text": "对手 AI：部署 接力骑手，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 39,
+        "text": "结算「踏雪斥候」3"
+      },
+      {
+        "time": 39,
+        "text": "我方「织线幼灵」返回手牌"
+      },
+      {
+        "time": 39,
+        "text": "对手发动「换防号角」1"
+      },
+      {
+        "time": 39,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 39,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 40,
+        "text": "对手「随军医师」登场"
+      },
+      {
+        "time": 40,
+        "text": "对手「踏雪斥候」返回手牌"
+      },
+      {
+        "time": 40,
+        "text": "对手入场「断后卫兵」"
+      },
+      {
+        "time": 40,
+        "text": "对手「换防号角」送墓"
+      },
+      {
+        "time": 40,
+        "text": "对手发动「踏雪斥候」2"
+      },
+      {
+        "time": 40,
+        "text": "对手入场「踏雪斥候」"
+      },
+      {
+        "time": 40,
+        "text": "对手 AI：部署 踏雪斥候，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 41,
+        "text": "结算「踏雪斥候」2"
+      },
+      {
+        "time": 41,
+        "text": "对手「踏雪斥候」检索成功：「随军医师」加入手牌"
+      },
+      {
+        "time": 41,
+        "text": "对手入场「随军医师」"
+      },
+      {
+        "time": 41,
+        "text": "对手 AI：部署 随军医师，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 42,
+        "text": "对手「接力骑手」登场"
+      },
+      {
+        "time": 42,
+        "text": "对手发动「接力骑手」1"
+      },
+      {
+        "time": 43,
+        "text": "对手「踏雪斥候」登场"
+      },
+      {
+        "time": 43,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 43,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 43,
+        "text": "接力骑手 1"
+      },
+      {
+        "time": 43,
+        "text": "对手「随军医师」返回手牌"
+      },
+      {
+        "time": 43,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 43,
+        "text": "对手发动「随军医师」2"
+      },
+      {
+        "time": 43,
+        "text": "对手入场「随军医师」"
+      },
+      {
+        "time": 43,
+        "text": "对手 AI：部署 随军医师，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 44,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 44,
+        "text": "结算「随军医师」2"
+      },
+      {
+        "time": 44,
+        "text": "对手「踏雪斥候」返回手牌"
+      },
+      {
+        "time": 44,
+        "text": "对手入场「踏雪斥候」"
+      },
+      {
+        "time": 44,
+        "text": "对手 AI：部署 踏雪斥候，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 45,
+        "text": "对手「随军医师」登场"
+      },
+      {
+        "time": 45,
+        "text": "对手「断后卫兵」登场"
+      },
+      {
+        "time": 45,
+        "text": "对手发动「断后卫兵」1"
+      },
+      {
+        "time": 45,
+        "text": "对手发动顺序：1.断后卫兵1；逆序结算"
+      },
+      {
+        "time": 45.5,
+        "text": "我方「织线幼灵」送墓"
+      },
+      {
+        "time": 45.5,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 46,
+        "text": "断后卫兵 1"
+      },
+      {
+        "time": 47,
+        "text": "对手「踏雪斥候」登场"
+      },
+      {
+        "time": 47,
+        "text": "对手「随军医师」登场"
+      },
+      {
+        "time": 48.5,
+        "text": "我方「牵丝微灵」送墓"
+      },
+      {
+        "time": 49,
+        "text": "对手「换防号角」除外"
+      },
+      {
+        "time": 49,
+        "text": "对手发动「接力骑手」2"
+      },
+      {
+        "time": 49,
+        "text": "对手「接力骑手」返回手牌"
+      },
+      {
+        "time": 49,
+        "text": "换防号角代替攻击破坏"
+      },
+      {
+        "time": 49,
+        "text": "对手入场「踏雪斥候」"
+      },
+      {
+        "time": 49,
+        "text": "对手 AI：部署 踏雪斥候，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 49,
+        "text": "对手发动顺序：1.接力骑手2；逆序结算"
+      },
+      {
+        "time": 50,
+        "text": "接力骑手 2"
+      },
+      {
+        "time": 52,
+        "text": "对手「踏雪斥候」登场"
+      },
+      {
+        "time": 65,
+        "text": "第 2 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 65,
+        "text": "第 3 回合 · 我方优先"
+      },
+      {
+        "time": 65,
+        "text": "我方入场「织线幼灵」"
+      },
+      {
+        "time": 65,
+        "text": "我方 AI：部署 织线幼灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 66,
+        "text": "我方入场「初生结点」"
+      },
+      {
+        "time": 66,
+        "text": "我方 AI：部署 初生结点，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 66.5,
+        "text": "对手「踏雪斥候」送墓"
+      },
+      {
+        "time": 66.5,
+        "text": "对手「踏雪斥候」送墓"
+      },
+      {
+        "time": 66.5,
+        "text": "对手「断后卫兵」送墓"
+      },
+      {
+        "time": 69,
+        "text": "我方「织线幼灵」登场"
+      },
+      {
+        "time": 69,
+        "text": "我方发动「织线幼灵」1"
+      },
+      {
+        "time": 70,
+        "text": "织线幼灵 1"
+      },
+      {
+        "time": 70,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 70,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 70.5,
+        "text": "对手「随军医师」送墓"
+      },
+      {
+        "time": 70.5,
+        "text": "我方「锚定构体」送墓"
+      },
+      {
+        "time": 70.5,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 70.5,
+        "text": "对手「随军医师」送墓"
+      },
+      {
+        "time": 70.5,
+        "text": "我方「初生结点」送墓"
+      },
+      {
+        "time": 70.5,
+        "text": "对手「持灯者」送墓"
+      },
+      {
+        "time": 73,
+        "text": "我方「初生结点」登场"
+      },
+      {
+        "time": 73,
+        "text": "我方发动「初生结点」1"
+      },
+      {
+        "time": 73,
+        "text": "我方发动「织线幼灵」2"
+      },
+      {
+        "time": 73,
+        "text": "我方发动顺序：1.初生结点1 → 2.织线幼灵2；逆序结算"
+      },
+      {
+        "time": 74,
+        "text": "织线幼灵 2"
+      },
+      {
+        "time": 77,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 77,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 77,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 83.5,
+        "text": "我方获胜"
+      }
+    ]
+  },
+  {
+    "battleId": "zero-untrained:3000001:route_5_0",
+    "policy": "zero-untrained",
+    "seed": 3000001,
+    "nodeId": "route_5_0",
+    "encounter": "树影勘察组",
+    "faction": "spellcontrol",
+    "stage": "battle",
+    "initialSpec": {
+      "id": "route_5_0",
+      "deck": [
+        "seal",
+        "medic",
+        "command",
+        "weaveloom",
+        "pulse",
+        "knot",
+        "recorder",
+        "seal",
+        "ceasefire",
+        "weaveloom",
+        "knot",
+        "tomorrow",
+        "ceasefire",
+        "pulse",
+        "bulwark",
+        "borrowed",
+        "weaveseed",
+        "borrowed",
+        "spark",
+        "mend",
+        "rearguard",
+        "spark",
+        "filament",
+        "courier",
+        "spark",
+        "snowdispatch",
+        "filament",
+        "weaveloom",
+        "shell",
+        "shell"
+      ],
+      "hp": 36,
+      "maxHp": 36,
+      "seed": 3001983,
+      "faction": "spellcontrol",
+      "rules": {
+        "turnSeconds": 30,
+        "matchSeconds": 300,
+        "drawInterval": 10,
+        "cards": {
+          "breaker": {
+            "deploy": 30
+          }
+        }
+      },
+      "enemyDeck": [
+        "patrol",
+        "patrol",
+        "patrol",
+        "recorder",
+        "recorder",
+        "recorder",
+        "recorder",
+        "scribe",
+        "scribe",
+        "delaynote",
+        "delaynote",
+        "delaynote",
+        "fracture",
+        "fracture",
+        "fracture",
+        "fracture",
+        "arbiter",
+        "arbiter",
+        "arbiter",
+        "siegewalker",
+        "siegewalker",
+        "lantern",
+        "lantern",
+        "lantern",
+        "lantern",
+        "lantern",
+        "archive",
+        "archive",
+        "seal",
+        "seal"
+      ],
+      "enemyHp": 28,
+      "relics": [
+        "core",
+        "dream",
+        "ember"
+      ]
+    },
+    "result": {
+      "win": false,
+      "hp": 0,
+      "enemyHp": 22
+    },
+    "events": [
+      {
+        "time": 1,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 79
+      },
+      {
+        "time": 2,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 77
+      },
+      {
+        "time": 3,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "courier",
+        "cardId": 84
+      },
+      {
+        "time": 4,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "tomorrow",
+        "cardId": 72
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "spark",
+        "code": "spark1",
+        "sourceId": 79,
+        "data": {}
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "courier",
+        "code": "courier1",
+        "sourceId": 84,
+        "data": {
+          "value": 72,
+          "targetId": 72,
+          "label": "借来的明天 #72"
+        }
+      },
+      {
+        "time": 5,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 82
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "tomorrow",
+        "cardId": 72,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "tomorrow",
+        "code": "tomorrow1",
+        "sourceId": 72,
+        "data": {
+          "value": 1,
+          "label": "本回合+5s，下个己方回合基础时长−5s"
+        }
+      },
+      {
+        "time": 6,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 89
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 9,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "spark",
+        "code": "spark1",
+        "sourceId": 82,
+        "data": {}
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 83
+      },
+      {
+        "time": 10,
+        "turn": 1,
+        "type": "play",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 83
+      },
+      {
+        "time": 14,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 89,
+        "data": {}
+      },
+      {
+        "time": 16,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "bulwark",
+        "cardId": 75,
+        "source": "courier"
+      },
+      {
+        "time": 16,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "courier",
+        "code": "courier2",
+        "sourceId": 84,
+        "data": {}
+      },
+      {
+        "time": 16,
+        "turn": 1,
+        "type": "effect",
+        "owner": 0,
+        "card": "filament",
+        "code": "filament1",
+        "sourceId": 83,
+        "data": {}
+      },
+      {
+        "time": 20,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 87
+      },
+      {
+        "time": 30,
+        "turn": 1,
+        "type": "draws",
+        "owner": 0,
+        "card": "command",
+        "cardId": 63
+      },
+      {
+        "time": 35,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 95
+      },
+      {
+        "time": 36,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97
+      },
+      {
+        "time": 37,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 105
+      },
+      {
+        "time": 38,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92
+      },
+      {
+        "time": 39,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102
+      },
+      {
+        "time": 40,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "seal",
+        "cardId": 119
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "searched",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 117,
+        "source": "recorder"
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder1",
+        "sourceId": 95,
+        "data": {
+          "value": 117,
+          "targetId": 117,
+          "label": "残式回录 #117"
+        }
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "fracture",
+        "targetOwner": 0,
+        "target": "spark",
+        "amount": 2
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 105,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "fracture",
+        "code": "fracture1",
+        "sourceId": 105,
+        "data": {
+          "value": 79,
+          "targetId": 79,
+          "label": "游离火花 #79"
+        }
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 79,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 42,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 95,
+        "target": {
+          "owner": 0,
+          "id": 82
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote1",
+        "sourceId": 102,
+        "data": {
+          "value": 77,
+          "targetId": 77,
+          "label": "记忆结种 #77"
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "target": {
+          "owner": 0,
+          "id": 84
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92,
+        "target": {
+          "owner": 0,
+          "id": 83
+        }
+      },
+      {
+        "time": 43,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 117
+      },
+      {
+        "time": 43.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "spark",
+        "amount": 2
+      },
+      {
+        "time": 43.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "spark",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 43.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 82,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 44,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 95,
+        "data": {}
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "courier",
+        "amount": 2
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "courier",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "courier",
+        "cardId": 84,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 1
+      },
+      {
+        "time": 44.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 2
+      },
+      {
+        "time": 45,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 106
+      },
+      {
+        "time": 45,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 106
+      },
+      {
+        "time": 46,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 95,
+        "target": {
+          "owner": 0,
+          "id": 83
+        }
+      },
+      {
+        "time": 47,
+        "turn": 2,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "target": {
+          "owner": 0,
+          "id": 89
+        }
+      },
+      {
+        "time": 47,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "bulwark",
+        "cardId": 75,
+        "from": "hand",
+        "expired": false
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 3
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 47.5,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 83,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 117,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "archive",
+        "code": "archive1",
+        "sourceId": 117,
+        "data": {
+          "value": 102,
+          "targetId": 102,
+          "label": "迟滞封条 #102"
+        }
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "effect",
+        "owner": 0,
+        "card": "bulwark",
+        "code": "bulwark1",
+        "sourceId": 75,
+        "data": {}
+      },
+      {
+        "time": 48,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 3
+      },
+      {
+        "time": 48.5,
+        "turn": 2,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 2
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 49,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 95,
+        "data": {}
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "seal",
+        "cardId": 119,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "seal",
+        "code": "seal1",
+        "sourceId": 119,
+        "data": {
+          "value": 77000089,
+          "targetId": 77,
+          "secondId": 89,
+          "label": "记忆结种 #77 ＋ 空壳载体 #89"
+        }
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "damage",
+        "owner": 1,
+        "card": "fracture",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 4
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "fracture",
+        "cardId": 106,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "fracture",
+        "code": "fracture1",
+        "sourceId": 106,
+        "data": {
+          "value": 89,
+          "targetId": 89,
+          "label": "空壳载体 #89"
+        }
+      },
+      {
+        "time": 50,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 89,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 51,
+        "turn": 2,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 51,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 51,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 95,
+        "data": {}
+      },
+      {
+        "time": 52,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 97,
+        "data": {}
+      },
+      {
+        "time": 52,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 95,
+        "data": {}
+      },
+      {
+        "time": 55,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113
+      },
+      {
+        "time": 55,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113
+      },
+      {
+        "time": 60,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 91,
+        "source": "lantern"
+      },
+      {
+        "time": 60,
+        "turn": 2,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 113,
+        "data": {}
+      },
+      {
+        "time": 60,
+        "turn": 2,
+        "type": "play",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 91
+      },
+      {
+        "time": 65,
+        "turn": 2,
+        "type": "draws",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 87
+      },
+      {
+        "time": 65,
+        "turn": 3,
+        "type": "exiled",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 102,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 66,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol2",
+        "sourceId": 92,
+        "data": {
+          "value": 87,
+          "targetId": 87,
+          "label": "牵丝微灵 #87"
+        }
+      },
+      {
+        "time": 66,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote2",
+        "sourceId": 102,
+        "data": {
+          "value": 87,
+          "targetId": 87,
+          "label": "牵丝微灵 #87"
+        }
+      },
+      {
+        "time": 70,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "mend",
+        "cardId": 80
+      },
+      {
+        "time": 73,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 77,
+        "target": {
+          "owner": 1,
+          "id": 91
+        }
+      },
+      {
+        "time": 74.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 3
+      },
+      {
+        "time": 74.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "weaveseed",
+        "amount": 1
+      },
+      {
+        "time": 74.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 91,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 76,
+        "turn": 3,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol3",
+        "sourceId": 91,
+        "data": {
+          "value": 87,
+          "targetId": 87,
+          "label": "牵丝微灵 #87"
+        }
+      },
+      {
+        "time": 77,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 77,
+        "target": {
+          "owner": 1,
+          "id": 92
+        }
+      },
+      {
+        "time": 78.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 1
+      },
+      {
+        "time": 78.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "weaveseed",
+        "amount": 1
+      },
+      {
+        "time": 78.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 92,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 68
+      },
+      {
+        "time": 80,
+        "turn": 3,
+        "type": "play",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 68
+      },
+      {
+        "time": 81,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 77,
+        "target": {
+          "owner": 1,
+          "id": 95
+        }
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "weaveseed",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 1
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "weaveseed",
+        "amount": 3
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveseed",
+        "cardId": 77,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 82.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 95,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 83,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "filament",
+        "code": "filament1",
+        "sourceId": 87,
+        "data": {}
+      },
+      {
+        "time": 83,
+        "turn": 3,
+        "type": "attack",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 87,
+        "target": {
+          "owner": 1,
+          "id": 97
+        }
+      },
+      {
+        "time": 84.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 0,
+        "card": "filament",
+        "targetOwner": 1,
+        "target": "recorder",
+        "amount": 1
+      },
+      {
+        "time": 84.5,
+        "turn": 3,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "filament",
+        "amount": 4
+      },
+      {
+        "time": 84.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "filament",
+        "cardId": 87,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 84.5,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 97,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 88,
+        "turn": 3,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 68,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 88,
+        "turn": 3,
+        "type": "effect",
+        "owner": 0,
+        "card": "seal",
+        "code": "seal1",
+        "sourceId": 68,
+        "data": {
+          "value": 113,
+          "targetId": 113,
+          "label": "持灯者 #113"
+        }
+      },
+      {
+        "time": 90,
+        "turn": 3,
+        "type": "draws",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 73
+      },
+      {
+        "time": 90,
+        "turn": 4,
+        "type": "play",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93
+      },
+      {
+        "time": 91,
+        "turn": 4,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern2",
+        "sourceId": 113,
+        "data": {}
+      },
+      {
+        "time": 95,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 95,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 96.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 99,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 99,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 100,
+        "turn": 4,
+        "type": "draws",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101
+      },
+      {
+        "time": 100.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 100.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 103,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 103,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 104.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 104.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 107,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 107,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 108.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 108.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 110,
+        "turn": 4,
+        "type": "draws",
+        "owner": 1,
+        "card": "seal",
+        "cardId": 120
+      },
+      {
+        "time": 111,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 111,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 112.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 112.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 115,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 115,
+        "turn": 4,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 116.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 116.5,
+        "turn": 4,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 120,
+        "turn": 4,
+        "type": "draws",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 100
+      },
+      {
+        "time": 120,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "mend",
+        "cardId": 80
+      },
+      {
+        "time": 121,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 73
+      },
+      {
+        "time": 125,
+        "turn": 5,
+        "type": "draws",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90,
+        "source": "mend"
+      },
+      {
+        "time": 125,
+        "turn": 5,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "mend",
+        "cardId": 80,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 125,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "mend",
+        "code": "mend1",
+        "sourceId": 80,
+        "data": {}
+      },
+      {
+        "time": 125,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90
+      },
+      {
+        "time": 126,
+        "turn": 5,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol2",
+        "sourceId": 93,
+        "data": {
+          "value": 90,
+          "targetId": 90,
+          "label": "空壳载体 #90"
+        }
+      },
+      {
+        "time": 127,
+        "turn": 5,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 73,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 127,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "ceasefire",
+        "code": "ceasefire1",
+        "sourceId": 73,
+        "data": {
+          "value": 93000113,
+          "targetId": 93,
+          "secondId": 113,
+          "label": "巡痕使 #93 ＋ 持灯者 #113"
+        }
+      },
+      {
+        "time": 130,
+        "turn": 5,
+        "type": "draws",
+        "owner": 0,
+        "card": "snowdispatch",
+        "cardId": 86
+      },
+      {
+        "time": 137,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "snowdispatch",
+        "cardId": 86
+      },
+      {
+        "time": 138,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 90,
+        "data": {}
+      },
+      {
+        "time": 138,
+        "turn": 5,
+        "type": "attack",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90,
+        "target": {
+          "owner": 1,
+          "id": 93
+        }
+      },
+      {
+        "time": 139.5,
+        "turn": 5,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 2
+      },
+      {
+        "time": 139.5,
+        "turn": 5,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 140,
+        "turn": 5,
+        "type": "draws",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 61
+      },
+      {
+        "time": 140,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 61
+      },
+      {
+        "time": 141,
+        "turn": 5,
+        "type": "returned",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 141,
+        "turn": 5,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "snowdispatch",
+        "cardId": 86,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 141,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "snowdispatch",
+        "code": "snowdispatch1",
+        "sourceId": 86,
+        "data": {
+          "value": 90,
+          "targetId": 90,
+          "label": "空壳载体 #90"
+        }
+      },
+      {
+        "time": 141,
+        "turn": 5,
+        "type": "play",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90
+      },
+      {
+        "time": 147,
+        "turn": 5,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 61,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 147,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "seal",
+        "code": "seal1",
+        "sourceId": 61,
+        "data": {
+          "value": 93000113,
+          "targetId": 93,
+          "secondId": 113,
+          "label": "巡痕使 #93 ＋ 持灯者 #113"
+        }
+      },
+      {
+        "time": 149,
+        "turn": 5,
+        "type": "effect",
+        "owner": 0,
+        "card": "shell",
+        "code": "shell1",
+        "sourceId": 90,
+        "data": {}
+      },
+      {
+        "time": 150,
+        "turn": 5,
+        "type": "draws",
+        "owner": 0,
+        "card": "rearguard",
+        "cardId": 81
+      },
+      {
+        "time": 150,
+        "turn": 6,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 100
+      },
+      {
+        "time": 151,
+        "turn": 6,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern2",
+        "sourceId": 113,
+        "data": {}
+      },
+      {
+        "time": 151,
+        "turn": 6,
+        "type": "play",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101
+      },
+      {
+        "time": 152,
+        "turn": 6,
+        "type": "play",
+        "owner": 1,
+        "card": "seal",
+        "cardId": 120
+      },
+      {
+        "time": 154,
+        "turn": 6,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 154,
+        "turn": 6,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 100,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 154,
+        "turn": 6,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote1",
+        "sourceId": 100,
+        "data": {
+          "value": 90,
+          "targetId": 90,
+          "label": "空壳载体 #90"
+        }
+      },
+      {
+        "time": 158,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": 90
+        }
+      },
+      {
+        "time": 158,
+        "turn": 6,
+        "type": "exiled",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 73,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 158,
+        "turn": 6,
+        "type": "exiled",
+        "owner": 0,
+        "card": "seal",
+        "cardId": 68,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 159,
+        "turn": 6,
+        "type": "effect",
+        "owner": 0,
+        "card": "ceasefire",
+        "code": "ceasefire2",
+        "sourceId": 73,
+        "data": {
+          "value": 68,
+          "costId": 68,
+          "eventId": 210,
+          "label": "另除外 终刻封缄 #68，取消攻击"
+        }
+      },
+      {
+        "time": 160,
+        "turn": 6,
+        "type": "draws",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110
+      },
+      {
+        "time": 160,
+        "turn": 6,
+        "type": "play",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110
+      },
+      {
+        "time": 162,
+        "turn": 6,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "seal",
+        "cardId": 120,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 162,
+        "turn": 6,
+        "type": "effect",
+        "owner": 1,
+        "card": "seal",
+        "code": "seal1",
+        "sourceId": 120,
+        "data": {
+          "value": 90,
+          "targetId": 90,
+          "label": "空壳载体 #90"
+        }
+      },
+      {
+        "time": 162,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": 90
+        }
+      },
+      {
+        "time": 163.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 163.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 2
+      },
+      {
+        "time": 170,
+        "turn": 6,
+        "type": "draws",
+        "owner": 1,
+        "card": "arbiter",
+        "cardId": 109
+      },
+      {
+        "time": 170,
+        "turn": 6,
+        "type": "play",
+        "owner": 1,
+        "card": "arbiter",
+        "cardId": 109
+      },
+      {
+        "time": 172,
+        "turn": 6,
+        "type": "effect",
+        "owner": 1,
+        "card": "siegewalker",
+        "code": "siegewalker1",
+        "sourceId": 110,
+        "data": {}
+      },
+      {
+        "time": 172,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 90
+        }
+      },
+      {
+        "time": 172,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "target": {
+          "owner": 0,
+          "id": 90
+        }
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 5
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "siegewalker",
+        "amount": 2
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "shell",
+        "amount": 1
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 0,
+        "card": "shell",
+        "targetOwner": 1,
+        "target": "lantern",
+        "amount": 2
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 113,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 173.5,
+        "turn": 6,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "shell",
+        "cardId": 90,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 174,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 176,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 177.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 5
+      },
+      {
+        "time": 178,
+        "turn": 6,
+        "type": "attack",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 179.5,
+        "turn": 6,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 180,
+        "turn": 6,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112
+      },
+      {
+        "time": 180,
+        "turn": 7,
+        "type": "play",
+        "owner": 0,
+        "card": "rearguard",
+        "cardId": 81
+      },
+      {
+        "time": 180,
+        "turn": 7,
+        "type": "exiled",
+        "owner": 1,
+        "card": "delaynote",
+        "cardId": 101,
+        "from": "grave",
+        "expired": false
+      },
+      {
+        "time": 181,
+        "turn": 7,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol2",
+        "sourceId": 93,
+        "data": {
+          "value": 81,
+          "targetId": 81,
+          "label": "断后卫兵 #81"
+        }
+      },
+      {
+        "time": 181,
+        "turn": 7,
+        "type": "effect",
+        "owner": 1,
+        "card": "delaynote",
+        "code": "delaynote2",
+        "sourceId": 101,
+        "data": {
+          "value": 81,
+          "targetId": 81,
+          "label": "断后卫兵 #81"
+        }
+      },
+      {
+        "time": 190,
+        "turn": 7,
+        "type": "draws",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 66
+      },
+      {
+        "time": 190,
+        "turn": 7,
+        "type": "play",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 66
+      },
+      {
+        "time": 195,
+        "turn": 7,
+        "type": "effect",
+        "owner": 0,
+        "card": "rearguard",
+        "code": "rearguard1",
+        "sourceId": 81,
+        "data": {}
+      },
+      {
+        "time": 195,
+        "turn": 7,
+        "type": "attack",
+        "owner": 0,
+        "card": "rearguard",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": 93
+        }
+      },
+      {
+        "time": 196.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 0,
+        "card": "rearguard",
+        "targetOwner": 1,
+        "target": "patrol",
+        "amount": 1
+      },
+      {
+        "time": 196.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 1,
+        "card": "patrol",
+        "targetOwner": 0,
+        "target": "rearguard",
+        "amount": 1
+      },
+      {
+        "time": 196.5,
+        "turn": 7,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "patrol",
+        "cardId": 93,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 198,
+        "turn": 7,
+        "type": "effect",
+        "owner": 1,
+        "card": "patrol",
+        "code": "patrol3",
+        "sourceId": 93,
+        "data": {
+          "value": 66,
+          "targetId": 66,
+          "label": "初生结点 #66"
+        }
+      },
+      {
+        "time": 199,
+        "turn": 7,
+        "type": "attack",
+        "owner": 0,
+        "card": "rearguard",
+        "cardId": 81,
+        "target": {
+          "owner": 1,
+          "id": 109
+        }
+      },
+      {
+        "time": 200,
+        "turn": 7,
+        "type": "draws",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 70
+      },
+      {
+        "time": 200,
+        "turn": 7,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 70
+      },
+      {
+        "time": 200.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 0,
+        "card": "rearguard",
+        "targetOwner": 1,
+        "target": "arbiter",
+        "amount": 2
+      },
+      {
+        "time": 200.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 1,
+        "card": "arbiter",
+        "targetOwner": 0,
+        "target": "rearguard",
+        "amount": 3
+      },
+      {
+        "time": 205,
+        "turn": 7,
+        "type": "draws",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 88,
+        "source": "knot"
+      },
+      {
+        "time": 205,
+        "turn": 7,
+        "type": "effect",
+        "owner": 0,
+        "card": "knot",
+        "code": "knot1",
+        "sourceId": 66,
+        "data": {}
+      },
+      {
+        "time": 205,
+        "turn": 7,
+        "type": "attack",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 66,
+        "target": {
+          "owner": 1,
+          "id": 109
+        }
+      },
+      {
+        "time": 205,
+        "turn": 7,
+        "type": "play",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 88
+      },
+      {
+        "time": 206,
+        "turn": 7,
+        "type": "draws",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 69,
+        "source": "weaveloom"
+      },
+      {
+        "time": 206,
+        "turn": 7,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 70,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 206,
+        "turn": 7,
+        "type": "effect",
+        "owner": 0,
+        "card": "weaveloom",
+        "code": "weaveloom1",
+        "sourceId": 70,
+        "data": {}
+      },
+      {
+        "time": 206,
+        "turn": 7,
+        "type": "play",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 69
+      },
+      {
+        "time": 206.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "arbiter",
+        "amount": 3
+      },
+      {
+        "time": 206.5,
+        "turn": 7,
+        "type": "damage",
+        "owner": 1,
+        "card": "arbiter",
+        "targetOwner": 0,
+        "target": "knot",
+        "amount": 3
+      },
+      {
+        "time": 206.5,
+        "turn": 7,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "arbiter",
+        "cardId": 109,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 208,
+        "turn": 7,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "weaveloom",
+        "cardId": 88,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 210,
+        "turn": 7,
+        "type": "draws",
+        "owner": 0,
+        "card": "spark",
+        "cardId": 85
+      },
+      {
+        "time": 210,
+        "turn": 7,
+        "type": "exiled",
+        "owner": 0,
+        "card": "ceasefire",
+        "cardId": 69,
+        "from": "board",
+        "expired": true
+      },
+      {
+        "time": 210,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 66
+        }
+      },
+      {
+        "time": 210,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112
+      },
+      {
+        "time": 211.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "knot",
+        "amount": 2
+      },
+      {
+        "time": 211.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 0,
+        "card": "knot",
+        "targetOwner": 1,
+        "target": "siegewalker",
+        "amount": 4
+      },
+      {
+        "time": 211.5,
+        "turn": 8,
+        "type": "damage",
+        "targetOwner": 1,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 211.5,
+        "turn": 8,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "knot",
+        "cardId": 66,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 214,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110,
+        "target": {
+          "owner": 0,
+          "id": 81
+        }
+      },
+      {
+        "time": 215,
+        "turn": 8,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "source": "lantern"
+      },
+      {
+        "time": 215,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 112,
+        "data": {}
+      },
+      {
+        "time": 215,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116
+      },
+      {
+        "time": 215.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "rearguard",
+        "amount": 2
+      },
+      {
+        "time": 215.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 0,
+        "card": "rearguard",
+        "targetOwner": 1,
+        "target": "siegewalker",
+        "amount": 1
+      },
+      {
+        "time": 215.5,
+        "turn": 8,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 110,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 215.5,
+        "turn": 8,
+        "type": "sentToGrave",
+        "owner": 0,
+        "card": "rearguard",
+        "cardId": 81,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 216,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "draws",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 111
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "draws",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 96,
+        "source": "lantern"
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 116,
+        "data": {}
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 220,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 96
+      },
+      {
+        "time": 221,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 111
+      },
+      {
+        "time": 221.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 221.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 224,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 224,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 225.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 225.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 227,
+        "turn": 8,
+        "type": "searched",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 118,
+        "source": "recorder"
+      },
+      {
+        "time": 227,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder1",
+        "sourceId": 96,
+        "data": {
+          "value": 118,
+          "targetId": 118,
+          "label": "残式回录 #118"
+        }
+      },
+      {
+        "time": 227,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 96,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 227,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 118
+      },
+      {
+        "time": 228,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 228,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 228.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 229.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 229.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 230,
+        "turn": 8,
+        "type": "draws",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 114
+      },
+      {
+        "time": 230,
+        "turn": 8,
+        "type": "play",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 114
+      },
+      {
+        "time": 231,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 96,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 232,
+        "turn": 8,
+        "type": "sentToGrave",
+        "owner": 1,
+        "card": "archive",
+        "cardId": 118,
+        "from": "board",
+        "expired": false
+      },
+      {
+        "time": 232,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "archive",
+        "code": "archive1",
+        "sourceId": 118,
+        "data": {
+          "value": 119,
+          "targetId": 119,
+          "label": "终刻封缄 #119"
+        }
+      },
+      {
+        "time": 232,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 232,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 232.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 2
+      },
+      {
+        "time": 233,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "recorder",
+        "code": "recorder2",
+        "sourceId": 96,
+        "data": {}
+      },
+      {
+        "time": 233,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "siegewalker",
+        "code": "siegewalker1",
+        "sourceId": 111,
+        "data": {}
+      },
+      {
+        "time": 233,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 111,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 233.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 233.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 234.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 5
+      },
+      {
+        "time": 235,
+        "turn": 8,
+        "type": "draws",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 94,
+        "source": "lantern"
+      },
+      {
+        "time": 235,
+        "turn": 8,
+        "type": "effect",
+        "owner": 1,
+        "card": "lantern",
+        "code": "lantern1",
+        "sourceId": 114,
+        "data": {}
+      },
+      {
+        "time": 235,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "recorder",
+        "cardId": 96,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 235,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 114,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 236,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 112,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 236,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "lantern",
+        "cardId": 116,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 236.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "recorder",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 3
+      },
+      {
+        "time": 236.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 237,
+        "turn": 8,
+        "type": "attack",
+        "owner": 1,
+        "card": "siegewalker",
+        "cardId": 111,
+        "target": {
+          "owner": 0,
+          "id": "hero"
+        }
+      },
+      {
+        "time": 237.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 237.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "lantern",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 1
+      },
+      {
+        "time": 238.5,
+        "turn": 8,
+        "type": "damage",
+        "owner": 1,
+        "card": "siegewalker",
+        "targetOwner": 0,
+        "target": "hero",
+        "amount": 3
+      }
+    ],
+    "engineLog": [
+      {
+        "time": 0,
+        "text": "烬契 / 雪线 · 己方入墓/除外统计 · 交替回合 · 仅当前玩家主动行动"
+      },
+      {
+        "time": 1,
+        "text": "我方入场「游离火花」"
+      },
+      {
+        "time": 1,
+        "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 2,
+        "text": "我方入场「记忆结种」"
+      },
+      {
+        "time": 2,
+        "text": "我方 AI：部署 记忆结种，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 3,
+        "text": "我方入场「失约信使」"
+      },
+      {
+        "time": 3,
+        "text": "我方 AI：部署 失约信使，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 4,
+        "text": "我方「游离火花」登场"
+      },
+      {
+        "time": 4,
+        "text": "我方发动「游离火花」1"
+      },
+      {
+        "time": 4,
+        "text": "我方发动顺序：1.游离火花1；逆序结算"
+      },
+      {
+        "time": 4,
+        "text": "我方发动「失约信使」1"
+      },
+      {
+        "time": 4,
+        "text": "我方入场「借来的明天」"
+      },
+      {
+        "time": 4,
+        "text": "我方 AI：部署 借来的明天，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 5,
+        "text": "失约信使 1"
+      },
+      {
+        "time": 5,
+        "text": "我方发动「借来的明天」1"
+      },
+      {
+        "time": 5,
+        "text": "我方入场「游离火花」"
+      },
+      {
+        "time": 5,
+        "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 6,
+        "text": "借来的明天 1"
+      },
+      {
+        "time": 6,
+        "text": "我方「借来的明天」送墓"
+      },
+      {
+        "time": 6,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 6,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 8,
+        "text": "我方「游离火花」登场"
+      },
+      {
+        "time": 8,
+        "text": "我方发动「游离火花」1"
+      },
+      {
+        "time": 8,
+        "text": "我方发动顺序：1.游离火花1；逆序结算"
+      },
+      {
+        "time": 10,
+        "text": "我方入场「牵丝微灵」"
+      },
+      {
+        "time": 10,
+        "text": "我方 AI：部署 牵丝微灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 12,
+        "text": "我方「记忆结种」登场"
+      },
+      {
+        "time": 13,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 13,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 13,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 15,
+        "text": "我方「牵丝微灵」登场"
+      },
+      {
+        "time": 15,
+        "text": "我方发动「牵丝微灵」1"
+      },
+      {
+        "time": 15,
+        "text": "我方「失约信使」登场"
+      },
+      {
+        "time": 15,
+        "text": "我方发动「失约信使」2"
+      },
+      {
+        "time": 15,
+        "text": "我方发动顺序：1.牵丝微灵1 → 2.失约信使2；逆序结算"
+      },
+      {
+        "time": 16,
+        "text": "失约信使 2"
+      },
+      {
+        "time": 35,
+        "text": "第 1 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 35,
+        "text": "第 2 回合 · 对手优先"
+      },
+      {
+        "time": 35,
+        "text": "对手入场「影尺执录者」"
+      },
+      {
+        "time": 35,
+        "text": "对手 AI：部署 影尺执录者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 36,
+        "text": "对手入场「影尺执录者」"
+      },
+      {
+        "time": 36,
+        "text": "对手 AI：部署 影尺执录者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 37,
+        "text": "对手入场「断章冲击」"
+      },
+      {
+        "time": 37,
+        "text": "对手 AI：部署 断章冲击，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 38,
+        "text": "对手入场「巡痕使」"
+      },
+      {
+        "time": 38,
+        "text": "对手 AI：部署 巡痕使，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 39,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 39,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 40,
+        "text": "对手入场「终刻封缄」"
+      },
+      {
+        "time": 40,
+        "text": "对手 AI：部署 终刻封缄，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 41,
+        "text": "对手「影尺执录者」登场"
+      },
+      {
+        "time": 41,
+        "text": "对手发动「断章冲击」1"
+      },
+      {
+        "time": 41,
+        "text": "对手发动「影尺执录者」1"
+      },
+      {
+        "time": 41,
+        "text": "对手发动顺序：1.断章冲击1 → 2.影尺执录者1；逆序结算"
+      },
+      {
+        "time": 42,
+        "text": "对手「巡痕使」登场"
+      },
+      {
+        "time": 42,
+        "text": "对手「影尺执录者」登场"
+      },
+      {
+        "time": 42,
+        "text": "结算「影尺执录者」1"
+      },
+      {
+        "time": 42,
+        "text": "对手「影尺执录者」检索成功：「残式回录」加入手牌"
+      },
+      {
+        "time": 42,
+        "text": "断章冲击 1"
+      },
+      {
+        "time": 42,
+        "text": "对手「断章冲击」送墓"
+      },
+      {
+        "time": 42,
+        "text": "我方「游离火花」送墓"
+      },
+      {
+        "time": 42,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 42,
+        "text": "对手发动「迟滞封条」1"
+      },
+      {
+        "time": 43,
+        "text": "结算「迟滞封条」1"
+      },
+      {
+        "time": 43,
+        "text": "记忆结种延后攻击 3s"
+      },
+      {
+        "time": 43,
+        "text": "对手「迟滞封条」送墓"
+      },
+      {
+        "time": 43,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 43,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 43,
+        "text": "对手发动顺序：1.影尺执录者2 → 2.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 43,
+        "text": "对手入场「残式回录」"
+      },
+      {
+        "time": 43,
+        "text": "对手 AI：部署 残式回录，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 43.5,
+        "text": "我方「游离火花」送墓"
+      },
+      {
+        "time": 44,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 44,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 44.5,
+        "text": "我方「失约信使」送墓"
+      },
+      {
+        "time": 45,
+        "text": "对手入场「断章冲击」"
+      },
+      {
+        "time": 45,
+        "text": "对手 AI：部署 断章冲击，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 47,
+        "text": "对手发动「残式回录」1"
+      },
+      {
+        "time": 47,
+        "text": "我方「持盾卫士」送墓"
+      },
+      {
+        "time": 47,
+        "text": "我方发动「持盾卫士」1"
+      },
+      {
+        "time": 47.5,
+        "text": "我方「牵丝微灵」送墓"
+      },
+      {
+        "time": 48,
+        "text": "结算「残式回录」1"
+      },
+      {
+        "time": 48,
+        "text": "迟滞封条回到手牌"
+      },
+      {
+        "time": 48,
+        "text": "对手「残式回录」送墓"
+      },
+      {
+        "time": 48,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 48,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 48,
+        "text": "结算「持盾卫士」1"
+      },
+      {
+        "time": 48,
+        "text": "持盾卫士：本回合双方不能发动攻击宣言，已宣言的攻击继续结算"
+      },
+      {
+        "time": 48,
+        "text": "对手发动顺序：1.影尺执录者2 → 2.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 48,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 48,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 49,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 49,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 49,
+        "text": "对手发动「断章冲击」1"
+      },
+      {
+        "time": 49,
+        "text": "对手发动「终刻封缄」1"
+      },
+      {
+        "time": 49,
+        "text": "对手发动顺序：1.断章冲击1 → 2.终刻封缄1；逆序结算"
+      },
+      {
+        "time": 50,
+        "text": "结算「终刻封缄」1"
+      },
+      {
+        "time": 50,
+        "text": "记忆结种延后攻击 5s"
+      },
+      {
+        "time": 50,
+        "text": "空壳载体延后攻击 5s"
+      },
+      {
+        "time": 50,
+        "text": "对手「终刻封缄」送墓"
+      },
+      {
+        "time": 50,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 50,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 50,
+        "text": "断章冲击 1"
+      },
+      {
+        "time": 50,
+        "text": "对手「断章冲击」送墓"
+      },
+      {
+        "time": 50,
+        "text": "我方「空壳载体」送墓"
+      },
+      {
+        "time": 50,
+        "text": "对手发动顺序：1.影尺执录者2 → 2.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 51,
+        "text": "对手「迟滞封条」送墓"
+      },
+      {
+        "time": 51,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 51,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 51,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 51,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 51,
+        "text": "对手发动顺序：1.影尺执录者2 → 2.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 52,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 52,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 55,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 55,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 59,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 59,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 59,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 60,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 60,
+        "text": "对手入场「巡痕使」"
+      },
+      {
+        "time": 60,
+        "text": "对手 AI：部署 巡痕使，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 64,
+        "text": "对手「巡痕使」登场"
+      },
+      {
+        "time": 65,
+        "text": "第 2 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 65,
+        "text": "第 3 回合 · 我方优先"
+      },
+      {
+        "time": 65,
+        "text": "我方入场「牵丝微灵」"
+      },
+      {
+        "time": 65,
+        "text": "我方 AI：部署 牵丝微灵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 65,
+        "text": "对手「迟滞封条」除外"
+      },
+      {
+        "time": 65,
+        "text": "对手发动「迟滞封条」2"
+      },
+      {
+        "time": 65,
+        "text": "对手发动「巡痕使」2"
+      },
+      {
+        "time": 65,
+        "text": "对手发动顺序：1.迟滞封条2 → 2.巡痕使2；逆序结算"
+      },
+      {
+        "time": 66,
+        "text": "结算「巡痕使」2"
+      },
+      {
+        "time": 66,
+        "text": "牵丝微灵剩余部署 +5s"
+      },
+      {
+        "time": 66,
+        "text": "结算「迟滞封条」2"
+      },
+      {
+        "time": 66,
+        "text": "牵丝微灵剩余部署 +2s"
+      },
+      {
+        "time": 74.5,
+        "text": "对手「巡痕使」送墓"
+      },
+      {
+        "time": 75,
+        "text": "对手发动「巡痕使」3"
+      },
+      {
+        "time": 76,
+        "text": "结算「巡痕使」3"
+      },
+      {
+        "time": 76,
+        "text": "牵丝微灵剩余部署 +5s"
+      },
+      {
+        "time": 78.5,
+        "text": "对手「巡痕使」送墓"
+      },
+      {
+        "time": 80,
+        "text": "我方入场「终刻封缄」"
+      },
+      {
+        "time": 80,
+        "text": "我方 AI：部署 终刻封缄，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 82,
+        "text": "我方「牵丝微灵」登场"
+      },
+      {
+        "time": 82,
+        "text": "我方发动「牵丝微灵」1"
+      },
+      {
+        "time": 82,
+        "text": "我方发动顺序：1.牵丝微灵1；逆序结算"
+      },
+      {
+        "time": 82.5,
+        "text": "我方「记忆结种」送墓"
+      },
+      {
+        "time": 82.5,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 82.5,
+        "text": "对手「影尺执录者」送墓"
+      },
+      {
+        "time": 84.5,
+        "text": "我方「牵丝微灵」送墓"
+      },
+      {
+        "time": 84.5,
+        "text": "对手「影尺执录者」送墓"
+      },
+      {
+        "time": 87,
+        "text": "我方发动「终刻封缄」1"
+      },
+      {
+        "time": 88,
+        "text": "结算「终刻封缄」1"
+      },
+      {
+        "time": 88,
+        "text": "持灯者延后攻击 5s"
+      },
+      {
+        "time": 88,
+        "text": "我方「终刻封缄」送墓"
+      },
+      {
+        "time": 90,
+        "text": "第 3 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 90,
+        "text": "第 4 回合 · 对手优先"
+      },
+      {
+        "time": 90,
+        "text": "对手发动「持灯者」2"
+      },
+      {
+        "time": 90,
+        "text": "对手入场「巡痕使」"
+      },
+      {
+        "time": 90,
+        "text": "对手 AI：部署 巡痕使，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 90,
+        "text": "对手发动顺序：1.持灯者2；逆序结算"
+      },
+      {
+        "time": 91,
+        "text": "持灯者 2"
+      },
+      {
+        "time": 94,
+        "text": "对手「巡痕使」登场"
+      },
+      {
+        "time": 96.5,
+        "text": "遗物 · 梦御制残印"
+      },
+      {
+        "time": 120,
+        "text": "第 4 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 120,
+        "text": "第 5 回合 · 我方优先"
+      },
+      {
+        "time": 120,
+        "text": "我方入场「回流缝合」"
+      },
+      {
+        "time": 120,
+        "text": "我方 AI：部署 回流缝合，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 121,
+        "text": "我方入场「止戈界幕」"
+      },
+      {
+        "time": 121,
+        "text": "我方 AI：部署 止戈界幕，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 124,
+        "text": "我方发动「回流缝合」1"
+      },
+      {
+        "time": 124,
+        "text": "我方发动顺序：1.回流缝合1；逆序结算"
+      },
+      {
+        "time": 125,
+        "text": "我方「回流缝合」送墓"
+      },
+      {
+        "time": 125,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 125,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 125,
+        "text": "对手发动「巡痕使」2"
+      },
+      {
+        "time": 126,
+        "text": "结算「巡痕使」2"
+      },
+      {
+        "time": 126,
+        "text": "空壳载体剩余部署 +5s"
+      },
+      {
+        "time": 126,
+        "text": "我方发动「止戈界幕」1"
+      },
+      {
+        "time": 127,
+        "text": "结算「止戈界幕」1"
+      },
+      {
+        "time": 127,
+        "text": "巡痕使延后攻击 3s"
+      },
+      {
+        "time": 127,
+        "text": "持灯者延后攻击 3s"
+      },
+      {
+        "time": 127,
+        "text": "我方「止戈界幕」送墓"
+      },
+      {
+        "time": 137,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 137,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 137,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 137,
+        "text": "我方入场「轮换调令」"
+      },
+      {
+        "time": 137,
+        "text": "我方 AI：部署 轮换调令，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 140,
+        "text": "我方发动「轮换调令」1"
+      },
+      {
+        "time": 140,
+        "text": "我方入场「终刻封缄」"
+      },
+      {
+        "time": 140,
+        "text": "我方 AI：部署 终刻封缄，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 141,
+        "text": "轮换调令 1"
+      },
+      {
+        "time": 141,
+        "text": "我方「空壳载体」返回手牌"
+      },
+      {
+        "time": 141,
+        "text": "我方「轮换调令」送墓"
+      },
+      {
+        "time": 141,
+        "text": "我方入场「空壳载体」"
+      },
+      {
+        "time": 141,
+        "text": "我方 AI：部署 空壳载体，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 146,
+        "text": "我方发动「终刻封缄」1"
+      },
+      {
+        "time": 147,
+        "text": "结算「终刻封缄」1"
+      },
+      {
+        "time": 147,
+        "text": "巡痕使延后攻击 5s"
+      },
+      {
+        "time": 147,
+        "text": "持灯者延后攻击 5s"
+      },
+      {
+        "time": 147,
+        "text": "我方「终刻封缄」送墓"
+      },
+      {
+        "time": 148,
+        "text": "我方「空壳载体」登场"
+      },
+      {
+        "time": 148,
+        "text": "我方发动「空壳载体」1"
+      },
+      {
+        "time": 148,
+        "text": "我方发动顺序：1.空壳载体1；逆序结算"
+      },
+      {
+        "time": 150,
+        "text": "第 5 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 150,
+        "text": "第 6 回合 · 对手优先"
+      },
+      {
+        "time": 150,
+        "text": "对手发动「持灯者」2"
+      },
+      {
+        "time": 150,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 150,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 150,
+        "text": "对手发动顺序：1.持灯者2；逆序结算"
+      },
+      {
+        "time": 151,
+        "text": "持灯者 2"
+      },
+      {
+        "time": 151,
+        "text": "对手入场「迟滞封条」"
+      },
+      {
+        "time": 151,
+        "text": "对手 AI：部署 迟滞封条，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 152,
+        "text": "对手入场「终刻封缄」"
+      },
+      {
+        "time": 152,
+        "text": "对手 AI：部署 终刻封缄，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 153,
+        "text": "对手发动「迟滞封条」1"
+      },
+      {
+        "time": 154,
+        "text": "对手「迟滞封条」送墓"
+      },
+      {
+        "time": 154,
+        "text": "结算「迟滞封条」1"
+      },
+      {
+        "time": 154,
+        "text": "空壳载体延后攻击 3s"
+      },
+      {
+        "time": 154,
+        "text": "对手「迟滞封条」送墓"
+      },
+      {
+        "time": 158,
+        "text": "我方「止戈界幕」除外"
+      },
+      {
+        "time": 158,
+        "text": "我方「终刻封缄」除外"
+      },
+      {
+        "time": 158,
+        "text": "我方发动「止戈界幕」2"
+      },
+      {
+        "time": 159,
+        "text": "结算「止戈界幕」2"
+      },
+      {
+        "time": 160,
+        "text": "对手入场「负钟破城者」"
+      },
+      {
+        "time": 160,
+        "text": "对手 AI：部署 负钟破城者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 161,
+        "text": "对手发动「终刻封缄」1"
+      },
+      {
+        "time": 162,
+        "text": "结算「终刻封缄」1"
+      },
+      {
+        "time": 162,
+        "text": "空壳载体延后攻击 5s"
+      },
+      {
+        "time": 162,
+        "text": "对手「终刻封缄」送墓"
+      },
+      {
+        "time": 170,
+        "text": "对手入场「终刻裁定官」"
+      },
+      {
+        "time": 170,
+        "text": "对手 AI：部署 终刻裁定官，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 171,
+        "text": "对手「负钟破城者」登场"
+      },
+      {
+        "time": 171,
+        "text": "对手发动「负钟破城者」1"
+      },
+      {
+        "time": 171,
+        "text": "对手发动顺序：1.负钟破城者1；逆序结算"
+      },
+      {
+        "time": 172,
+        "text": "负钟破城者 1"
+      },
+      {
+        "time": 173.5,
+        "text": "对手「持灯者」送墓"
+      },
+      {
+        "time": 173.5,
+        "text": "我方「空壳载体」送墓"
+      },
+      {
+        "time": 173.5,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 175.5,
+        "text": "遗物 · 梦御制残印"
+      },
+      {
+        "time": 180,
+        "text": "对手「终刻裁定官」登场"
+      },
+      {
+        "time": 180,
+        "text": "第 6 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 180,
+        "text": "第 7 回合 · 我方优先"
+      },
+      {
+        "time": 180,
+        "text": "我方入场「断后卫兵」"
+      },
+      {
+        "time": 180,
+        "text": "我方 AI：部署 断后卫兵，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 180,
+        "text": "对手「迟滞封条」除外"
+      },
+      {
+        "time": 180,
+        "text": "对手发动「迟滞封条」2"
+      },
+      {
+        "time": 180,
+        "text": "对手发动「巡痕使」2"
+      },
+      {
+        "time": 180,
+        "text": "对手发动顺序：1.迟滞封条2 → 2.巡痕使2；逆序结算"
+      },
+      {
+        "time": 181,
+        "text": "结算「巡痕使」2"
+      },
+      {
+        "time": 181,
+        "text": "断后卫兵剩余部署 +5s"
+      },
+      {
+        "time": 181,
+        "text": "结算「迟滞封条」2"
+      },
+      {
+        "time": 181,
+        "text": "断后卫兵剩余部署 +2s"
+      },
+      {
+        "time": 190,
+        "text": "我方入场「初生结点」"
+      },
+      {
+        "time": 190,
+        "text": "我方 AI：部署 初生结点，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 194,
+        "text": "我方「断后卫兵」登场"
+      },
+      {
+        "time": 194,
+        "text": "我方发动「断后卫兵」1"
+      },
+      {
+        "time": 194,
+        "text": "我方发动顺序：1.断后卫兵1；逆序结算"
+      },
+      {
+        "time": 195,
+        "text": "断后卫兵 1"
+      },
+      {
+        "time": 196.5,
+        "text": "对手「巡痕使」送墓"
+      },
+      {
+        "time": 197,
+        "text": "对手发动「巡痕使」3"
+      },
+      {
+        "time": 198,
+        "text": "结算「巡痕使」3"
+      },
+      {
+        "time": 198,
+        "text": "初生结点剩余部署 +5s"
+      },
+      {
+        "time": 200,
+        "text": "我方入场「残网重织」"
+      },
+      {
+        "time": 200,
+        "text": "我方 AI：部署 残网重织，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 204,
+        "text": "我方「初生结点」登场"
+      },
+      {
+        "time": 204,
+        "text": "我方发动「初生结点」1"
+      },
+      {
+        "time": 204,
+        "text": "我方发动顺序：1.初生结点1；逆序结算"
+      },
+      {
+        "time": 205,
+        "text": "我方发动「残网重织」1"
+      },
+      {
+        "time": 205,
+        "text": "我方发动顺序：1.残网重织1；逆序结算"
+      },
+      {
+        "time": 205,
+        "text": "我方入场「残网重织」"
+      },
+      {
+        "time": 205,
+        "text": "我方 AI：部署 残网重织，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 206,
+        "text": "残网重织 1"
+      },
+      {
+        "time": 206,
+        "text": "我方「残网重织」送墓"
+      },
+      {
+        "time": 206,
+        "text": "我方入场「止戈界幕」"
+      },
+      {
+        "time": 206,
+        "text": "我方 AI：部署 止戈界幕，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 206.5,
+        "text": "对手「终刻裁定官」送墓"
+      },
+      {
+        "time": 208,
+        "text": "我方「残网重织」送墓"
+      },
+      {
+        "time": 210,
+        "text": "我方「止戈界幕」除外"
+      },
+      {
+        "time": 210,
+        "text": "第 7 回合结束 · 双方未完成部署全部除外"
+      },
+      {
+        "time": 210,
+        "text": "第 8 回合 · 对手优先"
+      },
+      {
+        "time": 210,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 210,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 211.5,
+        "text": "我方「初生结点」送墓"
+      },
+      {
+        "time": 211.5,
+        "text": "遗物 · 拾灰骨匣"
+      },
+      {
+        "time": 214,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 214,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 214,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 215,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 215,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 215,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 215.5,
+        "text": "对手「负钟破城者」送墓"
+      },
+      {
+        "time": 215.5,
+        "text": "我方「断后卫兵」送墓"
+      },
+      {
+        "time": 217.5,
+        "text": "遗物 · 梦御制残印"
+      },
+      {
+        "time": 219,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 219,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 219,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 220,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 220,
+        "text": "对手入场「影尺执录者」"
+      },
+      {
+        "time": 220,
+        "text": "对手 AI：部署 影尺执录者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 221,
+        "text": "对手入场「负钟破城者」"
+      },
+      {
+        "time": 221,
+        "text": "对手 AI：部署 负钟破城者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 226,
+        "text": "对手「影尺执录者」登场"
+      },
+      {
+        "time": 226,
+        "text": "对手发动「影尺执录者」1"
+      },
+      {
+        "time": 227,
+        "text": "结算「影尺执录者」1"
+      },
+      {
+        "time": 227,
+        "text": "对手「影尺执录者」检索成功：「残式回录」加入手牌"
+      },
+      {
+        "time": 227,
+        "text": "对手入场「残式回录」"
+      },
+      {
+        "time": 227,
+        "text": "对手 AI：部署 残式回录，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 230,
+        "text": "对手入场「持灯者」"
+      },
+      {
+        "time": 230,
+        "text": "对手 AI：部署 持灯者，按当前回合余时与场面收益选择"
+      },
+      {
+        "time": 231,
+        "text": "对手发动「残式回录」1"
+      },
+      {
+        "time": 232,
+        "text": "对手「负钟破城者」登场"
+      },
+      {
+        "time": 232,
+        "text": "对手发动「负钟破城者」1"
+      },
+      {
+        "time": 232,
+        "text": "结算「残式回录」1"
+      },
+      {
+        "time": 232,
+        "text": "终刻封缄回到手牌"
+      },
+      {
+        "time": 232,
+        "text": "对手「残式回录」送墓"
+      },
+      {
+        "time": 232,
+        "text": "对手发动「影尺执录者」2"
+      },
+      {
+        "time": 232,
+        "text": "对手发动顺序：1.负钟破城者1 → 2.影尺执录者2；逆序结算"
+      },
+      {
+        "time": 233,
+        "text": "结算「影尺执录者」2"
+      },
+      {
+        "time": 233,
+        "text": "负钟破城者 1"
+      },
+      {
+        "time": 234,
+        "text": "对手「持灯者」登场"
+      },
+      {
+        "time": 234,
+        "text": "对手发动「持灯者」1"
+      },
+      {
+        "time": 234,
+        "text": "对手发动顺序：1.持灯者1；逆序结算"
+      },
+      {
+        "time": 235,
+        "text": "持灯者 1"
+      },
+      {
+        "time": 238.5,
+        "text": "对手获胜"
+      }
+    ]
+  }
+]

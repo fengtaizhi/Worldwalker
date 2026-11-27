@@ -1,0 +1,13 @@
+{
+  "source": "work/worldwalker-android/native/player.html",
+  "sha256": "952a6c38e8b968d47fefa974fb9cda0337c3856390b4f59c4c482ce83ead01cd",
+  "mode": "Godot Android host + offline WebView",
+  "rules": {
+    "turnSeconds": 30,
+    "matchSeconds": 300,
+    "breakerDeploy": 30,
+    "drawInterval": 10
+  },
+  "version": "0.1.8-mobile",
+  "change": "Align Android and WebView document titles with the TapTap listing"
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "generation": 1,
+    "trainSeeds": [
+      94,
+      40,
+      45,
+      98,
+      64,
+      54,
+      4,
+      63
+    ],
+    "training": 108.43750000000001,
+    "validation": {
+      "meanReward": 66.71875,
+      "clears": 12,
+      "episodes": 24,
+      "battleWins": 70
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 69.33333333333333,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 62
+    }
+  },
+  {
+    "generation": 2,
+    "trainSeeds": [
+      111,
+      62,
+      67,
+      38,
+      10,
+      9,
+      61,
+      69
+    ],
+    "training": 108.29166666666667,
+    "validation": {
+      "meanReward": 68.27430555555556,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 57
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 69.33333333333333,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 62
+    }
+  },
+  {
+    "generation": 3,
+    "trainSeeds": [
+      121,
+      10,
+      88,
+      95,
+      25,
+      89,
+      11,
+      128
+    ],
+    "training": 51.59375,
+    "validation": {
+      "meanReward": 49.03125,
+      "clears": 8,
+      "episodes": 24,
+      "battleWins": 68
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 69.33333333333333,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 62
+    }
+  },
+  {
+    "generation": 4,
+    "trainSeeds": [
+      24,
+      127,
+      93,
+      56,
+      115,
+      30,
+      61,
+      77
+    ],
+    "training": 130.66666666666666,
+    "validation": {
+      "meanReward": 52.517361111111114,
+      "clears": 9,
+      "episodes": 24,
+      "battleWins": 65
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 69.33333333333333,
+      "clears": 13,
+      "episodes": 24,
+      "battleWins": 62
+    }
+  },
+  {
+    "generation": 5,
+    "trainSeeds": [
+      12,
+      33,
+      23,
+      117,
+      89,
+      67,
+      57,
+      28
+    ],
+    "training": 108.09375,
+    "validation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    },
+    "promoted": true,
+    "bestValidation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    }
+  },
+  {
+    "generation": 6,
+    "trainSeeds": [
+      71,
+      38,
+      63,
+      4,
+      8,
+      9,
+      41,
+      125
+    ],
+    "training": 112.14583333333334,
+    "validation": {
+      "meanReward": 60.65277777777778,
+      "clears": 11,
+      "episodes": 24,
+      "battleWins": 61
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    }
+  },
+  {
+    "generation": 7,
+    "trainSeeds": [
+      68,
+      59,
+      22,
+      9,
+      75,
+      31,
+      121,
+      101
+    ],
+    "training": 78.76041666666666,
+    "validation": {
+      "meanReward": 65.13888888888887,
+      "clears": 12,
+      "episodes": 24,
+      "battleWins": 62
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    }
+  },
+  {
+    "generation": 8,
+    "trainSeeds": [
+      76,
+      46,
+      127,
+      17,
+      107,
+      67,
+      58,
+      117
+    ],
+    "training": 84.875,
+    "validation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    },
+    "promoted": false,
+    "bestValidation": {
+      "meanReward": 74.7326388888889,
+      "clears": 14,
+      "episodes": 24,
+      "battleWins": 67
+    }
+  }
+]

@@ -1,0 +1,6 @@
+const fs=require('node:fs');const r=JSON.parse(fs.readFileSync('C:/Users/30639/Downloads/时契-实验记录.json','utf8').replace(/^\uFEFF/,''));const {Game}=require('./time-pact-realtime/dist/engine.js');
+const totals=[0,1].map(()=>({opening:0,draw:0,search:0,mill:0,generated:0,emptyAt:null}));
+for(const [name,bucket]of [['draw','draw'],['search','search'],['moveDeckGrave','mill']]){const orig=Game.prototype[name];Game.prototype[name]=function(o,...args){const before=this.p[o].deck.length;const value=orig.call(this,o,...args);const removed=before-this.p[o].deck.length;totals[o][name==='draw'&&this.now===0?'opening':bucket]+=removed;if(before>0&&this.p[o].deck.length===0&&totals[o].emptyAt===null)totals[o].emptyAt=this.now;return value;};}
+const gen=Game.prototype.addGenerated;Game.prototype.addGenerated=function(o,...a){totals[o].generated++;return gen.call(this,o,...a)};
+const g=new Game(r.config);g.running=true;g.tick(r.time);
+console.log(JSON.stringify({match:{time:g.now===r.time,result:g.result===r.result,metrics:JSON.stringify(g.metrics)===JSON.stringify(r.metrics),log:JSON.stringify(g.history)===JSON.stringify(r.log),players:JSON.stringify(g.p)===JSON.stringify(r.players)},totals,searchSummary:r.searchResults?.map(x=>({time:x.time,owner:x.owner,source:x.source,key:x.key,outcome:x.outcome})),turns:r.log.filter(x=>x.text.includes('回合结束'))},null,2));

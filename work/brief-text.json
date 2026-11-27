@@ -1,0 +1,13 @@
+[
+  [
+    "I will independently design and develop a digital card game prototype that explores time as an explicit strategic resource. Cards have visible deployment countdowns, and their main effects normally become available when deployment is complete. Players can accelerate, delay or sacrifice cards to create combinations and disrupt an opponent. Undeployed cards are removed at the end of the turn.",
+    "The project will investigate whether these timing decisions create understandable and meaningful strategic choices. My focus will be systems design, card interactions, interface clarity and iterative playtesting."
+  ],
+  [
+    "Core prototype: Implement a complete match loop covering turns, drawing and playing cards, deployment timers, combat, effect resolution, graveyard and removal zones, and victory conditions. Initial parameters will be 30 health per player, seven shared monster/spell slots per side and a 60-second turn timer; these values will be tested and adjusted.",
+    "Rules and scope: Define when timers advance or pause, how players receive priority and respond, and how simultaneous or chained effects resolve. Distinguish deployment time from remaining turn time. Begin with a small set of approximately 10-15 distinct cards and fixed test decks, centred on acceleration, delay and sacrifice interactions. Local two-player testing is the initial delivery approach. Additional deck archetypes are stretch goals.",
+    "Design process: Produce a concise rules document, card specifications and interface wireframes. Develop the prototype in stages, beginning with the timer and deployment system before adding card combinations and combat. Use clear placeholder visuals and visible state indicators. Document design decisions and any third-party assets used.",
+    "Evaluation: Aim for at least two playtest-and-revision cycles. Observe whether players understand deployment states, anticipate effect resolution and make deliberate timing choices. Record match duration, rule misunderstandings and problematic combinations, including indefinite timer extensions or response loops. Use the findings to revise rules, card values and feedback.",
+    "Proposed outputs: A playable prototype, a concise rules and card-design document, a playtest and iteration log, and an individual reflective report addressing my decisions, learning and limitations. The project aims to develop my systems design, balancing and evaluation skills. Final submission requirements will follow the module assessment specification."
+  ]
+]

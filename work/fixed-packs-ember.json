@@ -1,0 +1,226 @@
+[
+  {
+    "id": "ember-crossed-names",
+    "name": "被划掉的名册",
+    "theme": "烬契",
+    "tier": "早期",
+    "cards": [
+      "cinderkeeper",
+      "rebirth",
+      "sacrifice",
+      "ashharvester",
+      "broker",
+      "lantern"
+    ],
+    "combo": "拾灰祭徒从牌组送墓，记忆易货可处理已经抽到的献焰剑士或续脉医者。两者除外后可检索，归灰收割者再把一张除外的牌洗回底部，强化站场并回血。",
+    "risk": "持灯者与收割者能单独上场。收割者登场前要留下除外素材，后续才用入墓涨攻；这包没有直伤结算引擎。"
+  },
+  {
+    "id": "ember-two-annotations",
+    "name": "遗页上的两笔",
+    "theme": "烬契",
+    "tier": "早期",
+    "cards": [
+      "imp",
+      "ritual",
+      "echo",
+      "ember",
+      "recall",
+      "sacrifice"
+    ],
+    "combo": "引火学徒部署获得速燃铭文，入墓后可再换迟燃铭文；双轨刻写可从牌组直接找两种铭文。铭文可用来调部署、回血或补伤，也能交给余烬招还，回收祭品重新出场。",
+    "risk": "双轨刻写只取牌组里的铭文。保留两张铭文可回收一次除外怪物，但会少两次铭文即时用途。"
+  },
+  {
+    "id": "ember-door-still-warm",
+    "name": "窑门余温",
+    "theme": "烬契",
+    "tier": "早期",
+    "cards": [
+      "soulkiln",
+      "imp",
+      "cinderkeeper",
+      "ashvessel",
+      "guard",
+      "pulse"
+    ],
+    "combo": "先让余魂窑进入部署，再安排祭徒或学徒送墓以取得窑的部署期伤害；窑结算还能从牌组送墓。藏烬容器可以把墓地已有的烬契魔法带回手里，灰盾和断网脉冲负责稳住场面。",
+    "risk": "窑的部署期伤害同名每回合一次。窑先下、送墓后到才出伤害，适合早期练并行。"
+  },
+  {
+    "id": "ember-shield-of-the-unanswered",
+    "name": "无人应誓",
+    "theme": "烬契",
+    "tier": "早期",
+    "cards": [
+      "guard",
+      "cinderkeeper",
+      "rebirth",
+      "recall",
+      "imp",
+      "mend"
+    ],
+    "combo": "灰盾守誓者替别的怪物接下一击，从场上送墓可以保住角色；回到己方行动后用学徒提供的铭文支付余烬招还，拉回墓地的灰盾或祭品。",
+    "risk": "必须让灰盾从场地送入墓地，直接从卡组送墓不触发角色保护。回流缝合提供独立回血和补牌；灰盾只配一张。"
+  },
+  {
+    "id": "ember-vessel-after-rite",
+    "name": "封进罐里的残火",
+    "theme": "烬契",
+    "tier": "中期",
+    "cards": [
+      "furnace",
+      "ashvessel",
+      "ashvessel",
+      "imp",
+      "sacrifice",
+      "lantern"
+    ],
+    "combo": "先备好残响熔炉，趁藏烬容器还在部署就用熔炉送它入墓。容器可除外自己并回收已在墓地的烬契魔法；如果另一张牌还在部署，除外还能让剩余最长的一张提前两秒。",
+    "risk": "要回收法术，应先有一张烬契魔法入墓，例如用完学徒给的速燃铭文。第二个容器只能在同名限制允许时接力。"
+  },
+  {
+    "id": "ember-envelope-to-nobody",
+    "name": "无人收取的请柬",
+    "theme": "烬契",
+    "tier": "中期",
+    "cards": [
+      "namescribe",
+      "emptyinvitation",
+      "unansweredseat",
+      "reverseseating",
+      "rebirth",
+      "ashvessel"
+    ],
+    "combo": "抄名侍祭找请柬，从牌组送墓无应的席位。把席位除外换到逆序归席，在己方留空格，就能让席位重新以基础时间部署。另一张低时值怪物可同时准备自己的送墓收益。",
+    "risk": "无应的席位已在手中时，直接部署作普通怪物，改由其他包内低时值怪物接送墓；逆序归席仍可找其他合格的除外怪物。"
+  },
+  {
+    "id": "ember-threshold-escort",
+    "name": "最后一个守门人",
+    "theme": "烬契",
+    "tier": "中期",
+    "cards": [
+      "thresholdkeeper",
+      "sacrifice",
+      "rebirth",
+      "ashvessel",
+      "ember",
+      "hell"
+    ],
+    "combo": "横在门槛的人和一只队友登场后，除外用过的速燃铭文，为队友下一次对怪攻击安排替身。让门槛上的人承担互伤，可保住队友；若替身成功入墓，把这次入墓排在失控余火结算前。",
+    "risk": "两只怪都须能宣布攻击，首回合禁攻，且不能替换直攻。失控余火可独立使用，献焰和续脉入墓也能增加它的伤害。"
+  },
+  {
+    "id": "ember-ward-of-breath",
+    "name": "散席前留一息",
+    "theme": "烬契",
+    "tier": "中期",
+    "cards": [
+      "keepbreath",
+      "namescribe",
+      "imp",
+      "sacrifice",
+      "ashvessel",
+      "reignite"
+    ],
+    "combo": "抄名侍祭可找留一口活气或余火再燃，学徒、献焰剑士与容器准备除外素材。前者在烧血收尾后撤回怪物并补牌；后者在场时可仅靠本回合第一次烬契除外补一张。",
+    "risk": "留一口活气结算后本回合己方烬契不能再烧血。余火再燃的墓地回收还要备齐另外四张除外烬契，属于长局收益。"
+  },
+  {
+    "id": "ember-empty-chairs",
+    "name": "撤席单",
+    "theme": "烬契",
+    "tier": "中期",
+    "cards": [
+      "lastchair",
+      "emptyinvitation",
+      "sacrifice",
+      "rebirth",
+      "ashvessel",
+      "cinderkeeper"
+    ],
+    "combo": "请柬与拾灰祭徒用不同的牌组送墓机会，安排献焰剑士、续脉医者及藏烬容器各自除外。除外区出现三个不同名后，撤去最后一把椅子可用封存一格换敌怪回手。",
+    "risk": "容器要有烬契魔法在墓地，献焰和续脉要有各自可检索的目标。准备不足时优先正常部署，不必提早锁己方空格。"
+  },
+  {
+    "id": "ember-chorus-remains",
+    "name": "熄灯后仍有人同诵",
+    "theme": "烬契",
+    "tier": "后期",
+    "cards": [
+      "lingeringchant",
+      "emptyinvitation",
+      "sacrifice",
+      "cinderkeeper",
+      "ashvessel",
+      "guard"
+    ],
+    "combo": "先让仍在同诵的人完成部署，等它留场才出请柬，送两只不同名低时值怪物。祭徒或献焰剑士补第三种入墓，灰盾在这段时间提供掩护。",
+    "risk": "同诵仅奖励全回合最先出现的三个不同名入墓事件，最多12点。安排太早的入墓无法补回，这包不同时提供终句或失控余火。"
+  },
+  {
+    "id": "ember-a-name-at-the-end",
+    "name": "名册末行",
+    "theme": "烬契",
+    "tier": "后期",
+    "cards": [
+      "finalverse",
+      "misnamedwitness",
+      "emptyinvitation",
+      "cinderkeeper",
+      "sacrifice",
+      "rebirth"
+    ],
+    "combo": "请柬或拾灰祭徒从牌组送墓误记的见证人，除外它以检索终句。部署祭徒或其他烬契怪留作祭品，等本回合的不同名入墓够多时，再由终句牺牲至少一只兑现伤害。",
+    "risk": "终句同名每场一次，最多12点。祭体不足时不急着出；见证人已抽到可先部署作祭体，但从手牌送墓不能靠它检索终句。"
+  },
+  {
+    "id": "ember-hours-beyond-rite",
+    "name": "失败以后仍在走的钟",
+    "theme": "烬契",
+    "tier": "后期",
+    "cards": [
+      "demon",
+      "borrowedshape",
+      "amulet",
+      "imp",
+      "rebirth",
+      "guard"
+    ],
+    "combo": "让40秒焚身执仪者先开始部署，再让借得的形体把剩余改为1秒。趁借形离场前由执仪者主动送墓输出，也可用灰盾保护它。余时锚配学徒的除外可给时钟补少量时间；续脉能在适当时检索重怪。",
+    "risk": "执仪者只配一张，同时排两只重怪的情况不会由单包提供。借形拆前可拦这次加速，借形到期而执仪者仍在时会令它回手。"
+  },
+  {
+    "id": "ember_index_of_ashes",
+    "name": "灰烬索引",
+    "theme": "烬契 · 翻页送墓",
+    "tier": "中期",
+    "cards": [
+      "deckindex",
+      "soulkiln",
+      "sacrifice",
+      "rebirth",
+      "cinderkeeper",
+      "lantern"
+    ],
+    "combo": "先让余魂窑开始部署，再让索引先登场结算。索引翻过的献焰剑士或续脉医者可以用墓地效果检索，部署中的余魂窑也能响应符合条件的送墓。没抽到索引时，拾灰祭徒和余魂窑还能定向送墓，持灯者独立补牌。",
+    "risk": "索引先洗牌，可能一张都不送墓，也可能翻掉大半牌组。要给后续检索留足目标，所以单包只放一张。"
+  },
+  {
+    "id": "ember_fire_from_ashes",
+    "name": "灰中取火",
+    "theme": "烬契",
+    "tier": "早期",
+    "cards": [
+      "ashdraw",
+      "cinderkeeper",
+      "imp",
+      "sacrifice",
+      "soulkiln",
+      "ashvessel"
+    ],
+    "combo": "灰中取火把墓地里的烬契牌换成两张手牌；拾灰祭徒、引火学徒和藏烬容器负责先把牌送进墓地，余魂窑把送墓转成伤害。",
+    "risk": "灰中取火需要墓地已有烬契牌；起手只有它时会空过。余魂窑和容器都偏慢，别把两张都压在同一个回合末。"
+  }
+]

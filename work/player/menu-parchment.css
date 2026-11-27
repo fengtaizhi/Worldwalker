@@ -1,0 +1,18 @@
+/* Fullscreen illustrated title screen, separate from gameplay. */
+#menu{position:relative;isolation:isolate;justify-content:flex-start;overflow:hidden;background:#e4d2ad}
+.cover{position:absolute;inset:0;width:100%;height:100%;min-height:0;border-radius:0;box-shadow:none;background-image:var(--menu-art);background-size:cover;background-position:center;display:block;padding:0;z-index:-1}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 100px #291b1033;background:radial-gradient(ellipse at 50% 20%,#f5e8c749,transparent 45%)}
+.cover small{position:absolute;top:9%;left:0;width:100%;text-align:center;color:#443320;font:700 clamp(11px,1.3vw,18px) Georgia,serif;letter-spacing:.45em;z-index:1}
+.cover h1{position:absolute;top:13%;left:0;width:100%;text-align:center;color:#302416;font-family:KaiTi,"STKaiti","SimSun",serif;font-size:clamp(60px,8.5vw,125px);font-weight:900;letter-spacing:.12em;line-height:1.2;text-shadow:2px 3px 0 #ebd7aa,4px 5px 0 #5b452f55;z-index:1}
+.cover h1::after{content:"◆ ━━━━━ ◇ ━━━━━ ◆";display:block;font:normal clamp(11px,1.4vw,19px) Georgia,serif;letter-spacing:.15em;margin-top:16px;color:#60492e}
+.cover p{position:absolute;top:36%;width:100%;text-align:center;margin:0;color:#4d3c29;font-family:"SimSun",serif;font-size:clamp(13px,1.4vw,19px);letter-spacing:.16em;z-index:1}
+#menuButtons{position:absolute;top:49%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;flex-wrap:nowrap;gap:15px;padding:0;width:clamp(220px,24vw,340px)}
+#menuButtons button{position:relative;width:100%;min-width:0;padding:15px 30px;letter-spacing:.3em;font-family:KaiTi,"SimSun",serif;font-size:clamp(24px,2.6vw,38px);color:#eee0bd;background:repeating-linear-gradient(3deg,transparent 0 13px,#00000020 14px 15px,transparent 16px 24px),linear-gradient(100deg,#3b3025,#574638 48%,#382e24);border:4px solid #b9a580;border-radius:5px;outline:2px solid #392c1e;box-shadow:0 5px 0 #36291a,0 8px 15px #261d1744,inset 0 0 0 2px #76624b,inset 0 0 12px #0008;text-shadow:1px 3px 0 #20170e;transition:transform .12s,filter .12s}
+#menuButtons button::before,#menuButtons button::after{content:"✥";position:absolute;top:50%;transform:translateY(-50%);font:18px Georgia;color:#c9b68d;text-shadow:1px 1px #241a12}#menuButtons button::before{left:12px}#menuButtons button::after{right:12px}
+#menuButtons #start{font-size:clamp(30px,3.3vw,48px);padding:19px 30px;color:#fff0c9}
+#menuButtons button:hover{transform:translateY(-2px);filter:brightness(1.16)}#menuButtons button:active{transform:translateY(3px)}#menuButtons button:focus-visible{outline:3px solid #20180f;outline-offset:6px}
+@media(max-height:650px){.cover small{top:5%}.cover h1{top:10%;font-size:clamp(45px,7vw,85px)}.cover h1::after{margin-top:8px}.cover p{top:33%}#menuButtons{top:44%;gap:11px;width:240px}#menuButtons button{font-size:24px;padding:9px 20px}#menuButtons #start{font-size:30px;padding:11px 20px}}
+@media(max-width:600px) and (min-height:651px){.cover{background-position:48% center}.cover small{top:13%}.cover h1{top:18%;font-size:58px}.cover p{top:34%;font-size:12px}#menuButtons{top:46%;width:235px;gap:18px}}
+@media(prefers-reduced-motion:reduce){#menuButtons button{transition:none}}
+
+#artNotice{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));z-index:2;padding:3px 7px;border-radius:3px;background:#ead9b9dc;color:#423627;font:clamp(10px,1.4vw,13px)/1.3 Arial,"Microsoft YaHei",sans-serif;pointer-events:none;max-width:calc(100% - 24px);text-align:right}

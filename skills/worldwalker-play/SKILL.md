@@ -1,0 +1,20 @@
+---
+name: worldwalker-play
+description: Play or coach a live Worldwalker (行走异度) PvE match. Identify known card effects, resolve routine chains quickly, and explain only decisions that change the outcome.
+---
+
+Use the player's current match and language. In this project, keep the user's Chinese interface unless they ask to switch. Use the game UI for a live match and keep the actual game state as the source of truth.
+
+## Decisions worth stopping for
+
+- At the start of a turn, use tactical pause to check both heroes' HP, who's acting, the remaining turn time, and blockers or protection. Plan parallel deployments around the longest timer, including any effect needed to finish it. Unfinished cards on the field are banished at turn end. Leave enough time for attack windup and any effect that must resolve before the turn ends.
+- In Android 0.1.5, regular draws happen every 10 seconds of that side's active time. Opening cards and effect draws are separate. The opening turn forbids monster attacks but allows deployment and arrival effects. Use the build's actual settings if playing another release.
+- Confirm the default chain immediately for a single compulsory effect, identical independent effects, or independent effects with no shared target, resource, or trigger interaction. Two identical Loose Spark pings or two Returning Current spells with enough HP deficit and hand room are routine. Inspect the order only if it changes a target, condition, cost, draw at hand cap, survival, protection, or a follow-up trigger. The last activated effect resolves first. An optional effect is a decision if spending its cost, moving a card, or passing changes the line.
+- Before a direct attack, check both blockers and damage immunity. 灰盾守誓者 (Greyshield Oathkeeper) ① can redirect a telegraphed attack from another allied monster to itself. Its ② makes its hero take **zero damage from any source** after it goes from field to grave until that side's next turn begins. An empty board doesn't remove that protection. If you kill it on your turn, spend the rest of that window on board, healing, or setup. If it died on its own side's turn, the protection lasts through your following turn. Wait for an intercepting Greyshield to leave before declaring a second attack on a different monster.
+- Against 灰烬搜寻者 (Ash Seeker), check for 失控余火 (Runaway Embers). Its grave effect deals 3 damage per monster that **its own side** put into the grave that turn. It bypasses ordinary board blockers. Account for that burst before committing low-HP creatures or spending healing at full health. Evaluate monster trades using damage in both directions. If the enemy hero is protected, use attacks to clear threats only when the trade helps.
+
+## Card lookup and live play
+
+- The [card reference](references/cards.md) records every card in the baseline player build, with one card per line. Query by short name or ID using `rg -F -- '灰盾守誓者' skills/worldwalker-play/references/cards.md`. Read the cards involved in the decision once and reuse those facts for the match. Check in-game details when the build differs or the exact wording matters. Refresh the reference from a newer player HTML, APK, or ZIP using [the extraction script](scripts/refresh_cards.py).
+- Use the play surface's allowed input and observation workflow. Prefer selecting a hand card and then its slot if the mouse drag is unreliable. Hand positions can shift on draws and after queuing a card. Reuse stable board positions only while the layout is unchanged, and recheck the hand after it changes. Plan under tactical pause when narration or a lookup would consume the active timer. Verify that queued attacks resolve and distinguish a displayed zero-damage protection from a UI or rules issue.
+- When asked to narrate, give one short rationale at a real decision point, such as choosing a deployment package, trading through a guard, or setting up lethal. Confirm routine effects without narrating each click. Report the result or the actual stopped state.

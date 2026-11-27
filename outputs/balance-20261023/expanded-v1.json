@@ -1,0 +1,2943 @@
+{
+  "summary": {
+    "label": "expanded-v1",
+    "seeds": 60,
+    "wins": 32,
+    "battles": 192,
+    "battleWins": 164,
+    "timeouts": 31,
+    "meanSeconds": 107.3828125,
+    "byFaction": {
+      "time": {
+        "n": 67,
+        "wins": 61
+      },
+      "beat": {
+        "n": 66,
+        "wins": 44
+      },
+      "spellcontrol": {
+        "n": 59,
+        "wins": 59
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "won": true,
+      "hp": 31,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 88.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            16
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 172.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            30,
+            33
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            36,
+            38
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 31,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            38,
+            41
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "won": true,
+      "hp": 12,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 92.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            14
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 12,
+          "time": 99.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            26
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": false,
+          "hp": 0,
+          "time": 115.5,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            23,
+            32
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "won": true,
+      "hp": 19,
+      "fights": [
+        {
+          "win": true,
+          "hp": 7,
+          "time": 127.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            19,
+            24
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 16,
+          "time": 171.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            39,
+            27
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 3,
+          "time": 133.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            16,
+            24
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 19,
+          "time": 69.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            14,
+            16
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            7
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": -1,
+          "time": 76,
+          "timeout": false,
+          "turns": 4,
+          "played": [
+            14,
+            19
+          ],
+          "enemy": "time",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": false,
+          "hp": 0,
+          "time": 113,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            14,
+            24
+          ],
+          "enemy": "time",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "won": false,
+      "hp": 19,
+      "fights": [
+        {
+          "win": true,
+          "hp": 15,
+          "time": 125.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            14,
+            28
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            16
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            8,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": false,
+          "hp": 19,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            46,
+            37
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "won": true,
+      "hp": 28,
+      "fights": [
+        {
+          "win": true,
+          "hp": 8,
+          "time": 99.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            22,
+            21
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 14,
+          "time": 53.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            14,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 174.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            29,
+            38
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 28,
+          "time": 99.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            17,
+            23
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "won": true,
+      "hp": 16,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            17,
+            9
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 98.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            23,
+            20
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 24,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            43,
+            33
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 16,
+          "time": 175.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            42,
+            41
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": false,
+          "hp": -1,
+          "time": 155.5,
+          "timeout": false,
+          "turns": 8,
+          "played": [
+            29,
+            45
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            14,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "won": true,
+      "hp": 33,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            12
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 129.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            26,
+            24
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 33,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            40,
+            46
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 25,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            36,
+            31
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 0,
+          "time": 78.5,
+          "timeout": false,
+          "turns": 4,
+          "played": [
+            17,
+            18
+          ],
+          "enemy": "beat",
+          "type": "elite"
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "won": false,
+      "hp": 20,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            12
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            15,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 20,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            44,
+            33
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "won": true,
+      "hp": 12,
+      "fights": [
+        {
+          "win": true,
+          "hp": 18,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            19,
+            11
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 12,
+          "time": 89.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            22
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "won": false,
+      "hp": 20,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 54.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            9,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 10,
+          "time": 95.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            16,
+            19
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": false,
+          "hp": 20,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            39,
+            39
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "won": false,
+      "hp": 12,
+      "fights": [
+        {
+          "win": true,
+          "hp": 28,
+          "time": 89.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            15,
+            22
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 35,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            9
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 12,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            36,
+            37
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "won": true,
+      "hp": 19,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 161.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            30,
+            26
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 19,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            15,
+            21
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "won": false,
+      "hp": 5,
+      "fights": [
+        {
+          "win": true,
+          "hp": 11,
+          "time": 129.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            18,
+            28
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 5,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            39,
+            26
+          ],
+          "enemy": "beat",
+          "type": "elite"
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            6
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 12,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            11,
+            20
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 19,
+          "time": 90.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            18,
+            13
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 96.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            18,
+            19
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 13,
+          "time": 127.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            16,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 33,
+          "time": 91.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            16,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 91.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            16,
+            18
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "won": true,
+      "hp": 17,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 54.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 13,
+          "time": 91.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            14,
+            18
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 25,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            16,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 26,
+          "time": 99.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            24,
+            18
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 17,
+          "time": 114.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            22,
+            26
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 16,
+          "time": 89.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            13,
+            21
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            9
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": false,
+          "hp": -1,
+          "time": 78.5,
+          "timeout": false,
+          "turns": 4,
+          "played": [
+            20,
+            18
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "won": false,
+      "hp": 21,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 53.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            9
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            17,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 21,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            38,
+            42
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 26,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            9
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            22,
+            40
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 139.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            22,
+            30
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 13,
+          "time": 89.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            12,
+            19
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 98.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            27,
+            25
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "won": true,
+      "hp": 26,
+      "fights": [
+        {
+          "win": true,
+          "hp": 12,
+          "time": 165.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            14,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 22,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            16,
+            12
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 90.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            20,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 26,
+          "time": 177.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            38,
+            31
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 28,
+      "won": true,
+      "hp": 24,
+      "fights": [
+        {
+          "win": true,
+          "hp": 20,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            15,
+            19
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 26,
+          "time": 54.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            14,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 54.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 24,
+          "time": 122.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            25,
+            29
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "won": false,
+      "hp": 6,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            23,
+            33
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 35,
+          "time": 97.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            27,
+            23
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            13,
+            18
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            16,
+            12
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 6,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            39,
+            37
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 30,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 9,
+          "time": 127.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            9,
+            29
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": -8,
+          "time": 73,
+          "timeout": false,
+          "turns": 4,
+          "played": [
+            9,
+            21
+          ],
+          "enemy": "time",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "won": false,
+      "hp": 9,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            17,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            15,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 13,
+          "time": 89.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            17,
+            23
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 9,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            40,
+            50
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 91.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            20
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 17,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            8,
+            21
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 19,
+          "time": 56.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            12
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            9
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 47.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            9
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 35,
+          "time": 51.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            14,
+            7
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 94.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            17,
+            19
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 34,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 26,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            40,
+            38
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": -1,
+          "time": 114.5,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            23,
+            27
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 35,
+      "won": false,
+      "hp": 9,
+      "fights": [
+        {
+          "win": true,
+          "hp": 15,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            40,
+            47
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 15,
+          "time": 55.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            9,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 32,
+          "time": 91,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            19,
+            15
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 97.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            20,
+            23
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 9,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            43,
+            30
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 36,
+      "won": true,
+      "hp": 16,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 101,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            24,
+            24
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 14,
+          "time": 50.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            11
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 16,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            9
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 37,
+      "won": true,
+      "hp": 18,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 29,
+          "time": 95.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            21
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 34,
+          "time": 53.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 173.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            30,
+            34
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 35,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            40,
+            34
+          ],
+          "enemy": "beat",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 97.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            26,
+            19
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 18,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            45,
+            37
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 38,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            15,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 0,
+          "time": 118.5,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            23,
+            32
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 39,
+      "won": false,
+      "hp": 10,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            11
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 10,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            37,
+            34
+          ],
+          "enemy": "beat",
+          "type": "elite"
+        }
+      ]
+    },
+    {
+      "seed": 40,
+      "won": false,
+      "hp": 18,
+      "fights": [
+        {
+          "win": true,
+          "hp": 32,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            31,
+            35
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 20,
+          "time": 166,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            32,
+            28
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 18,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            38,
+            40
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "won": true,
+      "hp": 20,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 96.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            24,
+            18
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 20,
+          "time": 176.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            38,
+            47
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 33,
+          "time": 51.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            15,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 99.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            23,
+            16
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 20,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            41,
+            42
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "won": false,
+      "hp": 22,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            18,
+            15
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 19,
+          "time": 95.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            20
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 139.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            21,
+            26
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": false,
+          "hp": 22,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            37,
+            38
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "won": false,
+      "hp": 13,
+      "fights": [
+        {
+          "win": true,
+          "hp": 14,
+          "time": 125.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            12,
+            22
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 13,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            38,
+            47
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 56.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            9,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 58.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            16,
+            7
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 12,
+          "time": 174.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            40,
+            45
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": -8,
+          "time": 73,
+          "timeout": false,
+          "turns": 4,
+          "played": [
+            8,
+            22
+          ],
+          "enemy": "time",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 45,
+      "won": false,
+      "hp": 8,
+      "fights": [
+        {
+          "win": false,
+          "hp": 8,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            35,
+            34
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 46,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 86,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            18,
+            23
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 21,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            41,
+            27
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": false,
+          "hp": 0,
+          "time": 103,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            14,
+            19
+          ],
+          "enemy": "time",
+          "type": "elite"
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 139.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            33,
+            23
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 51.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            7,
+            10
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            10
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            15,
+            14
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            9,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 48,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 13,
+          "time": 165.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            10,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            31,
+            37
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 132.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            22,
+            24
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 49,
+      "won": true,
+      "hp": 3,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 55.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            17,
+            7
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 20,
+          "time": 129.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            17,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 3,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            14,
+            23
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 50,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": false,
+          "hp": 0,
+          "time": 101,
+          "timeout": false,
+          "turns": 6,
+          "played": [
+            16,
+            21
+          ],
+          "enemy": "time",
+          "type": "battle"
+        }
+      ]
+    },
+    {
+      "seed": 51,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            8
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 128.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            27,
+            23
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 52,
+      "won": true,
+      "hp": 13,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 53.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            9
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 32,
+          "time": 91,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            24,
+            26
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            9
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 13,
+          "time": 174.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            43,
+            36
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 53,
+      "won": true,
+      "hp": 36,
+      "fights": [
+        {
+          "win": true,
+          "hp": 15,
+          "time": 129.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            22,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 5,
+          "time": 139.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            32,
+            25
+          ],
+          "enemy": "beat",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 100.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            23,
+            19
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 54,
+      "won": true,
+      "hp": 26,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 171.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            30,
+            31
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 55.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            12
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 95.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            20,
+            16
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 17,
+          "time": 87.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            12,
+            17
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 26,
+          "time": 91.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 55,
+      "won": false,
+      "hp": 0,
+      "fights": [
+        {
+          "win": true,
+          "hp": 23,
+          "time": 165.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            20,
+            27
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            21,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 2,
+          "time": 131.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            11,
+            25
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": false,
+          "hp": -1,
+          "time": 37.5,
+          "timeout": false,
+          "turns": 2,
+          "played": [
+            9,
+            12
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 56,
+      "won": true,
+      "hp": 10,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 126,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            22,
+            27
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            15,
+            16
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 10,
+          "time": 104.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            18,
+            24
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 57,
+      "won": true,
+      "hp": 35,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            16,
+            10
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 11,
+          "time": 131.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            17,
+            25
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 35,
+          "time": 59.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            10,
+            10
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 58,
+      "won": true,
+      "hp": 13,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            11,
+            9
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 20,
+          "time": 133.5,
+          "timeout": false,
+          "turns": 7,
+          "played": [
+            13,
+            24
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            13,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 13,
+          "time": 88.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            17,
+            18
+          ],
+          "enemy": "time",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 59,
+      "won": true,
+      "hp": 22,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 57.5,
+          "timeout": false,
+          "turns": 3,
+          "played": [
+            12,
+            11
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 22,
+          "time": 98.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            23,
+            17
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    },
+    {
+      "seed": 60,
+      "won": false,
+      "hp": 8,
+      "fights": [
+        {
+          "win": true,
+          "hp": 36,
+          "time": 84.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            12,
+            17
+          ],
+          "enemy": "spellcontrol",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            26,
+            39
+          ],
+          "enemy": "time",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 93.5,
+          "timeout": false,
+          "turns": 5,
+          "played": [
+            15,
+            26
+          ],
+          "enemy": "beat",
+          "type": "battle"
+        },
+        {
+          "win": true,
+          "hp": 36,
+          "time": 176.5,
+          "timeout": false,
+          "turns": 9,
+          "played": [
+            25,
+            34
+          ],
+          "enemy": "time",
+          "type": "elite"
+        },
+        {
+          "win": false,
+          "hp": 8,
+          "time": 180,
+          "timeout": true,
+          "turns": 10,
+          "played": [
+            41,
+            37
+          ],
+          "enemy": "beat",
+          "type": "boss"
+        }
+      ]
+    }
+  ]
+}

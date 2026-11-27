@@ -1,0 +1,641 @@
+0|Worldwalker
+1|Card Game Prototype
+2|Tactical Pause
+3|Time your next move.
+4|Match
+5|Deck
+6|Battle Log
+7|Rules
+8|Settings
+9|Audio & Display
+10|Sound
+11|On
+12|Volume
+13|Sound volume
+14|Motion
+15|Full
+16|Export Log
+17|Seed 
+18| Damage Demo
+19|Start Match
+20|Opening Turn
+21| Damage Route
+22|Default rules and a fixed teaching hand; the opponent is idle. Searches and effect ordering are automated. The total of 
+23| includes 
+24| overkill damage. This is not a proven global maximum.
+25|Playback speed
+26|Pause Demo
+27|Restart Demo
+28|Exit to Previous Match
+29|Choose Your Match
+30|Back to Field
+31|Choose both decks
+32|Your deck
+33|Emberpact
+34|Burn
+35|Snowline
+36|Tree-shadow
+37|Control
+38|Custom composition
+39|Enemy deck
+40|Edit Your Deck
+41|Edit Enemy Deck
+42|Swap Sides
+43|Start selected decks: 
+44|Start selected decks: 
+45| Battle
+46|Prepare 
+47| New Match
+48|Dual 
+49|Selections apply to the next match. Edit either deck to mix factions, save a named deck and assign it to a side.
+50|Card Details
+51|Effect Controls
+52|Hand Effects & Recovery
+53|Optional Triggers
+54|WORLDWALKER
+55|Tactical Pause
+56|Planning preview: no cards have been played yet. Both clocks and 
+57| are frozen. Queue deployments, attacks and effects, then resume to execute them in order. The plan does not wait for arrivals or effect resolution. Pausing is unlimited.
+58|Undo Last
+59|Clear Plan
+60|Execute & Resume
+61|Ready
+62|Match remaining
+63|End My Turn
+64|Control: You
+65|Enemy Field
+66|Shared slots for monsters and spells
+67|Attack Telegraphs
+68|Select monster
+69|Select target
+70|Effect Responses
+71|Clocks keep running
+72|Your Field
+73|Placement
+74|Deployment
+75|Arrival
+76|Start the match, then select a card and place it on your field.
+77|Cancel
+78|Your Hand
+79|Hover for details
+80|Click to select
+81|Drag to deploy
+82|Right-click to cancel
+83|Battle Log & Card Zones
+84|Banished
+85|Battle Log
+86|Rule Settings
+87|Back to Duel
+88|Select Apply & Restart to use your changes in a new match. The current match keeps its existing rules.
+89|Baseline
+90|Fast
+91|Readable
+92| cards
+93|The Snowline preset includes 
+94| Frontline Commands; Emberpact includes 
+95| Rekindles. Tree-shadow uses 
+96| copies of each card. The per-card counts below only affect sides using Custom composition.
+97|Card Stats & Copies
+98| types
+99|Apply & Restart
+100|Export Config
+101|Import Config
+102|The original custom composition has 
+103| card types and 
+104| cards. Counts are adjustable. Cards are drawn without replacement; an empty deck cannot draw. The fixed teaching hand is taken from the deck; generated Inscriptions are not. A full hand skips automatic draws; overflow cards gained through effects go to the graveyard.
+105|How to Play
+106|Only the active player may deploy, attack or activate ordinary effects. The other player may resolve triggered effects or use explicitly permitted responses (Runaway Embers 
+107|Oathkeeper 
+108|Simultaneous triggers give priority to the active player. At each turn end, all incomplete deployments on BOTH sides are banished without entering the graveyard. Your deployment, automatic draw and attack cooldown timers advance only during your turn. Activated effects continue counting down on either turn.
+109|Opening-turn protection:
+110|During turn 
+111|, no monsters may attack. Normal attacks resume from turn 
+112|. Effect damage is unaffected.
+113|Attack blocking:
+114|If the enemy has any monsters, including deploying monsters, you must attack a monster first. A direct attack is cancelled if a monster appears before impact. Effect damage ignores this restriction. In monster combat, both monsters deal damage to each other simultaneously.
+115|Wait for the turn timer or select End My Turn. Ending manually requires pending attacks and effects to finish. When time runs out, unlanded attacks are cancelled and all incomplete deployments on both sides are cleared. Switching control changes your perspective, not whose turn it is.
+116|Drag monsters and spells that need no placement target into an empty friendly slot. Drag Inscriptions onto a friendly deploying card.
+117|deployment begins; Arrival
+118|a monster finishes its countdown. Spells go to the graveyard after their countdown ends; Twin Inscriptions resolves its search first, and Ember Recall resolves its recovery first.
+119|Use Effect Controls to select a card, choose a target and activate an effect. Optional triggers, such as the Apprentice arriving or monsters entering the graveyard, pause the game. Check the effects to activate and confirm; unchecked effects are declined.
+120|Activated effects have an adjustable response window while the clocks continue. Runaway Embers 
+121| can respond while an enemy effect awaits resolution. A normal attack is not an effect activation.
+122|Once per turn per name is shared by your copies of that card. Once per turn per copy is tracked separately. Numbered effects have separate limits.
+123|Runaway Embers counts only your monsters sent to the graveyard this turn. Echo Furnace listens only to your monsters entering the graveyard; Time Anchor listens only to your monsters being banished.
+124|Time Anchor banks extra time for your next turn if triggered during the enemy turn. Immolating Ritualist 
+125| changes the current turn, regardless of its owner.
+126|Inscription 
+127| can be activated from the hand via Hand Effects & Recovery. Ember Recall also uses that panel: select a recovery target and pay the displayed Inscriptions to deploy it in the first empty slot. For Oathkeeper 
+128|, select the announced attack to intercept in Effect Controls.
+129|Spell-focused Control & Deck Editing
+130|The Tree-shadow preset contains 
+131| spells plus Shadow Recorder, with 
+132| copies of each. Deploying enemy monsters receive additional deployment time. Deployed monsters have their attacks delayed: cancel their announced attacks, clear attack charges and add time to the existing cooldown, or start a cooldown if none exists. Cooldowns advance only on their owner’s turn. Recorder 
+133| asks before turn-end banishment. Returning a card to hand instead does not trigger banishment effects or generate Ticks.
+134|Select Edit Your Deck or Edit Enemy Deck to search, filter, read effects, adjust copies and mix factions. Use 
+135| to 
+136| copies of each card, with at least 
+137| card per deck; recommended size: 
+138| cards. Saving a named deck assigns it to that side for the next match. Save As and 
+139| import/export are supported. Decks are stored locally in this browser. The original Tree-shadow cards remain available as Tree-shadow (Legacy).
+140|Tree-shadow Control (Legacy)
+141|Select each side’s deck before starting. Redeployment preserves current stats and buffs, cancels announced attacks and clears attack charges. Arrival effects trigger again, with a fresh first-attack delay. Redeployment is not placement or leaving the field. Both sides’ incomplete deployments are still banished at turn end. Optional turn-end effects pause immediately after the turn switches; usage counts belong to the turn that just ended. Delay Edict 
+142| can respond to enemy acceleration without negating it. For Reversion Officer 
+143|, choose the banishment cost 
+144| enemy target in Effect Controls.
+145|Snowline
+146|Scout searches for a monster when returned to hand and can return any deployed monster after arrival. Shieldbearer may be discarded during the enemy turn to prevent new attacks this turn; already announced attacks still resolve. It searches for a Snowline spell when returned to hand. Field Medic can return another deployed friendly Snowline monster when it returns to hand, healing your hero for 
+147|. Battleworn Swordsman deploys in 
+148|s and spends all Resolve to grant ATK. Against lethal battle damage, it may spend 
+149| Resolve to survive at 
+150| HP, without a separate per-turn limit.
+151|Spellblade Breaker deploys in 
+152|s. On placement it returns all other cards on both fields to hand. After arrival it may destroy an enemy card or negate an activated effect. Negation is once per stay on the field and resets on re-entry. The targeted effect waits for the negation response; costs are not refunded. A monster rescued by Relief Horn may be deployed again this turn. Breaker 
+153| ignores the hand limit for forced returns; excess cards remain temporarily, but ordinary draws still obey the limit.
+154|Every turn starts in Tactical Pause (except dual-
+155| spectating). You can also pause using the button or Space. Free-timing effects have manual buttons without automatic prompts. Drag multiple cards into empty slots to plan deployment; Inscriptions can target planned cards. Effects and attacks can also be queued, but cannot spend cards not yet generated or attacks still on cooldown. On resume, all actions execute sequentially at the same game instant. Undo removes the last action; clearing the plan spends nothing. Default mode is player versus 
+156| spectating uses ordinary pause only.
+157|Try This Combo
+158|Deploy Echo Furnace
+159|Deploy Apprentice to gain Quickening Inscription
+160|Use Furnace 
+161| to destroy the deploying Apprentice
+162|Its graveyard entry triggers Furnace damage
+163|Choose Apprentice 
+164| to banish it and gain Delaying Inscription
+165|Use Delaying Inscription to extend a core spell’s deployment. With Time Anchor on the field, banishing the Apprentice also extends your turn.
+166|The default response window is 
+167|s; the optional-choice timer is 
+168|s. These are prototype parameters. Effect costs are paid immediately. Activated effects usually persist after their source leaves the field; effects changing their own deployment need the source to remain deploying.
+169|Back to Match
+170|Trigger Timing
+171|Choose Effects to Activate
+172|Both clocks, attacks and 
+173| are paused. Check optional effects and choose their targets; unchecked effects are declined. If several effects remain, choose their activation order next. The last activated resolves first. Mandatory effects cannot be cancelled.
+174|Confirm Selection
+175|Next
+176|Decline All Optional Effects
+177|Choose Activation Order
+178|Use the arrows: the top effect activates first, the bottom last. 
+179|Resolution is reversed: the last activated effect resolves first.
+180|Both clocks and 
+181| are frozen while choosing.
+182|Resolution Order
+183|Order the chosen and mandatory effects here. Optional effects were confirmed in the previous step. Even a single mandatory effect pauses for review. The active player has priority.
+184|Reset Order
+185|Confirm Order & Resume
+186|Deck Editor
+187|Close
+188|Save your edits, then start a new match. Each side can use a different saved deck. Mixing factions is allowed.
+189|Name
+190|Load Copy
+191|Clear Draft
+192|Search name or effect
+193|All Cards
+194|In Deck
+195|Tree-shadow · Spells
+196|Tree-shadow · Legacy
+197|Click a card name to read its complete effects.
+198|Save
+199|Save As New Deck
+200|Export Deck
+201|Import Deck
+202|Queued
+203|Activated
+204|Added to the plan. Actions execute and costs are paid only when you resume.
+205|Enable enemy AI
+206|Spectate (both sides automated)
+207|Fixed teaching hand (taken from deck)
+208|Deployment seconds
+209|ATK
+210|HP
+211|Base damage
+212|Bonus marked damage
+213|Effect amount (HP
+214|seconds)
+215|Copies in deck
+216|Check 
+217|Card stats
+218|Must not be empty; obey the minimum, maximum and step size.
+219|Resolve
+220|Shield
+221|Arbiter ATK bonus
+222|Ticks
+223|Current match: 
+224|Spectating
+225|Your turn to act
+226|Enemy turn
+227|Triggers available
+228|Paused
+229|Match Over
+230|Pause
+231|Start
+232|Resume
+233|Restart dual 
+234|Spectating
+235|Viewing: 
+236|Control: 
+237|Wait for enemy turn
+238|Turn 
+239| turn
+240| to act
+241|No attacks on the opening turn
+242|Remaining 
+243| cards on course for banishment
+244|Turn end: all incomplete deployments on both sides are banished
+245|You
+246|Opponent
+247|No banished cards
+248|Hero
+249|Oathkeeper Protection
+250|damage = 
+251|Blocked by monsters
+252|Open to direct attacks
+253|Hand
+254|Graveyard
+255|Next turn
+256|Next draw
+257|Planned
+258|Starts on resume
+259|Awaiting destruction replacement
+260|Resolving effect
+261|Will be banished
+262|Attack declarations blocked this turn
+263|Attack ready
+264|Cooldown
+265|Command
+266|Spell
+267|Monster
+268|Spellcraft
+269|Hero
+270|Left the field
+271|No attacks pending
+272|Read the telegraph, then plan your defence and counterattack
+273|Your monsters sent to grave this turn
+274|Effects activated
+275|Spectating: inspect cards, pause or export the log.
+276|Not your turn: you may inspect cards, use Shieldbearer 
+277| or resolve triggers, but cannot deploy.
+278|Select a recovery target and Inscription cost in Hand Effects before deploying.
+279|Choose an empty friendly slot for 
+280|Choose a highlighted target for 
+281|Monsters cannot attack on the first turn of the match. Legal effects remain available in Effect Controls.
+282|Use Effect Controls to inspect and activate this card’s effects.
+283|Choose an enemy target to attack. You need an available attack charge.
+284|The turn has changed. Wait for your turn to act.
+285|Queued. Watch the countdown and plan your next card.
+286|Shieldbearer is active: neither player may declare new attacks this turn.
+287|Enemy monsters block direct attacks, including monsters still deploying.
+288|Please start or 
+289|resume the match.
+290|Action failed: check the target, available slots and attack charges.
+291|No target selected. Click a target to continue or press 
+292| to cancel.
+293|Turn ended: all incomplete deployments on both sides were banished.
+294|You may only end your own turn, after pending attacks and activated effects resolve.
+295|Viewing side changed; both sides remain controlled by 
+296|.
+297|You are controlling the AI side; the AI is still active. Disable the AI and restart for fully manual testing.
+298|Changed viewing / 
+299|control side; turn ownership is unchanged.
+300|Rules applied. Dual 
+301| match started.
+302|Rules applied. The new match is in opening Tactical Pause. Plan your hand, then resume.
+303|Preset loaded into Settings. Select Apply & Restart to use it.
+304|experiment-log
+305|rule-config
+306|Configuration loaded into Settings. Apply & Restart to use it.
+307|Import failed: 
+308|The page lost focus. Automatically paused.
+309|Emberpact banished: draw one
+310|Recycle five banished Emberpact cards; draw two
+311|Gain Command point
+312|Spend 
+313| points: search for Relief Horn
+314|Delay deployment or attack
+315|Graveyard deployment interception
+316|Ceasefire Veil
+317|Banish two spells to cancel attack
+318|Borrowed Seconds
+319|Reclaim deployment time
+320|Graveyard recovery
+321|Banished recovery
+322|Final-Hour Seal
+323|Compensation on banishment
+324|Search for Tree-shadow spell
+325|Gain Tick
+326|Spend Ticks to prevent banishment
+327|Search for Delay Seal
+328|Delay enemy monster on placement
+329|Delay after banishment
+330|Delay deployment
+331|Heal after delaying
+332|Recover spell after failed deployment
+333|Banish friendly Tree-shadow card to redeploy enemy
+334|Recover banished spell
+335|Delay Seal
+336|Respond to acceleration with delay
+337|Redeploy friendly monster and disrupt enemy
+338|Recover monster after banishment
+339|Delay up to two monsters
+340|Spend ATK bonus to recover monster
+341|Search for Relief Horn
+342|Return to hand: search Snowline monster
+343|Return deployed monster to hand
+344|Discard to block attack declarations
+345|Return to hand: search Snowline spell
+346|Return to hand for protection
+347|Graveyard recovery
+348|Return combo: heal hero for 
+349| points
+350|Accelerated rotation
+351|Gain Resolve
+352|Spend all Resolve to grant ATK
+353|Spend Resolve to prevent destruction
+354|Return all other field cards to hand
+355|Destroy enemy card
+356|Negate an activated effect
+357|Relief Horn
+358|Graveyard rescue
+359|Intercept selected attack
+360|Oathkeeper Protection: hero damage = 
+361|Send from hand to grave: deal 
+362| damage
+363|Send from hand to grave: heal 
+364|Recover monster
+365|Placement: gain Quickening Inscription
+366|Arrival: send monster from deck to grave
+367|Banish: gain Delaying Inscription
+368|Send monster from deck to grave
+369|Graveyard damage
+370|Response: own deployment 
+371|Pay 
+372| and destroy
+373|Damage on graveyard entry
+374|Destroy to extend time
+375|Extend your turn
+376|Search both Inscriptions
+377|Sacrifice for ATK
+378|Banish to search spell
+379|Sacrifice for HP
+380|Banish to search monster
+381|Sacrifice for damage
+382|Banish to adjust turn
+383|No effects pending
+384|Runaway Embers
+385| can respond to enemy effects
+386|Effect target
+387|No active effects currently meet their conditions.
+388|Deploy cards to see their effects here; click a card name above to switch.
+389|Trigger selection
+390|Activate
+391|Decline
+392|No pending arrival / 
+393|graveyard triggers.
+394|Time banked for next turn
+395|Empty
+396|Remaining deck (visible for testing)
+397|Effect activated. Costs paid immediately; effect added to the response queue.
+398|Conditions changed; activation failed.
+399|Search target selected and details shown. Click Activate to confirm.
+400|Triggered effect activated.
+401|Choice expired or target is no longer valid.
+402|M
+403|S
+404|Spell
+405|Effects usable during deployment
+406|Command points: 
+407|Former name: 
+408|Discard Shieldbearer
+409|Block attacks
+410|Only from your hand during the enemy turn. Already announced attacks still resolve.
+411|Shieldbearer
+412| activated; awaiting resolution.
+413|Requires the enemy turn, this card in hand and an unused activation this turn.
+414|Selection cancelled. Select a hand card to deploy, or a field monster to attack.
+415|Rekindle
+416|Select five cards to recycle
+417|Your banished cards; this card is banished as its cost and may be selected. Selected 
+418|banished on activation)
+419|Banish this card; shuffle five back and draw two
+420|Send to grave
+421|Deal 
+422|Heal 
+423| HP
+424|Discard: block both sides’ attacks this turn (enemy turn only)
+425|Ember Recall: select a target, then deploy in the first empty slot. The button lists the Inscription cost, sent to the graveyard immediately without refund.
+426|Banish
+427|Inscriptions have alternative hand effects during your turn. Ember Recall needs Inscriptions and a recoverable monster.
+428| activated; costs paid.
+429|Conditions not met: check turn, slot, target and costs.
+430|Cannot plan deployment: check turn ownership, occupied slots, unique-card limits, targets and Inscription costs.
+431|Cannot queue action: target, usage limit or timing is invalid. Pausing does not advance deployment or cooldowns.
+432|Turn start: automatic Tactical Pause. Plan available effects, then select Execute & Resume.
+433|Resumed: 
+434| planned actions executed at the same game instant. Deployment timers start together.
+435|Tactical Pause: drag cards to plan deployment, or queue attacks and effects. Both clocks and 
+436| are frozen.
+437|Opening Tactical Pause: plan your opening hand, then confirm to start the clocks.
+438|Opening Tactical Pause: the enemy goes first. Inspect your hand, then resume for their turn.
+439|Planning
+440|Slot 
+441|No planned actions. Drag cards to empty slots; Inscriptions can target planned cards.
+442|Last planned action undone.
+443|Plan cleared. Tactical Pause remains active.
+444|Original target left the field
+445|Choose effect activation order
+446|Time frozen
+447| simultaneous effects
+448|Chain
+449|Source
+450|Activate earlier
+451|Activate later
+452|Activation order confirmed. Effects resolve in reverse order.
+453|Effect queue changed. Please confirm again.
+454|Choose triggered effects
+455|Both clocks frozen
+456|These effects cannot all activate together (for example, a shared once-per-turn limit). Adjust selections or targets.
+457|Tree-shadow Legacy
+458|Custom
+459| vs 
+460|Next match: 
+461|Click Start to apply.
+462|Player vs 
+463| match started.
+464|Opening Tactical Pause active. Plan your actions, then resume.
+465|New match ready. Select Start Match.
+466|Spells
+467|Legacy
+468|Custom composition from Settings
+469|My 
+470|Enemy 
+471|Editing this draft does not affect the current match.
+472|ATK
+473|HP
+474|Decrease
+475|Copies
+476|Increase
+477|No cards match your filters.
+478|Save Changes & Assign
+479|Save New Deck & Assign
+480|Total 
+481|Monster
+482| types (recommended: 
+483| cards; up to 
+484| copies each)
+485|Enter a deck name.
+486|Saved 
+487| and assigned to 
+488| deck. Close the editor and start a new match to apply.
+489|Save failed: 
+490|My New Deck
+491|Copy loaded for editing. Save to apply changes.
+492|Copies must be integers from 
+493|. Invalid input was not applied.
+494|Imported as a draft. Save before using it.
+495|Demo failed: 
+496|Demo Complete
+497|Playing
+498|Total damage
+499|Action
+500|Waiting for remaining effects
+501|Resume Demo
+502|The demo executes real engine actions along a fixed route. Pause, change speed or exit to return to your match.
+503|Returned to previous match. Select Resume.
+504|Base turn duration (s)
+505|First player (
+506| Opponent)
+507|Match duration (s)
+508|Global
+509|Starting hero HP
+510|Field slots per side
+511|Hand limit
+512|Opening hand size
+513|Draw interval on own turn (s)
+514|Deployment time multiplier
+515|Effect response window (s)
+516|Effects
+517|Optional choice timer (s)
+518|First attack delay after arrival (s)
+519|Attack
+520|Attack cooldown on own turn (s)
+521|Attack charges per recharge
+522|Attack windup (s)
+523|AI decision interval (s)
+524|Testing
+525|Random seed
+526|Invalid deck ID
+527|Copies per card must be 
+528|Deck cannot be empty
+529|Unnamed Deck
+530|Invalid value
+531|Invalid card stats
+532|Deck copies must be 
+533| integers
+534|Own graveyard entries
+535|banishments counted
+536|Alternating turns
+537|Only the active player takes ordinary actions
+538| gains 
+539|Hand full: generated card sent to graveyard
+540|Twin Inscriptions
+541|Search failed: deck contains no 
+542|Search succeeded: 
+543| added to hand
+544|Searching for 
+545|Hand full: sent to graveyard
+546| places 
+547| activates 
+548|Banish Apprentice to gain Delaying Inscription
+549|Current turn 
+550|s
+551|Oathkeeper Protection: hero damage reduced to 
+552|Selected card is no longer in the deck; effect fizzles
+553| resolves 
+554| gains Oathkeeper Protection: until the start of your next turn, hero damage = 
+555|Greyshield Oathkeeper becomes the attack target
+556|Interception failed: attack ended or Oathkeeper left the field
+557|Ember Recall failed: target left its original zone
+558|Ember Recall failed: hand full; target remains in its original zone
+559|Ember Recall: 
+560| returned to hand; redeployment required
+561|Draw
+562|Opponent Wins
+563|You Win
+564|Time Up
+565|Choose simultaneous effect activation order (last in, first out)
+566|Activation order: 
+567|Resolve in reverse
+568|Direct attack cancelled: enemy monster appeared; attack charge is not refunded
+569|Turn ended: unlanded attacks cancelled; charges are not refunded
+570|Turn ended
+571|All incomplete deployments on both sides banished
+572| has priority
+573|Intercept attack to protect a key monster
+574|Spend spare Inscriptions to recover and redeploy a monster
+575|Convert Quickening Inscription into damage
+576|Convert Delaying Inscription into healing
+577|Choose 
+578|Extend Embers while waiting for friendly graveyard entries
+579|Send Embers to graveyard for damage and graveyard triggers
+580|Sacrifice a deploying monster to preserve the core spell and gain graveyard benefits
+581|Preserve board presence; use an exhausted or threatened monster to strengthen an ally
+582|Ritualist sacrifice delivers lethal damage
+583|Ritualist faces lethal damage; convert it into damage first
+584|Choose based on remaining turn time and board value
+585|In Progress
+586|Return to hand
+587|Discard Shieldbearer: neither player may declare attacks this turn
+588| negated)
+589|Return to hand
+590|Remove 
+591| Resolve; survive at 
+592|Banish Relief Horn; 
+593|Battleworn Swordsman removes 
+594| Resolve to prevent battle destruction
+595|Relief Horn replaces battle destruction
+596|Snowtrail Scout
+597|Shieldbearer: no new attacks this turn; already announced attacks still resolve
+598|Spellblade Breaker
+599| resolves: 
+600| cards returned to hand (forced returns may exceed the hand limit)
+601| effect negated by Spellblade Breaker
+602|Redeploy
+603|stats preserved)
+604|Remaining deployment
+605|Return to hand
+606|Heal friendly hero for 
+607|Own ATK
+608|Trace Warden
+609|Delay attack
+610|Also banish 
+611|Cancel attack
+612|Recorder protects 
+613|: return to hand instead of turn-end banishment
+614|Shadow Recorder
+615|Frontline Command: target left its original zone; effect fizzles
+616|Frontline Command
+617|Rekindle: fewer than five valid targets; no recycling or draw
+618|Rekindle: shuffle five Emberpact cards into the deck
+619|Planning is unavailable in this match
+620|Field effect
+621|Hand effect
+622|Graveyard effect
+623|Trigger choice
+624|Decline trigger
+625| no longer meets the conditions. Undo or clear the plan and try again.
+626|Tactical Pause resumed: execute 
+627| planned actions
+628|Fixed Teaching Hand
+629|Waiting for first step
+630|Effect ordering failed
+631|Trigger not found: 
+632|Hand card not found: 
+633|Missing Inscription cost
+634|Engine rejected action: 
+635|Choose trigger
+636|Activate field effect
+637|Activate hand effect
+638| step: 
+639|Off
+640|Reduced

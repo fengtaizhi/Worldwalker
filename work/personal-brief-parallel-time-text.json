@@ -1,0 +1,12 @@
+[
+  [
+    "This individual project will explore how time can replace a separate mana or energy cost system as the primary resource constraint in a digital card game. Cards require deployment time before their main effects become available, and multiple cards can deploy simultaneously. Players arrange overlapping deployments within a limited turn duration, with acceleration, delay and limited board space shaping their choices.",
+    "Through research, prototyping and playtesting, I will investigate how this approach connects thinking time, action timing and card availability, and whether it creates understandable and meaningful strategic trade-offs."
+  ],
+  [
+    "Research: Review selected card and turn-based games and relevant academic literature, focusing on resource costs, time limits, parallel deployment and time manipulation. Use the findings to inform and critically examine the proposed design.",
+    "Rules and prototype: Define how turn time, deployment timers and player actions interact, including pauses, effect resolution and end-of-turn handling. Preserve parallel deployment as a core mechanic: overlapping deployment durations are not added together as a shared spending cost. Develop a small playable prototype with fixed test decks, limited card interactions and clear visual feedback, using browser-based testing for early iteration and Godot for further development.",
+    "Playtesting and iteration: Observe how players understand the timers, sequence cards and use acceleration or delay. Investigate whether parallel deployment and board-space limits encourage meaningful choices, or whether playing all available cards immediately becomes the dominant approach. Gather feedback on perceived time pressure, waiting and strategic control, then revise the rules and card values.",
+    "Proposed outputs: A playable prototype, a concise rules and card-design document, a research record, and playtest and iteration records. Maintain a development log documenting decisions, challenges and learning to support an independently written individual reflective report. Final submission requirements will follow the module assessment specification."
+  ]
+]

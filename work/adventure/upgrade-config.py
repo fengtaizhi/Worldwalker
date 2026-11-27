@@ -1,0 +1,27 @@
+from pathlib import Path
+p=Path('work/adventure/campaign.js');s=p.read_text(encoding='utf-8').replace('(function(root){','(function(root){\nconst CFG=typeof module!==\'undefined\'?require(\'./config.js\'):root.CampaignConfig;\nconst settings=r=>CFG.normalize(r.settings||{});',1)
+s=s.replace('function create(seed=Date.now()){return{','function create(seed=Date.now(),raw={}){const c=CFG.normalize(raw),keys=Object.keys(WEAVE),size=Math.max(c.deckMin,Math.min(30,c.deckMax));return{settings:c,')
+s=s.replace('hp:36,maxHp:36,gold:30,deck:Object.keys(WEAVE).flatMap(k=>Array(5).fill(k))','hp:c.startHp,maxHp:c.startHp,gold:c.startGold,deck:Array.from({length:size},(_,i)=>keys[i%keys.length])')
+a=s.index('function rewards(r)');b=s.index('\nfunction add(',a)
+s=s[:a]+'''function rewards(r){const n=node(r.current),c=settings(r),size=c.nodes[n.id]?.cards??c.packSize,pool=POOLS[n.faction],rare=n.type==='elite'||n.type==='boss';return Array.from({length:c.packChoices},(_,i)=>{const type=i%3;let cards;if(type===0){const bonus=n.faction==='beat'?['breaker','command']:n.faction==='time'?['demon','reignite']:['seal','recorder'];cards=rare?[...pack(r,pool,Math.max(0,size-2)),...bonus.slice(0,size)]:pack(r,pool,size);}else if(type===1)cards=[...pack(r,pool,Math.ceil(size/2)),...pack(r,POOLS.neutral,Math.floor(size/2))];else cards=[...pack(r,Object.keys(WEAVE),Math.ceil(size*2/3)),...pack(r,POOLS.neutral,Math.floor(size/3))];return{name:['同化 · 当地记忆','交织 · 异质回声','自我 · 魔网复苏'][type],cards};});}'''+s[b:]
+s=s.replace('r.deck.length<60','r.deck.length<settings(r).deckMax').replace("r.gold+=node(r.current).type==='boss'?70:node(r.current).type==='elite'?50:25;","const c=settings(r),n=node(r.current);r.gold+=c.nodes[n.id]?.gold??(n.type==='boss'?c.bossGold:n.type==='elite'?c.eliteGold:c.battleGold);")
+s=s.replace("deck.length<30||deck.length>60","deck.length<settings(r).deckMin||deck.length>settings(r).deckMax").replace("throw Error('卡组须为30—60张')","throw Error('卡组数量不符合当前调试规则')")
+s=s.replace('r.hp+14','r.hp+settings(r).restHeal').replace('r.gold+=25','r.gold+=settings(r).chestGold').replace('price:35+i*10','price:settings(r).shopBase+i*settings(r).shopStep').replace('POOLS.neutral),sold:false','POOLS.neutral,settings(r).packSize),sold:false')
+s=s.replace('const api={NODES','const api={settings,NODES')
+p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/index.html');s=p.read_text(encoding='utf-8').replace('<script src="campaign.js">','<script src="config.js"></script><script src="campaign.js">');p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/build.cjs');s=p.read_text(encoding='utf-8').replace("['campaign.js','payload.js','adventure.js']","['config.js','campaign.js','payload.js','adventure.js']");p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/adventure.js');s=p.read_text(encoding='utf-8')
+s=s.replace('r.deck.length<30||r.deck.length>60','r.deck.length<C.settings(r).deckMin||r.deck.length>C.settings(r).deckMax')
+s=s.replace('run=C.create();',"run=C.create(Date.now(),loadCampaignSettings());")
+s=s.replace("function save(){","function loadCampaignSettings(){try{return CampaignConfig.normalize(JSON.parse(localStorage.getItem('worldwalker-campaign-config')||'{}'));}catch{return CampaignConfig.defaults();}}\nfunction save(){")
+s=s.replace('${run.deck.length}/60','${run.deck.length}/${C.settings(run).deckMax}').replace("' / 60'","' / '+C.settings(run).deckMax")
+s=s.replace('draft.deck.length>=60','draft.deck.length>=C.settings(run).deckMax').replace('draft.deck.length<60','draft.deck.length<C.settings(run).deckMax').replace('draft.deck.length>60','draft.deck.length>C.settings(run).deckMax').replace('draft.deck.length<30','draft.deck.length<C.settings(run).deckMin').replace('(30-draft.deck.length)','(C.settings(run).deckMin-draft.deck.length)')
+s=s.replace('离开时保留30—60张，同名牌不限。','离开时须符合调试面板中的卡组数量范围，同名牌不限。').replace('补充14点魔力，不超过上限。','按调试设置回复魔力，不超过上限。').replace('六张一组','整组').replace('超过60张','超过卡组上限').replace("rest:'汲取魔力 · 回复14'","rest:'汲取魔力 · 回复'+C.settings(run).restHeal")
+s=s.replace('一组六张牌','一组卡牌').replace('整组六张全部获得','整组全部获得').replace("'同化这六张'","'同化这组牌'").replace('暂时移出可低于30张，保存离开时必须满足30—60张。','保存离开时必须满足调试面板设置的数量范围。').replace('回复14点。','已按当前规则回复。').replace('六张牌','整组卡牌').replace('六张记忆','整组记忆').replace('购入六张','购入整组')
+s=s.replace("enemyHp:n.type==='boss'?44:n.type==='elite'?34:n.faction==='time'?20:28","rules:window.campaignBattleRules||{},enemyHp:C.settings(run).nodes[n.id]?.hp??(n.type==='boss'?44:n.type==='elite'?34:n.faction==='time'?20:28)")
+s+='''\nwindow.applyCampaignSettings=function(raw){if(run.phase==='battle')throw Error('请先完成当前战斗，再应用到本局。');const c=CampaignConfig.normalize(raw);if(run.deck.length+run.collection.length<c.deckMin)throw Error('本局拥有的卡牌不足下限，请开始新旅程。');run.settings=c;while(run.deck.length>c.deckMax)run.collection.push(run.deck.pop());while(run.deck.length<c.deckMin)run.deck.push(run.collection.shift());run.maxHp=c.startHp;run.hp=Math.min(run.hp,run.maxHp);draft=null;save();render();};
+window.pauseCampaign=function(){try{$('battleFrame').contentWindow.document.getElementById('gameFrame').contentWindow.pauseForHub();}catch{}};
+'''
+p.write_text(s,encoding='utf-8')
+p=Path('work/adventure/battle-bridge.js');s=p.read_text(encoding='utf-8').replace('botInterval:spec.elite?.85:1.6','botInterval:spec.elite?.85:1.6,...spec.rules,bot:true,aiVsAi:false,fixedOpening:false,deckTypes:[\'custom\',spec.faction]');s+='\nfunction pauseForHub(){game.running=false;render();}\n';p.write_text(s,encoding='utf-8')

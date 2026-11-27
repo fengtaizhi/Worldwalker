@@ -1,0 +1,9 @@
+﻿行走异度 · Windows 玩家版 · 2026-11-14
+
+把整个 ZIP 解压到同一个文件夹。双击 Worldwalker.exe 正常游玩。
+如果想让助手或本地脚本读取牌局，先关闭游戏，再双击「启动并导出牌局.cmd」启动。
+游戏运行时，每半秒更新一次 %APPDATA%\Worldwalker-PC\battle-state.json。
+这个 JSON 是只读快照，包含我方手牌、双方场面和生命、计时、攻击预告、效果与可选目标。
+对方手牌和牌库顺序只保留数量。以 updatedAtUnixMs 判断文件是否仍在刷新。
+首次启动默认英文，可在设置切换中文。F11 切换全屏。
+需要 Windows x64、OpenGL 3.3 和 Microsoft Edge WebView2 Runtime。

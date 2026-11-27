@@ -1,0 +1,1454 @@
+{
+  "spec": {
+    "id": "fixed-weave",
+    "seed": 12600018,
+    "deck": [
+      "spark",
+      "spark",
+      "spark",
+      "filament",
+      "filament",
+      "filament",
+      "shell",
+      "shell",
+      "shell",
+      "shell",
+      "pulse",
+      "pulse",
+      "pulse",
+      "mend",
+      "mend",
+      "mend",
+      "knot",
+      "knot",
+      "knot",
+      "knot",
+      "meshling",
+      "meshling",
+      "meshling",
+      "weaveanchor",
+      "weaveanchor",
+      "weaveanchor",
+      "weaveloom",
+      "weaveloom",
+      "weaveseed",
+      "weaveseed"
+    ],
+    "enemyDeck": [
+      "hell",
+      "hell",
+      "hell",
+      "imp",
+      "imp",
+      "echo",
+      "echo",
+      "ember",
+      "ember",
+      "ember",
+      "furnace",
+      "furnace",
+      "amulet",
+      "amulet",
+      "sacrifice",
+      "sacrifice",
+      "rebirth",
+      "rebirth",
+      "demon",
+      "guard",
+      "guard",
+      "recall",
+      "reignite",
+      "cinderkeeper",
+      "cinderkeeper",
+      "ashvessel",
+      "ashvessel",
+      "ashharvester",
+      "soulkiln",
+      "soulkiln"
+    ],
+    "hp": 16,
+    "maxHp": 36,
+    "enemyHp": 34,
+    "rules": {
+      "turnSeconds": 30,
+      "matchSeconds": 300,
+      "drawInterval": 10,
+      "cards": {
+        "breaker": {
+          "deploy": 30
+        }
+      },
+      "startingPlayer": 0
+    }
+  },
+  "events": [
+    {
+      "time": 1,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "spark",
+      "cardId": 63
+    },
+    {
+      "time": 2,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "weaveseed",
+      "cardId": 90
+    },
+    {
+      "time": 3,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "weaveanchor",
+      "cardId": 84
+    },
+    {
+      "time": 4,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "meshling",
+      "cardId": 81
+    },
+    {
+      "time": 5,
+      "turn": 1,
+      "type": "damage",
+      "owner": 0,
+      "card": "spark",
+      "targetOwner": 1,
+      "target": "hero",
+      "amount": 1
+    },
+    {
+      "time": 5,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "spark",
+      "code": "spark1",
+      "sourceId": 63,
+      "data": {}
+    },
+    {
+      "time": 5,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "pulse",
+      "cardId": 71
+    },
+    {
+      "time": 6,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "knot",
+      "cardId": 78
+    },
+    {
+      "time": 9,
+      "turn": 1,
+      "type": "damage",
+      "owner": 0,
+      "card": "pulse",
+      "targetOwner": 1,
+      "target": "hero",
+      "amount": 2
+    },
+    {
+      "time": 9,
+      "turn": 1,
+      "type": "sentToGrave",
+      "owner": 0,
+      "card": "pulse",
+      "cardId": 71,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 9,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "pulse",
+      "code": "pulse1",
+      "sourceId": 71,
+      "data": {}
+    },
+    {
+      "time": 9,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "meshling",
+      "code": "meshling1",
+      "sourceId": 81,
+      "data": {
+        "value": 78,
+        "targetId": 78,
+        "label": "初生结点 #78"
+      }
+    },
+    {
+      "time": 10,
+      "turn": 1,
+      "type": "draws",
+      "owner": 0,
+      "card": "meshling",
+      "cardId": 82
+    },
+    {
+      "time": 10,
+      "turn": 1,
+      "type": "play",
+      "owner": 0,
+      "card": "meshling",
+      "cardId": 82
+    },
+    {
+      "time": 11,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "meshling",
+      "code": "meshling2",
+      "sourceId": 81,
+      "data": {}
+    },
+    {
+      "time": 11,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "weaveanchor",
+      "code": "weaveanchor1",
+      "sourceId": 84,
+      "data": {}
+    },
+    {
+      "time": 14,
+      "turn": 1,
+      "type": "draws",
+      "owner": 0,
+      "card": "mend",
+      "cardId": 76,
+      "source": "knot"
+    },
+    {
+      "time": 14,
+      "turn": 1,
+      "type": "effect",
+      "owner": 0,
+      "card": "knot",
+      "code": "knot1",
+      "sourceId": 78,
+      "data": {}
+    },
+    {
+      "time": 20,
+      "turn": 1,
+      "type": "draws",
+      "owner": 0,
+      "card": "filament",
+      "cardId": 64
+    },
+    {
+      "time": 30,
+      "turn": 1,
+      "type": "draws",
+      "owner": 0,
+      "card": "knot",
+      "cardId": 77
+    },
+    {
+      "time": 30,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "cardId": 115
+    },
+    {
+      "time": 31,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "furnace",
+      "cardId": 101
+    },
+    {
+      "time": 32,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "reignite",
+      "cardId": 113
+    },
+    {
+      "time": 33,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "soulkiln",
+      "cardId": 119
+    },
+    {
+      "time": 34,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "soulkiln",
+      "cardId": 120
+    },
+    {
+      "time": 35,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "sacrifice",
+      "cardId": 105,
+      "from": "deck",
+      "expired": false
+    },
+    {
+      "time": 35,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "code": "cinderkeeper1",
+      "sourceId": 115,
+      "data": {
+        "value": 105,
+        "targetId": 105,
+        "label": "献焰剑士 #105"
+      }
+    },
+    {
+      "time": 35,
+      "turn": 2,
+      "type": "exiled",
+      "owner": 1,
+      "card": "sacrifice",
+      "cardId": 105,
+      "from": "grave",
+      "expired": false
+    },
+    {
+      "time": 35,
+      "turn": 2,
+      "type": "attack",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "cardId": 115,
+      "target": {
+        "owner": 0,
+        "id": 63
+      }
+    },
+    {
+      "time": 35,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "demon",
+      "cardId": 109
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "soulkiln",
+      "targetOwner": 0,
+      "target": "hero",
+      "amount": 1
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "soulkiln",
+      "code": "soulkiln1",
+      "sourceId": 119,
+      "data": {}
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "furnace",
+      "targetOwner": 0,
+      "target": "hero",
+      "amount": 1
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "furnace",
+      "code": "furnace2",
+      "sourceId": 101,
+      "data": {}
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "searched",
+      "owner": 1,
+      "card": "hell",
+      "cardId": 91,
+      "source": "sacrifice"
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "sacrifice",
+      "code": "sacrifice2",
+      "sourceId": 105,
+      "data": {
+        "value": 91,
+        "deckId": 91,
+        "deckKey": "hell"
+      }
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "draws",
+      "owner": 1,
+      "card": "ember",
+      "cardId": 99,
+      "source": "reignite"
+    },
+    {
+      "time": 36,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "reignite",
+      "code": "reignite1",
+      "sourceId": 113,
+      "data": {}
+    },
+    {
+      "time": 36.5,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "targetOwner": 0,
+      "target": "spark",
+      "amount": 1
+    },
+    {
+      "time": 36.5,
+      "turn": 2,
+      "type": "damage",
+      "owner": 0,
+      "card": "spark",
+      "targetOwner": 1,
+      "target": "cinderkeeper",
+      "amount": 2
+    },
+    {
+      "time": 37,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "demon",
+      "cardId": 109,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 37,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "furnace",
+      "code": "furnace1",
+      "sourceId": 101,
+      "data": {
+        "target": {
+          "owner": 1,
+          "id": 109
+        }
+      }
+    },
+    {
+      "time": 37,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "ember",
+      "cardId": 99,
+      "from": "hand",
+      "expired": false
+    },
+    {
+      "time": 37,
+      "turn": 2,
+      "type": "exiled",
+      "owner": 1,
+      "card": "demon",
+      "cardId": 109,
+      "from": "grave",
+      "expired": false
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "furnace",
+      "targetOwner": 0,
+      "target": "hero",
+      "amount": 1
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "furnace",
+      "code": "furnace2",
+      "sourceId": 101,
+      "data": {}
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "demon",
+      "code": "demon2",
+      "sourceId": 109,
+      "data": {
+        "value": 10,
+        "deckId": 10
+      }
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "ember",
+      "targetOwner": 0,
+      "target": "hero",
+      "amount": 1
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "ember",
+      "code": "ember2",
+      "sourceId": 99,
+      "data": {}
+    },
+    {
+      "time": 38,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "hell",
+      "cardId": 91
+    },
+    {
+      "time": 39,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "furnace",
+      "cardId": 101,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 39,
+      "turn": 2,
+      "type": "attack",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "cardId": 115,
+      "target": {
+        "owner": 0,
+        "id": 63
+      }
+    },
+    {
+      "time": 40,
+      "turn": 2,
+      "type": "draws",
+      "owner": 1,
+      "card": "hell",
+      "cardId": 93
+    },
+    {
+      "time": 40.5,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "targetOwner": 0,
+      "target": "spark",
+      "amount": 1
+    },
+    {
+      "time": 40.5,
+      "turn": 2,
+      "type": "damage",
+      "owner": 0,
+      "card": "spark",
+      "targetOwner": 1,
+      "target": "cinderkeeper",
+      "amount": 1
+    },
+    {
+      "time": 40.5,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "cardId": 115,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 40.5,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 0,
+      "card": "spark",
+      "cardId": 63,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 41.5,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "cinderkeeper",
+      "code": "cinderkeeper2",
+      "sourceId": 115,
+      "data": {}
+    },
+    {
+      "time": 42,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "soulkiln",
+      "cardId": 120,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 42,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "ashvessel",
+      "cardId": 117,
+      "from": "deck",
+      "expired": false
+    },
+    {
+      "time": 42,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "soulkiln",
+      "cardId": 119,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 42,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "soulkiln",
+      "code": "soulkiln2",
+      "sourceId": 119,
+      "data": {
+        "value": 117,
+        "targetId": 117,
+        "label": "藏烬容器 #117"
+      }
+    },
+    {
+      "time": 42,
+      "turn": 2,
+      "type": "exiled",
+      "owner": 1,
+      "card": "ashvessel",
+      "cardId": 117,
+      "from": "grave",
+      "expired": false
+    },
+    {
+      "time": 43,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "ashvessel",
+      "code": "ashvessel1",
+      "sourceId": 117,
+      "data": {
+        "value": 119,
+        "targetId": 119,
+        "label": "余魂窑 #119"
+      }
+    },
+    {
+      "time": 43,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "ashvessel",
+      "code": "ashvessel2",
+      "sourceId": 117,
+      "data": {}
+    },
+    {
+      "time": 43,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "soulkiln",
+      "cardId": 119
+    },
+    {
+      "time": 44,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "rebirth",
+      "cardId": 107,
+      "from": "deck",
+      "expired": false
+    },
+    {
+      "time": 44,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "hell",
+      "code": "hell1",
+      "sourceId": 91,
+      "data": {
+        "deckId": 107
+      }
+    },
+    {
+      "time": 44,
+      "turn": 2,
+      "type": "exiled",
+      "owner": 1,
+      "card": "rebirth",
+      "cardId": 107,
+      "from": "grave",
+      "expired": false
+    },
+    {
+      "time": 45,
+      "turn": 2,
+      "type": "searched",
+      "owner": 1,
+      "card": "imp",
+      "cardId": 94,
+      "source": "rebirth"
+    },
+    {
+      "time": 45,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "rebirth",
+      "code": "rebirth2",
+      "sourceId": 107,
+      "data": {
+        "value": 94,
+        "deckId": 94,
+        "deckKey": "imp"
+      }
+    },
+    {
+      "time": 45,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "imp",
+      "cardId": 94
+    },
+    {
+      "time": 46,
+      "turn": 2,
+      "type": "generated",
+      "owner": 1,
+      "card": "ember",
+      "cardId": 155,
+      "source": "imp"
+    },
+    {
+      "time": 46,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "imp",
+      "code": "imp1",
+      "sourceId": 94,
+      "data": {}
+    },
+    {
+      "time": 46,
+      "turn": 2,
+      "type": "play",
+      "owner": 1,
+      "card": "ember",
+      "cardId": 155
+    },
+    {
+      "time": 47,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "hell",
+      "cardId": 91,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 47,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "reignite",
+      "cardId": 113,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 47,
+      "turn": 2,
+      "type": "sentToGrave",
+      "owner": 1,
+      "card": "ember",
+      "cardId": 155,
+      "from": "board",
+      "expired": false
+    },
+    {
+      "time": 47,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "ember",
+      "code": "ember",
+      "sourceId": 155,
+      "data": {
+        "target": {
+          "owner": 1,
+          "id": 94
+        }
+      }
+    },
+    {
+      "time": 47,
+      "turn": 2,
+      "type": "exiled",
+      "owner": 1,
+      "card": "reignite",
+      "cardId": 113,
+      "from": "grave",
+      "expired": false
+    },
+    {
+      "time": 48,
+      "turn": 2,
+      "type": "damage",
+      "owner": 1,
+      "card": "hell",
+      "targetOwner": 0,
+      "target": "hero",
+      "amount": 12
+    },
+    {
+      "time": 48,
+      "turn": 2,
+      "type": "effect",
+      "owner": 1,
+      "card": "hell",
+      "code": "hell2",
+      "sourceId": 91,
+      "data": {
+        "countTurn": 2
+      }
+    }
+  ],
+  "engineLog": [
+    {
+      "time": 0,
+      "text": "烬契 / 雪线 · 己方入墓/除外统计 · 交替回合 · 仅当前玩家主动行动"
+    },
+    {
+      "time": 1,
+      "text": "我方入场「游离火花」"
+    },
+    {
+      "time": 1,
+      "text": "我方 AI：部署 游离火花，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 2,
+      "text": "我方入场「记忆结种」"
+    },
+    {
+      "time": 2,
+      "text": "我方 AI：部署 记忆结种，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 3,
+      "text": "我方入场「锚定构体」"
+    },
+    {
+      "time": 3,
+      "text": "我方 AI：部署 锚定构体，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 4,
+      "text": "我方「游离火花」登场"
+    },
+    {
+      "time": 4,
+      "text": "我方发动「游离火花」1"
+    },
+    {
+      "time": 4,
+      "text": "我方发动顺序：1.游离火花1；逆序结算"
+    },
+    {
+      "time": 4,
+      "text": "我方入场「织线幼灵」"
+    },
+    {
+      "time": 4,
+      "text": "我方 AI：部署 织线幼灵，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 5,
+      "text": "我方入场「断网脉冲」"
+    },
+    {
+      "time": 5,
+      "text": "我方 AI：部署 断网脉冲，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 6,
+      "text": "我方入场「初生结点」"
+    },
+    {
+      "time": 6,
+      "text": "我方 AI：部署 初生结点，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 8,
+      "text": "我方发动「断网脉冲」1"
+    },
+    {
+      "time": 8,
+      "text": "我方「织线幼灵」登场"
+    },
+    {
+      "time": 8,
+      "text": "我方发动顺序：1.断网脉冲1；逆序结算"
+    },
+    {
+      "time": 8,
+      "text": "我方发动「织线幼灵」1"
+    },
+    {
+      "time": 9,
+      "text": "我方「断网脉冲」送墓"
+    },
+    {
+      "time": 9,
+      "text": "织线幼灵 1"
+    },
+    {
+      "time": 10,
+      "text": "我方「锚定构体」登场"
+    },
+    {
+      "time": 10,
+      "text": "我方发动「锚定构体」1"
+    },
+    {
+      "time": 10,
+      "text": "我方发动「织线幼灵」2"
+    },
+    {
+      "time": 10,
+      "text": "我方发动顺序：1.锚定构体1 → 2.织线幼灵2；逆序结算"
+    },
+    {
+      "time": 10,
+      "text": "我方入场「织线幼灵」"
+    },
+    {
+      "time": 10,
+      "text": "我方 AI：部署 织线幼灵，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 11,
+      "text": "织线幼灵 2"
+    },
+    {
+      "time": 11,
+      "text": "锚定构体 1"
+    },
+    {
+      "time": 12,
+      "text": "我方「记忆结种」登场"
+    },
+    {
+      "time": 13,
+      "text": "我方「初生结点」登场"
+    },
+    {
+      "time": 13,
+      "text": "我方发动「初生结点」1"
+    },
+    {
+      "time": 13,
+      "text": "我方发动顺序：1.初生结点1；逆序结算"
+    },
+    {
+      "time": 14,
+      "text": "我方「织线幼灵」登场"
+    },
+    {
+      "time": 30,
+      "text": "第 1 回合结束 · 双方未完成部署全部除外"
+    },
+    {
+      "time": 30,
+      "text": "第 2 回合 · 对手优先"
+    },
+    {
+      "time": 30,
+      "text": "对手入场「拾灰祭徒」"
+    },
+    {
+      "time": 30,
+      "text": "对手 AI：部署 拾灰祭徒，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 31,
+      "text": "对手入场「残响熔炉」"
+    },
+    {
+      "time": 31,
+      "text": "对手 AI：部署 残响熔炉，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 32,
+      "text": "对手入场「余火再燃」"
+    },
+    {
+      "time": 32,
+      "text": "对手 AI：部署 余火再燃，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 33,
+      "text": "对手入场「余魂窑」"
+    },
+    {
+      "time": 33,
+      "text": "对手 AI：部署 余魂窑，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 34,
+      "text": "对手「拾灰祭徒」登场"
+    },
+    {
+      "time": 34,
+      "text": "对手发动「拾灰祭徒」1"
+    },
+    {
+      "time": 34,
+      "text": "对手入场「余魂窑」"
+    },
+    {
+      "time": 34,
+      "text": "对手 AI：部署 余魂窑，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 35,
+      "text": "拾灰祭徒 1"
+    },
+    {
+      "time": 35,
+      "text": "对手「献焰剑士」送墓"
+    },
+    {
+      "time": 35,
+      "text": "对手发动「残响熔炉」2"
+    },
+    {
+      "time": 35,
+      "text": "对手发动「余魂窑」1"
+    },
+    {
+      "time": 35,
+      "text": "对手发动顺序：1.残响熔炉2 → 2.余魂窑1；逆序结算"
+    },
+    {
+      "time": 35,
+      "text": "对手「献焰剑士」除外"
+    },
+    {
+      "time": 35,
+      "text": "对手发动「余火再燃」1"
+    },
+    {
+      "time": 35,
+      "text": "对手发动「献焰剑士」2"
+    },
+    {
+      "time": 35,
+      "text": "对手 AI：选择 失控余火（献焰剑士）"
+    },
+    {
+      "time": 35,
+      "text": "对手入场「焚身执仪者」"
+    },
+    {
+      "time": 35,
+      "text": "对手 AI：部署 焚身执仪者，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 35,
+      "text": "对手发动顺序：1.余火再燃1 → 2.献焰剑士2；逆序结算"
+    },
+    {
+      "time": 36,
+      "text": "余魂窑 1"
+    },
+    {
+      "time": 36,
+      "text": "结算「残响熔炉」2"
+    },
+    {
+      "time": 36,
+      "text": "结算「献焰剑士」2"
+    },
+    {
+      "time": 36,
+      "text": "对手「献焰剑士」检索成功：「失控余火」加入手牌"
+    },
+    {
+      "time": 36,
+      "text": "结算「余火再燃」1"
+    },
+    {
+      "time": 36,
+      "text": "对手发动「残响熔炉」1"
+    },
+    {
+      "time": 36,
+      "text": "对手 AI：用部署中的怪物支付代价，保留核心并获取墓地收益"
+    },
+    {
+      "time": 37,
+      "text": "结算「残响熔炉」1"
+    },
+    {
+      "time": 37,
+      "text": "对手「焚身执仪者」送墓"
+    },
+    {
+      "time": 37,
+      "text": "对手发动「残响熔炉」2"
+    },
+    {
+      "time": 37,
+      "text": "对手发动顺序：1.残响熔炉2；逆序结算"
+    },
+    {
+      "time": 37,
+      "text": "对手「速燃铭文」送墓"
+    },
+    {
+      "time": 37,
+      "text": "对手发动「速燃铭文」2"
+    },
+    {
+      "time": 37,
+      "text": "对手 AI：余烬转化为伤害"
+    },
+    {
+      "time": 37,
+      "text": "对手「焚身执仪者」除外"
+    },
+    {
+      "time": 37,
+      "text": "对手发动「焚身执仪者」2"
+    },
+    {
+      "time": 37,
+      "text": "对手 AI：选择 当前回合 +10秒（焚身执仪者）"
+    },
+    {
+      "time": 37,
+      "text": "对手发动顺序：1.速燃铭文2 → 2.焚身执仪者2；逆序结算"
+    },
+    {
+      "time": 38,
+      "text": "结算「残响熔炉」2"
+    },
+    {
+      "time": 38,
+      "text": "结算「焚身执仪者」2"
+    },
+    {
+      "time": 38,
+      "text": "结算「速燃铭文」2"
+    },
+    {
+      "time": 38,
+      "text": "对手入场「失控余火」"
+    },
+    {
+      "time": 38,
+      "text": "对手 AI：部署 失控余火，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 39,
+      "text": "对手「残响熔炉」送墓"
+    },
+    {
+      "time": 40.5,
+      "text": "对手「拾灰祭徒」送墓"
+    },
+    {
+      "time": 40.5,
+      "text": "对手发动「拾灰祭徒」2"
+    },
+    {
+      "time": 40.5,
+      "text": "我方「游离火花」送墓"
+    },
+    {
+      "time": 40.5,
+      "text": "对手发动顺序：1.拾灰祭徒2；逆序结算"
+    },
+    {
+      "time": 41,
+      "text": "对手发动「余魂窑」2"
+    },
+    {
+      "time": 41.5,
+      "text": "拾灰祭徒 2"
+    },
+    {
+      "time": 42,
+      "text": "对手「余魂窑」送墓"
+    },
+    {
+      "time": 42,
+      "text": "余魂窑 2"
+    },
+    {
+      "time": 42,
+      "text": "对手「藏烬容器」送墓"
+    },
+    {
+      "time": 42,
+      "text": "对手「余魂窑」送墓"
+    },
+    {
+      "time": 42,
+      "text": "对手「藏烬容器」除外"
+    },
+    {
+      "time": 42,
+      "text": "对手发动「藏烬容器」2"
+    },
+    {
+      "time": 42,
+      "text": "对手发动「藏烬容器」1"
+    },
+    {
+      "time": 42,
+      "text": "对手发动顺序：1.藏烬容器2 → 2.藏烬容器1；逆序结算"
+    },
+    {
+      "time": 43,
+      "text": "藏烬容器 1"
+    },
+    {
+      "time": 43,
+      "text": "余魂窑回到手牌"
+    },
+    {
+      "time": 43,
+      "text": "藏烬容器 2"
+    },
+    {
+      "time": 43,
+      "text": "对手发动「失控余火」1"
+    },
+    {
+      "time": 43,
+      "text": "对手 AI：余火送墓，积累伤害并触发墓地效果"
+    },
+    {
+      "time": 43,
+      "text": "对手入场「余魂窑」"
+    },
+    {
+      "time": 43,
+      "text": "对手 AI：部署 余魂窑，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 44,
+      "text": "结算「失控余火」1"
+    },
+    {
+      "time": 44,
+      "text": "对手「续脉医者」送墓"
+    },
+    {
+      "time": 44,
+      "text": "对手「续脉医者」除外"
+    },
+    {
+      "time": 44,
+      "text": "对手发动「续脉医者」2"
+    },
+    {
+      "time": 44,
+      "text": "对手 AI：选择 引火学徒（续脉医者）"
+    },
+    {
+      "time": 45,
+      "text": "结算「续脉医者」2"
+    },
+    {
+      "time": 45,
+      "text": "对手「续脉医者」检索成功：「引火学徒」加入手牌"
+    },
+    {
+      "time": 45,
+      "text": "对手入场「引火学徒」"
+    },
+    {
+      "time": 45,
+      "text": "对手发动「引火学徒」1"
+    },
+    {
+      "time": 45,
+      "text": "对手 AI：部署 引火学徒，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 45,
+      "text": "对手发动顺序：1.引火学徒1；逆序结算"
+    },
+    {
+      "time": 46,
+      "text": "结算「引火学徒」1"
+    },
+    {
+      "time": 46,
+      "text": "对手获得「速燃铭文」"
+    },
+    {
+      "time": 46,
+      "text": "对手入场「速燃铭文」"
+    },
+    {
+      "time": 46,
+      "text": "对手发动「速燃铭文」"
+    },
+    {
+      "time": 46,
+      "text": "对手 AI：部署 速燃铭文，按当前回合余时与场面收益选择"
+    },
+    {
+      "time": 46,
+      "text": "对手发动顺序：1.速燃铭文；逆序结算"
+    },
+    {
+      "time": 47,
+      "text": "对手「失控余火」送墓"
+    },
+    {
+      "time": 47,
+      "text": "对手发动「失控余火」2"
+    },
+    {
+      "time": 47,
+      "text": "对手「余火再燃」送墓"
+    },
+    {
+      "time": 47,
+      "text": "对手「速燃铭文」送墓"
+    },
+    {
+      "time": 47,
+      "text": "结算「速燃铭文」"
+    },
+    {
+      "time": 47,
+      "text": "对手「引火学徒」登场"
+    },
+    {
+      "time": 47,
+      "text": "对手发动顺序：1.失控余火2；逆序结算"
+    },
+    {
+      "time": 47,
+      "text": "对手「余火再燃」除外"
+    },
+    {
+      "time": 47,
+      "text": "对手发动「余火再燃」2"
+    },
+    {
+      "time": 47,
+      "text": "对手发动「引火学徒」2"
+    },
+    {
+      "time": 47,
+      "text": "对手 AI：选择 引火学徒（引火学徒）"
+    },
+    {
+      "time": 47,
+      "text": "对手发动顺序：1.余火再燃2 → 2.引火学徒2；逆序结算"
+    },
+    {
+      "time": 48,
+      "text": "结算「失控余火」2"
+    },
+    {
+      "time": 48,
+      "text": "对手获胜"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ch2-shadow-probe",
+    "name": "树影调查员·先验小组",
+    "tier": "battle",
+    "faction": "spellcontrol",
+    "counts": {"lantern":3,"patrol":3,"recorder":3,"wayfarer":2,"siegewalker":3,"shell":3,"edict":2,"delaynote":3,"fracture":3,"pulse":2,"archive":1,"ceasefire":1,"seal":1},
+    "plan": "对应「树影试探」。先让巡痕使与影尺执录者采样，辅以低时值中立单位续手和空壳载体挡刀。迟滞裁定和封条推迟关键部署，断章冲击、断网脉冲处理已经投入的小怪。负钟破城者负责把延误兑现成实质伤害。",
+    "counter": "用3–5秒怪先建立阻挡，别在回合末把唯一胜点押在一个待部署目标。优先去除已登场的巡痕使；此构筑撤退回收少，拖过去就有窗口。"
+  },
+  {
+    "id": "ch2-shadow-seal",
+    "name": "封缄复核队",
+    "tier": "elite",
+    "faction": "spellcontrol",
+    "counts": {"lantern":3,"recorder":4,"arbiter":3,"siegewalker":3,"scribe":1,"shell":2,"delaynote":3,"seal":3,"archive":1,"borrowed":1,"ceasefire":1,"fracture":3,"balanceinscription":2},
+    "plan": "适合观测站附近的可选精英。让影尺执录者先站场积刻度，随后以终刻封缄与三息挪借争夺成形时点。双衡刻印给留场的执录者或前线单位加压。校律书记只留一张，作为高压时段的单体重部署。",
+    "counter": "优先用去除压住执录者，提前部署一个可接受延期的备选单位。封缄较慢，在它完成前切换施压手段；见到双衡准备时，仍可通过回手、重新部署或消灭受益目标消去强化。"
+  },
+  {
+    "id": "ch2-shadow-blackbox",
+    "name": "黑箱转运组",
+    "tier": "elite",
+    "faction": "spellcontrol",
+    "counts": {"lantern":2,"recorder":3,"scribe":1,"siegewalker":3,"weaveanchor":2,"shell":3,"warhunt":2,"nailedroad":2,"fracture":3,"ceasefire":1,"seal":1,"offbeat":1,"auroraimpact":1,"sinkline":1,"balanceinscription":2,"edgeinscription":2},
+    "plan": "适合后段护送证据的特种队。钉路布置阻滞，战后追捕将已经攻击的威胁送回牌组底；负钟破城者与锚定构体接管战线，再用两类刻印长出进攻点。共沉线和极光冲击各一张，分别惩罚伤员堆积与低血铺场。",
+    "counter": "部署健康后援，避免让所有怪一起变成伤员；保留未攻击的核心怪可绕开追捕条件。看见高攻刻印开始部署时优先防住下一击或准备回手，前线倒下后对手的回收能力很弱。"
+  }
+]

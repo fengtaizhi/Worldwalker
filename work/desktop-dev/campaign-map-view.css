@@ -1,0 +1,101 @@
+.route-tools {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px 16px;
+ padding:8px 12px;
+ background:#ece0c2;
+ border-bottom:1px solid #aa9168;
+ font:12px/1.35 'Microsoft YaHei',sans-serif;
+}
+.route-tools button {padding:5px 9px;background:#f6ecd3}
+.route-zoom-controls {display:flex;gap:4px;align-items:center}
+#routeZoom {min-width:56px;font-variant-numeric:tabular-nums}
+.chapter-route-pane:not(.route-overview) {height:clamp(340px,65vh,760px);cursor:grab}
+.chapter-route-pane:not(.route-overview) #map {width:var(--chapter-map-width);min-width:0}
+.chapter-route-pane.panning {cursor:grabbing;user-select:none}
+.route-key {display:flex;align-items:center;gap:7px}
+.route-key b {display:inline-block;width:15px;border-top:2px solid #4d6f60}
+.route-key .can-enter {border-top:3px solid #edbc4d;filter:drop-shadow(0 1px #63451f)}
+.route-key .future-route {border-top:2px dashed #65523c}
+.route-key .visited-route {border-top:3px solid #34291f}
+
+.map-scroll.route-overview:has(#map.extended-map) {height:auto;overflow:hidden}
+.route-overview #map,.route-overview #map.extended-map {width:100%;min-width:0}
+#campaignTerrain.blank-parchment {fill:#eee2c4;filter:none}
+.route-overview #map .waypoint .label {display:none}
+.chapter-route-pane #map .waypoint .marker-disc {r:44px}
+.chapter-route-pane #map .waypoint[data-kind="trail"] .marker-disc {r:17px}
+.route-overview #map .waypoint[data-kind="trail"] .symbol {display:none}
+.chapter-route-pane #map .waypoint .symbol {font-size:39px}
+.chapter-route-pane #map .waypoint .faction-mark {font-size:31px}
+.chapter-route-pane #map .waypoint:is([data-kind="camp"],[data-kind="boss"]) .marker-disc {r:51px}
+
+#campaignRoutes {filter:drop-shadow(0 0 1px #f6e9c7)}
+#campaignRoutes .route {vector-effect:non-scaling-stroke}
+#campaignRoutes .route-next {
+ stroke:#ffd467;
+ stroke-width:3.5;
+ stroke-dasharray:none;
+ opacity:1;
+ filter:drop-shadow(0 1px 0 #52361d) drop-shadow(0 -1px 0 #52361d);
+}
+#campaignRoutes .route-future {stroke:#41352a;stroke-width:1.35;stroke-dasharray:3 3;opacity:.9}
+#campaignRoutes .route-closed {stroke:#655a49;stroke-width:1;stroke-dasharray:2 3;opacity:.4}
+#campaignRoutes .route-passed {stroke:#34291f;stroke-width:2.5;stroke-dasharray:none;opacity:1}
+#campaignMarkers .waypoint {cursor:default}
+#campaignMarkers .waypoint.available {cursor:pointer}
+#campaignMarkers .waypoint.closed {opacity:.45}
+#campaignMarkers .waypoint.future[data-kind="camp"] circle {fill:#e0e9ce;stroke:#4d6f60;stroke-width:3}
+#campaignMarkers .waypoint.selected circle,
+#campaignMarkers .waypoint.located circle,
+#campaignMarkers .waypoint:focus-visible circle {stroke:#f8f4cf;stroke-width:5}
+#campaignMarkers .waypoint .symbol {dominant-baseline:central;pointer-events:none}
+#campaignMarkers .waypoint .label {font-size:22px;stroke-width:6px;transform:translateY(17px)}
+#campaignMarkers .waypoint[data-kind="trail"]:not(.selected) .label {display:none}
+.chapter-route-pane #map .waypoint.available .marker-disc {
+ r:50px;
+ fill:#ffdb72;
+ stroke:#634019;
+ stroke-width:2;
+ vector-effect:non-scaling-stroke;
+}
+#campaignMarkers .waypoint.available .symbol {fill:#3b2917}
+#campaignMarkers .waypoint.available[data-kind="trail"] .symbol {display:block}
+#campaignMarkers .waypoint.available .next-stop-ring {
+ fill:none;
+ stroke:#fff1bc;
+ stroke-width:2;
+ vector-effect:non-scaling-stroke;
+ filter:drop-shadow(0 0 3px #684320);
+ pointer-events:none;
+}
+#campaignMarkers .waypoint.available:is(.selected,:hover,:focus-visible) .next-stop-ring {
+ stroke:#fff9df;
+ stroke-width:3.5;
+}
+#campaignMarkers .faction-mark {
+ fill:#fff4d7;
+ stroke:#60533d;
+ paint-order:stroke;
+ stroke-width:6px;
+ stroke-linejoin:round;
+ font-weight:bold;
+ font-size:19px;
+ dominant-baseline:central;
+ pointer-events:none;
+}
+#campaignMarkers .faction-time .faction-mark {stroke:#7d3b30}
+#campaignMarkers .faction-beat .faction-mark {stroke:#365c70}
+#campaignMarkers .faction-spellcontrol .faction-mark {stroke:#3c5b41}
+#campaignMarkers .faction-arms .faction-mark {stroke:#684b2d}
+#campaignMarkers .faction-warband .faction-mark {stroke:#704860}
+#campaignMarkers .waypoint.future[data-kind="routeEvent"] .marker-disc {fill:#e5d5ef;stroke:#6e527a}
+.route-event-choices label {display:grid;gap:4px}
+.route-event-option {display:grid;gap:6px}
+.route-event-choices select {max-width:100%;font:inherit}
+.route-event-choices button {margin-top:0}
+#campaignMarkers .waypoint.toll:not(.available,.visited) .marker-disc {fill:#f4c8a4;stroke:#853e24}
+#campaignMarkers .waypoint.toll:not(.visited) .symbol {fill:#713319;font-weight:bold}
+.route-promises summary {cursor:pointer}
+.route-promises ul {margin:4px 0;padding-inline-start:20px}

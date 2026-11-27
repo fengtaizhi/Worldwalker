@@ -1,0 +1,22 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 595.97 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti Laptop GPU
+
+SMOKE rules process: 92708 root: C:/Users/30639/Documents/Codex/2026-10-07/new-chat/work/worldwalker-godot/
+SMOKE battle rendered, deployment scheduled, simulation advanced
+SMOKE campaign map rendered
+SMOKE campaign battle rendered
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/Worldwalker/@Window@351, parent window: /root, current exclusive child window: /root/Worldwalker/@Window@190
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1160)
+   GDScript backtrace (most recent call first):
+       [0] open_modal (res://main.gd:540)
+       [1] catalog_dialog (res://main.gd:690)
+       [2] smoke_driver (res://main.gd:977)
+       [3] _process (res://main.gd:150)
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/Worldwalker/@Window@551, parent window: /root, current exclusive child window: /root/Worldwalker/@Window@351
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1160)
+   GDScript backtrace (most recent call first):
+       [0] open_modal (res://main.gd:540)
+       [1] deck_editor (res://main.gd:722)
+       [2] smoke_driver (res://main.gd:981)
+       [3] _process (res://main.gd:150)
+SMOKE settings, catalog and deck editor rendered; PASS

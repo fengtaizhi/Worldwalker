@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('work/player/build.cjs');s=p.read_text(encoding='utf-8-sig')
+s=s.replace("const hooks=read('work/player/battle-ui.js');", "h=h.replace('</head>',()=>'<style>'+read('work/player/mobile-battle.css')+'</style></head>');const hooks=read('work/player/battle-ui.js');")
+s=s.replace("hooks+'\\nparent.WorldwalkerLocale.ready(window);'", "hooks+'\\nparent.WorldwalkerLocale.ready(window);\\n'+read('work/player/mobile-battle.js')")
+s=s.replace("read('work/adventure/adventure.css')+'#export", "read('work/adventure/adventure.css')+read('work/player/mobile-campaign.css')+'#export")
+s=s.replace("${read('work/player/menu.js')}</script>", "${read('work/player/menu.js')}\\n${read('work/player/mobile-shell.js')}</script>")
+s=s.replace("read('work/player/menu-parchment.css')+'</style>", "read('work/player/menu-parchment.css')+read('work/player/mobile-shell.css')+'</style>")
+s=s.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover')
+p.write_text(s,encoding='utf-8')
+p=Path('work/player/battle-ui.js');s=p.read_text(encoding='utf-8-sig').replace("const x=p?p.x*innerWidth:innerWidth-235+i*76,y=p?p.y*innerHeight:innerHeight-205;", "const mobile=matchMedia('(pointer:coarse) and (max-width:1100px)').matches;const x=p?p.x*innerWidth:innerWidth-(mobile?200:235)+i*(mobile?65:76),y=p?p.y*innerHeight:mobile?0:innerHeight-205;")
+p.write_text(s,encoding='utf-8')

@@ -1,0 +1,104 @@
+{
+  "scout": {
+    "name": "刻时斥候",
+    "type": "monster",
+    "time": 4,
+    "atk": 2,
+    "hp": 2,
+    "icon": "◇",
+    "text": "快速部署的基础怪物。"
+  },
+  "sentinel": {
+    "name": "砂钟守卫",
+    "type": "monster",
+    "time": 9,
+    "atk": 2,
+    "hp": 5,
+    "icon": "♜",
+    "text": "以更长的部署时间换取生存能力。"
+  },
+  "brute": {
+    "name": "裂隙猎手",
+    "type": "monster",
+    "time": 14,
+    "atk": 4,
+    "hp": 3,
+    "icon": "⋈",
+    "text": "高攻击力，适合在守卫之后部署。"
+  },
+  "imp": {
+    "name": "引燃小鬼",
+    "type": "monster",
+    "time": 5,
+    "atk": 1,
+    "hp": 1,
+    "icon": "♧",
+    "text": "部署完成：生成一张余烬刻印（加速 3 秒）。"
+  },
+  "martyr": {
+    "name": "献祭魔",
+    "type": "monster",
+    "time": 6,
+    "atk": 2,
+    "hp": 3,
+    "icon": "♟",
+    "text": "已部署时可牺牲自己：对敌方角色造成 2 点伤害。"
+  },
+  "demon": {
+    "name": "终焉魔神",
+    "type": "monster",
+    "time": 35,
+    "atk": 6,
+    "hp": 6,
+    "icon": "♛",
+    "text": "需要提前安排的终结者。部署完成：对敌方角色造成 3 点伤害。"
+  },
+  "haste": {
+    "name": "余烬刻印",
+    "type": "spell",
+    "time": 1,
+    "target": "ownPending",
+    "effect": "haste",
+    "icon": "»",
+    "text": "部署完成：使选定的己方部署中卡牌加速 3 秒。"
+  },
+  "delay": {
+    "name": "回响刻印",
+    "type": "spell",
+    "time": 1,
+    "target": "pending",
+    "effect": "delay",
+    "icon": "«",
+    "text": "部署完成：使任意一张部署中的卡牌延迟 5 秒。"
+  },
+  "bolt": {
+    "name": "失落狱火",
+    "type": "spell",
+    "time": 11,
+    "effect": "bolt",
+    "icon": "♨",
+    "text": "部署完成：对敌方角色造成 4 点伤害。"
+  },
+  "heal": {
+    "name": "回溯微光",
+    "type": "spell",
+    "time": 5,
+    "effect": "heal",
+    "icon": "✧",
+    "text": "部署完成：恢复己方 4 点生命，最多 30 点。"
+  },
+  "furnace": {
+    "name": "焚炉引擎",
+    "type": "engine",
+    "time": 10,
+    "icon": "⚙",
+    "text": "持续法术。己方怪物进入墓地时，对敌方角色造成 1 点伤害。场上限一张。"
+  },
+  "ward": {
+    "name": "瞬时屏障",
+    "type": "response",
+    "time": 0,
+    "icon": "⬡",
+    "text": "仅在响应攻击时使用：取消这次攻击，攻击次数仍消耗。无需场地格。"
+  }
+}
