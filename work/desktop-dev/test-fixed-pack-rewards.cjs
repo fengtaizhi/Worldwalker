@@ -6,12 +6,13 @@ const {embeddedString} = require('../batch-playtest/player.cjs');
 const html = fs.readFileSync(process.argv[2]||'outputs/行走异度-电脑开发版-长战役.html','utf8');
 const campaign = embeddedString(html,'const CAMPAIGN_HTML=');
 const scripts = [...campaign.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
-const recipes = Object.fromEntries(['ember','snowline','shadow-arms','weave-neutral'].flatMap(file =>
+const recipes = Object.fromEntries(['ember','snowline','shadow-arms','weave-neutral','orbit'].flatMap(file =>
  JSON.parse(fs.readFileSync(`work/fixed-packs-${file}.json`,'utf8').replace(/^\uFEFF/,'')).map(recipe=>[recipe.id,recipe])));
 const locale = vm.runInNewContext(scripts[3].slice(0,scripts[3].indexOf(';(function'))+';CAMPAIGN_EN');
 assert(Object.values(recipes).every(pack=>locale[pack.name]&&locale[pack.name]!==pack.name));
 
 const weapons = new Set(Object.keys(recipes).filter(id=>id.startsWith('arms_')));
+const orbits = new Set(Object.keys(recipes).filter(id=>id.startsWith('orbit_')));
 function load(mode) {
  const realm = vm.createContext({window:{frameElement:{dataset:{mode}}}});
  for (const script of scripts.slice(0,3)) vm.runInContext(script,realm);
@@ -21,8 +22,9 @@ const chapter = load('campaign');
 const endless = load('endless');
 const seen = {first:new Set(),second:new Set(),endless:new Set()};
 const capSeen = new Set();
-const related = {time:'ember',beat:'snowline',spellcontrol:'shadow',warband:'arms'};
+const related = {time:'ember',beat:'snowline',spellcontrol:'shadow',warband:'arms',orbit:'orbit'};
 const groupFor = new Map([
+ ...require('../fixed-packs-orbit.json').map(pack=>[pack.id,'orbit']),
  ...require('../fixed-packs-ember.json').map(pack=>[pack.id,'ember']),
  ...require('../fixed-packs-snowline.json').map(pack=>[pack.id,'snowline']),
  ...require('../fixed-packs-shadow-arms.json').map(pack=>[pack.id,weapons.has(pack.id)?'arms':'shadow'])
@@ -52,7 +54,7 @@ function fight(realm,run,nodeId,stage) {
    assert(run.deck.length+pack.cards.length>=C.settings(run).deckMax);
    capSeen.add(pack.id);
   }
-  if(stage==='first') assert(!weapons.has(pack.id));
+  if(stage==='first') assert(!weapons.has(pack.id)&&!orbits.has(pack.id),'chapter one offered '+pack.id);
   if(run.battles===1&&stage==='endless') assert.equal(recipe.tier,'早期');
   seen[stage].add(pack.id);
  }
@@ -96,6 +98,7 @@ for(let seed=1;seed<=80;seed++) {
  }
 }
 assert([...weapons].every(id=>seen.second.has(id)&&seen.endless.has(id)));
+assert([...orbits].every(id=>seen.second.has(id)&&seen.endless.has(id)),'orbit packs must open in chapter two and endless');
 assert(Object.keys(related).every(faction=>enemyFactions.has(faction)));
 const coverageBatch=['understudy','offbeat','balanceinscription','hasteinscription','vigorinscription','edgeinscription','wayfarer','deckindex','finalverdict'];
 for(const key of coverageBatch){

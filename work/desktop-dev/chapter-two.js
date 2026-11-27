@@ -44,6 +44,11 @@ const extraEncounters=[
  ['c2-optional-gray-crate','灰箱押运道','Grey Crate Transit','重装护卫把货箱拦在山道中央。','Heavy guards block the ridge road with their cargo.'],
  ['c2-optional-failed-echo','废仪记录点','Abandoned Rite Records','烧焦的名册旁，仍有仪式余火在低声应答。','Beside a charred register, the embers of the failed rite still answer.']
 ];
+// Star Orbit encounters only appear on the long chapter map, at fixed side slots.
+const orbitEncounters=[
+ ['c2-orbit-survey','星轨测轨点','Orbit Survey Post','几座测轨架立在山脊上，指针在双方的脚步声里照常走动。','Survey frames stand on the ridge. Their needles keep moving whoever is walking past.'],
+ ['c2-orbit-conjunction','合轨观测站','Conjunction Observatory','观测站的环架同时转到一处，守夜人等的正是这一刻。','Every ring of the observatory turns to the same mark. The night watch has been waiting for this moment.']
+];
 const weavingDetour={...supplies[0],id:'c2-weaving-detour',chapter:2,faction:'beat'};
 let configured=false;
 
@@ -117,7 +122,7 @@ function generateLongMap(C,seed){
  const pick=items=>items[Math.floor(C.random(geography)*items.length)];
  const base=C.generateMap(geography.rng);
  const stories=new Map(nodes.map(node=>[node.id,node]));
- const extras=new Map(extraEncounters.map(([id,name,en,story])=>[id,{id,name,story}]));
+ const extras=new Map([...extraEncounters,...orbitEncounters].map(([id,name,en,story])=>[id,{id,name,story}]));
  const checkpoints=new Map([[0,'c2-N01'],[1,'c2-N02'],[10,'c2-N05'],[23,'c2-N08'],[28,'c2-N09'],[29,'c2-N10']]);
  const side=new Map();
  const placeSide=(ids,slots)=>{
@@ -130,6 +135,8 @@ function generateLongMap(C,seed){
  placeSide(['c2-N03','c2-N04','c2-optional-ember-buyers'],[4,5,9]);
  placeSide(['c2-N06','c2-N07'],[13,15,19]);
  placeSide(extraEncounters.slice(1).map(([id])=>id),[20,21,22,24,25]);
+ placeSide(orbitEncounters.filter(([id])=>encounters[id]).slice(0,1).map(([id])=>id),[6,7,8]);
+ placeSide(orbitEncounters.filter(([id])=>encounters[id]).slice(1).map(([id])=>id),[16,17,18]);
  const battles=Object.keys(encounters).filter(id=>encounters[id].tier==='battle');
  const elites=Object.keys(encounters).filter(id=>encounters[id].tier==='elite');
  const rest=stories.get('c2-rest');
@@ -191,7 +198,9 @@ function configureEncounters(recommendations){
   'ch2-shadow-blackbox':['Black Box Transfer Team','Disrupts the field while recycling its control spells.'],
   'c2-optional-gray-crate':['Grey Crate Escort','Brings heavy equipment and powerful carriers to the ridge.'],
   'c2-optional-failed-echo':['Echo of the Failed Rite Register','Uses the graveyard and banished cards to fuel bursts of damage.'],
-  'c2-N09':['Detention Line Commander','Uses Snowline rotations and weapons to protect its finishers.']
+  'c2-N09':['Detention Line Commander','Uses Snowline rotations and weapons to protect its finishers.'],
+  'c2-orbit-survey':['Star Orbit Survey Team','Keeps pulsing on both turns to wear down your deployed monsters.'],
+  'c2-orbit-conjunction':['Conjunction Observatory Watch','Aligns its orbits, shortens your turns and cashes in its pulses with Falling Star.']
  };
  for(const deck of recommendations){
   const id=deck.id==='ch2-shadow-probe'?'c2-N04':deck.id;
@@ -200,7 +209,7 @@ function configureEncounters(recommendations){
   translations[deck.name]=en;
   translations[deck.plan]=enDescription;
  }
- for(const [,name,en,story,enStory] of extraEncounters){
+ for(const [,name,en,story,enStory] of [...extraEncounters,...orbitEncounters]){
   translations[name]=en;
   translations[story]=enStory;
  }

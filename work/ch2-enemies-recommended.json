@@ -238,5 +238,62 @@
     "hp": 44,
     "location": "N09 · 扣留线",
     "note": "主线首领。限一张持盾卫士，优先靠短拍与魔剑士调度，交互集中在盖放和再部署期间。"
+  },
+  {
+    "id": "c2-orbit-survey",
+    "name": "星轨测轨队",
+    "tier": "battle",
+    "faction": "orbit",
+    "counts": {
+      "orbitwatch": 4,
+      "orbitapprentice": 3,
+      "offsetbeacon": 2,
+      "companionstar": 2,
+      "perihelionsentry": 3,
+      "longcyclecolossus": 1,
+      "conjunctionofficer": 2,
+      "orbitscribe": 2,
+      "eccentricring": 2,
+      "retrogradecomet": 3,
+      "dephase": 1,
+      "stalledastrolabe": 1,
+      "siegewalker": 2,
+      "lantern": 2
+    },
+    "plan": "测轨学徒和轨钟守望先站场，时差信标与伴星对齐相位，合轨星官把合轨换成抽牌和伤害。守望在双方回合都会敲打生命最低的已登场怪物，近日点哨兵在敌方回合替角色接一击。偏心环把巡轨提前到需要的时点，逆行彗芒、失相和停摆星盘拖慢对手的攻击与部署。",
+    "counter": "轨期牌离场或回手会重置相位。优先处理轨钟守望，或让怪物晚一点登场，避开它的巡轨。守望只打已登场怪物，部署中的牌不受影响。",
+    "hp": 30,
+    "location": "第二章随机 · 星轨测轨点",
+    "note": "第二章普通战。第一次遇到星轨，伤害来自持续巡轨，单次威胁不高。"
+  },
+  {
+    "id": "c2-orbit-conjunction",
+    "name": "合轨观测站",
+    "tier": "elite",
+    "faction": "orbit",
+    "counts": {
+      "orbitwatch": 3,
+      "orbitapprentice": 3,
+      "longcyclecolossus": 2,
+      "conjunctionofficer": 2,
+      "ephemeriskeeper": 2,
+      "armillary": 1,
+      "companionstar": 2,
+      "offsetbeacon": 2,
+      "observatory": 2,
+      "orbitaltide": 2,
+      "fallingstar": 1,
+      "aphelion": 2,
+      "fixedchart": 1,
+      "derail": 1,
+      "siegewalker": 2,
+      "shell": 1,
+      "lantern": 1
+    },
+    "plan": "观星塔先留场，轨期怪物登场后首次巡轨提前。合轨星官把每回合第一次合轨换成抽牌和伤害，星历编纂官随巡轨涨攻。轨道潮汐在玩家回合缩短剩余时间，断轨放慢玩家补牌。天穹仪登场时让全体轨期牌立即巡轨，坠星把积攒的巡轨次数结算成直接伤害。",
+    "counter": "坠星没有伤害上限，看到对方场上轨期牌多时，要尽快打掉其中几张。重新部署或回手可以重置相位，锚定星图只能保护一次。轨道潮汐会压缩你的回合，长部署的牌要提早下。",
+    "hp": 36,
+    "location": "第二章随机 · 合轨观测站",
+    "note": "第二章精英战。有完整的星轨引擎和终结牌，场上轨期牌越多威胁越大。"
   }
 ]

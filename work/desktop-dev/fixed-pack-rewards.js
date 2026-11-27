@@ -1,7 +1,9 @@
 function installFixedPackRewards(C, packs) {
  const tiers = {早期:0,中期:1,后期:2};
  const home = {time:'ember',beat:'snowline',spellcontrol:'shadow'};
- const enemyFamilies = {...home,warband:'arms',arms:'arms',weave:'weave-neutral',neutral:'weave-neutral'};
+ const enemyFamilies = {...home,warband:'arms',arms:'arms',orbit:'orbit',weave:'weave-neutral',neutral:'weave-neutral'};
+ // Families that open from chapter two (and in endless runs); chapter one never offers them.
+ const laterFamilies = new Set(['arms','orbit']);
  const rankFor = (run,node) => {
   if (node.type === 'boss') return 2;
   if (run.mode === 'endless') return node.wave >= 5 ? 2 : node.wave >= 3 ? 1 : 0;
@@ -10,7 +12,7 @@ function installFixedPackRewards(C, packs) {
  };
  function eligiblePacks(run,node,rank){
   return packs.filter(pack=>tiers[pack.tier]<=rank&&
-   (run.chapter===2||run.mode==='endless'||pack.family!=='arms')&&
+   (run.chapter===2||run.mode==='endless'||!laterFamilies.has(pack.family))&&
    (run.deck.length+6>=C.settings(run).deckMax||!pack.requiresFullDeck));
  }
  C.fixedReplacement=(run,index)=>{

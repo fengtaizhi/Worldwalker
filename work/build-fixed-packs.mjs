@@ -15,12 +15,12 @@ const context = vm.createContext({});
 vm.runInContext(source,context);
 const {CARDS,Game} = context.TimePact;
 const game = new Game({bot:false});
-const files = ['ember','snowline','shadow-arms','weave-neutral'];
+const files = ['ember','snowline','shadow-arms','weave-neutral','orbit'];
 const groups = await Promise.all(files.map(async file=>JSON.parse((await read(`work/fixed-packs-${file}.json`)).replace(/^\uFEFF/,''))));
 const packs = groups.flat();
-const roles = {garrison:'雪线',chronicle:'树影（旧版）',spellchronicle:'树影（主魔法）',neutral:'无字段',weave:'魔网',arms:'武装',warband:'赤脉战团'};
+const roles = {garrison:'雪线',chronicle:'树影（旧版）',spellchronicle:'树影（主魔法）',neutral:'无字段',weave:'魔网',arms:'武装',warband:'赤脉战团',orbit:'星轨'};
 const faction=id=>roles[CARDS[id].faction]||(game.isEmberCard({key:id})?'烬契':'无字段');
-const restricted=new Set(['arms','warband']);
+const restricted=new Set(['arms','warband','orbit']);
 const names = new Set(), ids = new Set(), recipes = new Set(), appearances = new Map();
 for(const p of packs) {
  assert(['早期','中期','后期'].includes(p.tier),p.id);

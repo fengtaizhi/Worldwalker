@@ -15,6 +15,9 @@ snowline=read('work/desktop-dev/snowline-revision.js')
 arms=read('work/desktop-dev/arms-and-warband.js')
 selected=read('work/desktop-dev/selected-cards.js')
 batch=read('work/desktop-dev/batch-cards-20261126.js')
+orbit=read('work/desktop-dev/orbit-cards.js')
+orbit_keys=('orbitapprentice orbitwatch offsetbeacon conjunctionofficer longcyclecolossus orbitscribe companionstar perihelionsentry ephemeriskeeper armillary '
+ 'eccentricring stalledastrolabe derail retrogradecomet observatory aphelion dephase orbitaltide fixedchart fallingstar').split()
 verdict=read('work/desktop-dev/final-verdict.js')
 pack_groups=json.loads(read('work/desktop-dev/fixed-pack-titles-en.json'))
 fixed_packs=[]
@@ -198,7 +201,7 @@ window.addEventListener('pointerup',e=>{if(!drag)return;""")
  }).items():
   h=h.replace(old,new)
  filter_tag='<select id="deckFilter">'
- patch(filter_tag,filter_tag+('<option value="drafts">本批新卡</option><option value="arms">武装</option><option value="warband">赤脉战团</option>' if lang=='zh' else '<option value="drafts">New cards</option><option value="arms">Arms</option><option value="warband">Redvein Warband</option>'))
+ patch(filter_tag,filter_tag+('<option value="drafts">本批新卡</option><option value="orbit">星轨</option><option value="arms">武装</option><option value="warband">赤脉战团</option>' if lang=='zh' else '<option value="drafts">New cards</option><option value="orbit">Star Orbit</option><option value="arms">Arms</option><option value="warband">Redvein Warband</option>'))
  patch("['custom','time','beat','control','spellcontrol','weave']", "['custom','time','beat','control','spellcontrol','weave','warband']")
  mixed_name='赤脉战团 · 武装混轴' if lang=='zh' else 'Redvein Warband · Arms'
  patch("function deckSelectOptions(){return [[","function deckSelectOptions(){return [['warband',"+js(mixed_name)+"],[")
@@ -213,7 +216,7 @@ window.addEventListener('pointerup',e=>{if(!drag)return;""")
  attack_ai=re.search(r"const ranked=this\.aiPick\(this\.attackTargets\(o\),ref=>\{[^\n]*?\}\);if\(ranked&&ranked\.score>0\)this\.attack",h)
  assert attack_ai
  patch(attack_ai.group(),"const ranked=this.aiPick(this.attackTargets(o),ref=>this.aiAttackScore(o,u,ref));if(ranked&&ranked.score>0)this.attack")
- patch(marker,snowline+"\ninstallSnowlineRevision(Game,CARDS,"+js(lang=='en')+","+js(inscriptions)+",DECK_COUNTS);\n"+arms+"\ninstallArmsAndWarband(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+web_ai+"\ninstallWebCombatAI(Game,"+js(duel_presets)+");\n"+selected+"\ninstallSelectedCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+batch+"\ninstallBatchCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\nfor(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;if(row[0]==='matchSeconds')row[2]=300;if(row[0]==='drawInterval')row[2]=10;}DEFAULT.turnSeconds=30;DEFAULT.matchSeconds=300;DEFAULT.drawInterval=10;"+marker)
+ patch(marker,snowline+"\ninstallSnowlineRevision(Game,CARDS,"+js(lang=='en')+","+js(inscriptions)+",DECK_COUNTS);\n"+arms+"\ninstallArmsAndWarband(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+web_ai+"\ninstallWebCombatAI(Game,"+js(duel_presets)+");\n"+selected+"\ninstallSelectedCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+batch+"\ninstallBatchCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+orbit+"\ninstallOrbitCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\nfor(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;if(row[0]==='matchSeconds')row[2]=300;if(row[0]==='drawInterval')row[2]=10;}DEFAULT.turnSeconds=30;DEFAULT.matchSeconds=300;DEFAULT.drawInterval=10;"+marker)
  # No automatic match timeout. The spell owns a fixed battle-relative deadline.
  h=h.replace('this.c.matchSeconds','this.matchDeadline()').replace('game.c.matchSeconds)-game.now','game.matchDeadline())-game.now')
  patch(marker,verdict+'\ninstallFinalVerdict(Game,CARDS,'+js(lang=='en')+',DECK_COUNTS);\n'+
@@ -242,15 +245,25 @@ window.addEventListener('pointerup',e=>{if(!drag)return;""")
  )))
  labels.update({'siphonblade1':'① 绑定汲生刃','challengebanner1':'① 绑定决斗战旗','armschampion1':'① 从卡组部署武装','armschampion2':'② 送墓武装，保留1生命'} if lang=='zh' else
                {'siphonblade1':'① Bind Lifedrinker Blade','challengebanner1':'① Bind Duel Banner','armschampion1':'① Deploy Arms from the deck','armschampion2':'② Sacrifice Arms to survive with 1 HP'})
- selected_names=('gale winter warhunt sinkline nailedroad fullsupport leafcourier fullsortie leaveposition namescribe emptyinvitation unansweredseat misnamedwitness reverseseating finalverse lingeringchant thresholdkeeper lastchair keepbreath avalanche slopesurveyor rallyhorn casualtyroll fate deckindex lastsupply borrowedshape ashdraw lineweaver frozenline rollcall unquenchedblade bloodtax emptyboard').split()
+ selected_names=('gale winter warhunt sinkline nailedroad fullsupport leafcourier fullsortie leaveposition namescribe emptyinvitation unansweredseat misnamedwitness reverseseating finalverse lingeringchant thresholdkeeper lastchair keepbreath avalanche slopesurveyor rallyhorn casualtyroll fate deckindex lastsupply borrowedshape ashdraw lineweaver frozenline rollcall unquenchedblade bloodtax emptyboard').split()+orbit_keys
  patch("(filter==='all'||filter==='selected'&&deckDraft[key]>0", "(filter==='all'||filter==='drafts'&&"+js(selected_names)+".includes(key)||filter==='selected'&&deckDraft[key]>0")
  labels.update({key+'1':'① '+('发动效果' if lang=='zh' else 'Activate effect') for key in selected_names})
  labels.update({'fullsupport2':'② 再查看牌组顶4张','lingeringchant2':'② 除外魔法置顶','slopesurveyor2':'② 缩短雪崩5秒'} if lang=='zh' else
                {'fullsupport2':'② Look at the top 4 again','lingeringchant2':'② Put a banished spell on top','slopesurveyor2':'② Shorten Avalanche by 5s'})
+ labels.update({'orbitBeacon':'① 对齐下次巡轨','orbitScribe':'① 检索星轨魔法','orbitCompanion':'① 复制轨期与相位','orbitRing':'① 立即巡轨并重新计时',
+  'orbitAstrolabe':'① 攻击间隔+2秒','orbitComet':'① 3点伤害或部署+2秒','orbitAphelion':'① 推迟4秒，巡轨结算两次','orbitDephase':'① 冷却+2秒或预告+1秒',
+  'orbitChart':'① 保留相位','ephemeriskeeper2':'② 移除3星位，部署−3秒'} if lang=='zh' else
+  {'orbitBeacon':'① Align the next pulse','orbitScribe':'① Search a Star Orbit spell','orbitCompanion':'① Copy orbit and phase','orbitRing':'① Pulse now and restart',
+  'orbitAstrolabe':'① Attack interval +2s','orbitComet':'① 3 damage or +2s deployment','orbitAphelion':'① Delay 4s, pulse twice','orbitDephase':'① Recharge +2s or windup +1s',
+  'orbitChart':'① Keep the phase','ephemeriskeeper2':'② Remove 3 stars: −3s deployment'})
  h=re.sub(r"(?m)^(function renderEffects\(\)\{)",'Object.assign(effectNames,'+js(labels)+');\n'+r'\1',h,count=1)
  msg='Remaining duration ' if lang=='en' else '持续剩余 '
  patch('status=planning&&planning.actions.some', "status=u.state==='ready'&&d.duration?"+js(msg)+"+seconds(Math.max(0,u.durationEndsAt-game.now)):planning&&planning.actions.some")
  patch('<div class="status">${status}</div>', '<div class="status">${status}${game.coveredBy(u)?'+js(' · Covered ' if lang=='en' else ' · 盖放 ')+'+seconds(game.remaining(game.coveredBy(u))):""}</div>')
+ # Star Orbit: show the next pulse (and stars) on deployed cards.
+ pulse_msg=js(' · Pulse ' if lang=='en' else ' · 巡轨 ')
+ star_msg=js(' · Stars ' if lang=='en' else ' · 星位 ')
+ patch('<div class="status">${status}${game.coveredBy(u)','<div class="status">${status}${u.state===\'ready\'&&Number.isFinite(u.orbitAt)?'+pulse_msg+'+seconds(Math.max(0,u.orbitAt-game.now)):""}${u.orbitStars?'+star_msg+'+u.orbitStars:""}${game.coveredBy(u)')
  ui_lang=js(lang=='en')
  patch('</head>','<style>'+covered_css+faction_art_css+'</style></head>')
  for key in ['u.key','h.key','previewKey']:
@@ -311,7 +324,7 @@ def card_data(lang):
  return json.loads(payload)
 data=card_data('zh')
 assert all(key in data for pack in fixed_packs for key in pack['cards'])
-assert len({deck['id'] for deck in chapter_two_decks})==len(chapter_two_decks)==9
+assert len({deck['id'] for deck in chapter_two_decks})==len(chapter_two_decks)==11
 assert all(sum(deck['counts'].values())==30 and all(k in data for k in deck['counts']) for deck in chapter_two_decks)
 translations=json.loads(read('work/player/campaign-en.json'))
 translations.update({p['name']:p['en'] for p in fixed_packs})
@@ -339,7 +352,7 @@ translations.update({'整章战役地图':'Chapter map','全图':'Full map','缩
  '本次路线不可到达':'Off your current route','所在地点':'Current stop','可到达':'Reachable','已完成':'Completed',
  '虚线显示后续路线。到达地点后揭晓具体内容。':'Dashed lines show future routes. Details are revealed on arrival.',
  '编组 ·':'Deck camp ·','回复 ·':'Rest ·','宝箱 ·':'Chest ·','商店 ·':'Shop ·','剧情 ·':'Story ·',
- '精英 ·':'Elite ·','首领':'Boss','烬契':'Ember Pact','雪线':'Snowline','树影':'Tree Shadow','武装':'Armament','兽脉':'Bloodline','路边事件':'Route event','险路':'Risky crossing'})
+ '精英 ·':'Elite ·','首领':'Boss','星轨':'Star Orbit','烬契':'Ember Pact','雪线':'Snowline','树影':'Tree Shadow','武装':'Armament','兽脉':'Bloodline','路边事件':'Route event','险路':'Risky crossing'})
 payload='const CAMPAIGN_EN='+js(translations)+';'+read('work/player/campaign-locale.js').replace('playerStorage','localStorage')+';const CARD_DATA='+js(data)+';const BATTLE_HTML='+js(battle)+';'
 del battle,bpages,pages,h
 adv="const achHadSave=!endlessMode&&!!localStorage.getItem('worldwalker-adventure-v1');\n"+read('work/adventure/adventure.js')

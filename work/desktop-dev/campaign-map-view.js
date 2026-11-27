@@ -1,7 +1,7 @@
 function campaignFaction(node){
  if(!['battle','elite','boss'].includes(node.type))return null;
  return {time:['烬契','烬','E'],beat:['雪线','雪','S'],spellcontrol:['树影','影','T'],
-  arms:['武装','武','A'],warband:['兽脉','兽','B']}[node.faction]||null;
+  arms:['武装','武','A'],warband:['兽脉','兽','B'],orbit:['星轨','轨','O']}[node.faction]||null;
 }
 
 function campaignWaypointLabel(node){

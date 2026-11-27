@@ -28,8 +28,16 @@ function installCampaignShop(C, cards, random) {
   rollcall:({deck})=>['relayrider','relief','snowdispatch','snowlinemandate','avalanche','leaveposition'].filter(key=>deck.includes(key)).length>=3,
   unquenchedblade:({run,deck})=>(run.chapter===2||run.mode==='endless')&&deck.some(key=>cards[key].faction==='arms'),
   bloodtax:({run,units})=>(run.chapter===2||run.mode==='endless')&&units.some(key=>cards[key].faction==='warband'),
-  emptyboard:({deck})=>deck.some(key=>['avalanche','sinkline'].includes(key))
+  emptyboard:({deck})=>deck.some(key=>['avalanche','sinkline'].includes(key)),
+  // Star Orbit singles open from chapter two, like the Arms cards.
+  eccentricring:({run,deck})=>later(run)&&orbitCards(deck,true)>=2,
+  offsetbeacon:({run,deck})=>later(run)&&orbitCards(deck,true)>=2,
+  orbitscribe:({run,deck})=>later(run)&&deck.some(key=>cards[key].faction==='orbit'&&cards[key].kind==='spell'),
+  fixedchart:({run,deck})=>later(run)&&deck.filter(key=>cards[key].orbit&&cards[key].kind==='unit').length>=3,
+  fallingstar:({run,deck})=>later(run)&&orbitCards(deck,true)>=4
  };
+ function later(run){return run.chapter===2||run.mode==='endless';}
+ function orbitCards(deck,withPeriod){return deck.filter(key=>cards[key].faction==='orbit'&&(!withPeriod||cards[key].orbit)).length;}
  for(const key of [...universal,...counters,...Object.keys(setups)]){
   if(!cards[key])throw Error(`Unknown merchant card: ${key}`);
  }
