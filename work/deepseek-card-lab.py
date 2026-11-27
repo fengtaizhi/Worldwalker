@@ -15,9 +15,9 @@ ROOT = Path("work/deepseek-card-lab")
 PROJECT_FILES = {
     "project": "outputs/行走异度-项目须知.md",
     "rules": "outputs/行走异度规则书.md",
-    "cards": "outputs/行走异度-卡牌图鉴编辑表-测试版同步.xlsx",
+    "cards": "outputs/行走异度-卡牌图鉴编辑表-开发版.xlsx",
     "relics": "outputs/行走异度-遗物图鉴-测试版.md",
-    "packs": "outputs/行走异度-固定卡包配方-57包.xlsx",
+    "packs": "outputs/行走异度-固定卡包配方-开发版.xlsx",
     "pack_sop": "outputs/行走异度-固定卡包生成-SOP.md",
     "enemies": "outputs/行走异度-敌人卡组图鉴-测试版实装.md",
     "chapter_two_decks": "outputs/行走异度-第二章敌人构筑与难度测试.xlsx",

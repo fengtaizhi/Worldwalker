@@ -45,7 +45,12 @@
   "superseded": [
     "outputs/行走异度-卡牌图鉴编辑表-测试版同步.xlsx",
     "outputs/行走异度-固定卡包配方-测试版.xlsx",
-    "outputs/行走异度-固定卡包配方-现行.xlsx"
+    "outputs/行走异度-固定卡包配方-现行.xlsx",
+    "outputs/行走异度-固定卡包配方-57包.xlsx",
+    "outputs/行走异度-卡牌图鉴编辑表-20261127.xlsx",
+    "outputs/旧图鉴归档/行走异度-固定卡包配方-测试版.xlsx",
+    "outputs/旧图鉴归档/行走异度-固定卡包配方-现行.xlsx",
+    "outputs/旧图鉴归档/行走异度-卡牌图鉴编辑表-测试版同步.xlsx"
   ],
   "files": [
     {
@@ -75,8 +80,8 @@
     {
       "page": "design",
       "path": "outputs/行走异度-技术维护与智能体交接.md",
-      "sha256": "0443a05f433882a596ff728335c7e4286cfc2cf1c5b07c4979e8c4f3fc3bce33",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9DTHlFakpFOXpGcVQ0TFFlS3JTWEln_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-技术维护与智能体交接.md\")"
+      "sha256": "e74433f5d725cc759d0e38976abaebe28340e70a184bf25bae066d876fcb121c",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV84QlpZRlhkVmVLSVUzR2tpeVJ4LWZR_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-技术维护与智能体交接.md\")"
     },
     {
       "page": "relics",
@@ -98,9 +103,9 @@
     },
     {
       "page": "cards",
-      "path": "outputs/行走异度-固定卡包配方-57包.xlsx",
+      "path": "outputs/行走异度-固定卡包配方-开发版.xlsx",
       "sha256": "ba35bbceb6171dee4c601f9fedf3084c3b7884adfbe9df2c91463f032d80976c",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV94bUhDOXVzeWx2M3dSN0FadHVucUFR_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-57包.xlsx\")"
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV81Smt4eENNU29pdm02RlVvaUlzTTFB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-开发版.xlsx\")"
     },
     {
       "page": "packSop",
@@ -128,9 +133,9 @@
     },
     {
       "page": "cards",
-      "path": "outputs/行走异度-卡牌图鉴编辑表-20261127.xlsx",
+      "path": "outputs/行走异度-卡牌图鉴编辑表-开发版.xlsx",
       "sha256": "ae65caca65affbb82bb06a7eb4a6b4eb97730a7d80e1737be3b979045a052de2",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9SVWhWamlYamw3dzNCcEs4dWlSeElR_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-20261127.xlsx\")"
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV83dU96Qk05N0VBUFJKSHh6ejk0NERB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-开发版.xlsx\")"
     },
     {
       "page": "design",
@@ -159,8 +164,8 @@
     {
       "page": "design",
       "path": "outputs/行走异度-项目须知.md",
-      "sha256": "6ead6a041874db3b83c6a38318b502d79ae149aa788156e2e9c77d69925d4cd2",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9qNTJrSVhiUm5MTzF5b3A2UUdyS1pB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-项目须知.md\")"
+      "sha256": "48821ddd347c9101efb74ccb0545f31aa139d09c6132afeaab4c1c8201734dfd",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9acDBmZUthbUtFbGpZTGFiMGdTeWRn_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-项目须知.md\")"
     },
     {
       "page": "design",
@@ -194,43 +199,43 @@
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-汲生刃修订.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-汲生刃修订.xlsx",
       "sha256": "3027fe69e1e8857b92c361dc8b8776337c57c7cac7177d6e6b4d82c13b5dad72",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-汲生刃修订.xlsx](library-file:fde1_bGliZmlsZV94Y3N1NHZGVTAwcmFzRXRCcHZzSENR_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-魔剑士盖放修订.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-魔剑士盖放修订.xlsx",
       "sha256": "cb7414393adf08d0a265d40e13251117f8d7030783d3d35eaef8116e5d335611",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-魔剑士盖放修订.xlsx](library-file:fde1_bGliZmlsZV9mMVRvMUIzWW9oTFlvektxblNucTlR_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-三张新武装已实装.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-三张新武装已实装.xlsx",
       "sha256": "d633d4e2a7e32497af26470cca3fff4d5dd2503c65e99c0bd871fce46ed00c51",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-三张新武装已实装.xlsx](library-file:fde1_bGliZmlsZV96YktPbTV2d1gzXzlqRVJOZDZiVmt3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-四张网页版已实装.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-四张网页版已实装.xlsx",
       "sha256": "4a372f72ad57dca19e59944ef7366ecc942b023f322d70445e70b9414ccb700f",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-四张网页版已实装.xlsx](library-file:fde1_bGliZmlsZV9KM1pWZGhNUFFIX24ybDhxTHFFOWJB_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-增补四张兽人.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-增补四张兽人.xlsx",
       "sha256": "f7b67a6b752f449e26154fff0960afe05885712dbf83535fd32211da6cab6680",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-增补四张兽人.xlsx](library-file:fde1_bGliZmlsZV90UmRRTlRwWTNmYlNIeXZEM2hSNW5R_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-战策军徽已实装.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团-战策军徽已实装.xlsx",
       "sha256": "6c309ebef034242a1acbfcc6fd5d07cb0d12e061eacf57d4612b7125b05ef119",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团-战策军徽已实装.xlsx](library-file:fde1_bGliZmlsZV9CNXVRZW5kT1JvSlAxbTZCRlJCTEdn_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团.xlsx",
+      "path": "outputs/旧图鉴归档/01a11742-065b-71e2-8714-b8d40d85af20/行走异度-卡牌图鉴编辑表-武装与赤脉战团.xlsx",
       "sha256": "281d1830cb5b4194514e6bae1e837d3872384ae245c5817a23719461ae333099",
       "markdown": "[行走异度-卡牌图鉴编辑表-武装与赤脉战团.xlsx](library-file:fde1_bGliZmlsZV96blNESkI2dkFZekJTdVVrdEF3ckV3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
@@ -266,13 +271,13 @@
     },
     {
       "page": "drafts",
-      "path": "outputs/时契当前卡牌图鉴.docx",
+      "path": "outputs/旧图鉴归档/时契当前卡牌图鉴.docx",
       "sha256": "f96b116fc8fdc88659360aa686235011f943e61caee8a826b8fb09d96332406c",
       "markdown": "[时契当前卡牌图鉴.docx](library-file:fde1_bGliZmlsZV9xSm9EYnVtVDlRQ0Q2ejhVd1UydmdR_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/时契当前卡牌图鉴与规则.docx",
+      "path": "outputs/旧图鉴归档/时契当前卡牌图鉴与规则.docx",
       "sha256": "8a002e57033a4888fd09478ac56bf7b38b2b3683a6a1c0adf6dd323c52af79cd",
       "markdown": "[时契当前卡牌图鉴与规则.docx](library-file:fde1_bGliZmlsZV9wYVZfUnk1NUo5ajRXdmp3RFFHNUx3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
@@ -362,37 +367,37 @@
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261021/行走异度-卡牌图鉴编辑表.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261021/行走异度-卡牌图鉴编辑表.xlsx",
       "sha256": "d68cac2f3785d6680e1c36c8355894ea45beb7377d72bcf23a0a1ec013737bc3",
       "markdown": "[20261021 行走异度-卡牌图鉴编辑表.xlsx](library-file:fde1_bGliZmlsZV8tV05vNmhtcFRneXNNeUNNOGplRHhn_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261022/行走异度-卡牌图鉴编辑表.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261022/行走异度-卡牌图鉴编辑表.xlsx",
       "sha256": "be8994a08b60ebec0346e61e6d9fc7aa45a699d226b78f6fefaee17cb260ada2",
       "markdown": "[20261022 行走异度-卡牌图鉴编辑表.xlsx](library-file:fde1_bGliZmlsZV9wNmRnT0FoekdfUm5vS29QdHZ6Ymx3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261023/行走异度-卡牌图鉴编辑表.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261023/行走异度-卡牌图鉴编辑表.xlsx",
       "sha256": "6beae71399b9c35d8a1ae22d10178de0983f1f343b3da15cce8d9e9a30490461",
       "markdown": "[20261023 行走异度-卡牌图鉴编辑表.xlsx](library-file:fde1_bGliZmlsZV8tQ3h5cFFzajJJRGwyUHdwOXZ6aG5B_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261109/行走异度-卡牌图鉴编辑表-四张刻印.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261109/行走异度-卡牌图鉴编辑表-四张刻印.xlsx",
       "sha256": "be403556dd8b7aa5575bfe66d9793415e5a6bddab23fee278ed1f339463b751b",
       "markdown": "[20261109 行走异度-卡牌图鉴编辑表-四张刻印.xlsx](library-file:fde1_bGliZmlsZV82SWtRZjdwYUlOZnRYb1YwTTJ6Z3VB_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261109/行走异度-卡牌图鉴编辑表-已补齐.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261109/行走异度-卡牌图鉴编辑表-已补齐.xlsx",
       "sha256": "2ccf7f58c938a2b45a129ea2ddb16cda3db28772b6a961e1aa9af8c4b25ec610",
       "markdown": "[20261109 行走异度-卡牌图鉴编辑表-已补齐.xlsx](library-file:fde1_bGliZmlsZV9rZW0yYUdHa1ZrdENwVExYWjlhSXFR_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "drafts",
-      "path": "outputs/card-catalog-20261109/行走异度-卡牌图鉴编辑表.xlsx",
+      "path": "outputs/旧图鉴归档/card-catalog-20261109/行走异度-卡牌图鉴编辑表.xlsx",
       "sha256": "d8444e82456b954dedc2551bcf04f5333acdb7dc67335843f219f388012f73ec",
       "markdown": "[20261109 行走异度-卡牌图鉴编辑表.xlsx](library-file:fde1_bGliZmlsZV85TnIyV2xPQjJCWFNLUktHbXFxSUln_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
