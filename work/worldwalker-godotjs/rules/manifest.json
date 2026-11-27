@@ -1,0 +1,22 @@
+{
+ "source": "outputs/行走异度-玩家网页版-20261127-长地图.html",
+ "sourceSha256": "1edbd9f81cfbad5ac03c3a90443e1101630d5aa187790aed775848086b792b62",
+ "generated": {
+  "battle_zh.js": {
+   "bytes": 363539,
+   "sha256": "64c79742043af501185323fd204239796950db9a98bd7c0a22607f52e6d1174e"
+  },
+  "battle_en.js": {
+   "bytes": 350362,
+   "sha256": "3bbc3458ac2455f97e0d6b0b1294bd8811f83e2a7fff5b8a528040be9b7249f9"
+  },
+  "campaign.js": {
+   "bytes": 318978,
+   "sha256": "b3b366b3844fbacdf82b72ba006d4009fb3fd54035e10e4a45b504ef4343d7a0"
+  },
+  "player_rules.json": {
+   "bytes": 116,
+   "sha256": "9f3d5acb4519d184deb493f856f9c87fe5c218e1cff47f815ecc5d3ca2d77c55"
+  }
+ }
+}

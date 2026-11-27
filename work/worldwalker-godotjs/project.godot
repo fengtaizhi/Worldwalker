@@ -1,0 +1,20 @@
+﻿; Engine configuration file.
+; Built with GodotJS (Godot 4.6.1 + QuickJS-ng). See README.md.
+config_version=5
+
+[application]
+config/name="行走异度"
+run/main_scene="res://scenes/boot.tscn"
+
+[autoload]
+Rules="*res://bridge/rules.js"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[rendering]
+renderer/rendering_method="mobile"

@@ -1,0 +1,10 @@
+{
+ "turnSeconds": 30,
+ "matchSeconds": 300,
+ "drawInterval": 10,
+ "cards": {
+  "breaker": {
+   "deploy": 25
+  }
+ }
+}
