@@ -107,6 +107,15 @@ class RulesBridge extends godot.Node {
       case "relic_detail": ctl.relicDetail(c.id); break;
       case "battle_finish": ctl.finishBattle(!!c.win, c.hp); break;
       case "retreat": ctl.retreat(); break;
+      case "chapter_choice": ctl.chapterChoice(c.id); break;
+      case "chapter_skip": ctl.chapterSkip(); break;
+      case "convoy": ctl.convoy(); break;
+      case "route_choice": ctl.routeChoice(c.selected, c.deck, c.collection, c.trimmed); break;
+      case "echo_menu": ctl.echoMenu(); break;
+      case "echo_open": ctl.echoScene(c.id); break;
+      case "echo_choose": ctl.echoChoose(c.id, c.index); break;
+      case "debug_chapter_two": ctl.debugChapterTwo(); break;
+      case "debug_advance": ctl.debugAdvanceTo(c.kind); break;
     }
     return spec ? JSON.stringify(spec) : "";
   }

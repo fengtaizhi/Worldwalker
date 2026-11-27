@@ -125,6 +125,9 @@ class CampaignController {
   // ---------- Story panel (render) ----------
   storyView() {
     const r = this.run, C = this.C;
+    if (r.phase === 'won' && r.chapter === 2) return this.chapterTwoEnding();
+    if (r.phase === 'story' && r.chapter === 2) return this.chapterScene();
+    if (r.phase === 'routeEvent') return this.routeEventView();
     if (r.phase === 'won' || r.phase === 'lost') return { kind: 'end', chapterTag: r.phase === 'won' ? 'CHAPTER COMPLETE' : 'THE THREAD BREAKS',
       title: r.phase === 'won' ? '你已不再只是余响' : '残响归于寂静',
       text: r.phase === 'won' ? '火焰、盾墙与封缄在你之中交织。你同化了三方留下的记忆，第一次拥有了属于自己的轮廓。第一章结束。' : '魔力失去了维系自身的结构。这一局的同化旅程已经结束；下一次苏醒，将从新的微光开始。',
@@ -148,15 +151,128 @@ class CampaignController {
       camps: r.phase === 'map' && r.frontier.length ? r.frontier.map(id => ({ label: this.waypointLabel(C.node(id, r)), ...this.campHint([id]) })) : [] };
   }
 
+  // ---------- Chapter two scenes (chapter-two-ui: chapterOneRecap / chapterScene / chapterTwoEnding) ----------
+  ct(zh, en) { return this.t(zh, en); }
+  chapterOneRecap() {
+    const clues = this.run.chapterOneClues || {}, p = [];
+    p.push(this.ct('最后的阻碍沉寂下来，你终于维持住了自己的轮廓。散落的术式在体内重组，却没有告诉你，你究竟是什么。', 'The last obstacle falls silent, and your form finally holds. Fragments of spells reform within you, but they do not tell you what you are.'));
+    if (clues.ashes) p.push(this.ct('残页的记录早于失败仪式。那场仪式也许扰动了你，却未必是一切的起点。', 'The ritual page predates the failed rite. The rite may have disturbed you, but it may not have started everything.'));
+    if (clues.snowline) p.push(this.ct('运输记录里列着观测器材。有人在封锁之外，还想弄清这里发生了什么。', 'The convoy records list observation equipment. Someone wanted to understand what happened here, even as others enforced the cordon.'));
+    if (clues.note) p.push(this.ct('笔记里的异常位置和你走过的路线相近。记录者留下了问号。', 'The anomalous readings follow roughly where you travelled. The investigator left a question mark.'));
+    p.push(this.ct('远处传来一阵与你苏醒时相似的波动。你朝那个方向移动。', 'A fluctuation in the distance feels familiar from your awakening. You move towards it.'));
+    return { tag: 'CHAPTER COMPLETE', title: this.ct('你已不再只是余响', 'More Than an Echo'), paragraphs: p };
+  }
+  chapterScene() {
+    const r = this.run, C = this.C, CT = this.R.WorldwalkerChapterTwo, n = C.node(r.current, r), state = r.chapterTwo;
+    const seen = id => r.visited.includes('c2-' + id), b = (id, zh, en, primary = false) => ({ id, label: this.ct(zh, en), primary });
+    const p = [], pre = [];
+    if (n.id !== 'c2-N06') p.push(this.ct(n.story, CT.translations[n.story]));
+    let buttons = [b('continue', '继续', 'Continue', true)];
+    switch (n.id) {
+      case 'c2-N01': if (!state.preview) pre.push(this.chapterOneRecap()); break;
+      case 'c2-N03':
+        p.push(this.ct('研究员：“他们担心你越过封锁线，我担心所有人只想尽快结束这件事。你可以拒绝靠近，但请别毁掉那些记录。”', 'The researcher says, “They worry that you will cross the cordon. I worry that everyone just wants this to end. You can refuse to come closer. Just leave the records intact.”'));
+        buttons = [b('allow', '允许外部观察', 'Allow external observation'), b('decline', '保持距离', 'Keep your distance')]; break;
+      case 'c2-N05':
+        p.push(seen('N03') ? this.ct('研究员把两份文书并排放下。', 'The researcher lays the two documents side by side.') : this.ct('研究员：“我是这次调查的记录人员。先看记录。”', '“I keep the records for this investigation,” says the researcher. “Start with these.”'));
+        p.push(this.ct('“这份扣留令来自驻防指挥官，另一份保留请求来自我们。你到达之前，这里的异常就已出现。树影也在追查这里。”', '“The commander ordered detention. We asked them to preserve the subject. The anomaly was recorded before you arrived. Tree Shadow is investigating too.”')); break;
+      case 'c2-N06':
+        p.push(this.ct('交手结束后，负伤的士兵退到路旁。你看见担架需要经过刚刚打通的山道。', 'When the fighting ends, the wounded soldier withdraws to the roadside. Stretcher bearers need the path you just opened.'));
+        buttons = [b('spare', '留出撤退空间', 'Leave room to withdraw'), b('move', '继续赶路', 'Move on')]; break;
+      case 'c2-N08':
+        p.push(seen('N04') ? this.ct('先前拦住你的调查员回到观测处。', 'The investigator who stopped you earlier returns to the post.') : this.ct('来者：“我是树影的调查员。我们维护封印，也调查可能危及它的异常。”', '“I am a Tree Shadow investigator. We protect the seal and look into anomalies that might threaten it.”'));
+        p.push(this.ct('研究员：“异常在你来之前就已存在。” 调查员：“但你经过时，读数又变了。这里可能涉及封印，关联还不足以判断来源。”', 'The researcher points to the older records. “The anomaly was here before you.” The investigator replies, “But the readings changed as you passed. The seal may be at risk. That does not tell us the source.”'));
+        p.push(state.assimilation ? this.ct('调查员注视新取得的术式在你体内重新组合。', 'The investigator watches the newly acquired spells take shape within you.') : this.ct('调查员辨认出你已经能维持的术式痕迹。', 'The investigator recognises the traces of spells you can already sustain.'));
+        if (state.observation === 'decline') p.push(this.ct('研究员补了一句：“上一次你保持了距离。接下来的安排仍由你决定。”', 'The researcher adds, “You kept your distance last time. You can still decide what happens next.”'));
+        p.push(this.ct('树影愿封存材料并护送你，研究员则提议共享副本、接受有限观察。驻防指挥官还没有同意放行。', 'Tree Shadow offers to seal the records and escort you out. The researcher proposes shared copies and limited observation. The commander has not agreed to let you leave.')); break;
+      case 'c2-N10':
+        p.push(this.ct('树影接管完整材料，换取暂缓强制处置与护送。你将暂时无法自由调阅完整材料。', 'Tree Shadow offers an escort and a temporary hold on forcible action. It would keep the full records, and you would have to request access.'));
+        p.push(this.ct('你也可以让调查参与者各留一份完整副本。你仍能核对记录，同时接受外部观察，能力和行踪会被更多人记下。', 'You can also give each participant a complete copy. You keep access to the records and agree to external observation, so more people will know what you can do and where you go.'));
+        buttons = [b('sealed', '交由树影封存', 'Seal the records with Tree Shadow'), b('shared', '共享副本，接受有限核验', 'Share copies and accept limited observation')]; break;
+    }
+    return { kind: 'scene', pre, chapterTag: this.ct('封印之下', 'Beneath the Seal'), title: this.ct(n.name, n.en), paragraphs: p, choices: buttons };
+  }
+  chapterTwoEnding() {
+    const sealed = this.run.chapterTwo.resolution === 'sealed';
+    return { kind: 'scene', pre: [], chapterTag: 'CHAPTER COMPLETE', title: this.ct('证据已有归处', 'The Evidence Has a Custodian'), choices: [],
+      paragraphs: [sealed ? this.ct('树影调查员收起完整材料，沿山侧通路带你离开。“我会封存它们，但不会替你写下无害的结论。”', 'The investigator takes the complete records and escorts you down the ridge road. “I will seal these records. I cannot declare you harmless.”') :
+        this.ct('你把副本分别交给研究员和树影调查员，自己也留了一份。研究员依约只观察外部表现，树影见证并继续追查。', 'You give complete copies to the researcher and the investigator, keeping one for yourself. The researcher agrees to observe only from outside. Tree Shadow witnesses the agreement and continues its inquiry.'),
+        this.ct('封锁区渐渐退到身后，那阵波动仍偶尔传来。你知道了他们为什么追查你，却还不知道自己与这里有什么关系。', 'The cordon recedes behind you, but the fluctuation still returns from time to time. You know why they were pursuing you. What connects you to this place is still unclear.')],
+      button: { label: this.ct('开始新旅程', 'Start a new journey'), action: 'restart' } };
+  }
+  // The page starts chapter two from render() once the chapter-one boss is won.
+  syncChapter() {
+    const r = this.run;
+    if (r.chapter !== 2 && r.phase === 'won' && this.C.node(r.current, r)?.type === 'boss' && this.R.WorldwalkerChapterTwo.start(this.C, r)) {
+      this.focus = r.frontier[0]; this.draft = null; this.save();
+      this.toast(this.ct('第一章完成，已进入第二章。', 'Chapter One complete. Chapter Two unlocked.'));
+    }
+  }
+  chapterChoice(id) { if (this.R.WorldwalkerChapterTwo.finishScene(this.C, this.run, id)) this.save(); }
+  chapterSkip() { if (this.R.WorldwalkerChapterTwo.skipAssimilation(this.C, this.run)) { this.modal = null; this.save(); } }
+  convoy() { (this.run.chapterOneClues ??= {}).snowline = true; this.convoyShown = true; this.save(); }
+
+  // ---------- Route events (campaign-route-events-ui) ----------
+  routeEventView() {
+    const r = this.run, C = this.C, ev = C.routeEvents.events[C.node(r.current, r).routeEvent], pair = x => this.t(x[0], x[1]);
+    const names = list => [...new Set(list)].map(k => ({ key: k, name: this.CARD_DATA[k].short }));
+    return { kind: 'routeEvent', chapterTag: this.t('路边事件', 'Route event'), title: pair(ev.name), text: pair(ev.story),
+      choices: ev.choices.map((choice, index) => { const available = C.routeEvents.canChoose(r, choice);
+        return { index, text: pair(choice.text), available, deck: available && !!(choice.swap || choice.copy || choice.remove), collection: available && !!(choice.swap || choice.sell),
+          trim: available && choice.trim ? C.routeEvents.trimCount(r) : 0 }; }),
+      deckCards: names(r.deck), collectionCards: names(r.collection), trimCards: r.deck.map((k, i) => ({ index: i, key: k, name: this.CARD_DATA[k].short })),
+      fallback: !C.routeEvents.anyChoice(r, ev), fallbackLabel: this.t('无以为继，继续赶路', 'Nothing left to offer. Move on.'),
+      deckLabel: this.t('选择卡组牌', 'Choose a deck card'), collectionLabel: this.t('选择收藏牌', 'Choose a collection card'),
+      trimLabel: this.t(`选择 ${C.routeEvents.trimCount(r)} 张要永久移除的牌`, `Select ${C.routeEvents.trimCount(r)} cards to remove permanently`) };
+  }
+  routeChoice(selected, deckKey, collectionKey, trimmed) {
+    if (selected === 'fallback') this.toast(this.t('没有可支付的选项，只能空手离开。', 'No affordable option; you leave empty-handed.'));
+    if (!this.C.routeEvents.choose(this.run, selected, deckKey || undefined, collectionKey || undefined, trimmed || [])) {
+      this.toast(this.t('请检查所选卡牌和资源。换牌时，两张牌的名称须不同。', 'Check your card selections and resources. Swap cards must have different names.'));
+      return;
+    }
+    this.save();
+  }
+  promisesView() {
+    const r = this.run, C = this.C;
+    return (r.routePromises || []).map(p => {
+      const ev = C.routeEvents.events[p.source || p.kind]; if (!ev) return null;
+      const detail = p.kind === 'supply' ? this.t(`还需胜利 ${p.remaining} 场`, `${p.remaining} wins remaining`) : p.kind === 'waypoint' ? this.t('本章下一处织室', 'Next deck camp this chapter') :
+        p.kind === 'pledge' ? this.t(`下一战 · ${this.CARD_DATA[p.card]?.short || p.card} 暂存`, `Next battle · ${this.CARD_DATA[p.card]?.short || p.card} set aside`) : this.t('下一场战斗', 'Next battle');
+      return this.t(ev.name[0], ev.name[1]) + ' · ' + detail;
+    }).filter(Boolean);
+  }
+
+  // ---------- Journey echoes (story-echoes-ui) ----------
+  echoOptions() { return this.R.WorldwalkerStoryEchoes.options(this.C, this.run); }
+  echoMenu() { this.modal = { kind: 'echoMenu' }; }
+  echoScene(id) {
+    if (!this.echoOptions().some(x => x.id === id)) return;
+    this.modal = { kind: 'echoScene', id };
+    // chapter-two-ui marks the chapter-one clues when these two echoes are opened.
+    if (this.run.chapter !== 2 && ['ashes', 'note'].includes(id)) { (this.run.chapterOneClues ??= {})[id] = true; this.save(); }
+  }
+  echoChoose(id, index) { if (this.R.WorldwalkerStoryEchoes.choose(this.C, this.run, id, index)) { this.modal = null; this.save(); } }
+  echoModal(m) {
+    const E = this.R.WorldwalkerStoryEchoes.EVENTS, pair = x => this.t(x[0], x[1]);
+    if (m.kind === 'echoMenu') return { kind: 'echoMenu', title: this.t('旅途余响', 'Journey Echoes'), items: this.echoOptions().map(({ id }) => ({ id, label: pair(E[id].name) })) };
+    const option = this.echoOptions().find(x => x.id === m.id); if (!option) return null;
+    const e = E[m.id], node = this.C.node(option.target, this.run), extra = [];
+    if (this.run.chapter !== 2 && m.id === 'ashes') extra.push(this.t('残页边角的波动记号，早于仪式启动。', 'The fluctuation marked at the edge of the page predates the rite.'));
+    if (this.run.chapter !== 2 && m.id === 'note') extra.push(this.t('记录者在你走过的位置旁画了一个问号。', 'The investigator drew a question mark next to the path you took.'));
+    return { kind: 'echoScene', id: m.id, title: pair(e.name), text: pair(e.text), node: node ? node.name : '', extra, choices: e.choices.map((c, i) => ({ index: i, label: pair(c) })) };
+  }
   // ---------- Modals ----------
   modalView() {
     const m = this.modal, r = this.run, C = this.C;
     if (!m) return null;
+    if (m.kind === 'echoMenu' || m.kind === 'echoScene') return this.echoModal(m);
     const cap = C.settings(r).deckMax;
     switch (m.kind) {
       case 'packs': return { kind: 'packs', title: '同化成功 · 选择一组卡牌', text: `整组全部获得；当前卡组 ${r.deck.length}/${cap}，超出部分进入本局收藏。`,
         hint: r.mode === 'endless' ? null : this.campHint(C.node(r.current, r)?.next || []),
-        packs: (r.packs || []).map((p, i) => ({ index: i, name: p.name, enemyReward: !!p.enemyReward, cards: p.cards.map(k => this.card(k)), button: '同化这组牌' })) };
+        packs: (r.packs || []).map((p, i) => ({ index: i, name: p.name, enemyReward: !!p.enemyReward, cards: p.cards.map(k => this.card(k)), button: '同化这组牌' })),
+        ...this.packExtras() };
       case 'shop': return { kind: 'shop', title: this.t('行商 · 单卡与遗物', 'Merchant · Cards and Relics'),
         text: this.t('购买单张卡牌。卡组未满时直接加入，已满时进入本局收藏。', 'Buy individual cards. They join your deck if there is room, or your collection if it is full.'),
         deck: `${this.t('当前卡组', 'Current deck')} ${r.deck.length}/${cap} · ${this.t('购买后加入', 'Purchases go to')} ${r.deck.length < cap ? this.t('卡组', 'deck') : this.t('本局收藏', 'collection')}`,
@@ -190,13 +306,26 @@ class CampaignController {
     return null;
   }
 
+  packExtras() {
+    const r = this.run, n = this.C.node(r.current, r);
+    const skip = r.chapter === 2 && ['battle', 'boss'].includes(n?.type) ? this.ct('跳过同化奖励', 'Skip assimilation reward') : '';
+    let convoy = '', convoyText = '';
+    if (r.chapter !== 2 && n?.faction === 'beat' && ['battle', 'elite', 'boss'].includes(n.type)) {
+      if (!r.chapterOneClues?.snowline) convoy = this.ct('查看运输记录', 'Read the convoy records');
+      else if (this.convoyShown) convoyText = this.ct('运输记录里列着观测器材。负责封锁的巡逻队只收到了驻防命令。', 'The convoy manifest lists observation equipment. The patrol enforcing the cordon received only its garrison orders.');
+    }
+    return { skip, convoy, convoyText };
+  }
+
   view() {
+    this.syncChapter();
     const r = this.run, C = this.C, D = this.R.WorldwalkerRelics.DATA;
     return {
       phase: r.phase, chapter: r.chapter === 2 ? 2 : 1, inBattle: !!this.battle,
       chapterNumber: r.chapter === 2 ? 'WORLDWALKER · CHAPTER II' : 'WORLDWALKER · CHAPTER I', chapterTitle: r.chapter === 2 ? '封印之下' : '断网余响',
       resources: { hp: `${Math.ceil(r.hp)} / ${r.maxHp}`, gold: r.gold, deck: `${r.deck.length}/${C.settings(r).deckMax}`, collection: r.collection.length, battles: r.battles, fragments: r.mode === 'endless' ? null : C.fragments(r) },
       relics: r.relics.map(k => ({ id: k, label: D[k].icon + ' ' + (this.lang === 'en' ? D[k].en : D[k].name) })),
+      echoes: r.phase === 'battle' ? 0 : this.echoOptions().length, promises: this.promisesView(),
       map: this.mapView(), story: this.storyView(), modal: this.modalView(), toast: { text: this.toastText, seq: this.toastSeq }
     };
   }
@@ -265,5 +394,30 @@ class CampaignController {
     else if (r.phase === 'relic') this.modal = { kind: 'relicChoice' };
   }
   retreat() { if (this.run.phase !== 'battle') return; this.run.phase = 'lost'; this.battle = null; this.save(); }
+
+  // ---------- Test helpers (Godot screenshot tests only) ----------
+  debugChapterTwo() { this.restart(); this.R.WorldwalkerChapterTwo.start(this.C, this.run, true); this.focus = this.run.frontier[0]; this.save(); }
+  // Auto-plays (battles count as wins) until the story panel shows `kind` ("scene" or "routeEvent").
+  debugAdvanceTo(kind) {
+    for (let guard = 0; guard < 120; guard++) {
+      const v = this.view(), s = v.story;
+      if (s?.kind === kind && !v.modal) return true;
+      if (v.modal?.kind === 'packs') { this.claim(0); continue; }
+      if (v.modal?.kind === 'relicChoice') { this.relicClaim(null); continue; }
+      if (v.modal?.kind === 'shop') { this.action('leaveShop'); continue; }
+      if (v.modal?.kind === 'editor') { this.action('saveDeck'); continue; }
+      if (v.modal) { this.modal = null; continue; }
+      if (s?.kind === 'scene') { if (!s.choices.length) return false; this.chapterChoice(s.choices[0].id); continue; }
+      if (s?.kind === 'routeEvent') { this.routeChoice('fallback'); continue; }
+      const r = this.run;
+      if (r.phase === 'map') { const avail = v.map.markers.filter(m => m.state === 'available');
+        const want = avail.find(m => kind === 'routeEvent' ? this.C.node(m.id, r).routeEvent : this.C.node(m.id, r).type === 'story') || avail[0];
+        this.selectNode(want.id); if (this.action('enter')) this.finishBattle(true, Math.max(1, r.hp - 2)); continue; }
+      if (r.phase === 'rest') this.action('rest'); else if (r.phase === 'chest') { this.action('chest'); this.modal = null; if (r.phase === 'relic') this.relicClaim(null); }
+      else if (r.phase === 'camp') this.action('saveDeck'); else if (r.phase === 'shop') this.action('leaveShop'); else if (r.phase === 'reward') this.action('reward'); else if (r.phase === 'relic') this.relicClaim(null);
+      else return false;
+    }
+    return false;
+  }
 }
 module.exports = { CampaignController, ICON, TYPE };

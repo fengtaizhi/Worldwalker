@@ -3206,7 +3206,7 @@ CARDS.breaker.deploy=25;DEFAULT.turnSeconds=30;DEFAULT.matchSeconds=300;DEFAULT.
 
 const TimePact=globalThis.TimePact;delete globalThis.TimePact;
 const {Game,TacticalPlan,CARDS,SCHEMA,DEFAULT,config}=TimePact;
-// ---- enemies.js ----
+// ---- enemies ----
 (function(module){
 (function(root){
 // Every list is an explicit 30-card construction; adding a card to the catalogue never changes it.
@@ -3268,10 +3268,9 @@ function get(n){
 function setup(Game,spec,ai=false){const g=new Game({...spec.rules,bot:true,aiVsAi:ai,fixedOpening:false,seed:spec.seed,deckTypes:['custom','custom']});g.campaignId=spec.id;g.p[0].hp=spec.hp;g.p[0].maxHp=spec.maxHp;g.p[1].hp=g.p[1].maxHp=spec.enemyHp;for(const [o,deck]of [[0,spec.deck],[1,spec.enemyDeck]]){if(!deck)throw Error('Missing campaign deck');const p=g.p[o];p.hand=[];p.deck=deck.map(k=>{if(!g.c.cards[k])throw Error('Unknown campaign card: '+k);return g.card(o,k);});for(let i=p.deck.length-1;i>0;i--){const j=Math.floor(g.random()*(i+1));[p.deck[i],p.deck[j]]=[p.deck[j],p.deck[i]];}for(let i=0;i<g.c.startHand;i++)g.draw(o);}g.applyRouteBattleEffects?.(spec.routeBattleEffects);return g;}
 const api={profiles,get,setup};if(typeof module!=='undefined')module.exports=api;else root.CampaignEnemies=api;
 })(globalThis);
-
 })(undefined);
 
-// ---- relics.js ----
+// ---- relics ----
 (function(module){
 (function(root){
 'use strict';
@@ -3366,7 +3365,6 @@ function installCampaign(C,{chestRelicsOnly=false}={}){
 }
 const api={DATA,normalize,install,attach,migrate,installCampaign};if(typeof module!=='undefined')module.exports=api;else root.WorldwalkerRelics=api;
 })(globalThis);
-
 })(undefined);
 
 Object.assign(globalThis.WorldwalkerRelics.DATA,{
@@ -3596,7 +3594,7 @@ Object.assign(globalThis.WorldwalkerRelics.DATA,{
   }
 }
 );
-// ---- relic-expansion.js ----
+// ---- relic expansion ----
 (function(module){
 (function(root){
 'use strict';
@@ -4048,10 +4046,9 @@ const api={ACTIVE,installBattle,installCampaign};
 if(typeof module!=='undefined')module.exports=api;
 else root.WorldwalkerRelicExpansion=api;
 })(globalThis);
-
 })(undefined);
 
-// ---- battle-achievements.js ----
+// ---- battle achievements ----
 (function(module){
 (function(root){
 'use strict';
@@ -4217,7 +4214,6 @@ function report(game){
 const api={attach,install,report};
 if(typeof module!=='undefined')module.exports=api;else root.WorldwalkerBattleAchievements=api;
 })(globalThis);
-
 })(undefined);
 
 const {CampaignEnemies,WorldwalkerRelics,WorldwalkerRelicExpansion,WorldwalkerBattleAchievements}=globalThis;

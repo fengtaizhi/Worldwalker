@@ -35,6 +35,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 & $gd --path . -- --practice                      # 打开练习战
 & $gd --headless --path . -- --campaign-test-logic # 战役控制器连续走 12 个地点（含存档重载）
 & $gd --path . -- --campaign-test                 # 战役画面截图：地图、全图、开战、战后选包
+& $gd --path . -- --chapter-two-test              # 第二章场景、路边事件（真实点击）截图
 ```
 
 `user://` 在 Windows 上对应 `%APPDATA%\Godot\app_userdata\行走异度\`。
@@ -98,6 +99,8 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - `reference/campaign-page.html`：页面结构。
 - `reference/campaign-css.txt`：样式。
 
+**规则来源**：`tools/sync-rules.cjs` 的所有模块都从玩家版 HTML 切出，不读当前源文件。源文件可能已领先于产物，比如别的智能体正在加的潮位卡。
+
 **做法**：和对战一样。新增 `bridge/campaign_controller.js`，按原函数名移植界面逻辑并输出视图数据，GDScript 负责画面。存档写到 `user://campaign.json`，结构和网页存档相同（`run` 对象）。
 
 **分批**：
@@ -120,6 +123,13 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
    - 自动定位下一站
    - 编组机会提示（`campPreviewIds`、`campHint`）
 3. **3c 战役附加**：
+   - **已完成**：
+     - 第二章剧情：第一章首领胜利后自动进入第二章；第一章回顾按线索显示；N01–N10 的场景与选择；第二章结局。
+     - 战后选包里的"跳过同化奖励"和"查看运输记录"。
+     - 路边事件：选项可附带卡组牌、收藏牌或多张移除，付不起时走兜底；待兑现事件。
+     - 旅途余响。
+     - 验证：`-- --campaign-test-logic` 从第一章首领胜利打到第二章结局（共享副本或封存，含路边事件）；`-- --chapter-two-test` 截图并真实点击路边事件选项。
+   - **待做**：
    - 遗物栏、遗物图鉴，以及扩展遗物在战役中的使用
    - 成就提示与图鉴
    - 故事回响
@@ -132,6 +142,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 
 - 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
 - 卡图已导入（`assets/art/`）。地图图片尚未导入。
+
 
 
 

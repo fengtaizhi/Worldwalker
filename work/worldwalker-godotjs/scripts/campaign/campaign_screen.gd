@@ -52,6 +52,8 @@ func _ready() -> void:
 	_refresh()
 	if "--campaign-test" in OS.get_cmdline_user_args():
 		run_campaign_shots()
+	if "--chapter-two-test" in OS.get_cmdline_user_args():
+		run_chapter_two_shots()
 
 # ---------------------------------------------------------------- build
 func _build() -> void:
@@ -231,7 +233,7 @@ func _refresh() -> void:
 			toast_timer = 3.5
 
 func _refresh_rack() -> void:
-	var sig := JSON.stringify(view.relics)
+	var sig := JSON.stringify([view.relics, view.echoes, view.promises])
 	if sig == rack_key:
 		return
 	rack_key = sig
@@ -248,6 +250,16 @@ func _refresh_rack() -> void:
 	cat.custom_minimum_size.y = 26
 	cat.pressed.connect(func(): _cmd({"op": "action", "action": "relicCatalog"}))
 	rack_box.add_child(cat)
+	if int(view.echoes) > 0:
+		var echo := _parchment_button("旅途余响 · %d" % int(view.echoes), 11)
+		echo.custom_minimum_size.y = 26
+		echo.pressed.connect(func(): _cmd({"op": "echo_menu"}))
+		rack_box.add_child(echo)
+	if not view.promises.is_empty():
+		var pr := _parchment_button("待兑现的事件 (%d)" % view.promises.size(), 11)
+		pr.custom_minimum_size.y = 26
+		pr.pressed.connect(func(): _show_local_modal({"kind": "promises", "title": "待兑现的事件", "lines": view.promises}))
+		rack_box.add_child(pr)
 
 # ---------------------------------------------------------------- map
 func _map_scale() -> float:
@@ -310,6 +322,12 @@ func _refresh_story() -> void:
 		c.queue_free()
 	if s == null:
 		return
+	if s.kind == "scene":
+		_story_scene(s)
+		return
+	if s.kind == "routeEvent":
+		_story_route_event(s)
+		return
 	if s.has("chapterTag"):
 		story_list.add_child(_text(s.chapterTag, 9, Color("877152")))
 	story_list.add_child(_text(s.title, 20, Color("2f2820")))
@@ -346,6 +364,88 @@ func _refresh_story() -> void:
 		for c in camps:
 			story_list.add_child(_text("• %s · %s" % [c.label, c.text], 12, Color("3a3027")))
 
+# chapterScene() / chapterTwoEnding(): optional chapter-one recap, paragraphs, choice buttons.
+func _story_scene(s: Dictionary) -> void:
+	for pre in s.pre:
+		story_list.add_child(_text(pre.tag, 9, Color("877152")))
+		story_list.add_child(_text(pre.title, 20, Color("2f2820")))
+		for p in pre.paragraphs:
+			story_list.add_child(_text(p, 13, Color("3a3027")))
+	story_list.add_child(_text(s.chapterTag, 9, Color("877152")))
+	story_list.add_child(_text(s.title, 20, Color("2f2820")))
+	for p in s.paragraphs:
+		story_list.add_child(_text(p, 13, Color("3a3027")))
+	for c in s.choices:
+		var b := _primary(c.label, 12) if c.primary else _parchment_button(c.label, 12)
+		b.custom_minimum_size.y = 38
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		var id: String = c.id
+		b.pressed.connect(func(): _cmd({"op": "chapter_choice", "id": id}))
+		story_list.add_child(b)
+	if s.get("button") != null:
+		story_list.add_child(_story_button(s.button.label, s.button.action))
+
+# campaign-route-events-ui: each option may ask for a deck card, a collection card, or cards to remove.
+func _story_route_event(s: Dictionary) -> void:
+	story_list.add_child(_text(s.chapterTag, 9, Color("877152")))
+	story_list.add_child(_text(s.title, 20, Color("2f2820")))
+	story_list.add_child(_text(s.text, 13, Color("3a3027")))
+	for c in s.choices:
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 4)
+		var deck_pick: OptionButton = null
+		var coll_pick: OptionButton = null
+		var trim_list: ItemList = null
+		if c.deck:
+			box.add_child(_text(s.deckLabel, 11, Color("6e593d")))
+			deck_pick = _card_options(s.deckCards)
+			box.add_child(deck_pick)
+		if c.collection:
+			box.add_child(_text(s.collectionLabel, 11, Color("6e593d")))
+			coll_pick = _card_options(s.collectionCards)
+			box.add_child(coll_pick)
+		if int(c.trim) > 0:
+			box.add_child(_text(s.trimLabel, 11, Color("6e593d")))
+			trim_list = ItemList.new()
+			trim_list.select_mode = ItemList.SELECT_MULTI
+			trim_list.custom_minimum_size.y = 120
+			for card in s.trimCards:
+				trim_list.add_item(card.name)
+				trim_list.set_item_metadata(trim_list.item_count - 1, card.key)
+			box.add_child(trim_list)
+		var b := _parchment_button(c.text, 12)
+		b.disabled = not c.available
+		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size.y = 38
+		var index := int(c.index)
+		b.pressed.connect(func():
+			var trimmed := []
+			if trim_list != null:
+				for i in trim_list.get_selected_items():
+					trimmed.append(trim_list.get_item_metadata(i))
+			_cmd({"op": "route_choice", "selected": index,
+				"deck": deck_pick.get_selected_metadata() if deck_pick != null else "",
+				"collection": coll_pick.get_selected_metadata() if coll_pick != null else "", "trimmed": trimmed}))
+		box.add_child(b)
+		story_list.add_child(box)
+	if s.fallback:
+		var fb := _parchment_button(s.fallbackLabel, 12)
+		fb.custom_minimum_size.y = 38
+		fb.pressed.connect(func(): _cmd({"op": "route_choice", "selected": "fallback"}))
+		story_list.add_child(fb)
+
+func _card_options(cards: Array) -> OptionButton:
+	var o := OptionButton.new()
+	o.focus_mode = Control.FOCUS_NONE
+	for i in cards.size():
+		o.add_item(cards[i].name)
+		o.set_item_metadata(i, cards[i].key)
+	if cards.size() > 0:
+		o.select(0)
+	return o
+
 func _quote_box() -> StyleBoxFlat:
 	var q := StyleBoxFlat.new()
 	q.bg_color = Color(0, 0, 0, 0)
@@ -370,8 +470,15 @@ func _story_button(text: String, action: String) -> Button:
 var modal_scroll: ScrollContainer
 var modal_list: VBoxContainer
 
+var local_modal = null
+
+func _show_local_modal(m: Dictionary) -> void:
+	local_modal = m
+	modal_key = ""
+	_refresh_modal()
+
 func _refresh_modal() -> void:
-	var m = view.modal
+	var m = view.modal if view.modal != null else local_modal
 	modal_layer.visible = m != null
 	if m == null:
 		modal_key = ""
@@ -401,7 +508,9 @@ func _refresh_modal() -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	var close := _parchment_button("关闭", 12)
-	close.pressed.connect(func(): _cmd({"op": "action", "action": "closeModal"}))
+	close.pressed.connect(func():
+		local_modal = null
+		_cmd({"op": "action", "action": "closeModal"}))
 	if m.kind not in ["packs", "relicChoice"]:
 		head.add_child(close)
 	modal_scroll = ScrollContainer.new()
@@ -415,10 +524,22 @@ func _refresh_modal() -> void:
 	modal_scroll.add_child(modal_list)
 	match m.kind:
 		"packs":
+			if m.get("convoy", "") != "":
+				var cv := _parchment_button(m.convoy, 12)
+				cv.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				cv.pressed.connect(func(): _cmd({"op": "convoy"}))
+				modal_list.add_child(cv)
+			if m.get("convoyText", "") != "":
+				_modal_text(m.convoyText)
 			_modal_text(m.text)
 			if m.hint != null:
 				_modal_text(m.hint.text, 12, Color("83745d"))
 			_pack_grid(m.packs, "claim")
+			if m.get("skip", "") != "":
+				var sk := _parchment_button(m.skip, 12)
+				sk.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				sk.pressed.connect(func(): _cmd({"op": "chapter_skip"}))
+				modal_list.add_child(sk)
 		"shop":
 			_modal_text(m.text)
 			_modal_text(m.deck)
@@ -467,6 +588,29 @@ func _refresh_modal() -> void:
 			if m.has("text"):
 				_modal_text(m.text)
 			_relic_grid(m.relics, "")
+		"echoMenu":
+			for item in m.items:
+				var eb := _parchment_button(item.label, 12)
+				eb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				var eid: String = item.id
+				eb.pressed.connect(func(): _cmd({"op": "echo_open", "id": eid}))
+				modal_list.add_child(eb)
+		"echoScene":
+			_modal_text(m.text)
+			if m.node != "":
+				_modal_text(m.node)
+			for x in m.extra:
+				_modal_text(x)
+			for ch in m.choices:
+				var cb := _parchment_button(ch.label, 12)
+				cb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+				var cid: String = m.id
+				var ci := int(ch.index)
+				cb.pressed.connect(func(): _cmd({"op": "echo_choose", "id": cid, "index": ci}))
+				modal_list.add_child(cb)
+		"promises":
+			for line in m.lines:
+				_modal_text("• " + line)
 		"confirm":
 			_modal_text(m.text)
 			var go := _primary(m.button.label, 12)
@@ -600,6 +744,33 @@ func run_campaign_shots() -> void:
 	if view.modal != null:
 		await _shot("camp-05-after-claim")
 	print("CAMPAIGN phase=%s visited=%d deck=%s modal=%s" % [view.phase, view.map.markers.filter(func(m): return m.state == "visited").size(), view.resources.deck, str(view.modal.kind) if view.modal != null else "none"])
+	get_tree().quit()
+
+func run_chapter_two_shots() -> void:
+	await get_tree().create_timer(0.5).timeout
+	_cmd({"op": "debug_chapter_two"})
+	_cmd({"op": "action", "action": "enter"})
+	await get_tree().create_timer(0.4).timeout
+	await _shot("ch2-01-scene")
+	var first: String = view.story.title if view.story != null else "-"
+	_cmd({"op": "debug_advance", "kind": "routeEvent"})
+	await get_tree().create_timer(0.4).timeout
+	await _shot("ch2-02-route-event")
+	var event_title: String = view.story.title if view.story != null and view.story.kind == "routeEvent" else "-"
+	var before_gold := int(view.resources.gold)
+	# Press the first available option through the real button, as a player would.
+	var pressed := false
+	for c in story_list.get_children():
+		for b in c.find_children("*", "Button", true, false) + ([c] if c is Button else []):
+			if b is Button and not b.disabled and not pressed and b.text != "":
+				b.pressed.emit()
+				pressed = true
+	await get_tree().create_timer(0.3).timeout
+	var left_event: bool = view.story == null or view.story.kind != "routeEvent"
+	_cmd({"op": "debug_advance", "kind": "scene"})
+	await get_tree().create_timer(0.4).timeout
+	await _shot("ch2-03-later-scene")
+	print("CHAPTER2 first=%s event=%s option_pressed=%s left_event=%s gold %d->%d later=%s choices=%d" % [first, event_title, pressed, left_event, before_gold, int(view.resources.gold), view.story.title if view.story != null else "-", view.story.choices.size() if view.story != null and view.story.has("choices") else 0])
 	get_tree().quit()
 
 func _shot(name: String) -> void:

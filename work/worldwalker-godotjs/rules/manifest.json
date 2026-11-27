@@ -3,16 +3,16 @@
  "sourceSha256": "1edbd9f81cfbad5ac03c3a90443e1101630d5aa187790aed775848086b792b62",
  "generated": {
   "battle_zh.js": {
-   "bytes": 363539,
-   "sha256": "64c79742043af501185323fd204239796950db9a98bd7c0a22607f52e6d1174e"
+   "bytes": 363519,
+   "sha256": "f9b37e3dd543dd1adb05dcb259a3aa7405bee272cf959cd9a0c9f4cbd68edce9"
   },
   "battle_en.js": {
-   "bytes": 350362,
-   "sha256": "3bbc3458ac2455f97e0d6b0b1294bd8811f83e2a7fff5b8a528040be9b7249f9"
+   "bytes": 350342,
+   "sha256": "57e9aff7c7b4912814a07b826544270119ec84b155ee24ec86114d73aca141ad"
   },
   "campaign.js": {
-   "bytes": 318978,
-   "sha256": "b3b366b3844fbacdf82b72ba006d4009fb3fd54035e10e4a45b504ef4343d7a0"
+   "bytes": 322498,
+   "sha256": "68bb3ea103518a8140abd37418b05fb0f2c2572360289829f704600590355f83"
   },
   "effect_names_zh.json": {
    "bytes": 8036,
