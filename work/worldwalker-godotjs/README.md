@@ -29,6 +29,8 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 & $gd --headless --path . -- --controller-test    # 对战控制器脚本测试（与 Node 下 tools/controller-test.js 对照）
 & $gd --path . -- --shot                          # 对战画面截图到 user://battle-*.png
 & $gd --path . -- --input-test                    # 真实鼠标事件：上拖出牌、横滑浏览手牌
+& $gd --path . -- --fx-test                       # 攻击动效、命中效果、触发窗、场上选目标（真实点击）并截图
+node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\controller.json"   # 对照 Godot 与 Node 的控制器结果
 & $gd --path .                                    # 打开对战画面（练习战）
 ```
 
@@ -61,17 +63,22 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
   - `card_art.gd`：按网页 CSS 规则选择和裁切卡图。
   - `ui_kit.gd`：字体、按钮样式。
 
+- `scripts/battle/fx_layer.gd`、`sfx.gd`：战斗动效和合成音效，照搬 `reference/ui-combat-fx.js`。包括攻击冲刺、命中光环和碎屑、伤害数字、反伤、重击冲击圈、棋盘震动，以及各类提示音。
+- 场上选目标：控制器移植了 `ui-visual-picker.js` 的会话逻辑，GDScript 负责发光格、底部选择条和卡片托盘。主动效果、可选触发、触发窗、余烬招还、余火再燃都走这套流程，和玩家版一样不显示下拉框。
+
 **已验证**：
-- 控制器测试在 Godot 和 Node 下逐行一致。
+- 控制器测试在 Godot 和 Node 下逐行一致，包括断章冲击选目标的用例。
 - 用真实鼠标事件测试：上拖出牌成功；横滑只浏览，不会出牌。
+- `--fx-test`：
+  - 久战剑士攻击空壳载体，冲刺、命中、−6 和反伤 −2 都正确显示。
+  - 断章冲击的触发窗勾选后进入选目标，敌怪格发光。
+  - 真实点击后效果结算，目标从 7 降到 3。
 - 截图与网页版手机布局对照一致。
 
 **未做**：
-- 场上可视化选目标（visual-picker）
-- 余烬招还和余火再燃的分步选择
 - 旅程遗物按钮的面板
-- 战斗动效和音效
-- 设置齿轮
+- 设置齿轮（音效开关、音量、动效简化）
+- 牌组、墓地、除外区浏览（玩家版手机布局本身隐藏，电脑布局才有）
 - 英文
 - 教程
 
@@ -79,4 +86,5 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 
 - 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
 - 卡图、地图图片尚未导入。
+
 

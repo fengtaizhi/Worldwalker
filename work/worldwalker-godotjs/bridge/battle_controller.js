@@ -5,8 +5,8 @@
 'use strict';
 
 class BattleController {
-  constructor(B, lang, effectNames) {
-    this.B = B; this.lang = lang; this.effectNames = effectNames;
+  constructor(B, lang, effectNames, steps) {
+    this.B = B; this.lang = lang; this.effectNames = effectNames; this.steps = steps; this.session = null;
     this.game = null; this.planning = null; this.planningError = '';
     this.side = 0; this.selected = null; this.previewKey = 'imp'; this.previewId = null; this.inspected = null;
     this.noticeText = ''; this.orderKey = ''; this.orderDraft = [];
@@ -124,6 +124,7 @@ class BattleController {
 
   // ---------- Input entry points (called from GDScript) ----------
   tap(el) {
+    if (this.session) { if (el.unit !== undefined) this.pickerChoose(el.unit); return; }
     // Arena click handler, plus the mobile "tap again for details" rule.
     if (this.selected && el.hand === undefined && this.action(el)) { this.previousTap = null; return; }
     const id = el.hand ?? el.unit;
@@ -184,11 +185,171 @@ class BattleController {
     if (ok) this.selected = null;
   }
 
+  // ---------- Visual picker (reference/ui-visual-picker.js) ----------
+  // Field targets glow and are tapped on the board; other candidates appear in a card tray.
+  // All steps submit together; cancelling pays no cost.
+  t(zh, en) { return this.lang === 'en' ? en : zh; }
+  lookup(id) { const g = this.game; return g.locate(+id) || (() => { const u = g.exiled.find(u => u.id === +id); return u ? { u, zone: 'exiled' } : null; })(); }
+  part(o, key) { return o[key] === undefined ? 'none' : String(o[key]); }
+  pickerSpec(c, u, n) {
+    const g = this.game, S = this.steps;
+    if (!c && !u) return null;
+    const options = S.symmetric(c ? g.choiceOptions(c) : g.abilityTargets(u, n)), code = c?.code || u.key + n, valueKey = c ? 'value' : 'id';
+    let fields = S.stages(code, options);
+    if (c?.data?.selectedDraft) {
+      const d = c.data, k = (d.picks?.length || 0) + 1;
+      const prompt = { emptyinvitation1: ['选送墓怪物（最多两只）', 'Choose up to two monsters to mill'], finalverse1: ['选献祭怪物（最多两只）', 'Choose up to two monsters to sacrifice'],
+        reverseseating1: ['选从除外区部署的怪物', 'Choose a banished monster to deploy'], fullsortie1: ['选加急部署的怪物', 'Choose a monster to deploy in 3s'],
+        rallyhorn1: ['选从牌组部署的雪线怪物', 'Choose a Snowline monster from the deck'],
+        keepbreath1: d.hostId ? ['选洗回的除外卡（最多五张）', 'Choose up to five banished cards to shuffle back'] : ['选回手的烬契怪物', 'Choose an Emberpact monster to return'],
+        thresholdkeeper1: d.costId ? ['选择要保护的烬契怪兽', 'Choose the Emberpact monster to protect'] : ['选除外的烬契魔法', 'Choose an Emberpact spell to banish'],
+        lastchair1: d.slot === undefined ? ['选择要封存的空格', 'Choose an empty slot to seal'] : ['选要回手的敌怪', 'Choose an enemy monster to return'],
+        deckindex1: ['选择要洗进牌组的手牌', 'Choose a hand card to shuffle into the deck'], fate1: ['公开指定下一次补牌', 'Reveal the card for your next scheduled draw'] }[code] || ['选择卡牌', 'Choose a card'];
+      fields = [['value', prompt[0] + (d.picks?.length ? ' · ' + k : ''), prompt[1] + (d.picks?.length ? ' · ' + k : '')]];
+    }
+    if (!fields.length) fields = [[valueKey, this.t('选择目标或效果', 'Choose a target or effect'), this.t('选择目标或效果', 'Choose a target or effect')]];
+    return { cId: c?.id, options, code, valueKey, fields, title: g.c.cards[c?.key || u.key].short };
+  }
+  pickerAvailable(task, draft, step) {
+    return task.multi ? task.options.filter(o => !draft.includes(String(o.id))) : this.steps.candidates(task.options, task.fields, draft, step);
+  }
+  pickerBegin(tasks, done) {
+    if (this.session) this.pickerEnd();
+    this.session = { game: this.game, running: this.game.running, tasks, index: 0, draft: [], done, history: [] };
+    this.game.running = false; this.selected = null; this.inspecting = false;
+  }
+  pickerEnd() {
+    const s = this.session; this.session = null;
+    if (s && this.game === s.game) this.game.running = s.running;
+    return s;
+  }
+  pickerCancel() { this.pickerEnd(); }
+  pickerBack() {
+    const s = this.session; if (!s) return;
+    if (s.draft.length) s.draft.pop();
+    else if (s.index) { s.index--; s.draft = s.history[s.index].draft.slice(0, -1); s.history.length = s.index; }
+  }
+  pickerChoose(value) {
+    const s = this.session; if (!s) return;
+    value = String(value);
+    const task = s.tasks[s.index], step = s.draft.length, key = task.fields[step][0];
+    if (!this.pickerAvailable(task, s.draft, step).some(o => this.part(o, key) === value)) return;
+    s.draft.push(value);
+    const loc = this.lookup(value); if (loc) { this.previewKey = loc.u.key; this.previewId = loc.u.id; }
+    if (s.draft.length < task.fields.length) {
+      const nextKey = task.fields[s.draft.length][0], next = this.pickerAvailable(task, s.draft, s.draft.length);
+      if (next.length && next.every(o => o[nextKey] === undefined)) this.pickerChoose('none');
+      return;
+    }
+    const result = task.multi ? { ids: s.draft.map(Number) } : this.steps.resolve(task.options, task.fields, s.draft);
+    if (!result) { this.pickerCancel(); return; }
+    s.history[s.index] = { draft: [...s.draft], result }; s.index++; s.draft = [];
+    if (s.index < s.tasks.length) return;
+    const results = s.history.map(x => x.result);
+    this.pickerEnd();
+    this.pickerDone(s.tasks, s.done, results);
+  }
+  pickerDone(tasks, done, results) {
+    const side = this.side, g = this.game;
+    if (done.kind === 'ability') this.notice(this.issue('useAbility', side, done.source, done.n, +results[0][tasks[0].valueKey]) ? this.t('效果已发动。', 'Effect activated.') : this.t('目标已失效，请重试。', 'Target is no longer valid.'));
+    else if (done.kind === 'choice') this.notice(this.issue('choose', side, done.id, +results[0][tasks[0].valueKey]) ? this.t('效果已发动。', 'Effect activated.') : this.t('目标已失效，请重试。', 'Target is no longer valid.'));
+    else if (done.kind === 'trigger') { if (!g.confirmTriggers(done.owner, results.map((o, i) => ({ id: tasks[i].cId, value: o.value })))) this.notice(this.t('选择不满足发动条件，请重选。', 'These effects cannot activate together. Please choose again.')); }
+    else if (done.kind === 'recall') { const o = results[0], costIds = [o.cost1, ...(o.cost2 === undefined ? [] : [o.cost2])]; this.notice(this.issue('play', side, done.id, { id: o.targetId, zone: o.zone, costIds }) ? this.t('已支付代价并部署。', 'Cost paid and card deployed.') : this.t('条件已变化。', 'Conditions have changed.')); }
+    else if (done.kind === 'recycle') this.notice(this.issue('graveAbility', side, done.id, 2, results[0].ids) ? this.t('效果已发动。', 'Effect activated.') : this.t('条件已变化。', 'Conditions have changed.'));
+  }
+  // Entry points replacing the page's dropdown buttons.
+  abilityPick(source, n) {
+    const u = this.game.sourceOnField(source); if (!u) return;
+    const task = this.pickerSpec(null, u, n);
+    if (task?.options.length) this.pickerBegin([task], { kind: 'ability', source, n });
+    else this.useAbility(source, n, undefined);
+  }
+  choicePick(id) {
+    const c = this.game.choices.find(c => c.id === id); if (!c) return;
+    const task = this.pickerSpec(c);
+    if (task?.options.length) this.pickerBegin([task], { kind: 'choice', id });
+  }
+  triggerPick(checkedIds, skip) {
+    const g = this.game, r = g.triggerRequest; if (!r) return '';
+    const ids = r.ids.filter(id => skip ? g.choices.find(c => c.id === id)?.data?.required : checkedIds.includes(id) || g.choices.find(c => c.id === id)?.data?.required);
+    const tasks = ids.map(id => this.pickerSpec(g.choices.find(c => c.id === id))).filter(x => x?.options.length);
+    if (!tasks.length) { if (skip) this.triggerSkip({}); else return this.triggerConfirm([]); return ''; }
+    this.pickerBegin(tasks, { kind: 'trigger', owner: r.owner });
+    return '';
+  }
+  recallPick(id) {
+    const g = this.game, side = this.side, targets = g.recallOptions(side), marks = g.p[side].hand.filter(u => ['ember', 'echo'].includes(u.key));
+    const options = targets.flatMap(target => marks.flatMap(a => target.zone === 'grave' ? [{ targetId: target.id, cost1: a.id, zone: target.zone, cost2: undefined }] :
+      marks.filter(b => b.id !== a.id).map(b => ({ targetId: target.id, cost1: a.id, cost2: b.id, zone: target.zone }))));
+    if (!options.length) return;
+    const fields = [['targetId', '选择回收的怪物', 'Choose a monster to recover'], ['cost1', '选择送墓的铭文', 'Choose an Inscription to pay'], ['cost2', '除外回收：选择第二张铭文（墓地回收无需支付）', 'Banished recovery: second Inscription (none for graveyard)']];
+    this.pickerBegin([{ options, fields, code: 'recall', title: g.c.cards.recall.short }], { kind: 'recall', id });
+  }
+  recyclePick(id) {
+    const g = this.game;
+    this.pickerBegin([{ title: g.c.cards.reignite.short, code: 'recycle', options: g.reigniteOptions(this.side, id), multi: true,
+      fields: Array.from({ length: 5 }, () => ['id', '选择回到牌组的卡牌', 'Choose a card to return to the deck']) }], { kind: 'recycle', id });
+  }
+  pickerView() {
+    const s = this.session, g = this.game;
+    if (!s) return null;
+    const noCard = new Set(['bloodkindlevanguard2', 'imp3', 'demon2', 'scribe2', 'arbiter2', 'veteran3', 'understudy1', 'tomorrow1', 'contract2', 'monument1']);
+    const names = { board: this.t('场上', 'Field'), hand: this.t('手牌', 'Hand'), deck: this.t('牌组', 'Deck'), grave: this.t('墓地', 'Graveyard'), exiled: this.t('除外区', 'Banished') };
+    const task = s.tasks[s.index], step = s.draft.length, field = task.fields[step][0], opts = this.pickerAvailable(task, s.draft, step);
+    const values = [...new Set(opts.map(o => this.part(o, field)))];
+    const cards = values.map(v => { const o = opts.find(o => this.part(o, field) === v), loc = !noCard.has(task.code) && v !== 'none' ? this.lookup(v) : null; return { v, o, loc }; });
+    const fieldCards = cards.filter(x => x.loc?.zone === 'board'), off = cards.filter(x => x.loc?.zone !== 'board');
+    const zones = [...new Set(off.map(x => x.loc?.zone || 'effect'))];
+    const card = (u, value, zone) => { const d = g.c.cards[u.key]; return { value: String(value), key: u.key, name: d.short, kind: d.kind, faction: d.faction || '', stats: d.deploy + 's　' + (d.kind === 'unit' ? '⚔ ' + d.atk + '　♥ ' + d.hp : '✦'), zone: names[zone], text: d.text }; };
+    return {
+      header: this.t('效果选择 · 时间冻结', 'EFFECT SELECTION · PAUSED') + '　' + (step + 1) + ' / ' + task.fields.length,
+      title: task.title + ' · ' + (this.lang === 'en' ? task.fields[step][2] : task.fields[step][1]),
+      hint: fieldCards.length ? this.t('点击战场上发光的卡牌。', 'Click a highlighted card on the battlefield.') : this.t('点击一张卡牌继续；滚轮或拖动可浏览。', 'Click a card to continue; scroll or drag to browse.'),
+      fieldOnly: !off.length, eligible: fieldCards.map(x => +x.v), picked: s.draft.map(Number),
+      backDisabled: !step && !s.index, footer: this.t('选齐后统一提交；取消不扣代价', 'All choices submit together; cancel pays no cost'),
+      tabs: zones.map(z => ({ zone: z, label: names[z] || this.t('效果选项', 'Options'),
+        items: off.filter(x => (x.loc?.zone || 'effect') === z).map(x => x.loc ? card(x.loc.u, x.v, x.loc.zone) : { value: x.v, label: x.v === 'none' ? this.t('不选第二个目标', 'No second target') : String(x.o.label || x.v) }) }))
+    };
+  }
+
+  // ---------- Combat feedback (reference/ui-combat-fx.js consumes these receipts) ----------
+  fxView() {
+    const g = this.planning ? this.planning.live : this.game;
+    return {
+      running: g.running, ended: g.ended, win: g.ended && g.p[0].hp > 0 && (g.p[1].hp <= 0 || g.p[0].hp > g.p[1].hp),
+      prompt: !!(g.triggerRequest || g.orderRequest),
+      hits: (g.combatHits || []).slice(-12).map(h => ({ id: String(h.id), source: h.source, target: h.target, damage: h.damage, counter: h.counterDamage || 0 })),
+      events: g.events.map(e => ({ id: String(e.id), source: e.source, target: e.target, left: e.at - g.now })),
+      seq: g.feedbackSeq || 0,
+      feedback: (g.feedbackEvents || []).slice(-24).map(e => ({ id: e.id, type: e.type, power: e.power || 0, target: e.target || null, battle: !!e.battle }))
+    };
+  }
+
+  // ---------- Test positions (used by the Godot screenshot/input tests only) ----------
+  debugSetup(name) {
+    if (this.planning) this.toggleTacticalPause();
+    const g = this.game;
+    for (const p of g.p) { p.board.fill(null); p.hand = []; }
+    g.events = []; g.effects = []; g.choices = [];
+    const put = (o, key, slot, extra = {}) => { const d = g.c.cards[key], u = g.card(o, key);
+      Object.assign(u, { state: 'ready', atk: d.atk, hp: d.hp, maxHp: d.hp, charges: 1, rechargeAt: 999 }, extra); g.p[o].board[slot] = u; return u; };
+    g.turn = 3; g.active = 0; g.turnEndsAt = g.now + 30; g.running = true; g.roundPausePending = null;
+    if (name === 'fx') {
+      put(0, 'veteran', 1, { atk: 6, hp: 8, maxHp: 8 }); put(0, 'sacrifice', 3);
+      put(1, 'shell', 2, { hp: 9, maxHp: 9 }); put(1, 'spark', 4);
+    } else if (name === 'picker') {
+      put(1, 'shell', 1); put(1, 'siegewalker', 3); put(0, 'veteran', 2);
+      put(0, 'fracture', 0, { state: 'deploying', readyAt: g.now + 0.3, charges: 0 });
+    }
+    this.selected = null; this.noticeText = '';
+  }
+
   // ---------- Frame (page frame(): tick then render) ----------
   frame(dt) {
     const g = this.game;
     if (!g) return;
     g.autoRoundPause = !g.c.aiVsAi; g.interactiveOrdering = true; g.interactiveTriggers = !this.planning;
+    if (this.session) { if (this.session.game !== g || g.ended) this.pickerEnd(); else g.running = false; }
     g.tick(Math.min(dt, .25));
     this.syncRoundPause();
   }
@@ -267,7 +428,7 @@ class BattleController {
     const atRisk = g.p.flatMap(p => p.board).filter(u => g.risksTurnEndBanishment(u)).length;
     // Order and trigger windows.
     let order = null;
-    const r = g.orderRequest;
+    const r = this.session ? null : g.orderRequest;
     if (r) {
       pauseDisabled = true; state = 'Ⅱ 选择效果发动顺序 · 时间冻结';
       const key = r.owner + ':' + r.ids.join(',');
@@ -278,7 +439,7 @@ class BattleController {
         resolution: [...this.orderDraft].reverse().map(id => label(g.effects.find(x => x.id === id))).join(' → ') };
     } else this.orderKey = '';
     let trigger = null;
-    const q = g.triggerRequest;
+    const q = this.session ? null : g.triggerRequest;
     if (q) {
       pauseDisabled = true; state = 'Ⅱ 选择触发效果 · 双方时间冻结';
       trigger = { title: '触发效果 · ' + g.p[q.owner].name + '选择发动', rows: q.ids.map(id => { const c = g.choices.find(c => c.id === id);
@@ -295,12 +456,16 @@ class BattleController {
     const iu = field.find(u => u.id === this.inspected);
     const abilities = iu ? [1, 2, 3].filter(n => g.canAbility(iu, n)).map(n => ({ n, label: this.effectNames[iu.key + n] || '① 发动效果',
       targets: g.abilityTargets(iu, n).map(t => ({ value: t.id, label: t.label || g.c.cards[t.key].short + ' #' + t.id })) })) : [];
-    const deskDisabled = (!g.running && !P) || g.ended || g.c.aiVsAi;
+    const deskDisabled = (!g.running && !P && !this.session) || g.ended || g.c.aiVsAi;
     const handActions = [];
     for (const u of g.p[side].hand.filter(x => ['ember', 'echo'].includes(x.key) && g.canUse(x, 2, 'name')))
       if (!handActions.some(x => x.key === u.key)) handActions.push({ id: u.id, key: u.key, label: g.c.cards[u.key].short + '②：送墓' + (u.key === 'ember' ? '造成1点伤害' : '回复2点生命'), disabled: deskDisabled || g.active !== side });
     const shield = g.p[side].hand.find(x => x.key === 'bulwark' && g.canUse(x, 1, 'name'));
     if (shield) handActions.push({ id: shield.id, key: 'bulwark', label: '持盾卫士①：弃置，本回合双方不能宣言攻击（对方回合）', disabled: deskDisabled || g.active === side });
+    const recall = g.p[side].hand.find(x => x.key === 'recall' && g.canUse(x, 1, 'name'));
+    if (recall) handActions.push({ id: recall.id, key: 'recall', op: 'recall', label: g.c.cards.recall.short + ' · ' + this.t('选择回收与代价', 'Choose recovery and cost'), disabled: deskDisabled || side !== g.active });
+    const rekindle = g.p[side].grave.find(u => u.key === 'reignite' && g.canUse(u, 2, 'name'));
+    if (rekindle) handActions.push({ id: rekindle.id, key: 'reignite', op: 'recycle', label: this.t('余火再燃② · 选择五张除外卡', 'Rekindle ② · Select five banished cards'), disabled: deskDisabled || g.reigniteOptions(side, rekindle.id).length < 5 });
     return {
       ended: g.ended, result: g.result, campaignId: g.campaignId, hp: [g.p[0].hp, g.p[1].hp], running: g.running, planning: !!P,
       clock: String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0'),
@@ -316,6 +481,7 @@ class BattleController {
       desk: { tabs: field.map(x => ({ id: x.id, name: g.c.cards[x.key].short, chosen: x.id === this.inspected })), source: iu?.id ?? null, sourceName: iu ? g.c.cards[iu.key].name : '', abilities, disabled: deskDisabled, handActions },
       choices: choices.map(c => ({ id: c.id, title: g.c.cards[c.key].short + ' · ' + (this.effectNames[c.code] || c.code), timer: sec(c.until - g.now),
         options: g.choiceOptions(c).map(x => ({ value: x.value, label: x.label + ' ' + (x.value > 10 ? '#' + x.value : '') })), disabled: deskDisabled })),
+      picker: this.pickerView(), fx: this.fxView(),
       queue: g.effects.map(e => g.p[e.owner].name + ' · ' + g.c.cards[e.key].short + ' / ' + (this.effectNames[e.code] || e.code) + ' ' + sec(e.at - g.now))
     };
   }

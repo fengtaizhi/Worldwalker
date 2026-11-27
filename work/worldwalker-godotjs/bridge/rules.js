@@ -21,7 +21,8 @@ class RulesBridge extends godot.Node {
   // ---------- Battle screen (controller port of the web battle page) ----------
   // spec: campaign battle spec from Campaign.battleSpec (JSON).
   battle_start(specJson) {
-    this.ctl = new BattleController(this.battle(this.lang), this.lang, this.effect_names(this.lang));
+    this.steps ??= require("../rules/choice_steps");
+    this.ctl = new BattleController(this.battle(this.lang), this.lang, this.effect_names(this.lang), this.steps);
     this.ctl.start(JSON.parse(specJson));
     return true;
   }
@@ -58,6 +59,15 @@ class RulesBridge extends godot.Node {
       case "inspect": ctl.inspect(c.id); break;
       case "ability": ctl.useAbility(c.source, c.n, c.target); break;
       case "hand_ability": ctl.handAbility(c.id); break;
+      case "ability_pick": ctl.abilityPick(c.source, c.n); break;
+      case "choice_pick": ctl.choicePick(c.id); break;
+      case "trigger_pick": return ctl.triggerPick(c.ids || [], !!c.skip);
+      case "recall_pick": ctl.recallPick(c.id); break;
+      case "recycle_pick": ctl.recyclePick(c.id); break;
+      case "picker_choose": ctl.pickerChoose(c.value); break;
+      case "picker_back": ctl.pickerBack(); break;
+      case "picker_cancel": ctl.pickerCancel(); break;
+      case "debug_setup": ctl.debugSetup(c.name); break;
       default: return "unknown op " + c.op;
     }
     return "";
@@ -75,7 +85,7 @@ class RulesBridge extends godot.Node {
   }
   controller_test() {
     const t = Date.now();
-    const rows = require("../tools/controller-test").run(n => n === "campaign" ? this.campaign : n === "controller" ? { BattleController } :
+    const rows = require("../tools/controller-test").run(n => n === "campaign" ? this.campaign : n === "controller" ? { BattleController } : n === "choice_steps" ? require("../rules/choice_steps") :
       n.startsWith("effect_names") ? this.effect_names(n.slice(-2)) : this.battle(n.slice(7)));
     return JSON.stringify({ ms: Date.now() - t, rows });
   }

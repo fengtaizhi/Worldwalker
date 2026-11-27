@@ -47,6 +47,11 @@ var dialog_layer: Control
 var dialog_key := ""
 var ghost: Label
 var result_layer: Control
+var arena: Control        # duel mat, heroes, slots and timeline: shaken together on impacts
+var fx: FxLayer
+var sfx: Sfx
+var frame_delta := 0.0
+var finished_sound := false
 
 # pointer state (mobile-battle.js: horizontal swipe browses, vertical drag plays, tap selects)
 var press: Dictionary = {}
@@ -62,6 +67,8 @@ func _ready() -> void:
 	_refresh()
 	if "--input-test" in OS.get_cmdline_user_args():
 		run_input_test()
+	if "--fx-test" in OS.get_cmdline_user_args():
+		run_fx_test()
 
 # ---------------------------------------------------------------- build
 func _build() -> void:
@@ -92,26 +99,29 @@ func _build() -> void:
 	progress_fill = ColorRect.new()
 	progress_fill.color = Color("b9b583")
 	add_child(progress_fill)
-	# .duelmat
+	# .duelmat — everything inside moves with the impact shake
+	arena = Control.new()
+	arena.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(arena)
 	mat = Box.new()
 	mat.radial(Color(0.306, 0.376, 0.325, 0.24), Color(0.039, 0.075, 0.114, 0.87), Vector2(0.55, 0.5))
 	mat.set_radius(10.0).border(Color(0.51, 0.463, 0.357, 0.5), 1.0).inner(Color(0.553, 0.569, 0.475, 0.2), 7.0, 6.0)
-	add_child(mat)
+	arena.add_child(mat)
 	for o in [1, 0]:
 		var hero := HeroView.new(o)
 		hero.pointer.connect(_on_pointer)
-		add_child(hero)
+		arena.add_child(hero)
 		heroes.append(hero)
 		for i in SLOTS:
 			var s := SlotView.new(o, i)
 			s.pointer.connect(_on_pointer)
-			add_child(s)
+			arena.add_child(s)
 			slots[o].append(s)
 	heroes.reverse()  # heroes[0] = friendly, heroes[1] = enemy
 	timeline = UiKit.label("", 9, TEXT_TIMELINE)
 	timeline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	timeline.clip_text = true
-	add_child(timeline)
+	arena.add_child(timeline)
 	notice_label = UiKit.label("", 11, Color("b6bda9"))
 	notice_label.clip_text = true
 	notice_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -136,6 +146,13 @@ func _build() -> void:
 	hand_box = HBoxContainer.new()
 	hand_box.add_theme_constant_override("separation", 4)
 	center.add_child(hand_box)
+	# combat feedback layer and synthesised sounds (ui-combat-fx.js)
+	sfx = Sfx.new()
+	add_child(sfx)
+	fx = FxLayer.new()
+	fx.screen = self
+	fx.sfx = sfx
+	add_child(fx)
 	# inspector drawer (.inspector in body.mobile-inspecting)
 	drawer = Box.new(Color("142024"))
 	drawer.set_radius(8.0).border(Color("bca572"), 1.0)
@@ -150,6 +167,12 @@ func _build() -> void:
 	drawer_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	drawer_list.add_theme_constant_override("separation", 8)
 	drawer_scroll.add_child(drawer_list)
+	# #visualPicker
+	picker_panel = Box.new(Color(0.078, 0.114, 0.149, 0.98), Color(0.031, 0.063, 0.098, 0.98), 145.0, 12.0)
+	picker_panel.border(Color("9d8759"), 1.0)
+	picker_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	picker_panel.visible = false
+	add_child(picker_panel)
 	dialog_layer = Control.new()
 	dialog_layer.visible = false
 	dialog_layer.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -169,6 +192,8 @@ func _layout() -> void:
 	var w := size.x
 	var h := size.y
 	bg.size = size
+	arena.size = size
+	fx.size = size
 	# matchbar
 	state_label.position = Vector2(PAD_X, 8)
 	state_label.size = Vector2(240, 16)
@@ -236,6 +261,7 @@ func _layout() -> void:
 
 # ---------------------------------------------------------------- frame
 func _process(delta: float) -> void:
+	frame_delta = delta
 	rules.battle_frame(delta)
 	_refresh()
 	if shot_mode:
@@ -254,10 +280,17 @@ func _refresh() -> void:
 	end_btn.disabled = view.endTurnDisabled
 	turn_label.text = view.turnInfo
 	progress_fill.size.x = progress_bg.size.x * float(view.roundProgress)
+	var picker = view.get("picker")
 	for o in 2:
 		heroes[o].set_data(view.heroes[o])
 		for i in SLOTS:
-			slots[o][i].set_data(view.boards[o][i])
+			var b: Dictionary = view.boards[o][i]
+			slots[o][i].set_data(b)
+			var state := ""
+			if picker != null and b.get("id") != null:
+				var id := int(b.id)
+				state = "eligible" if picker.eligible.has(float(id)) or picker.eligible.has(id) else "picked" if picker.picked.has(float(id)) or picker.picked.has(id) else "dim"
+			slots[o][i].set_pick(state)
 	if view.telegraphs.is_empty():
 		timeline.text = ""
 	else:
@@ -268,10 +301,30 @@ func _refresh() -> void:
 	notice_label.text = view.notice
 	hand_title.text = view.handTitle
 	_refresh_hand()
+	_refresh_picker()
 	_refresh_drawer()
 	_refresh_dialog()
 	_refresh_result()
 	_layout_top_buttons()
+	fx.update(view.fx, frame_delta)
+	frame_delta = 0.0
+	arena.position = fx.shake
+	if view.ended and not finished_sound:
+		finished_sound = true
+		sfx.event_sound({"type": "finish", "win": view.fx.win})
+
+# Screen anchor for an engine ref {owner, id}: centre of the hero badge or of the slot holding that card.
+func anchor(ref) -> Variant:
+	if ref == null:
+		return null
+	var o := int(ref.owner)
+	if str(ref.id) == "hero":
+		var hv: Control = heroes[o]
+		return {"center": hv.get_global_rect().get_center(), "node": hv}
+	for s in slots[o]:
+		if s.data.get("id") != null and int(s.data.id) == int(ref.id):
+			return {"center": s.get_global_rect().get_center(), "node": s}
+	return null
 
 func _layout_top_buttons() -> void:
 	# Button texts change (e.g. 战术暂停 ↔ 执行计划并继续); keep the right-aligned row tidy.
@@ -327,6 +380,8 @@ func _move(pos: Vector2) -> void:
 	var d: Vector2 = pos - press.start
 	var el: Dictionary = press.el
 	var own := el.has("hand") or (el.has("unit") and int(el.owner) == 0)
+	if press.axis == "" and d.length() > 8.0 and view.get("picker") != null:
+		press.axis = "none"
 	if press.axis == "" and d.length() > 8.0:
 		if el.has("hand") and absf(d.x) > absf(d.y) * 1.25:
 			press.axis = "scroll"
@@ -399,7 +454,7 @@ func _cmd(c: Dictionary) -> String:
 
 # ---------------------------------------------------------------- inspector drawer
 func _refresh_drawer() -> void:
-	var open: bool = view.inspecting and not dialog_layer.visible
+	var open: bool = view.inspecting and not dialog_layer.visible and view.get("picker") == null
 	drawer.visible = open
 	if not open:
 		drawer_key = ""
@@ -483,7 +538,8 @@ func _desk_section() -> void:
 			hb.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 			hb.custom_minimum_size.y = 38
 			var hid := int(a.id)
-			hb.pressed.connect(func(): _cmd({"op": "hand_ability", "id": hid}))
+			var hop: String = {"recall": "recall_pick", "recycle": "recycle_pick"}.get(a.get("op", ""), "hand_ability")
+			hb.pressed.connect(func(): _cmd({"op": hop, "id": hid}))
 			box.add_child(hb)
 	var tabs := HFlowContainer.new()
 	for t in desk.tabs:
@@ -500,18 +556,13 @@ func _desk_section() -> void:
 	if desk.abilities.is_empty():
 		box.add_child(UiKit.label("当前没有满足条件的主动效果。", 10, Color("81938f")))
 	for ab in desk.abilities:
-		var picker: OptionButton = null
-		if not ab.targets.is_empty():
-			picker = _options(ab.targets)
-			box.add_child(picker)
+		# The player edition hides the target dropdowns; targets are chosen with the visual picker.
 		var b := UiKit.button(ab.label, 12)
 		b.custom_minimum_size.y = 38
 		b.disabled = desk.disabled
 		var n := int(ab.n)
 		var src := int(desk.source)
-		b.pressed.connect(func():
-			var target = picker.get_selected_metadata() if picker != null else null
-			_cmd({"op": "ability", "source": src, "n": n, "target": target}))
+		b.pressed.connect(func(): _cmd({"op": "ability_pick", "source": src, "n": n}))
 		box.add_child(b)
 
 func _choice_section() -> void:
@@ -522,13 +573,11 @@ func _choice_section() -> void:
 	for c in view.choices:
 		var row := VBoxContainer.new()
 		row.add_child(UiKit.label("%s  %s" % [c.title, c.timer], 11, Color("dccb9d")))
-		var picker := _options(c.options)
-		row.add_child(picker)
 		var buttons := HBoxContainer.new()
 		var go := UiKit.button("发动", 12)
 		go.disabled = c.disabled
 		var cid := int(c.id)
-		go.pressed.connect(func(): _cmd({"op": "choose", "id": cid, "value": picker.get_selected_metadata()}))
+		go.pressed.connect(func(): _cmd({"op": "choice_pick", "id": cid}))
 		var no := UiKit.button("放弃", 12)
 		no.pressed.connect(func(): _cmd({"op": "skip", "id": cid}))
 		buttons.add_child(go)
@@ -571,6 +620,120 @@ func _options(options: Array) -> OptionButton:
 		picker.select(0)
 	return picker
 
+# ---------------------------------------------------------------- visual picker (#visualPicker, mobile CSS)
+var picker_panel: Box
+var picker_key := ""
+var picker_tab := ""
+
+func _refresh_picker() -> void:
+	var p = view.get("picker")
+	picker_panel.visible = p != null
+	if p == null:
+		picker_key = ""
+		picker_tab = ""
+		return
+	var sig := JSON.stringify(p) + picker_tab
+	if sig == picker_key:
+		return
+	picker_key = sig
+	for c in picker_panel.get_children():
+		c.queue_free()
+	var field_only: bool = p.fieldOnly
+	# field-only: full width bar at the bottom (max-height 78); otherwise min(550, 100vw−16) docked bottom-right.
+	var w := size.x - 16 if field_only else minf(550.0, size.x - 16)
+	var h := 78.0 if field_only else minf(size.y - 42, 236.0)
+	picker_panel.size = Vector2(w, h)
+	picker_panel.position = Vector2(size.x - 8 - w, size.y - h - (0.0 if field_only else 4.0))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 1 if field_only else 5)
+	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8 if not field_only else 5)
+	picker_panel.add_child(vb)
+	var head := HBoxContainer.new()
+	var title := UiKit.label(p.title, 12 if field_only else 14, Color("f1dfb4"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.clip_text = true
+	head.add_child(title)
+	var close := UiKit.plain(UiKit.button("×", 16 if field_only else 21))
+	close.custom_minimum_size = Vector2(30, 20 if field_only else 34)
+	head.custom_minimum_size.y = 20 if field_only else 30
+	close.pressed.connect(func(): _cmd({"op": "picker_cancel"}))
+	head.add_child(close)
+	vb.add_child(head)
+	vb.add_child(UiKit.label(p.hint, 11 if field_only else 12, Color("b8c3ce")))
+	if not p.tabs.is_empty():
+		var tabs := HBoxContainer.new()
+		tabs.add_theme_constant_override("separation", 7)
+		if picker_tab == "" or not p.tabs.any(func(x): return x.zone == picker_tab):
+			picker_tab = p.tabs[0].zone
+		for tab in p.tabs:
+			var tb := UiKit.button(tab.label, 12)
+			var active: bool = tab.zone == picker_tab
+			tb.add_theme_stylebox_override("normal", UiKit.box(Color("b7a06d") if active else Color("182531"), Color("d2be8c") if active else Color("3b4d5c"), 14, 1, Vector2(15, 3)))
+			tb.add_theme_color_override("font_color", Color("111b23") if active else Color("c8d3dc"))
+			tb.custom_minimum_size.y = 30
+			var zone: String = tab.zone
+			tb.pressed.connect(func(): picker_tab = zone; picker_key = ""; _refresh_picker())
+			tabs.add_child(tb)
+		vb.add_child(tabs)
+		var tray_scroll := ScrollContainer.new()
+		tray_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		tray_scroll.custom_minimum_size.y = 108
+		vb.add_child(tray_scroll)
+		var tray := HBoxContainer.new()
+		tray.add_theme_constant_override("separation", 8)
+		tray_scroll.add_child(tray)
+		for tab in p.tabs:
+			if tab.zone != picker_tab:
+				continue
+			for item in tab.items:
+				tray.add_child(_picker_item(item))
+	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 12)
+	var back := UiKit.button("上一步", 11 if field_only else 12)
+	back.disabled = p.backDisabled
+	back.custom_minimum_size.y = 20 if field_only else 34
+	if field_only:
+		back.add_theme_stylebox_override("normal", UiKit.box(Color("232b2d"), Color("62645b"), 3, 1, Vector2(8, 0)))
+		back.add_theme_stylebox_override("disabled", UiKit.box(Color(0.137, 0.169, 0.176, 0.38), Color(0.384, 0.392, 0.357, 0.38), 3, 1, Vector2(8, 0)))
+	back.pressed.connect(func(): _cmd({"op": "picker_back"}))
+	foot.add_child(back)
+	foot.add_child(UiKit.label(p.footer, 11, Color("a9b2ba")))
+	vb.add_child(foot)
+
+# .vp-card (mobile: 105px wide, art 45px) or .vp-option for effect choices.
+func _picker_item(item: Dictionary) -> Control:
+	var value: String = item.value
+	if not item.has("key"):
+		var opt := UiKit.button(item.label, 12)
+		opt.custom_minimum_size = Vector2(130, 96)
+		opt.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		opt.pressed.connect(func(): _cmd({"op": "picker_choose", "value": value}))
+		return opt
+	var magic: bool = item.kind != "unit"
+	var card := Button.new()
+	card.focus_mode = Control.FOCUS_NONE
+	card.custom_minimum_size = Vector2(105, 104)
+	var base := UiKit.box(Color("4a5550") if magic else Color("564b3c"), Color("8eb9a5") if magic else Color("b9a574"), 7, 1, Vector2(5, 5))
+	card.add_theme_stylebox_override("normal", base)
+	card.add_theme_stylebox_override("hover", UiKit.box(Color("4a5550") if magic else Color("564b3c"), Color("f9df91"), 7, 2, Vector2(5, 5)))
+	card.add_theme_stylebox_override("pressed", UiKit.box(Color("4a5550") if magic else Color("564b3c"), Color("f9df91"), 7, 2, Vector2(5, 5)))
+	var name := UiKit.label(item.name, 11, Color("fff3d5"))
+	name.position = Vector2(5, 3)
+	name.size = Vector2(95, 16)
+	name.clip_text = true
+	card.add_child(name)
+	var art := CardArt.make(item.key, item.faction)
+	art.position = Vector2(5, 21)
+	art.size = Vector2(95, 45)
+	card.add_child(art)
+	var stats := UiKit.label(item.stats, 11, Color("fff3d5"))
+	stats.position = Vector2(5, 68)
+	card.add_child(stats)
+	var zone := UiKit.label(item.zone, 10, Color("c6c9c4"))
+	zone.position = Vector2(5, 85)
+	card.add_child(zone)
+	card.pressed.connect(func(): _cmd({"op": "picker_choose", "value": value}))
+	return card
 # ---------------------------------------------------------------- dialogs (#effectOrderDialog, #triggerDialog)
 var dialog_panel: Box
 var dialog_scroll: ScrollContainer
@@ -698,11 +861,9 @@ func _build_trigger(t: Dictionary) -> void:
 		check.focus_mode = Control.FOCUS_NONE
 		vb.add_child(check)
 		vb.add_child(_wrap(r.text, 12, Color("c1cfe0")))
-		var picker := _options(r.options)
-		vb.add_child(picker)
-		row.custom_minimum_size.y = 120
+		row.custom_minimum_size.y = 96
 		dialog_list.add_child(row)
-		trigger_rows.append({"id": int(r.id), "check": check, "picker": picker})
+		trigger_rows.append({"id": int(r.id), "check": check})
 	var err := _wrap(trigger_error, 12, UiKit.RED)
 	dialog_list.add_child(err)
 	var buttons := HBoxContainer.new()
@@ -718,19 +879,16 @@ func _build_trigger(t: Dictionary) -> void:
 	dialog_list.add_child(buttons)
 
 func _trigger_confirm() -> void:
-	var picks := []
+	var ids := []
 	for r in trigger_rows:
 		if r.check.button_pressed:
-			picks.append({"id": r.id, "value": r.picker.get_selected_metadata()})
-	trigger_error = _cmd({"op": "trigger_confirm", "selections": picks})
+			ids.append(r.id)
+	trigger_error = _cmd({"op": "trigger_pick", "ids": ids, "skip": false})
 	if trigger_error != "":
 		dialog_key = ""
 
 func _trigger_skip() -> void:
-	var values := {}
-	for r in trigger_rows:
-		values[str(r.id)] = r.picker.get_selected_metadata()
-	_cmd({"op": "trigger_skip", "values": values})
+	_cmd({"op": "trigger_pick", "skip": true})
 
 # ---------------------------------------------------------------- result
 func _refresh_result() -> void:
@@ -817,6 +975,64 @@ func run_input_test() -> void:
 	var ok_swipe: bool = view.hand.size() == hand_before and _filled(0) == after
 	print("INPUT TEST drag_play=%s swipe_no_play=%s slot5=%s notice=%s" % [ok_drag, ok_swipe, view.boards[0][4].get("name", "-"), view.notice])
 	get_tree().quit(0 if ok_drag and ok_swipe else 1)
+
+# ---------------------------------------------------------------- picker + combat FX test (-- --fx-test)
+func run_fx_test() -> void:
+	await get_tree().create_timer(0.4).timeout
+	_cmd({"op": "debug_setup", "name": "fx"})
+	await get_tree().create_timer(0.3).timeout
+	var own: Dictionary = view.boards[0][1]
+	var foe: Dictionary = view.boards[1][2]
+	await _click(slots[0][1].get_global_rect().get_center())
+	await _click(slots[1][2].get_global_rect().get_center())
+	var declared: bool = not view.fx.events.is_empty()
+	await _wait_until(func(): return not view.fx.events.is_empty() and float(view.fx.events[0].left) < 0.09, 3.0)
+	await _shot("fx-01-lunge")
+	await _wait_until(func(): return view.fx.events.is_empty(), 1.0)
+	await get_tree().create_timer(0.08).timeout
+	await _shot("fx-02-impact")
+	var hp_after = view.boards[1][2].get("hp")
+	print("FX attack declared=%s foe=%s" % [declared, str(view.boards[1][2].get("numbers", "destroyed"))])
+	_cmd({"op": "debug_setup", "name": "picker"})
+	await _wait_until(func(): return view.trigger != null or not view.choices.is_empty(), 3.0)
+	await _shot("fx-03-trigger")
+	if view.trigger != null:
+		for r in trigger_rows:
+			r.check.button_pressed = true  # a player ticks the optional effect before confirming
+		_trigger_confirm()
+	else:
+		_cmd({"op": "choice_pick", "id": int(view.choices[0].id)})
+	await get_tree().create_timer(0.2).timeout
+	var picker_open: bool = view.picker != null
+	var eligible: Array = view.picker.eligible if picker_open else []
+	await _shot("fx-04-picker")
+	var shell_id := int(view.boards[1][1].id)
+	await _click(slots[1][1].get_global_rect().get_center())
+	await get_tree().create_timer(0.2).timeout
+	var closed: bool = view.picker == null
+	await _wait_until(func():
+		if view.order != null:
+			_cmd({"op": "order_confirm"})
+		return view.boards[1][1].get("id") == null or str(view.boards[1][1].numbers).find("♥ 7") < 0, 3.0)
+	await get_tree().create_timer(0.1).timeout
+	await _shot("fx-05-effect-damage")
+	print("PICKER open=%s eligible_has_shell=%s closed_after_tap=%s target=%s" % [picker_open, eligible.has(float(shell_id)) or eligible.has(shell_id), closed, str(view.boards[1][1].get("numbers", "destroyed"))])
+	get_tree().quit()
+
+func _wait_until(cond: Callable, limit: float) -> void:
+	var t := 0.0
+	while t < limit and not cond.call():
+		await get_tree().process_frame
+		t += get_process_delta_time()
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var path := "user://%s.png" % name
+	get_viewport().get_texture().get_image().save_png(path)
+	print("SHOT ", ProjectSettings.globalize_path(path))
+
+func _click(view_pos: Vector2) -> void:
+	await _drag(view_pos, view_pos)
 
 func _filled(o: int) -> int:
 	var n := 0

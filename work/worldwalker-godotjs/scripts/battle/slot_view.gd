@@ -23,6 +23,8 @@ var numbers_bg: ColorRect
 var numbers_label: Label
 var effects_label: Label
 var covered: Label
+var overlay: Control
+var pick_state := ""  # "", "eligible", "picked", "dim" while a visual picker session is open
 
 func _init(owner: int, index: int) -> void:
 	owner_index = owner
@@ -61,6 +63,11 @@ func _init(owner: int, index: int) -> void:
 	add_child(effects_label)
 	covered = UiKit.label("▮1", 10, Color("f9e6b3"))
 	add_child(covered)
+	# Outlines render on a top layer so the art and text bars never cover them.
+	overlay = Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	overlay.draw.connect(_draw_overlay)
 	gui_input.connect(func(e): pointer.emit(self, e))
 	resized.connect(_layout)
 
@@ -91,7 +98,8 @@ func set_data(d: Dictionary) -> void:
 		empty_zone.text = "已封存"
 		modulate.a = 0.78
 		return
-	modulate.a = 1.0
+	if pick_state != "dim":
+		modulate.a = 1.0
 	if not filled:
 		empty_mark.text = "◇"
 		empty_zone.text = "ZONE %d" % (slot_index + 1)
@@ -116,7 +124,7 @@ func set_data(d: Dictionary) -> void:
 	effects_label.visible = d.effects != ""
 	_layout()
 	_set_progress(float(d.progress))
-	queue_redraw()
+	overlay.queue_redraw()
 
 func _set_progress(p: float) -> void:
 	bar_fill.size.x = bar_bg.size.x * clampf(p, 0.0, 1.0)
@@ -126,6 +134,7 @@ func _layout() -> void:
 	var h := size.y
 	frame.position = Vector2.ZERO
 	frame.size = size
+	overlay.size = size
 	art.position = Vector2(1, 1)
 	art.size = size - Vector2(2, 2)
 	empty_mark.position = Vector2(0, h * 0.5 - 22)
@@ -154,6 +163,22 @@ func _layout() -> void:
 	if data.get("id") != null:
 		_set_progress(float(data.get("progress", 0)))
 
-func _draw() -> void:
-	if data.get("selected", false):
-		draw_rect(Rect2(Vector2(-1, -1), size + Vector2(2, 2)), Color("a6d9c9"), false, 2.0)
+# .vp-eligible{outline:3px solid #f0cf76;box-shadow:0 0 24px #e6b95288} .vp-picked{outline:3px solid #76cfb1}
+# .vp-selecting .slot.filled:not(.vp-eligible){filter:brightness(.55)}
+func set_pick(state: String) -> void:
+	if state == pick_state:
+		return
+	pick_state = state
+	modulate = Color(0.55, 0.55, 0.55) if state == "dim" else Color.WHITE
+	overlay.queue_redraw()
+
+func _draw_overlay() -> void:
+	# The slot clips its children, so outlines and the glow are drawn just inside the edge.
+	if pick_state == "eligible":
+		for i in 4:
+			overlay.draw_rect(Rect2(Vector2(3 + i * 2, 3 + i * 2), size - Vector2(6 + i * 4, 6 + i * 4)), Color(0.902, 0.725, 0.322, 0.3 - i * 0.07), false, 2.0)
+		overlay.draw_rect(Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), Color("f0cf76"), false, 3.0)
+	elif pick_state == "picked":
+		overlay.draw_rect(Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), Color("76cfb1"), false, 3.0)
+	elif data.get("selected", false):
+		overlay.draw_rect(Rect2(Vector2(1, 1), size - Vector2(2, 2)), Color("a6d9c9"), false, 2.0)

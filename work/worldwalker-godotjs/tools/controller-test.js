@@ -4,7 +4,7 @@ function run(load) {
   const C = R.Campaign, out = [];
   const r = C.create(777, {});
   C.enter(r, r.frontier[0]);
-  const ctl = new BattleController(B, 'zh', names);
+  const ctl = new BattleController(B, 'zh', names, load('choice_steps'));
   ctl.start(C.battleSpec(r, {}));
   let v = ctl.view();
   out.push(['opening', v.planning, v.state, v.pause, v.notice, v.hand.length]);
@@ -43,6 +43,31 @@ function run(load) {
   }
   v = ctl.view();
   out.push(['end', v.ended, v.result, v.hp, 'windows', windows, 'pauses', pauses, 'turn', ctl.game.turn]);
+
+  // Visual picker: a Fracture trigger targets an enemy monster by tapping it on the board.
+  const p2 = new BattleController(B, 'zh', names, load('choice_steps'));
+  p2.start(C.battleSpec(r, {}));
+  p2.toggleTacticalPause();
+  const g = p2.game;
+  for (const p of g.p) { p.board.fill(null); p.hand = []; }
+  const foe = g.card(1, 'shell'); Object.assign(foe, { state: 'ready', atk: 2, hp: 7, maxHp: 7, charges: 0, rechargeAt: 999 }); g.p[1].board[2] = foe;
+  const pulse = g.card(0, 'fracture'); pulse.state = 'hand'; g.p[0].hand.push(pulse);
+  p2.tap({ hand: pulse.id }); p2.tap({ owner: 0, slot: 0 });
+  let picked = null;
+  for (let i = 0; i < 400 && !picked; i++) {
+    p2.frame(.05); v = p2.view();
+    if (v.trigger) { p2.triggerPick(v.trigger.rows.map(x => x.id), false); v = p2.view(); }
+    if (v.choices.length && !v.picker) { p2.choicePick(v.choices[0].id); v = p2.view(); }
+    if (v.picker) picked = v.picker;
+  }
+  const eligible = picked?.eligible || [];
+  const hpBefore = foe.hp;
+  if (eligible.includes(foe.id)) p2.tap({ owner: 1, unit: foe.id });
+  const closed = !p2.view().picker;
+  for (let i = 0; i < 60; i++) { p2.frame(.05); if (p2.view().order) p2.orderConfirm(); }
+  // Trigger confirmation swaps in a JSON copy of the game, so read the monster back from the board.
+  const after = p2.game.p[1].board.find(u => u && u.id === foe.id);
+  out.push(['picker', picked?.title, picked?.hint, eligible.includes(foe.id), closed, hpBefore, after ? after.hp : 'destroyed', p2.noticeText]);
   return out;
 }
 if (typeof require !== 'undefined' && require.main === module) {
