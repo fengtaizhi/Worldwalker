@@ -12,4 +12,13 @@ func _ready() -> void:
 		print("SMOKE ", ProjectSettings.globalize_path("user://smoke.json"))
 		get_tree().quit()
 		return
-	get_tree().change_scene_to_file.call_deferred("res://scenes/battle_view.tscn")
+	if "--controller-test" in OS.get_cmdline_user_args():
+		var text: String = get_node("/root/Rules").controller_test()
+		var file := FileAccess.open("user://controller.json", FileAccess.WRITE)
+		file.store_string(text)
+		file.close()
+		print("CONTROLLER ", text.left(400))
+		get_tree().quit()
+		return
+	get_tree().change_scene_to_file.call_deferred("res://scenes/battle_screen.tscn")
+

@@ -1,4 +1,4 @@
-# 行走异度 · Godot 正式版（GodotJS）
+﻿# 行走异度 · Godot 正式版（GodotJS）
 
 目标：用 Godot 原生界面复刻玩家网页版（`outputs/行走异度-玩家网页版-20261127-长地图.html`），导出 Windows 和安卓。
 
@@ -26,9 +26,10 @@ $gd = (Resolve-Path '..\godotjs-tools\editor\windows-editor-4.6.1-qjs-ng\godot.w
 node tools/sync-rules.cjs                         # 在仓库根执行：node work/worldwalker-godotjs/tools/sync-rules.cjs
 & $gd --headless --path . --import                # 新增或修改资源后先导入
 & $gd --headless --path . -- --smoke              # 规则冒烟测试，结果写入 user://smoke.json
-& $gd --headless --path . -- --board-perf         # 对战画面性能测试
-& $gd --path . -- --ai --shot                     # 开窗口跑 AI 对战并截图到 user://battle_view.png
-& $gd --path .                                    # 打开对战原型（玩家操作）
+& $gd --headless --path . -- --controller-test    # 对战控制器脚本测试（与 Node 下 tools/controller-test.js 对照）
+& $gd --path . -- --shot                          # 对战画面截图到 user://battle-*.png
+& $gd --path . -- --input-test                    # 真实鼠标事件：上拖出牌、横滑浏览手牌
+& $gd --path .                                    # 打开对战画面（练习战）
 ```
 
 `user://` 在 Windows 上对应 `%APPDATA%\Godot\app_userdata\行走异度\`。
@@ -42,12 +43,40 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 ## 进度
 
 1. **骨架**：已完成。包括规则层抽取、桥接、对战原型。
-2. **对战界面**：待做。按玩家版复刻拖动部署、攻击、选择窗口、战术暂停、卡牌详情和状态显示。
+2. **对战界面**：进行中。见下方「第 2 阶段」。
 3. **战役界面**：待做。长地图、奖励、商店、宝箱、路边事件、遗物、第二章剧情。
 4. **其余**：待做。主菜单、设置、教程、卡组编辑、图鉴、中英文、存档、音效动效。
 5. **导出**：待做。Windows 和安卓，安卓需要 JDK、Android SDK 和 GodotJS 安卓模板。
+
+## 第 2 阶段：对战界面
+
+**对照标准**：`reference/` 下玩家网页版的手机（844×390）和电脑（1280×720）截图，用 `tools/capture-reference.cjs` 重新截。页面脚本拆在 `reference/ui-*.js`，CSS 在 `reference/battle-css.txt`。
+
+**结构**：
+- `bridge/battle_controller.js`：页面交互逻辑的无 DOM 移植。按原函数名移植了选择、行动、拖放落点、战术暂停预演、回合自动暂停、结束回合、排序窗、触发窗、可选触发、主动效果、手牌效果、卡牌详情和全部提示文案，`view()` 输出整份视图数据。
+- `scripts/battle/battle_screen.gd`：手机布局，按 `mobile-battle.css` 的尺寸和配色还原。还原了手机交互：横滑浏览、上拖出牌、再点一下打开详情抽屉。
+- `scripts/battle/slot_view.gd`、`hero_view.gd`、`hand_card.gd`：场地格、角色、手牌三种控件。
+- `scripts/ui/`：
+  - `box.gd` 配合 `shaders/panel.gdshader`：画 CSS 风格的渐变、圆角和边框。
+  - `card_art.gd`：按网页 CSS 规则选择和裁切卡图。
+  - `ui_kit.gd`：字体、按钮样式。
+
+**已验证**：
+- 控制器测试在 Godot 和 Node 下逐行一致。
+- 用真实鼠标事件测试：上拖出牌成功；横滑只浏览，不会出牌。
+- 截图与网页版手机布局对照一致。
+
+**未做**：
+- 场上可视化选目标（visual-picker）
+- 余烬招还和余火再燃的分步选择
+- 旅程遗物按钮的面板
+- 战斗动效和音效
+- 设置齿轮
+- 英文
+- 教程
 
 ## 已知事项
 
 - 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
 - 卡图、地图图片尚未导入。
+

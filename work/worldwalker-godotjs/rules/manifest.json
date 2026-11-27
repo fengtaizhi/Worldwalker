@@ -14,6 +14,22 @@
    "bytes": 318978,
    "sha256": "b3b366b3844fbacdf82b72ba006d4009fb3fd54035e10e4a45b504ef4343d7a0"
   },
+  "effect_names_zh.json": {
+   "bytes": 8036,
+   "sha256": "fac19769840597aadcb4c1358df9365455736b47ed127c506176099fa85b55f1"
+  },
+  "effect_names_en.json": {
+   "bytes": 8830,
+   "sha256": "c88d98a4846ecb6f42d507a3b943b4a32907f7357bc51398c7d61a73f556edd9"
+  },
+  "locale_text_en.json": {
+   "bytes": 361,
+   "sha256": "50973abcf28050c1114fd57db3f53e4286a4008416f8bdf206dd9a3c1540ce93"
+  },
+  "choice_steps.js": {
+   "bytes": 15106,
+   "sha256": "a84297563e0b5383720d5ea88c00728c7b3c72031c48d54ec0e107f51b906b51"
+  },
   "player_rules.json": {
    "bytes": 116,
    "sha256": "9f3d5acb4519d184deb493f856f9c87fe5c218e1cff47f815ecc5d3ca2d77c55"
