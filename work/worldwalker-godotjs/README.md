@@ -88,10 +88,43 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - 英文
 - 教程
 
+## 第 3 阶段：战役界面（计划）
+
+**对照材料**：在仓库根执行 `node work/worldwalker-godotjs/tools/split-campaign.cjs`，从玩家版 HTML 拆出三份文件：
+- `reference/campaign-ui.js`：最终的战役界面脚本。内容是 adventure.js 打完补丁后，再拼上地图、商店、遗物、成就、第二章、路边事件、编组等界面脚本。
+- `reference/campaign-page.html`：页面结构。
+- `reference/campaign-css.txt`：样式。
+
+**做法**：和对战一样。新增 `bridge/campaign_controller.js`，按原函数名移植界面逻辑并输出视图数据，GDScript 负责画面。存档写到 `user://campaign.json`，结构和网页存档相同（`run` 对象）。
+
+**分批**：
+1. **3a 主流程**：
+   - 读档或新建
+   - 地图总览（`drawCampaignOverview`、`spreadCampaignWaypoints`），含节点状态和线路样式
+   - 地点面板（`render`）
+   - 前往（`action("enter")`）
+   - 战斗：开战、继续、结束，结束后接 `C.result`
+   - 战后选包（`packs`、`C.claim`）
+   - 回复、宝箱遗物（`relicChoices`）、商店单卡（`C.stock`、`C.buy`）
+   - 织点编组（`editor`、`commitCampaignDeck`）
+   - 查看敌方构筑、胜负结局、重新开始、提示条
+2. **3b 地图操作**：
+   - 缩放档位、拖动平移
+   - 自动定位下一站
+   - 编组机会提示（`campPreviewIds`、`campHint`）
+3. **3c 战役附加**：
+   - 遗物栏、遗物图鉴，以及扩展遗物在战役中的使用
+   - 成就提示与图鉴
+   - 故事回响
+   - 第二章剧情与结局（`chapterScene`、`chapterTwoEnding`）
+   - 路边事件
+   - 编组准备（`showBurnPicker`）
+   - 复活预览
+
 ## 已知事项
 
 - 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
-- 卡图、地图图片尚未导入。
+- 卡图已导入（`assets/art/`）。地图图片尚未导入。
 
 
 
