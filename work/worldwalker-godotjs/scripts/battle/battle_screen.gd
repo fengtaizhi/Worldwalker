@@ -12,6 +12,10 @@ const HANDHEAD_H := 14.0
 const HAND_H := 110.0
 const PAD_X := 6.0
 
+signal battle_finished(win: bool, hp: int)
+
+# Set by the campaign screen before the node enters the tree; empty means a practice battle.
+var campaign_spec := ""
 var rules: Node
 var view: Dictionary = {}
 var shot_mode := false
@@ -61,7 +65,10 @@ func _ready() -> void:
 	rules = get_node("/root/Rules")
 	shot_mode = "--shot" in OS.get_cmdline_user_args()
 	_build()
-	rules.battle_start_practice(int(Time.get_unix_time_from_system()) if not shot_mode else 42)
+	if campaign_spec != "":
+		rules.battle_start(campaign_spec)
+	else:
+		rules.battle_start_practice(int(Time.get_unix_time_from_system()) if not shot_mode else 42)
 	resized.connect(_layout)
 	_layout()
 	_refresh()
@@ -946,6 +953,12 @@ func _refresh_result() -> void:
 	if not view.ended or result_layer.visible:
 		return
 	result_layer.visible = true
+	if campaign_spec != "":
+		# Campaign battles hand the result back (CampaignBattle.finish); keep the final frame briefly.
+		var win: bool = view.fx.win
+		var hp := int(view.hp[0])
+		get_tree().create_timer(0.8).timeout.connect(func(): battle_finished.emit(win, hp))
+		return
 	var shade := ColorRect.new()
 	shade.color = Color(0.012, 0.039, 0.063, 0.7)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)

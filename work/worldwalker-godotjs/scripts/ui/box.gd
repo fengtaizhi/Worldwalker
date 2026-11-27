@@ -14,6 +14,11 @@ func _init(a := Color(0.1, 0.1, 0.1), b = null, angle := 135.0, radius := 4.0) -
 	set_radius(radius)
 	resized.connect(_sync_size)
 
+# resized is only emitted inside the tree, so also sync when entering it (size may be set before add_child).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENTER_TREE:
+		_sync_size()
+
 func _sync_size() -> void:
 	material.set_shader_parameter("size", size)
 

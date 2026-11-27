@@ -1,5 +1,7 @@
 const godot = require("godot");
 const { BattleController } = require("../bridge/battle_controller");
+const { CampaignController } = require("../bridge/campaign_controller");
+const SAVE = "user://campaign.json";
 // Rules bridge (autoload "Rules"). Wraps the web edition's rules layer, unchanged.
 // Everything crossing into GDScript is a JSON string or a plain number/bool/string.
 class RulesBridge extends godot.Node {
@@ -82,7 +84,39 @@ class RulesBridge extends godot.Node {
     return d ? JSON.stringify(d) : "null";
   }
 
+  // ---------- Campaign (controller port of the web campaign page) ----------
+  campaign_controller() {
+    return this.camp ??= new CampaignController(this.campaign, {
+      read: () => godot.FileAccess.file_exists(SAVE) ? godot.FileAccess.get_file_as_string(SAVE) : null,
+      write: text => { const f = godot.FileAccess.open(SAVE, godot.FileAccess.ModeFlags.WRITE); f.store_string(text); f.close(); }
+    }, this.lang);
+  }
+  campaign_view() { return JSON.stringify(this.campaign_controller().view()); }
+  // Returns "" normally, or a battle spec JSON when the command starts/resumes a battle.
+  campaign_cmd(cmdJson) {
+    const c = JSON.parse(cmdJson), ctl = this.campaign_controller();
+    let spec = null;
+    switch (c.op) {
+      case "select": ctl.selectNode(c.id); break;
+      case "action": spec = ctl.action(c.action); break;
+      case "claim": ctl.claim(c.index); break;
+      case "buy": ctl.buy(c.index); break;
+      case "move": ctl.move(c.key, c.zone); break;
+      case "relic_claim": ctl.relicClaim(c.id); break;
+      case "relic_buy": ctl.relicBuy(c.id); break;
+      case "relic_detail": ctl.relicDetail(c.id); break;
+      case "battle_finish": ctl.finishBattle(!!c.win, c.hp); break;
+      case "retreat": ctl.retreat(); break;
+    }
+    return spec ? JSON.stringify(spec) : "";
+  }
+
   // ---------- Diagnostics ----------
+  campaign_test() {
+    const t = Date.now();
+    const rows = require("../tools/campaign-test").run(n => n === "campaign" ? this.campaign : require("../bridge/campaign_controller"));
+    return JSON.stringify({ ms: Date.now() - t, rows });
+  }
   smoke() {
     const t = Date.now();
     const result = require("../tools/smoke").run(name => name === "campaign" ? this.campaign : this.battle(name.slice(7)));

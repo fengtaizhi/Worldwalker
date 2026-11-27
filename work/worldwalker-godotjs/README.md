@@ -31,7 +31,10 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 & $gd --path . -- --input-test                    # 真实鼠标事件：上拖出牌、横滑浏览手牌
 & $gd --path . -- --fx-test                       # 攻击动效、命中效果、触发窗、场上选目标（真实点击）并截图
 node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\controller.json"   # 对照 Godot 与 Node 的控制器结果
-& $gd --path .                                    # 打开对战画面（练习战）
+& $gd --path .                                    # 打开战役（默认）
+& $gd --path . -- --practice                      # 打开练习战
+& $gd --headless --path . -- --campaign-test-logic # 战役控制器连续走 12 个地点（含存档重载）
+& $gd --path . -- --campaign-test                 # 战役画面截图：地图、全图、开战、战后选包
 ```
 
 `user://` 在 Windows 上对应 `%APPDATA%\Godot\app_userdata\行走异度\`。
@@ -88,7 +91,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - 英文
 - 教程
 
-## 第 3 阶段：战役界面（计划）
+## 第 3 阶段：战役界面
 
 **对照材料**：在仓库根执行 `node work/worldwalker-godotjs/tools/split-campaign.cjs`，从玩家版 HTML 拆出三份文件：
 - `reference/campaign-ui.js`：最终的战役界面脚本。内容是 adventure.js 打完补丁后，再拼上地图、商店、遗物、成就、第二章、路边事件、编组等界面脚本。
@@ -108,6 +111,10 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
    - 回复、宝箱遗物（`relicChoices`）、商店单卡（`C.stock`、`C.buy`）
    - 织点编组（`editor`、`commitCampaignDeck`）
    - 查看敌方构筑、胜负结局、重新开始、提示条
+   - **3a 已完成**：
+     - `bridge/campaign_controller.js` 和 `scripts/campaign/`（地图画布、战役画面）已实现上述全部内容。
+     - 启动默认进入战役，`-- --practice` 进入练习战。
+     - 验证：`-- --campaign-test-logic` 在 Godot 内连续走 12 个地点，存档重载一致；与 Node 下 `tools/campaign-test.js` 的流程相同。`-- --campaign-test` 截图覆盖地图近景、全图、开战、战后选包。
 2. **3b 地图操作**：
    - 缩放档位、拖动平移
    - 自动定位下一站
@@ -125,6 +132,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 
 - 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
 - 卡图已导入（`assets/art/`）。地图图片尚未导入。
+
 
 
 

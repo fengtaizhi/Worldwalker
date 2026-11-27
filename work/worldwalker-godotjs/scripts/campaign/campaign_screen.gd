@@ -1,0 +1,609 @@
+extends Control
+# Campaign screen: the player web edition's campaign page (reference/campaign-ui.js, campaign-css.txt,
+# work/player/mobile-campaign.css), driven by bridge/campaign_controller.js through the Rules autoload.
+
+const BattleScreen := preload("res://scripts/battle/battle_screen.gd")
+const HEADER_H := 52.0
+const RACK_H := 32.0
+const ASIDE_W := 245.0
+const PAD := 8.0
+# initCampaignOverview({fixedScale:0.7}) on touch devices: 0 = whole map, then 75/100/125/150 %.
+const MAP_BASE := 0.7
+const LEVELS := [0, 75, 100, 125, 150]
+const CLOSE_UP := 2
+
+var rules: Node
+var view: Dictionary = {}
+var level := CLOSE_UP
+var focus_key := ""
+var toast_seq := -1
+var battle_node: Control = null
+
+var header: ColorRect
+var chapter_small: Label
+var chapter_title: Label
+var resources: Label
+var archive_btn: Button
+var rack: ColorRect
+var rack_box: HBoxContainer
+var rack_key := ""
+var map_panel: Box
+var tools: HBoxContainer
+var zoom_out: Button
+var zoom_btn: Button
+var zoom_in: Button
+var map_scroll: ScrollContainer
+var canvas: MapCanvas
+var aside: Box
+var story_list: VBoxContainer
+var story_key := ""
+var modal_layer: Control
+var modal_key := ""
+var toast: Label
+var toast_timer := 0.0
+var pan: Dictionary = {}
+
+func _ready() -> void:
+	theme = UiKit.theme()
+	rules = get_node("/root/Rules")
+	_build()
+	resized.connect(_layout)
+	_layout()
+	_refresh()
+	if "--campaign-test" in OS.get_cmdline_user_args():
+		run_campaign_shots()
+
+# ---------------------------------------------------------------- build
+func _build() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color("1e2a2c")
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	header = ColorRect.new()
+	header.color = Color("1b282b")
+	add_child(header)
+	chapter_small = UiKit.label("", 9, Color("ebddc2"))
+	header.add_child(chapter_small)
+	chapter_title = UiKit.label("", 15, Color("ebddc2"))
+	header.add_child(chapter_title)
+	resources = UiKit.label("", 11, Color("d8ccb5"))
+	header.add_child(resources)
+	archive_btn = _header_button("查看卡组")
+	archive_btn.pressed.connect(func(): _cmd({"op": "action", "action": "archive"}))
+	header.add_child(archive_btn)
+	rack = ColorRect.new()
+	rack.color = Color("263631")
+	add_child(rack)
+	rack_box = HBoxContainer.new()
+	rack_box.add_theme_constant_override("separation", 6)
+	rack.add_child(rack_box)
+	# .map-panel
+	map_panel = Box.new(Color("dec69b"))
+	map_panel.set_radius(5.0).border(Color("a88c61"), 3.0)
+	map_panel.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(map_panel)
+	var tools_bg := ColorRect.new()
+	tools_bg.color = Color("ece0c2")
+	tools_bg.name = "ToolsBg"
+	map_panel.add_child(tools_bg)
+	tools = HBoxContainer.new()
+	tools.add_theme_constant_override("separation", 4)
+	map_panel.add_child(tools)
+	zoom_out = _parchment_button("−")
+	zoom_out.pressed.connect(func(): _zoom(level - 1))
+	zoom_btn = _parchment_button("全图")
+	zoom_btn.pressed.connect(func(): _zoom(0 if level else CLOSE_UP))
+	zoom_in = _parchment_button("+")
+	zoom_in.pressed.connect(func(): _zoom(level + 1))
+	for b in [zoom_out, zoom_btn, zoom_in]:
+		b.custom_minimum_size = Vector2(40, 40)
+		tools.add_child(b)
+	var key := UiKit.label("⌘ 编组 · ♨ 回复 · ◇ 宝箱 · ¤ 商店 · ? 路边事件 · ! 险路 · ✦ 剧情 · ♜ 精英 · ✺ 首领", 12, Color("3d3429"))
+	key.clip_text = true
+	key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tools.add_child(key)
+	map_scroll = ScrollContainer.new()
+	map_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	map_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	map_panel.add_child(map_scroll)
+	canvas = MapCanvas.new()
+	canvas.node_pressed.connect(func(id): _cmd({"op": "select", "id": id}))
+	canvas.gui_input.connect(_on_map_input)
+	map_scroll.add_child(canvas)
+	# aside#story
+	aside = Box.new(Color("e9ddc4"))
+	aside.set_radius(5.0).border(Color("9e8e75"), 1.0)
+	aside.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(aside)
+	var story_scroll := ScrollContainer.new()
+	story_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	story_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+	aside.add_child(story_scroll)
+	story_list = VBoxContainer.new()
+	story_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	story_list.add_theme_constant_override("separation", 8)
+	story_scroll.add_child(story_list)
+	modal_layer = Control.new()
+	modal_layer.visible = false
+	modal_layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(modal_layer)
+	toast = UiKit.label("", 13, Color("fff1d4"))
+	toast.add_theme_stylebox_override("normal", UiKit.box(Color("263d3b"), Color("263d3b"), 6, 0, Vector2(22, 12)))
+	toast.visible = false
+	toast.z_index = 3
+	add_child(toast)
+
+func _header_button(text: String) -> Button:
+	var b := UiKit.button(text, 12)
+	b.add_theme_stylebox_override("normal", UiKit.box(Color(0, 0, 0, 0), Color("63706a"), 4, 1, Vector2(8, 4)))
+	b.add_theme_stylebox_override("hover", UiKit.box(Color(1, 1, 1, 0.06), Color("c7b181"), 4, 1, Vector2(8, 4)))
+	b.add_theme_color_override("font_color", Color("e3d2b3"))
+	b.custom_minimum_size.y = 34
+	return b
+
+# Light parchment buttons (page default button style on the map and in dialogs).
+func _parchment_button(text: String, px := 12) -> Button:
+	var b := UiKit.button(text, px)
+	b.add_theme_stylebox_override("normal", UiKit.box(Color("f6ecd3"), Color("a18b68"), 4, 1, Vector2(9, 5)))
+	b.add_theme_stylebox_override("hover", UiKit.box(Color("fff6df"), Color("6d5a3c"), 4, 1, Vector2(9, 5)))
+	b.add_theme_stylebox_override("pressed", UiKit.box(Color("e6d8b7"), Color("6d5a3c"), 4, 1, Vector2(9, 5)))
+	b.add_theme_stylebox_override("disabled", UiKit.box(Color(0.965, 0.925, 0.827, 0.5), Color(0.631, 0.545, 0.408, 0.5), 4, 1, Vector2(9, 5)))
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(c, Color("3a3027"))
+	b.add_theme_color_override("font_disabled_color", Color(0.227, 0.188, 0.153, 0.45))
+	return b
+
+# button.primary on parchment: background #354e4d, colour #fff2d8.
+func _primary(text: String, px := 13) -> Button:
+	var b := UiKit.button(text, px)
+	b.add_theme_stylebox_override("normal", UiKit.box(Color("354e4d"), Color("354e4d"), 4, 1, Vector2(12, 8)))
+	b.add_theme_stylebox_override("hover", UiKit.box(Color("41605e"), Color("41605e"), 4, 1, Vector2(12, 8)))
+	b.add_theme_stylebox_override("pressed", UiKit.box(Color("2b3f3e"), Color("2b3f3e"), 4, 1, Vector2(12, 8)))
+	b.add_theme_stylebox_override("disabled", UiKit.box(Color(0.208, 0.306, 0.302, 0.45), Color(0.208, 0.306, 0.302, 0.45), 4, 1, Vector2(12, 8)))
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(c, Color("fff2d8"))
+	b.custom_minimum_size.y = 38
+	return b
+
+# ---------------------------------------------------------------- layout
+func _layout() -> void:
+	var w := size.x
+	var h := size.y
+	header.position = Vector2.ZERO
+	header.size = Vector2(w, HEADER_H)
+	chapter_small.position = Vector2(10, 6)
+	chapter_title.position = Vector2(10, 20)
+	resources.position = Vector2(160, 7)
+	resources.size = Vector2(w - 160 - 140, 40)
+	archive_btn.size = Vector2(archive_btn.get_minimum_size().x, 34)
+	archive_btn.position = Vector2(w - archive_btn.size.x - 46, 9)
+	rack.position = Vector2(0, HEADER_H)
+	rack.size = Vector2(w, RACK_H)
+	rack_box.position = Vector2(12, 0)
+	rack_box.size = Vector2(w - 24, RACK_H)
+	var top := HEADER_H + RACK_H + PAD
+	var body_h := h - top - PAD
+	map_panel.position = Vector2(PAD, top)
+	map_panel.size = Vector2(w - ASIDE_W - 3 * PAD, body_h)
+	var tools_bg: ColorRect = map_panel.get_node("ToolsBg")
+	tools_bg.position = Vector2(3, 3)
+	tools_bg.size = Vector2(map_panel.size.x - 6, 48)
+	tools.position = Vector2(9, 7)
+	tools.size = Vector2(map_panel.size.x - 18, 40)
+	map_scroll.position = Vector2(3, 51)
+	map_scroll.size = Vector2(map_panel.size.x - 6, body_h - 54)
+	aside.position = Vector2(w - ASIDE_W - PAD, top)
+	aside.size = Vector2(ASIDE_W, body_h)
+	modal_layer.size = size
+	_apply_map()
+
+# ---------------------------------------------------------------- refresh
+func _process(delta: float) -> void:
+	if toast.visible:
+		toast_timer -= delta
+		if toast_timer <= 0:
+			toast.visible = false
+
+func _cmd(c: Dictionary) -> void:
+	var spec: String = rules.campaign_cmd(JSON.stringify(c))
+	_refresh()
+	if spec != "":
+		_start_battle(spec)
+
+func _refresh() -> void:
+	view = JSON.parse_string(rules.campaign_view())
+	chapter_small.text = view.chapterNumber
+	chapter_title.text = view.chapterTitle
+	var res: Dictionary = view.resources
+	resources.text = "魔力 %s　结晶 %d\n卡组 %s　收藏 %d　已同化战局 %d%s" % [res.hp, int(res.gold), res.deck, int(res.collection), int(res.battles),
+		("　重组碎片 %d" % int(res.fragments)) if res.fragments != null else ""]
+	_refresh_rack()
+	_apply_map()
+	_refresh_story()
+	_refresh_modal()
+	if int(view.toast.seq) != toast_seq:
+		toast_seq = int(view.toast.seq)
+		if view.toast.text != "" and toast_seq > 0:
+			toast.text = view.toast.text
+			toast.reset_size()
+			toast.position = Vector2((size.x - toast.size.x) / 2.0, size.y - toast.size.y - 22)
+			toast.visible = true
+			toast_timer = 3.5
+
+func _refresh_rack() -> void:
+	var sig := JSON.stringify(view.relics)
+	if sig == rack_key:
+		return
+	rack_key = sig
+	for c in rack_box.get_children():
+		c.queue_free()
+	rack_box.add_child(UiKit.label("旅程遗物", 12, Color("f3e4c6")))
+	for r in view.relics:
+		var b := _parchment_button(r.label, 11)
+		b.custom_minimum_size.y = 26
+		var rid: String = r.id
+		b.pressed.connect(func(): _cmd({"op": "relic_detail", "id": rid}))
+		rack_box.add_child(b)
+	var cat := _parchment_button("遗物图鉴", 11)
+	cat.custom_minimum_size.y = 26
+	cat.pressed.connect(func(): _cmd({"op": "action", "action": "relicCatalog"}))
+	rack_box.add_child(cat)
+
+# ---------------------------------------------------------------- map
+func _map_scale() -> float:
+	var extent: Array = view.map.extent
+	if level == 0:
+		return map_scroll.size.x / float(extent[0])
+	return MAP_BASE * LEVELS[level] / 100.0
+
+func _apply_map() -> void:
+	if view.is_empty() or map_scroll == null:
+		return
+	canvas.set_view(view.map, level == 0, _map_scale())
+	zoom_btn.text = ("%d%%" % LEVELS[level]) if level else "全图"
+	zoom_in.disabled = level == LEVELS.size() - 1
+	zoom_out.disabled = level == 0
+	# map(): when zoomed, centre the selected stop once per (seed, stop).
+	var key := str(view.map.focus)
+	if level and key != focus_key:
+		var p := canvas.marker_position(key)
+		if p.x >= 0:
+			focus_key = key
+			_center_on.call_deferred(p)
+
+func _center_on(p: Vector2) -> void:
+	map_scroll.scroll_horizontal = int(p.x - map_scroll.size.x / 2.0)
+	map_scroll.scroll_vertical = int(p.y - map_scroll.size.y / 2.0)
+
+func _zoom(next: int) -> void:
+	next = clampi(next, 0, LEVELS.size() - 1)
+	if next == level:
+		return
+	var was_overview := level == 0
+	var cx := (map_scroll.scroll_horizontal + map_scroll.size.x / 2.0) / maxf(1.0, canvas.size.x)
+	var cy := (map_scroll.scroll_vertical + map_scroll.size.y / 2.0) / maxf(1.0, canvas.size.y)
+	level = next
+	focus_key = "" if was_overview else focus_key
+	_apply_map()
+	if not was_overview and level:
+		_center_on.call_deferred(Vector2(cx * canvas.size.x, cy * canvas.size.y))
+
+func _on_map_input(event: InputEvent) -> void:
+	# Drag to pan when zoomed (the page pans with mouse drag; touch scrolls natively).
+	if level == 0:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		pan = {"at": event.global_position, "h": map_scroll.scroll_horizontal, "v": map_scroll.scroll_vertical} if event.pressed else {}
+	elif event is InputEventMouseMotion and not pan.is_empty():
+		var d: Vector2 = event.global_position - pan.at
+		map_scroll.scroll_horizontal = int(pan.h - d.x)
+		map_scroll.scroll_vertical = int(pan.v - d.y)
+
+# ---------------------------------------------------------------- story panel
+func _refresh_story() -> void:
+	var s = view.story
+	var sig := JSON.stringify(s)
+	if sig == story_key:
+		return
+	story_key = sig
+	for c in story_list.get_children():
+		c.queue_free()
+	if s == null:
+		return
+	if s.has("chapterTag"):
+		story_list.add_child(_text(s.chapterTag, 9, Color("877152")))
+	story_list.add_child(_text(s.title, 20, Color("2f2820")))
+	if s.get("enemyDeck", false) and s.kind == "place" and s.text == "":
+		story_list.add_child(_story_button("查看敌方构筑", "enemyDeck"))
+	if s.get("tag", "") != "":
+		var tag := _text(s.tag, 11, Color("6e593d"))
+		tag.add_theme_stylebox_override("normal", UiKit.box(Color("d9c9a9"), Color("d9c9a9"), 3, 0, Vector2(8, 5)))
+		tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		story_list.add_child(tag)
+	if s.get("text", "") != "":
+		story_list.add_child(_text(s.text, 13, Color("3a3027")))
+	if s.get("enemy", "") != "":
+		story_list.add_child(_text(s.enemy, 13, Color("3a3027")))
+		story_list.add_child(_story_button("查看敌方构筑", "enemyDeck"))
+	if s.get("stats", "") != "":
+		story_list.add_child(_text(s.stats, 13, Color("3a3027")))
+	if s.get("quote", "") != "":
+		var q := _text(s.quote, 13, Color("5c4d39"))
+		q.add_theme_stylebox_override("normal", _quote_box())
+		story_list.add_child(q)
+	if s.get("hint", "") != "":
+		story_list.add_child(_text(s.hint, 12, Color("83745d")))
+	if s.get("button") != null:
+		var b := _primary(s.button.label)
+		var act: String = s.button.action
+		b.pressed.connect(func(): _cmd({"op": "action", "action": act}))
+		story_list.add_child(b)
+	if s.get("saveHint", "") != "":
+		story_list.add_child(_text(s.saveHint, 12, Color("83745d")))
+	var camps: Array = s.get("camps", [])
+	if not camps.is_empty():
+		story_list.add_child(_text("各支路的编组机会", 13, Color("2f2820")))
+		for c in camps:
+			story_list.add_child(_text("• %s · %s" % [c.label, c.text], 12, Color("3a3027")))
+
+func _quote_box() -> StyleBoxFlat:
+	var q := StyleBoxFlat.new()
+	q.bg_color = Color(0, 0, 0, 0)
+	q.border_color = Color("9f8860")
+	q.border_width_left = 2
+	q.content_margin_left = 14
+	return q
+
+func _text(t: String, px: int, color: Color) -> Label:
+	var l := UiKit.label(t, px, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+func _story_button(text: String, action: String) -> Button:
+	var b := _parchment_button(text, 12)
+	b.custom_minimum_size.y = 34
+	b.pressed.connect(func(): _cmd({"op": "action", "action": action}))
+	return b
+
+# ---------------------------------------------------------------- modal (#modal dialog)
+var modal_scroll: ScrollContainer
+var modal_list: VBoxContainer
+
+func _refresh_modal() -> void:
+	var m = view.modal
+	modal_layer.visible = m != null
+	if m == null:
+		modal_key = ""
+		return
+	var sig := JSON.stringify(m)
+	if sig == modal_key:
+		return
+	modal_key = sig
+	var keep_scroll := modal_scroll.scroll_vertical if modal_scroll != null and is_instance_valid(modal_scroll) else 0
+	for c in modal_layer.get_children():
+		c.queue_free()
+	var shade := ColorRect.new()
+	shade.color = Color(0.03, 0.04, 0.05, 0.6)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	modal_layer.add_child(shade)
+	var panel := Box.new(Color("eae0cd"))
+	panel.set_radius(7.0).border(Color("a18b68"), 1.0)
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.size = Vector2(size.x * 0.96, size.y - 12)
+	panel.position = Vector2(size.x * 0.02, 6)
+	modal_layer.add_child(panel)
+	var head := HBoxContainer.new()
+	head.position = Vector2(12, 8)
+	head.size = Vector2(panel.size.x - 24, 32)
+	panel.add_child(head)
+	var title := UiKit.label(m.title, 18, Color("3a3027"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var close := _parchment_button("关闭", 12)
+	close.pressed.connect(func(): _cmd({"op": "action", "action": "closeModal"}))
+	if m.kind not in ["packs", "relicChoice"]:
+		head.add_child(close)
+	modal_scroll = ScrollContainer.new()
+	modal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	modal_scroll.position = Vector2(12, 44)
+	modal_scroll.size = panel.size - Vector2(24, 52)
+	panel.add_child(modal_scroll)
+	modal_list = VBoxContainer.new()
+	modal_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	modal_list.add_theme_constant_override("separation", 8)
+	modal_scroll.add_child(modal_list)
+	match m.kind:
+		"packs":
+			_modal_text(m.text)
+			if m.hint != null:
+				_modal_text(m.hint.text, 12, Color("83745d"))
+			_pack_grid(m.packs, "claim")
+		"shop":
+			_modal_text(m.text)
+			_modal_text(m.deck)
+			_pack_grid(m.items, "buy")
+			_modal_text(m.hint.text, 12, Color("83745d"))
+			modal_list.add_child(_text("行商遗物", 15, Color("3a3027")))
+			_relic_grid(m.relics, "relic_buy")
+			var leave := _parchment_button(m.leave, 12)
+			leave.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			leave.pressed.connect(func(): _cmd({"op": "action", "action": "leaveShop"}))
+			modal_list.add_child(leave)
+		"editor":
+			_modal_text(m.text)
+			var cols := HBoxContainer.new()
+			cols.add_theme_constant_override("separation", 12)
+			for z in m.zones:
+				var col := VBoxContainer.new()
+				col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				col.add_child(_text(z.title, 15, Color("3a3027")))
+				if z.rows.is_empty():
+					col.add_child(_text(z.empty, 12, Color("6e593d")))
+				for row in z.rows:
+					col.add_child(_edit_row(row, z.zone, not m.readonly))
+				cols.add_child(col)
+			modal_list.add_child(cols)
+			if not m.readonly:
+				var bar := HBoxContainer.new()
+				var save := _primary(m.save.label, 12)
+				save.disabled = m.save.disabled
+				save.pressed.connect(func(): _cmd({"op": "action", "action": "saveDeck"}))
+				bar.add_child(save)
+				bar.add_child(_text(m.status, 12, Color("3a3027")))
+				modal_list.add_child(bar)
+		"list":
+			_modal_text(m.text)
+			for row in m.rows:
+				modal_list.add_child(_edit_row(row, "", false))
+		"relicChoice":
+			_modal_text(m.text)
+			_relic_grid(m.relics, "relic_claim")
+			var skip := _parchment_button(m.skip, 12)
+			skip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			skip.pressed.connect(func(): _cmd({"op": "relic_claim", "id": ""}))
+			modal_list.add_child(skip)
+		"relics":
+			if m.has("text"):
+				_modal_text(m.text)
+			_relic_grid(m.relics, "")
+		"confirm":
+			_modal_text(m.text)
+			var go := _primary(m.button.label, 12)
+			var act: String = m.button.action
+			go.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			go.pressed.connect(func(): _cmd({"op": "action", "action": act}))
+			modal_list.add_child(go)
+	_restore_scroll.call_deferred(keep_scroll)
+
+func _restore_scroll(v: int) -> void:
+	if modal_scroll != null and is_instance_valid(modal_scroll):
+		modal_scroll.scroll_vertical = v
+
+func _modal_text(t: String, px := 13, color := Color("3a3027")) -> void:
+	modal_list.add_child(_text(t, px, color))
+
+# .packs: three columns of .pack sections with .mini card lines.
+func _pack_grid(packs: Array, op: String) -> void:
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	for p in packs:
+		var pack := PanelContainer.new()
+		pack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pack.add_theme_stylebox_override("panel", UiKit.box(Color("f4ead5"), Color("baa98b"), 5, 1, Vector2(9, 9)))
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 4)
+		pack.add_child(vb)
+		if p.has("name"):
+			vb.add_child(_text(p.name, 15, Color("3a3027")))
+		if p.get("enemyReward", false):
+			vb.add_child(_text("敌方阵营奖励", 11, Color("7a6954")))
+		for c in p.cards:
+			vb.add_child(_mini(c))
+		var b := _primary(p.button, 12)
+		b.disabled = p.get("disabled", false)
+		var index := int(p.index)
+		b.pressed.connect(func(): _cmd({"op": op, "index": index}))
+		vb.add_child(b)
+		grid.add_child(pack)
+	modal_list.add_child(grid)
+
+# .mini: name, stats, text
+func _mini(c: Dictionary) -> Control:
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 1)
+	vb.add_child(_text(c.name, 13, Color("2f2820")))
+	vb.add_child(_text(c.stats, 11, Color("7a6954")))
+	vb.add_child(_text(c.text, 12, Color("3a3027")))
+	vb.add_child(HSeparator.new())
+	return vb
+
+func _edit_row(row: Dictionary, zone: String, editable: bool) -> Control:
+	var hb := HBoxContainer.new()
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(_text("%s ×%d" % [row.name, int(row.count)], 13, Color("2f2820")))
+	vb.add_child(_text(row.stats, 11, Color("7a6954")))
+	vb.add_child(_text(row.text, 12, Color("3a3027")))
+	hb.add_child(vb)
+	if editable:
+		var b := _parchment_button(row.button, 12)
+		b.disabled = row.disabled
+		b.custom_minimum_size.y = 34
+		b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		var key: String = row.key
+		b.pressed.connect(func(): _cmd({"op": "move", "key": key, "zone": zone}))
+		hb.add_child(b)
+	return hb
+
+func _relic_grid(relics: Array, op: String) -> void:
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	for r in relics:
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", UiKit.box(Color("f6ecd5"), Color("ab9064"), 6, 1, Vector2(12, 12)))
+		var vb := VBoxContainer.new()
+		card.add_child(vb)
+		vb.add_child(_text(r.icon, 24, Color("856533")))
+		vb.add_child(_text(r.name, 15, Color("342d23")))
+		if r.get("stage", "") != "":
+			vb.add_child(_text(r.stage, 11, Color("7a6954")))
+		vb.add_child(_text(r.text, 12, Color("342d23")))
+		if op != "":
+			var b := _primary(r.button, 12)
+			b.disabled = r.get("disabled", false)
+			var rid: String = r.id
+			b.pressed.connect(func(): _cmd({"op": op, "id": rid}))
+			vb.add_child(b)
+		grid.add_child(card)
+	modal_list.add_child(grid)
+
+# ---------------------------------------------------------------- battle hand-off
+func _start_battle(spec: String) -> void:
+	if battle_node != null:
+		return
+	battle_node = BattleScreen.new()
+	battle_node.campaign_spec = spec
+	battle_node.set_anchors_preset(Control.PRESET_FULL_RECT)
+	battle_node.battle_finished.connect(_on_battle_finished)
+	add_child(battle_node)
+
+func _on_battle_finished(win: bool, hp: int) -> void:
+	battle_node.queue_free()
+	battle_node = null
+	_cmd({"op": "battle_finish", "win": win, "hp": hp})
+
+# ---------------------------------------------------------------- screenshots (-- --campaign-test)
+func run_campaign_shots() -> void:
+	await get_tree().create_timer(0.6).timeout
+	await _shot("camp-01-map")
+	_zoom(0)
+	await get_tree().create_timer(0.3).timeout
+	await _shot("camp-02-overview")
+	_zoom(CLOSE_UP)
+	_cmd({"op": "action", "action": "enter"})
+	await get_tree().create_timer(1.2).timeout
+	await _shot("camp-03-battle")
+	# Finish the battle as a win, as the battle screen would on victory.
+	if battle_node != null:
+		_on_battle_finished(true, 30)
+	await get_tree().create_timer(0.4).timeout
+	await _shot("camp-04-packs")
+	if view.modal != null and view.modal.kind == "packs":
+		_cmd({"op": "claim", "index": 0})
+	await get_tree().create_timer(0.3).timeout
+	if view.modal != null:
+		await _shot("camp-05-after-claim")
+	print("CAMPAIGN phase=%s visited=%d deck=%s modal=%s" % [view.phase, view.map.markers.filter(func(m): return m.state == "visited").size(), view.resources.deck, str(view.modal.kind) if view.modal != null else "none"])
+	get_tree().quit()
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var path := "user://%s.png" % name
+	get_viewport().get_texture().get_image().save_png(path)
+	print("SHOT ", ProjectSettings.globalize_path(path))
