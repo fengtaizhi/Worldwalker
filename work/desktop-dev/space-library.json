@@ -40,7 +40,7 @@
   },
   "desktopBuild": {
     "path": "outputs/行走异度-电脑开发版-长战役.html",
-    "sha256": "e963e6b9b6bc7cf7996299c8d8096f4ca9ad764f9423abfcc2b24451b388f32c"
+    "sha256": "e102213261d61bcb4a7c51a9f3142aab041a67bdc8288cd90e2b33de41f30398"
   },
   "superseded": [
     "outputs/行走异度-卡牌图鉴编辑表-测试版同步.xlsx",
@@ -134,8 +134,8 @@
     {
       "page": "cards",
       "path": "outputs/行走异度-固定卡包配方-开发版.xlsx",
-      "sha256": "de0bbe3ec152c743bf6cbe238fbd90622b25259a1f6a4ca6612218c03ab10d1b",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9TVndnTmFQbEpPQXQ4SXBfNWVhUnZ3_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-开发版.xlsx\")"
+      "sha256": "79b3fd226f58235b17eb846e2c1f1a001cc7ea001fedb8160475a8f26fdf7d51",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9pVU1kd0JqWi1iVW5UMXN2d1pJSzZn_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-开发版.xlsx\")"
     },
     {
       "page": "packSop",
@@ -164,8 +164,8 @@
     {
       "page": "cards",
       "path": "outputs/行走异度-卡牌图鉴编辑表-开发版.xlsx",
-      "sha256": "ef39b48fb5f25cf5f28d1ac2d8968827b6a00383b69883576cdc536ecc21548c",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9HY0dHQ3RRYTl0aGlyTkljeEtOZnNB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-开发版.xlsx\")"
+      "sha256": "2534a19a822f9bd58ffd4220784fb0051563bc76314c83a80da5210bf9523eeb",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV92Nzg2M2E3ZjhyUUhPSUtxcUp5Vy13_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-开发版.xlsx\")"
     },
     {
       "page": "design",
@@ -206,8 +206,8 @@
     {
       "page": "design",
       "path": "outputs/行走异度规则书.md",
-      "sha256": "431363bac2c13d11fb064f3da3f8019e1ef5fb71f261c82c7bc41214b0a5b018",
-      "markdown": "[行走异度规则书.md](library-file:fde1_bGliZmlsZV9LNEVVR2otQl9ZbkZpRTMzY1NmVWN3_FileDrive_407e75bb22e081919fa79593ba080d76)"
+      "sha256": "c0199d1d8baff26067b88c62dfedec94dfc6a8aad91c3848249d04c64b0fbf7c",
+      "markdown": "[行走异度规则书.md](library-file:fde1_bGliZmlsZV82TTNLUTJ3R0FRbW12OGdqZExWSWVB_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "design",
@@ -434,8 +434,8 @@
     {
       "page": "enemies",
       "path": "outputs/行走异度-敌人卡组图鉴-测试版实装.md",
-      "sha256": "f1bbd6c4e1042cb6a44519b0259d6458adb23dfa522916e672dd2f39741eb12f",
-      "markdown": "[行走异度-敌人卡组图鉴-测试版实装.md](library-file:fde1_bGliZmlsZV84UWFpdEUxOFRMYzdUS1J2MHF2ZnJn_FileDrive_407e75bb22e081919fa79593ba080d76)"
+      "sha256": "e0429688a1f0aa0ce3d61181531a83aa685a92601cf4f09b11b3d541ba251e42",
+      "markdown": "[行走异度-敌人卡组图鉴-测试版实装.md](library-file:fde1_bGliZmlsZV91eEZ2SVU5MWNuTjBpOVp2T3ZhMGN3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "enemies",

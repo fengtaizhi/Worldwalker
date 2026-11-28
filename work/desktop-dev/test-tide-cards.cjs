@@ -121,4 +121,95 @@ const pick = (g, code, value) => {
  assert(Math.abs(at - 2.5) < 1e-6, 'windup ' + at);
 }
 
+{
+ const g = create();
+ const gate = add(g, 'tidegate', 'board', 1);
+ gate.tideMode = 'flow';
+ const attacker = add(g, 'spark');
+ assert(g.attack(0, attacker.id, g.ref(1)));
+ assert.equal(g.events[0].at - g.now, 2.5);
+}
+
+{
+ const g = create();
+ g.now = 17;
+ const monster = add(g, 'tidepicker');
+ play(g, 'flowrule');
+ pick(g, 'tideBuff', monster);
+ assert.equal(monster.atk, 2);
+ g.endTurn();
+ assert.equal(monster.atk, 1);
+}
+
+{
+ const g = create();
+ const grave = add(g, 'tidepicker', 'grave');
+ play(g, 'undertowdiver');
+ pick(g, 'tideDiver', grave);
+ assert.equal(g.p[0].deck[0].id, grave.id);
+ g.endTurn();
+ g.endTurn();
+ g.now = g.turnEndsAt - 8;
+ const former = add(g, 'tidewatch', 'deck');
+ g.banish(former);
+ play(g, 'undertowdiver');
+ pick(g, 'tideDiver', former);
+ assert(g.p[0].hand.some(u => u.key === former.key));
+ assert(!g.exiled.some(u => u.id === former.id));
+}
+
+{
+ const g = create();
+ add(g, 'fulltideverdict', 'hand');
+ add(g, 'tidewatch', 'hand');
+ add(g, 'tidecut', 'hand');
+ add(g, 'shell', 'board', 1);
+ assert(g.aiPlan(0, 'fulltideverdict').score < 0);
+ g.now = 17;
+ const lead = add(g, 'tidepicker', 'board');
+ Object.assign(lead, { state: 'deploying', readyAt: 19 });
+ const second = add(g, 'ebbguard', 'board');
+ Object.assign(second, { state: 'deploying', readyAt: 21 });
+ assert(g.aiPlan(0, 'tidewatch').score > 12);
+ assert(g.aiPlan(0, 'fulltideverdict').score < 0);
+ const duplicate = add(g, 'tidepicker', 'board');
+ Object.assign(duplicate, { state: 'deploying', readyAt: 20 });
+ g.p[1].hp = 8;
+ assert(g.aiPlan(0, 'fulltideverdict').score < 0);
+ g.p[1].hp = 6;
+ assert(g.aiPlan(0, 'fulltideverdict').score >= 40);
+ g.p[1].guardUntilTurn = g.turn + 1;
+ assert(g.aiPlan(0, 'fulltideverdict').score < 0);
+}
+
+{
+ const g = create();
+ g.now = 17;
+ const sturdy = add(g, 'siegewalker', 'board', 1);
+ const fragile = add(g, 'spark', 'board', 1);
+ play(g, 'tidecut');
+ const before = sturdy.hp;
+ g.bot(0);
+ assert.equal(sturdy.hp, before);
+ assert(!g.sourceOnField(fragile.id));
+}
+
+{
+ const g = create();
+ const ally = add(g, 'spark');
+ const enemy = add(g, 'spark', 'board', 1);
+ play(g, 'tidepicker');
+ play(g, 'ebbwarden');
+ play(g, 'fulltideverdict');
+ const choice = g.choices.find(c => c.code === 'tideBuff');
+ assert(!g.choiceOptions(choice).some(o => o.value === enemy.id));
+ pick(g, 'tideBuff', ally);
+ assert.equal(ally.atk, g.c.cards.spark.atk + 6);
+ g.now = g.turnEndsAt - 3;
+ play(g, 'tidewatch');
+ assert.equal(ally.atk, g.c.cards.spark.atk);
+ assert(!Object.keys(g.tideFlow).length);
+ assert(g.tideVerdictUsed[0]);
+}
+
 console.log('tide cards ok');

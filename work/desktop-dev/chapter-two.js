@@ -208,8 +208,8 @@ function configureEncounters(recommendations){
   'c2-N09':['Detention Line Commander','Uses Snowline rotations and weapons to protect its finishers.'],
   'c2-orbit-survey':['Star Orbit Survey Team','Keeps pulsing on both turns to wear down your deployed monsters.'],
   'c2-orbit-conjunction':['Conjunction Observatory Watch','Aligns its orbits, shortens your turns and cashes in its pulses with Falling Star.'],
-  'c2-tide-ebbwatch':['Ebb Watch Post','Reads the tide level and turns the second half of each turn into chip damage and attrition.'],
-  'c2-tide-verdict':['Full Tide Verdict Court','Builds a wide Tide board, then cashes in its ebb resolutions with an uncapped Full Tide Verdict.']
+  'c2-tide-ebbwatch':['Ebb Watch Post','Breaks up early threats with Fracture, then presses the attack with its ebb cards.'],
+  'c2-tide-verdict':['Full Tide Verdict Court','Saves a slot for Full Tide Verdict and times several ebb resolutions before the finishing spell.']
  };
  for(const deck of recommendations){
   const id=deck.id==='ch2-shadow-probe'?'c2-N04':deck.id;

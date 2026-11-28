@@ -66,8 +66,8 @@ function installTideCards(Game, cards, english, deckCounts) {
    '①登场时，涨潮：获得2点护盾；落潮：对敌方角色造成2点伤害。此牌名的①效果每回合一次。',
    '① On arrival, flow: gain 2 shields; ebb: deal 2 damage to the enemy hero. Once per turn per name.'],
   fulltideverdict: ['满潮裁决', 'Full Tide Verdict', 5, null,
-   '①结算时，落潮：本回合每有一张己方潮位牌在落潮结算，对敌方角色造成2点伤害，不设上限；涨潮：选择一只己方已登场潮位怪物，其攻击+2直到回合结束。此牌名的①效果每场战斗一次。',
-   '① On completion, ebb: deal 2 damage to the enemy hero for each friendly Tide card resolved in ebb this turn, with no cap; flow: choose a deployed friendly Tide monster; it gains +2 ATK until end of turn. Once per battle per name.']
+   '①结算时，落潮：本回合每有一张己方潮位牌在落潮结算，对敌方角色造成2点伤害；涨潮：选择一只己方已登场怪物，本回合每有一张己方潮位牌在涨潮结算，其攻击+2，直到回合结束。计入此次结算。此牌名的①效果每场战斗一次。',
+   '① On completion, ebb: deal 2 damage to the enemy hero for each friendly Tide card that has resolved in ebb this turn. Flow: choose a deployed friendly monster. It gains 2 ATK until the turn ends for each friendly Tide card that has resolved in flow this turn. Include this resolution. Once per battle per name.']
  };
  const lore = {
   tidepicker: '潮水退下时，最先露出来的是还能用的东西。',
@@ -104,6 +104,7 @@ function installTideCards(Game, cards, english, deckCounts) {
  }
  const KEYS = Object.keys(specs);
  const INSTANT = new Set(['backtiderule', 'flowcall', 'tidecut', 'ebbhaul', 'tidemark', 'flowrule', 'ebbcache', 'tidecutline', 'dualtidemark', 'fulltideverdict']);
+ const REPEATABLE = new Set(['tidegate', 'doubletide', 'tidetable']);
  const board = (g, o) => g.p[o].board;
  const onBoard = (g, u) => !!u && g.locate(u.id)?.zone === 'board';
  const live = (g, u) => onBoard(g, u) && u.state === 'ready' && (u.kind !== 'unit' || u.hp > 0);
@@ -120,10 +121,10 @@ function installTideCards(Game, cards, english, deckCounts) {
   if (u.tideFlip) { u.tideFlip = false; return p === 'flow' ? 'ebb' : 'flow'; }
   return p;
  }
- function markEbb(g, u, mode) {
-  if (mode !== 'ebb') return;
-  g.tideEbb ??= {};
-  const row = (g.tideEbb[g.turn] ??= [0, 0]);
+ function markTide(g, u, mode) {
+  const field = mode === 'ebb' ? 'tideEbb' : 'tideFlow';
+  g[field] ??= {};
+  const row = (g[field][g.turn] ??= [0, 0]);
   row[u.owner]++;
  }
  function once(g, u) {
@@ -213,6 +214,15 @@ function installTideCards(Game, cards, english, deckCounts) {
     else exiledToDeckBottom(g, t);
    }
   },
+  tideDiver: {
+   options: (g, c, u) => c.data.mode === 'flow' ? tideCards(g, u.owner, 'grave') : exiledTide(g, u.owner),
+   apply: (g, c, u, t) => {
+    if (c.data.mode === 'ebb') return exiledToHand(g, t);
+    g.detach(t);
+    t.state = 'deck';
+    g.p[u.owner].deck.unshift(t);
+   }
+  },
   tideMark: {
    options: (g, c, u) => deployed(g, u.owner),
    apply: (g, c, u, t) => {
@@ -247,8 +257,8 @@ function installTideCards(Game, cards, english, deckCounts) {
    }
   },
   tideBuff: {
-   options: (g, c, u) => deployed(g, u.owner).filter(x => isTide(g, x)),
-   apply: (g, c, u, t) => { t.tideAtkBuff = (t.tideAtkBuff || 0) + (c.data.amount || 1); }
+   options: (g, c, u) => deployed(g, u.owner).filter(x => c.data.anyMonster || isTide(g, x)),
+   apply: (g, c, u, t) => buffAtk(g, t, c.data.amount ?? 1)
   }
  };
  const isTideChoice = c => !!(c && c.data && c.data.tide && CHOICES[c.code]);
@@ -272,8 +282,17 @@ function installTideCards(Game, cards, english, deckCounts) {
   const best = score => [...list].sort((a, b) => score(b) - score(a) || a.id - b.id)[0];
   switch (c.code) {
    case 'tideShift': return c.data.mode === 'flow' ? best(x => x.readyAt) : best(x => -x.readyAt);
-   case 'tideCut': return best(x => (x.atk || 0) + (x.hp || 0));
-   case 'tideMark': case 'tideDual': case 'tideBuff': return best(x => x.atk || 0);
+   case 'tideCut': {
+    const damage = c.data.mode === 'flow' ? 2 : 4;
+    return best(x => {
+     const life = x.hp + (x.shieldTurn === g.turn ? x.shield || 0 : 0);
+     const lethal = life <= damage;
+     const attacking = g.events.some(e => e.source.id === x.id);
+     return (lethal ? 12 : 0) + x.atk + (lethal && attacking ? 8 : 0) + Math.min(damage, life);
+    });
+   }
+   case 'tideMark': case 'tideDual': return best(x => x.atk || 0);
+   case 'tideBuff': return best(x => (canAttackAfter(g, x, g.now) ? 100 : 0) + x.atk);
    case 'tideDelay': return c.data.mode === 'flow' ? best(x => -x.readyAt) : best(x => x.atk || 0);
    default: return list[0];
   }
@@ -326,7 +345,10 @@ function installTideCards(Game, cards, english, deckCounts) {
    case 'tidecutline': return offer(g, u, 'tideDelay', { mode });
    case 'dualtidemark': return offer(g, u, 'tideDual', { mode });
    case 'fulltideverdict':
-    if (mode === 'flow') return offer(g, u, 'tideBuff', { amount: 2 });
+    if (mode === 'flow') {
+     const count = g.tideFlow[g.turn][o];
+     return offer(g, u, 'tideBuff', { amount: 2 * count, anyMonster: true });
+    }
     {
      const row = g.tideEbb?.[g.turn] || [0, 0];
      const x = row[o] || 0;
@@ -360,7 +382,7 @@ function installTideCards(Game, cards, english, deckCounts) {
     else for (const x of deployed(g, o).filter(x => isTide(g, x))) buffAtk(g, x, 1);
     break;
    case 'undertowdiver':
-    offer(g, u, 'tideHaul', { mode });
+    offer(g, u, 'tideDiver', { mode });
     break;
    case 'tidecolossus':
     if (mode === 'flow') addShield(g, u, 2); else g.damage(g.p[1 - o], 2);
@@ -388,7 +410,7 @@ function installTideCards(Game, cards, english, deckCounts) {
    } else if (!once(this, u)) {
     this.sendGrave(u); return;
    }
-   markEbb(this, u, mode);
+   markTide(this, u, mode);
    const pending = instantEffect(this, u, mode);
    if (!pending) this.sendGrave(u);
    return;
@@ -398,8 +420,8 @@ function installTideCards(Game, cards, english, deckCounts) {
   if (!was || u.state !== 'ready' || !onBoard(this, u)) return out;
   const mode = phase(this, u);
   if (!mode) return out;
-  if (!['tidegate', 'doubletide', 'tidetable'].includes(u.key) && !once(this, u)) return out;
-  markEbb(this, u, mode);
+  if (!REPEATABLE.has(u.key) && !once(this, u)) return out;
+  markTide(this, u, mode);
   if (u.key === 'tidegate') { u.tideMode = mode; return out; }
   if (specs[u.key] && u.kind === 'unit') arrivalEffect(this, u, mode);
   return out;
@@ -412,8 +434,8 @@ function installTideCards(Game, cards, english, deckCounts) {
   let add = 0;
   if (u?.tideWindup) add -= u.tideWindup;
   if (u?.tideWindupPenalty) add += u.tideWindupPenalty;
-  if (o === 1 && target?.id === 'hero') {
-   add += board(this, 0).filter(x => x?.key === 'tidegate' && live(this, x) && x.tideMode === 'flow').length;
+  if (target?.id === 'hero') {
+   add += board(this, 1 - o).filter(x => x?.key === 'tidegate' && live(this, x) && x.tideMode === 'flow').length;
   }
   if (add) this.c.attackWindup += add;
   try { return baseAttack.call(this, o, id, target); }
@@ -449,17 +471,21 @@ function installTideCards(Game, cards, english, deckCounts) {
   return out;
  };
  const baseEndTurn = p.endTurn;
+ function clearAttackBuff(u) {
+  if (!u?.tideAtkBuff) return;
+  u.atk = Math.max(0, u.atk - u.tideAtkBuff);
+  delete u.tideAtkBuff;
+ }
+ const baseDetach = p.detach;
+ p.detach = function (u) {
+  clearAttackBuff(u);
+  return baseDetach.call(this, u);
+ };
  p.endTurn = function (...args) {
-  for (const x of board(this, 0).filter(x => x?.tideAtkBuff)) {
-   x.atk = Math.max(0, x.atk - x.tideAtkBuff);
-   delete x.tideAtkBuff;
-  }
-  for (const x of board(this, 1).filter(x => x?.tideAtkBuff)) {
-   x.atk = Math.max(0, x.atk - x.tideAtkBuff);
-   delete x.tideAtkBuff;
-  }
+  for (const u of this.field()) clearAttackBuff(u);
   const out = baseEndTurn.apply(this, args);
   this.tideEbb = {};
+  this.tideFlow = {};
   this.tideNextDiscount = {};
   return out;
  };
@@ -489,40 +515,130 @@ function installTideCards(Game, cards, english, deckCounts) {
  })(p.useAbility);
 
  // ---------- AI ----------
+ const VERDICT = 'fulltideverdict';
+ function projectedArrival(g, o, key, u, useDiscount = true) {
+  let seconds = g.c.cards[key].deploy * g.c.deployScale;
+  const shared = useDiscount && g.tideNextDiscount?.[o];
+  if (shared) seconds = Math.max(1, seconds - shared);
+  if (u?.tideNextDiscount) seconds = Math.max(1, seconds - u.tideNextDiscount);
+  return g.now + seconds;
+ }
+ function projectedEbb(g, o, at) {
+  const table = board(g, o).some(u => u?.key === 'tidetable' && u.state === 'ready' && u.durationEndsAt > at + EPS);
+  return g.turnEndsAt - at <= (table ? 10 : 15) + EPS;
+ }
+ function ebbBefore(g, o, at) {
+  const keys = new Set();
+  for (const u of deploying(g, o)) {
+   if (!isTide(g, u) || u.key === VERDICT || u.readyAt >= at - EPS ||
+    projectedEbb(g, o, u.readyAt) === !!u.tideFlip) continue;
+   if (REPEATABLE.has(u.key)) keys.add(u.id);
+   else if (g.canUse(u, 1, 'name')) keys.add(u.key);
+  }
+  return keys.size;
+ }
  const baseAiPlan = p.aiPlan;
  p.aiPlan = function (o, key) {
   if (!specs[key]) return baseAiPlan.call(this, o, key);
   const d = this.c.cards[key], foe = 1 - o;
-  const gap = this.turnEndsAt - this.now - d.deploy * this.c.deployScale;
-  if (gap < 0 || !board(this, o).some(x => !x)) return { score: -100 };
-  const mode = gap > threshold(this, o) ? 'flow' : 'ebb';
+   const hand = this.p[o].hand, unit = hand.find(u => u.key === key && u.noDeployTurn !== this.turn);
+   const pending = deploying(this, o), slots = board(this, o).filter(u => !u).length;
+   const at = projectedArrival(this, o, key, unit), gap = this.turnEndsAt - at;
+   if (gap < -EPS || !slots) return { score: -100 };
+   const verdictDeck = this.tideVerdictUsed?.[o] || hand.some(u => u.key === VERDICT) ||
+    pending.some(u => u.key === VERDICT) || this.p[o].deck.some(u => u.key === VERDICT);
+   if (verdictDeck && unit && INSTANT.has(key) && key !== VERDICT &&
+    (!this.canUse(unit, 1, 'name') || pending.some(u => u.key === key))) return { score: -100 };
+   const mode = projectedEbb(this, o, at) ? 'ebb' : 'flow';
   const mineUnits = deployed(this, o).filter(x => isTide(this, x));
-  if (d.kind === 'unit') {
-   let score = 7 + d.atk * .6 + d.hp * .3 + (mode === 'flow' ? .5 : 1);
-   if (key === 'fulltidecall') score += mineUnits.length;
-   if (key === 'tidecolossus') score += mode === 'ebb' ? 3 : 1;
-   if (key === 'ebbwarden' || key === 'ebbguard') score += mode === 'ebb' ? 2 : 1;
-   return { score };
-  }
-  switch (key) {
-   case 'backtiderule': return { score: deploying(this, o).length || deploying(this, foe).length ? 7 : 3 };
-   case 'flowcall': return { score: mode === 'flow' && this.p[o].deck.some(x => x.kind === 'unit' && isTide(this, x)) ? 8 : 4 };
-   case 'tidecut': return { score: deployed(this, foe).length ? 8 : -5 };
-   case 'ebbhaul': return { score: tideCards(this, o, 'grave').length || exiledTide(this, o).length ? 6 : 2 };
-   case 'tidemark': return { score: deployed(this, o).length ? 6 : 2 };
-   case 'flowrule': return { score: mode === 'flow' ? (this.p[o].hand.some(x => x.kind === 'unit' && isTide(this, x)) ? 7 : 3) : (mineUnits.length ? 6 : 2) };
-   case 'ebbcache': return { score: mode === 'flow' ? (this.p[o].hand.length ? 6 : 3) : (tideCards(this, o, 'grave').length ? 7 : 2) };
-   case 'tidecutline': return { score: deploying(this, foe).length || deployed(this, foe).length ? 7 : 2 };
-   case 'dualtidemark': return { score: deployed(this, o).length ? 7 : 2 };
-   case 'fulltideverdict': {
-    const x = this.tideEbb?.[this.turn]?.[o] || 0;
-    return { score: mode === 'ebb' ? 5 + Math.min(10, x * 2) : (mineUnits.length ? 6 : 1) };
+   const rival = this.p[foe], protectedHero = this.turn < (rival.guardUntilTurn || 0);
+   const accumulated = this.tideEbb?.[this.turn]?.[o] || 0;
+   const verdict = !this.tideVerdictUsed?.[o] && !protectedHero &&
+    !pending.some(u => u.key === VERDICT) && hand.find(u => u.key === VERDICT && u.noDeployTurn !== this.turn);
+   if (key === VERDICT) {
+    if (this.tideVerdictUsed?.[o] || pending.some(u => u.key === VERDICT)) return { score: -100 };
+    if (!unit) return { score: 5 };
+    if (mode === 'flow') {
+     const bonus = 2 * ((this.tideFlow?.[this.turn]?.[o] || 0) + 1);
+     const allies = deployed(this, o).filter(u => canAttackAfter(this, u, at));
+     const enemies = deployed(this, foe);
+     const lethal = !protectedHero && !enemies.length && allies.some(u => u.atk + bonus >= rival.hp);
+     return { score: lethal ? 40 : bonus >= 6 && enemies.some(e =>
+      allies.some(u => u.atk < e.hp && u.atk + bonus >= e.hp)) ? 18 : -100 };
+    }
+    if (protectedHero) return { score: -100 };
+    const damage = 2 * (accumulated + ebbBefore(this, o, at) + 1);
+    if (damage >= rival.hp) return { score: 40 };
+    const wait = Math.max(1.5, this.c.botInterval * 2);
+    return { score: damage >= 6 && gap <= wait ? 24 : -100 };
    }
-   case 'doubletide': return { score: deploying(this, o).some(x => isTide(this, x)) ? 5 : 1 };
-   case 'tidetable': return { score: mineUnits.length ? 6 : 2 };
-  }
-  return { score: 4 };
+   let setup = 0;
+   if (unit && verdict) {
+    const latest = this.turnEndsAt - (projectedArrival(this, o, VERDICT, verdict, false) - this.now);
+    const beforeDeadline = at + this.c.botInterval < latest - EPS;
+    const plannedDamage = 2 * (accumulated + ebbBefore(this, o, this.turnEndsAt + EPS) + 1);
+    if (slots === 1 && plannedDamage >= Math.min(6, rival.hp) && latest >= this.now &&
+     (!INSTANT.has(key) || !beforeDeadline)) return { score: -100 };
+    const alreadyScheduled = !REPEATABLE.has(key) && pending.some(u => u.key === key && u.readyAt < at);
+    if (beforeDeadline && !alreadyScheduled && (REPEATABLE.has(key) || this.canUse(unit, 1, 'name'))) {
+     if (mode === 'ebb') setup = 4;
+     // Only hold damage payoffs briefly, and only while another monster can protect the hero.
+     else if (mineUnits.length && ['sunkentider', 'tidecolossus'].includes(key) &&
+      projectedEbb(this, o, at + 2) && at + 2 + this.c.botInterval < latest) return { score: -100 };
+    }
+   }
+   const plan = (score, ordinary = score) => ({ score: verdictDeck ? (score > 0 ? score + setup : score) : ordinary });
+   if (d.kind === 'unit') {
+    let score = 7 + d.atk * .6 + d.hp * .3 + (mode === 'flow' ? .5 : 1);
+    if (verdictDeck && !mineUnits.length && !pending.some(u => u.kind === 'unit')) score += 4;
+    if (key === 'fulltidecall') score += !verdictDeck || mode === 'ebb' ? mineUnits.length :
+     pending.filter(u => isTide(this, u) && u.readyAt > at).length;
+    if (key === 'tidecolossus') score += mode === 'ebb' ? 3 : 1;
+    if (key === 'ebbwarden' || key === 'ebbguard') score += mode === 'ebb' ? 2 : 1;
+    return plan(score);
+   }
+   switch (key) {
+   case 'backtiderule': {
+    const other = deploying(this, foe);
+    const targets = mode === 'flow' ? pending.filter(u => u.readyAt > at) : other;
+    return plan(targets.length ? 7 : -5, pending.length || other.length ? 7 : 3);
+   }
+   case 'flowcall': return plan(mode === 'flow' && this.p[o].deck.some(x => x.kind === 'unit' && isTide(this, x)) ? 8 : 4);
+   case 'tidecut': {
+    const targets = deployed(this, foe);
+    const damage = mode === 'ebb' ? 4 : 2;
+    const kill = targets.some(u => u.hp + (u.shieldTurn === this.turn ? u.shield || 0 : 0) <= damage);
+    return plan(kill ? 17 : targets.length ? 8 : -5, targets.length ? 8 : -5);
+   }
+   case 'ebbhaul': {
+    const grave = tideCards(this, o, 'grave'), exiled = exiledTide(this, o);
+    return plan((mode === 'ebb' ? grave : exiled).length ? 6 : -5, grave.length || exiled.length ? 6 : 2);
+   }
+   case 'tidemark':
+   case 'dualtidemark': {
+    const targets = deployed(this, o);
+    return plan(targets.some(u => canAttackAfter(this, u, at)) ? 9 : -5, targets.length ? key === 'tidemark' ? 6 : 7 : 2);
+   }
+   case 'flowrule': {
+    const target = mode === 'flow' ? hand.some(x => x.kind === 'unit' && isTide(this, x)) : mineUnits.some(u => canAttackAfter(this, u, at));
+    return plan(target ? 7 : -5, mode === 'flow' ? target ? 7 : 3 : mineUnits.length ? 6 : 2);
+   }
+   case 'ebbcache': {
+    const grave = tideCards(this, o, 'grave');
+    return plan((mode === 'flow' ? hand.length > 1 : grave.length) ? 7 : -5, mode === 'flow' ? hand.length ? 6 : 3 : grave.length ? 7 : 2);
+   }
+   case 'tidecutline': {
+    const other = deploying(this, foe), enemies = deployed(this, foe);
+    return plan((mode === 'flow' ? other : enemies).length ? 7 : -5, other.length || enemies.length ? 7 : 2);
+   }
+   case 'doubletide': return plan(pending.some(u => isTide(this, u)) && slots >= 2 ? 6 : -5, pending.some(u => isTide(this, u)) ? 5 : 1);
+   case 'tidetable': return plan(verdict ? -5 : mineUnits.length ? 6 : -5, mineUnits.length ? 6 : 2);
+   }
+   return plan(4);
  };
+ function canAttackAfter(g, u, at) {
+  return Math.max(at, u.charges > 0 ? at : u.rechargeAt) + g.c.attackWindup <= g.turnEndsAt + EPS;
+ }
  const baseBot = p.bot;
  p.bot = function (o) {
   const runChoices = () => {
@@ -540,7 +656,9 @@ function installTideCards(Game, cards, english, deckCounts) {
   runChoices();
   if (this.running && !this.ended && this.active === o) {
    for (const u of board(this, o).filter(x => x?.key === 'doubletide' && this.canAbility(x, 1))) {
-    const t = this.abilityTargets(u, 1).sort((a, b) => b.readyAt - a.readyAt)[0];
+    const t = this.abilityTargets(u, 1).filter(x => !x.tideFlip && x.readyAt <= this.turnEndsAt + EPS &&
+     !projectedEbb(this, o, x.readyAt) && ['sunkentider', 'tidecolossus', 'tidecut', 'fulltideverdict'].includes(x.key))
+     .sort((a, b) => Number(b.key === VERDICT) - Number(a.key === VERDICT) || a.readyAt - b.readyAt)[0];
     if (t) this.useAbility(o, u.id, 1, t.id);
    }
   }
