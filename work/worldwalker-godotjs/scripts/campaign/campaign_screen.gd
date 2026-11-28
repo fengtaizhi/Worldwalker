@@ -42,9 +42,21 @@ var modal_key := ""
 var toast: Label
 var toast_timer := 0.0
 var pan: Dictionary = {}
+var ach_panel: Box
+var ach_title: Label
+var ach_small: Label
+var ach_text: Label
+var ach_seq := 0
+var ach_time := 0.0
 
 func _ready() -> void:
 	theme = UiKit.theme()
+	# Screenshot tests start from a fresh run and profile so they do not depend on earlier runs.
+	var args := OS.get_cmdline_user_args()
+	if "--campaign-test" in args or "--chapter-two-test" in args:
+		for p in ["user://campaign.json", "user://achievements.json"]:
+			if FileAccess.file_exists(p):
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	rules = get_node("/root/Rules")
 	_build()
 	resized.connect(_layout)
@@ -134,6 +146,26 @@ func _build() -> void:
 	toast.visible = false
 	toast.z_index = 3
 	add_child(toast)
+	ach_panel = Box.new(Color("243731"), Color("13211e"), 110.0, 8.0)
+	ach_panel.border(Color("ac8d48"), 2.0)
+	ach_panel.size = Vector2(360, 96)
+	ach_panel.position = Vector2(-400, 20)
+	ach_panel.z_index = 4
+	add_child(ach_panel)
+	var medal := UiKit.label("✦", 36, Color("bf9944"))
+	medal.position = Vector2(18, 22)
+	ach_panel.add_child(medal)
+	ach_small = UiKit.label("", 11, Color("d4b56c"))
+	ach_small.position = Vector2(70, 12)
+	ach_panel.add_child(ach_small)
+	ach_title = UiKit.label("", 21, Color("f6e6bb"))
+	ach_title.position = Vector2(70, 28)
+	ach_panel.add_child(ach_title)
+	ach_text = UiKit.label("", 13, Color("f1e1bc"))
+	ach_text.position = Vector2(70, 60)
+	ach_text.size = Vector2(280, 30)
+	ach_text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	ach_panel.add_child(ach_text)
 
 func _header_button(text: String) -> Button:
 	var b := UiKit.button(text, 12)
@@ -201,6 +233,7 @@ func _layout() -> void:
 
 # ---------------------------------------------------------------- refresh
 func _process(delta: float) -> void:
+	_update_achievement(delta)
 	if toast.visible:
 		toast_timer -= delta
 		if toast_timer <= 0:
@@ -233,7 +266,7 @@ func _refresh() -> void:
 			toast_timer = 3.5
 
 func _refresh_rack() -> void:
-	var sig := JSON.stringify([view.relics, view.echoes, view.promises])
+	var sig := JSON.stringify([view.relics, view.echoes, view.promises, view.achievements])
 	if sig == rack_key:
 		return
 	rack_key = sig
@@ -250,6 +283,10 @@ func _refresh_rack() -> void:
 	cat.custom_minimum_size.y = 26
 	cat.pressed.connect(func(): _cmd({"op": "action", "action": "relicCatalog"}))
 	rack_box.add_child(cat)
+	var achb := _parchment_button(view.achievements, 11)
+	achb.custom_minimum_size.y = 26
+	achb.pressed.connect(func(): _cmd({"op": "action", "action": "achievements"}))
+	rack_box.add_child(achb)
 	if int(view.echoes) > 0:
 		var echo := _parchment_button("旅途余响 · %d" % int(view.echoes), 11)
 		echo.custom_minimum_size.y = 26
@@ -260,6 +297,28 @@ func _refresh_rack() -> void:
 		pr.custom_minimum_size.y = 26
 		pr.pressed.connect(func(): _show_local_modal({"kind": "promises", "title": "待兑现的事件", "lines": view.promises}))
 		rack_box.add_child(pr)
+
+func _update_achievement(delta: float) -> void:
+	var a = view.get("achievementToast") if not view.is_empty() else null
+	if a != null and int(a.seq) != ach_seq:
+		ach_seq = int(a.seq)
+		ach_small.text = a.small
+		ach_title.text = a.title
+		ach_text.text = a.text
+		ach_time = 0.0
+	if ach_seq == 0 or a == null:
+		ach_panel.position.x = -400
+		return
+	ach_time += delta
+	# transform:translateX(-120%) → 0 over .3s, shown 4.2s, then out over .35s
+	var x := 20.0
+	if ach_time < 0.3:
+		x = lerpf(-400.0, 20.0, ach_time / 0.3)
+	elif ach_time > 4.2:
+		x = lerpf(20.0, -400.0, minf(1.0, (ach_time - 4.2) / 0.35))
+	ach_panel.position.x = x
+	if ach_time > 4.55:
+		_cmd({"op": "achievement_next"})
 
 # ---------------------------------------------------------------- map
 func _map_scale() -> float:
@@ -358,11 +417,22 @@ func _refresh_story() -> void:
 		story_list.add_child(b)
 	if s.get("saveHint", "") != "":
 		story_list.add_child(_text(s.saveHint, 12, Color("83745d")))
+	var rr = view.get("relicRoute")
+	if rr != null:
+		if rr.marked != "":
+			story_list.add_child(_text(rr.marked, 13, Color("3a3027")))
+		if rr.mark != null:
+			var mb := _parchment_button(rr.mark.label, 12)
+			var mid: String = rr.mark.id
+			mb.pressed.connect(func(): _cmd({"op": "mark_route", "id": mid}))
+			story_list.add_child(mb)
 	var camps: Array = s.get("camps", [])
 	if not camps.is_empty():
 		story_list.add_child(_text("各支路的编组机会", 13, Color("2f2820")))
 		for c in camps:
 			story_list.add_child(_text("• %s · %s" % [c.label, c.text], 12, Color("3a3027")))
+			if c.locate != null:
+				story_list.add_child(_locate_button(c.locate))
 
 # chapterScene() / chapterTwoEnding(): optional chapter-one recap, paragraphs, choice buttons.
 func _story_scene(s: Dictionary) -> void:
@@ -445,6 +515,23 @@ func _card_options(cards: Array) -> OptionButton:
 	if cards.size() > 0:
 		o.select(0)
 	return o
+
+# "地图定位": close any dialog, zoom in if needed and centre the deck camp.
+func _locate_button(id: String) -> Button:
+	var b := _parchment_button("地图定位", 11)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.pressed.connect(func(): _locate(id))
+	return b
+
+func _locate(id: String) -> void:
+	local_modal = null
+	if view.modal != null:
+		_cmd({"op": "action", "action": "closeModal"})
+	if level == 0:
+		_zoom(CLOSE_UP)
+	var p := canvas.marker_position(id)
+	if p.x >= 0:
+		_center_on.call_deferred(p)
 
 func _quote_box() -> StyleBoxFlat:
 	var q := StyleBoxFlat.new()
@@ -534,6 +621,8 @@ func _refresh_modal() -> void:
 			_modal_text(m.text)
 			if m.hint != null:
 				_modal_text(m.hint.text, 12, Color("83745d"))
+				if m.hint.locate != null:
+					modal_list.add_child(_locate_button(m.hint.locate))
 			_pack_grid(m.packs, "claim")
 			if m.get("skip", "") != "":
 				var sk := _parchment_button(m.skip, 12)
@@ -545,6 +634,8 @@ func _refresh_modal() -> void:
 			_modal_text(m.deck)
 			_pack_grid(m.items, "buy")
 			_modal_text(m.hint.text, 12, Color("83745d"))
+			if m.hint.locate != null:
+				modal_list.add_child(_locate_button(m.hint.locate))
 			modal_list.add_child(_text("行商遗物", 15, Color("3a3027")))
 			_relic_grid(m.relics, "relic_buy")
 			var leave := _parchment_button(m.leave, 12)
@@ -553,6 +644,21 @@ func _refresh_modal() -> void:
 			modal_list.add_child(leave)
 		"editor":
 			_modal_text(m.text)
+			var ex: Dictionary = m.get("extra", {})
+			if ex.has("rebuild"):
+				var rbx := HFlowContainer.new()
+				rbx.add_theme_constant_override("h_separation", 8)
+				rbx.add_child(_text(ex.rebuild.fragments, 13, Color("3a3027")))
+				var fe := _parchment_button(ex.rebuild.fragmentLabel, 12)
+				fe.disabled = not ex.rebuild.fragmentOk
+				fe.pressed.connect(func(): _cmd({"op": "fragment_edit"}))
+				rbx.add_child(fe)
+				var be := _parchment_button(ex.rebuild.burnLabel, 12)
+				be.disabled = not ex.rebuild.burnOk
+				be.pressed.connect(func(): _cmd({"op": "burn_edit"}))
+				rbx.add_child(be)
+				rbx.add_child(_text(ex.rebuild.note, 11, Color("7a6954")))
+				modal_list.add_child(rbx)
 			var cols := HBoxContainer.new()
 			cols.add_theme_constant_override("separation", 12)
 			for z in m.zones:
@@ -572,6 +678,10 @@ func _refresh_modal() -> void:
 				save.pressed.connect(func(): _cmd({"op": "action", "action": "saveDeck"}))
 				bar.add_child(save)
 				bar.add_child(_text(m.status, 12, Color("3a3027")))
+				if m.get("extra", {}).has("skipCamp"):
+					var sc := _parchment_button(m.extra.skipCamp, 12)
+					sc.pressed.connect(func(): _cmd({"op": "skip_camp"}))
+					bar.add_child(sc)
 				modal_list.add_child(bar)
 		"list":
 			_modal_text(m.text)
@@ -608,6 +718,61 @@ func _refresh_modal() -> void:
 				var ci := int(ch.index)
 				cb.pressed.connect(func(): _cmd({"op": "echo_choose", "id": cid, "index": ci}))
 				modal_list.add_child(cb)
+		"burn":
+			_modal_text(m.text)
+			for row in m.rows:
+				var hb := HBoxContainer.new()
+				var info := VBoxContainer.new()
+				info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				info.add_child(_text(row.name, 13, Color("2f2820")))
+				info.add_child(_text(row.text, 12, Color("3a3027")))
+				hb.add_child(info)
+				var key: String = row.key
+				var minus := _parchment_button("−", 13)
+				minus.disabled = not row.minus
+				minus.pressed.connect(func(): _cmd({"op": "burn_step", "key": key, "delta": -1}))
+				var plus := _parchment_button("＋", 13)
+				plus.disabled = not row.plus
+				plus.pressed.connect(func(): _cmd({"op": "burn_step", "key": key, "delta": 1}))
+				hb.add_child(minus)
+				hb.add_child(plus)
+				modal_list.add_child(hb)
+			var acts := HBoxContainer.new()
+			var go := _primary(m.continueLabel, 12)
+			go.disabled = not m.canContinue
+			go.pressed.connect(func(): _cmd({"op": "burn_preview"}))
+			var cancel := _parchment_button(m.cancel, 12)
+			cancel.pressed.connect(func(): _cmd({"op": "burn_cancel"}))
+			acts.add_child(go)
+			acts.add_child(cancel)
+			modal_list.add_child(acts)
+		"achievements":
+			_modal_text(m.text)
+			_modal_text(m.status)
+			var grid := GridContainer.new()
+			grid.columns = 2
+			grid.add_theme_constant_override("h_separation", 12)
+			grid.add_theme_constant_override("v_separation", 12)
+			for e in m.entries:
+				var card := PanelContainer.new()
+				card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				card.add_theme_stylebox_override("panel", UiKit.box(Color("f7e8bc") if e.earned else Color("eee5d3"), Color("aa8137") if e.earned else Color("b5a98e"), 0, 1, Vector2(15, 12)))
+				var hb := HBoxContainer.new()
+				hb.add_theme_constant_override("separation", 15)
+				var icon := UiKit.label("✦" if e.earned else "◇", 30, Color("bf9944"))
+				icon.custom_minimum_size.x = 34
+				icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				hb.add_child(icon)
+				var col := VBoxContainer.new()
+				col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var ink := Color("362c1a") if e.earned else Color("625d52")
+				col.add_child(_text(e.title, 14, ink))
+				col.add_child(_text(e.text, 12, ink))
+				col.add_child(_text(e.state, 11, ink))
+				hb.add_child(col)
+				card.add_child(hb)
+				grid.add_child(card)
+			modal_list.add_child(grid)
 		"promises":
 			for line in m.lines:
 				_modal_text("• " + line)
@@ -651,6 +816,10 @@ func _pack_grid(packs: Array, op: String) -> void:
 		var index := int(p.index)
 		b.pressed.connect(func(): _cmd({"op": op, "index": index}))
 		vb.add_child(b)
+		if p.get("reroll", "") != "":
+			var rb := _parchment_button(p.reroll, 11)
+			rb.pressed.connect(func(): _cmd({"op": "reroll_pack", "index": index}))
+			vb.add_child(rb)
 		grid.add_child(pack)
 	modal_list.add_child(grid)
 
@@ -717,10 +886,10 @@ func _start_battle(spec: String) -> void:
 	battle_node.battle_finished.connect(_on_battle_finished)
 	add_child(battle_node)
 
-func _on_battle_finished(win: bool, hp: int) -> void:
+func _on_battle_finished(win: bool, hp: int, report: Dictionary = {}) -> void:
 	battle_node.queue_free()
 	battle_node = null
-	_cmd({"op": "battle_finish", "win": win, "hp": hp})
+	_cmd({"op": "battle_finish", "win": win, "hp": hp, "report": report if not report.is_empty() else null})
 
 # ---------------------------------------------------------------- screenshots (-- --campaign-test)
 func run_campaign_shots() -> void:
@@ -741,8 +910,20 @@ func run_campaign_shots() -> void:
 	if view.modal != null and view.modal.kind == "packs":
 		_cmd({"op": "claim", "index": 0})
 	await get_tree().create_timer(0.3).timeout
-	if view.modal != null:
-		await _shot("camp-05-after-claim")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("camp-05-achievement-toast")
+	var toast_title: String = ach_title.text
+	_cmd({"op": "action", "action": "achievements"})
+	await get_tree().create_timer(0.3).timeout
+	await _shot("camp-06-achievements")
+	var entries: int = view.modal.entries.size() if view.modal != null and view.modal.kind == "achievements" else 0
+	_cmd({"op": "action", "action": "closeModal"})
+	_cmd({"op": "action", "action": "archive"})
+	await get_tree().create_timer(0.3).timeout
+	await _shot("camp-07-deck-rebuild")
+	var has_rebuild: bool = view.modal != null and view.modal.get("extra", {}).has("rebuild")
+	_cmd({"op": "action", "action": "closeModal"})
+	print("ACHIEVEMENT toast=%s catalogue=%d rack=%s rebuild_row=%s" % [toast_title, entries, view.achievements, has_rebuild])
 	print("CAMPAIGN phase=%s visited=%d deck=%s modal=%s" % [view.phase, view.map.markers.filter(func(m): return m.state == "visited").size(), view.resources.deck, str(view.modal.kind) if view.modal != null else "none"])
 	get_tree().quit()
 

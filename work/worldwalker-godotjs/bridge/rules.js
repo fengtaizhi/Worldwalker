@@ -2,6 +2,9 @@ const godot = require("godot");
 const { BattleController } = require("../bridge/battle_controller");
 const { CampaignController } = require("../bridge/campaign_controller");
 const SAVE = "user://campaign.json";
+const ACH_SAVE = "user://achievements.json";
+const readText = path => godot.FileAccess.file_exists(path) ? godot.FileAccess.get_file_as_string(path) : null;
+const writeText = (path, text) => { const f = godot.FileAccess.open(path, godot.FileAccess.ModeFlags.WRITE); f.store_string(text); f.close(); };
 // Rules bridge (autoload "Rules"). Wraps the web edition's rules layer, unchanged.
 // Everything crossing into GDScript is a JSON string or a plain number/bool/string.
 class RulesBridge extends godot.Node {
@@ -87,8 +90,8 @@ class RulesBridge extends godot.Node {
   // ---------- Campaign (controller port of the web campaign page) ----------
   campaign_controller() {
     return this.camp ??= new CampaignController(this.campaign, {
-      read: () => godot.FileAccess.file_exists(SAVE) ? godot.FileAccess.get_file_as_string(SAVE) : null,
-      write: text => { const f = godot.FileAccess.open(SAVE, godot.FileAccess.ModeFlags.WRITE); f.store_string(text); f.close(); }
+      read: () => readText(SAVE), write: text => writeText(SAVE, text),
+      readAch: () => readText(ACH_SAVE), writeAch: text => writeText(ACH_SAVE, text)
     }, this.lang);
   }
   campaign_view() { return JSON.stringify(this.campaign_controller().view()); }
@@ -105,7 +108,16 @@ class RulesBridge extends godot.Node {
       case "relic_claim": ctl.relicClaim(c.id); break;
       case "relic_buy": ctl.relicBuy(c.id); break;
       case "relic_detail": ctl.relicDetail(c.id); break;
-      case "battle_finish": ctl.finishBattle(!!c.win, c.hp); break;
+      case "battle_finish": ctl.finishBattle(!!c.win, c.hp, c.report || null); break;
+      case "achievement_next": ctl.achievementNext(); break;
+      case "fragment_edit": ctl.fragmentEdit(); break;
+      case "burn_edit": ctl.burnEdit(); break;
+      case "burn_step": ctl.burnStep(c.key, c.delta); break;
+      case "burn_preview": ctl.burnPreview(); break;
+      case "burn_cancel": ctl.burnCancel(); break;
+      case "skip_camp": ctl.skipCamp(); break;
+      case "mark_route": ctl.markRoute(c.id); break;
+      case "reroll_pack": ctl.rerollPack(c.index); break;
       case "retreat": ctl.retreat(); break;
       case "chapter_choice": ctl.chapterChoice(c.id); break;
       case "chapter_skip": ctl.chapterSkip(); break;

@@ -12,7 +12,7 @@ const HANDHEAD_H := 14.0
 const HAND_H := 110.0
 const PAD_X := 6.0
 
-signal battle_finished(win: bool, hp: int)
+signal battle_finished(win: bool, hp: int, report: Dictionary)
 
 # Set by the campaign screen before the node enters the tree; empty means a practice battle.
 var campaign_spec := ""
@@ -957,7 +957,8 @@ func _refresh_result() -> void:
 		# Campaign battles hand the result back (CampaignBattle.finish); keep the final frame briefly.
 		var win: bool = view.fx.win
 		var hp := int(view.hp[0])
-		get_tree().create_timer(0.8).timeout.connect(func(): battle_finished.emit(win, hp))
+		var report: Dictionary = view.report if view.report != null else {}
+		get_tree().create_timer(0.8).timeout.connect(func(): battle_finished.emit(win, hp, report))
 		return
 	var shade := ColorRect.new()
 	shade.color = Color(0.012, 0.039, 0.063, 0.7)

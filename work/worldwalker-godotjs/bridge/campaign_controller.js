@@ -11,14 +11,19 @@ class CampaignController {
   constructor(R, storage, lang = 'zh') {
     this.R = R; this.C = R.Campaign; this.CARD_DATA = R.CARD_DATA; this.storage = storage; this.lang = lang;
     this.focus = null; this.draft = null; this.modal = null; this.toastText = ''; this.toastSeq = 0; this.battle = null;
-    try { this.run = this.valid(this.loadRun()); } catch { this.run = this.C.create(Date.now(), this.loadSettings()); }
+    this.achQueue = []; this.achSeq = 0; this.achCurrent = null; this.burnSelection = null;
+    this.installAchievements();
+    let loaded = null;
+    try { loaded = this.loadRun(); this.run = this.valid(loaded); } catch { loaded = null; this.run = this.C.create(Date.now(), this.loadSettings()); }
+    // achievement-ui: a run without a saved journey starts a fresh eligibility record.
+    if (!loaded) this.run.ach = { eligible: JSON.stringify(this.C.settings(this.run)) === JSON.stringify(this.R.CampaignConfig.defaults()), seconds: 0, deckChecks: 0, allThirty: true };
     this.R.WorldwalkerRelics.migrate(this.run);
     this.save();
   }
   t(zh, en) { return this.lang === 'en' ? en : zh; }
   loadRun() { const text = this.storage.read(); return text ? JSON.parse(text) : null; }
   loadSettings() { return this.R.CampaignConfig.defaults(); }
-  save() { try { this.storage.write(JSON.stringify(this.run)); } catch { this.toast('无法自动保存。'); } }
+  save() { try { this.storage.write(JSON.stringify(this.run)); } catch { this.toast('无法自动保存。'); } if (this.ach) this.saveAch(); }
   toast(text) { this.toastText = text; this.toastSeq++; }
   valid(r) {
     const C = this.C, R = this.R;
@@ -203,6 +208,7 @@ class CampaignController {
   // The page starts chapter two from render() once the chapter-one boss is won.
   syncChapter() {
     const r = this.run;
+    if (r.chapter !== 2 && r.phase === 'won' && this.C.node(r.current, r)?.type === 'boss') this.syncAchievements();
     if (r.chapter !== 2 && r.phase === 'won' && this.C.node(r.current, r)?.type === 'boss' && this.R.WorldwalkerChapterTwo.start(this.C, r)) {
       this.focus = r.frontier[0]; this.draft = null; this.save();
       this.toast(this.ct('第一章完成，已进入第二章。', 'Chapter One complete. Chapter Two unlocked.'));
@@ -262,16 +268,119 @@ class CampaignController {
     if (this.run.chapter !== 2 && m.id === 'note') extra.push(this.t('记录者在你走过的位置旁画了一个问号。', 'The investigator drew a question mark next to the path you took.'));
     return { kind: 'echoScene', id: m.id, title: pair(e.name), text: pair(e.text), node: node ? node.name : '', extra, choices: e.choices.map((c, i) => ({ index: i, label: pair(c) })) };
   }
+  // ---------- Achievements (achievement-ui) ----------
+  installAchievements() {
+    const A = this.R.WorldwalkerAchievements, C = this.C;
+    if (!C.__ach) {
+      let profile;
+      try { profile = A.load(JSON.parse(this.storage.readAch?.() || 'null')); } catch { profile = A.fresh(); }
+      const host = { notify: id => {} };
+      const system = A.install(C, profile, id => host.notify(id), this.R.CampaignConfig.defaults);
+      // Challenge records require valid telemetry; milestones are recovered from progress (C.create gathers).
+      const create = C.create; C.create = (...a) => { const r = create(...a); system.gather(r); return r; };
+      C.__ach = { profile, system, host };
+    }
+    this.ach = C.__ach;
+    this.ach.host.notify = id => { this.saveAch(); this.achQueue.push(id); };
+  }
+  saveAch() { try { this.storage.writeAch?.(JSON.stringify(this.ach.profile)); } catch { this.toast('成就无法保存 / Achievements could not be saved'); } }
+  syncAchievements() {
+    const before = JSON.stringify(this.ach.profile);
+    this.ach.system.syncProgress(this.run);
+    if (before !== JSON.stringify(this.ach.profile)) this.saveAch();
+  }
+  // The page shows one toast at a time (4.2s); the host asks for the next one when the last has gone.
+  achievementNext() { this.achCurrent = this.achQueue.length ? this.achQueue.shift() : null; if (this.achCurrent) this.achSeq++; }
+  achievementToastView() {
+    if (!this.achCurrent && this.achQueue.length) this.achievementNext();
+    const id = this.achCurrent; if (!id) return null;
+    const d = this.R.WorldwalkerAchievements.DATA[id];
+    return { seq: this.achSeq, small: this.t('成就达成', 'ACHIEVEMENT UNLOCKED'), title: this.t(d[0], d[1]), text: this.t(d[2], d[3]) };
+  }
+  achievementsModal() {
+    const A = this.R.WorldwalkerAchievements, p = this.ach.profile;
+    const label = (id, text) => A.HIDDEN.includes(id) && !p.unlocked[id] ? this.t('隐藏成就', 'Hidden achievement') : text;
+    return { kind: 'achievements', title: this.t('同化记录 · 成就', 'Assimilation Record · Achievements'),
+      text: this.t('剧情与收集成就会按存档进度补发。战斗技巧与竞速成就需要默认规则及相应的战斗记录。计时不含暂停、地图与选择界面。', 'Story and collection achievements are recovered from saved progress. Battle challenges and speed achievements require default rules and recorded battle data. Timers exclude pauses, the map and choice screens.'),
+      status: this.t('本局挑战成就：', 'Challenge achievements: ') + (this.ach.system.eligible(this.run) ? this.t('可解锁', 'Eligible') : this.t('本局无有效挑战记录', 'No valid challenge record for this run')) + ' · ' + this.t('已收集卡牌种类：', 'Card types collected: ') + p.cards.length,
+      entries: Object.entries(A.DATA).map(([id, d]) => ({ id, earned: !!p.unlocked[id], title: label(id, this.t(d[0], d[1])), text: label(id, this.t(d[2], d[3])),
+        state: p.unlocked[id] ? this.t('已完成', 'Unlocked') + ' · ' + new Date(p.unlocked[id]).toISOString().slice(0, 10) : this.t('未完成', 'Locked') })) };
+  }
+
+  // ---------- Remote and burn rebuild (campaign-preparation-ui) ----------
+  fragmentEdit() {
+    const r = this.run;
+    if (r.mode !== 'endless' && r.phase === 'map' && this.C.fragments(r) >= 2) { this.draft = { deck: [...r.deck], collection: [...r.collection], remote: true }; this.modal = { kind: 'editor', readonly: false }; }
+  }
+  burnEdit() { if (this.C.canBurnRebuild(this.run)) { this.burnSelection = { cost: this.C.burnRebuildCost(this.run), cards: [] }; this.modal = { kind: 'burn' }; } }
+  burnStep(key, delta) {
+    const b = this.burnSelection; if (!b) return;
+    if (delta > 0 && b.cards.length < b.cost && b.cards.filter(k => k === key).length < this.run.collection.filter(k => k === key).length) b.cards.push(key);
+    if (delta < 0) { const i = b.cards.indexOf(key); if (i >= 0) b.cards.splice(i, 1); }
+  }
+  burnPreview() {
+    const b = this.burnSelection; if (!b) return;
+    try { const collection = this.C.reserveAfterBurn(this.run, b.cost, b.cards); this.draft = { deck: [...this.run.deck], collection, burn: b }; this.burnSelection = null; this.modal = { kind: 'editor', readonly: false }; }
+    catch (e) { this.toast(e.message); }
+  }
+  burnCancel() { this.burnSelection = null; this.draft = null; this.editor(true); }
+  skipCamp() { try { this.C.skipCamp(this.run); this.draft = null; this.modal = null; this.save(); this.toast(this.t('获得 1 个重组碎片。', 'Gained 1 reassembly fragment.')); } catch (e) { this.toast(e.message); } }
+  burnModal() {
+    const b = this.burnSelection, r = this.run, picked = new Map(this.counts(b.cards)), total = b.cards.length;
+    return { kind: 'burn', title: this.t('选择要烧掉的收藏牌', 'Choose collection cards to burn'),
+      text: this.t(`已选 ${total} / ${b.cost} · 烧完剩 ${r.collection.length - total} 张`, `Selected ${total} / ${b.cost} · ${r.collection.length - total} cards remain`),
+      rows: this.counts(r.collection).map(([key, count]) => { const marked = picked.get(key) || 0; return { key, name: this.CARD_DATA[key].short || this.CARD_DATA[key].name,
+        text: this.t('烧牌', 'Burn') + ` ${marked} / ${count} · ` + this.t('保留', 'Keep') + ` ${count - marked}`, minus: marked > 0, plus: marked < count && total < b.cost }; }),
+      continueLabel: this.t('继续编组', 'Continue to deck editor'), canContinue: total === b.cost, cancel: this.t('取消', 'Cancel') };
+  }
+  // Extras the preparation UI adds to the deck editor.
+  editorExtras(m) {
+    const r = this.run, d = this.draft, out = {};
+    if (r.mode === 'endless') return out;
+    if (!m.readonly && r.phase === 'camp' && !d.burn && !d.remote) out.skipCamp = this.t('跳过编组 · 拿 1 个碎片', 'Skip camp · gain 1 fragment');
+    else if (m.readonly && r.phase === 'map') {
+      const count = this.C.fragments(r);
+      out.text = this.t('可在编组点调牌，也可在地图上消耗碎片或收藏牌重组。', 'Edit at a deck camp, or rebuild on the map using fragments or cards.');
+      out.rebuild = { fragments: this.t('重组碎片', 'Reassembly fragments') + ' ' + count, fragmentLabel: this.t('使用 2 个碎片远程编组', 'Rebuild for 2 fragments'), fragmentOk: count >= 2,
+        burnLabel: this.t('烧牌重组', 'Burn cards to rebuild'), burnOk: this.C.canBurnRebuild(r),
+        note: (r.burnRebuildChapters || []).includes(r.chapter || 1) ? this.t('本章已使用', 'Used this chapter') : r.collection.length < 16 ? this.t('需要至少 16 张收藏牌', 'Requires 16 cards in your collection') :
+          this.t(`本章一次 · 烧 ${this.C.burnRebuildCost(r)} 张收藏牌`, `Once this chapter · Burn ${this.C.burnRebuildCost(r)} collection cards`) };
+    } else if (d?.burn) {
+      out.title = this.t('烧牌重组', 'Burn cards to rebuild');
+      out.text = this.t(`已预留 ${d.burn.cost} 张收藏牌。保存实际改动时永久移除。`, `${d.burn.cost} collection cards reserved. They are permanently removed when you save a changed deck.`);
+      out.saveLabel = this.t('确认烧牌并保存', 'Confirm burn and save');
+      if (JSON.stringify([...d.deck].sort()) === JSON.stringify([...r.deck].sort())) out.saveDisabled = true;
+    } else if (d?.remote) {
+      out.title = this.t('远程编组', 'Remote deck rebuild');
+      out.text = this.t('保存实际变更时扣除 2 个碎片。', 'Saving a changed deck spends 2 fragments.');
+      out.saveLabel = this.t('保存并消耗 2 个碎片', 'Save and spend 2 fragments');
+    }
+    return out;
+  }
+
+  // ---------- Expansion relics on the campaign map (relic-expansion-campaign-ui) ----------
+  relicRouteView() {
+    const r = this.run, C = this.C;
+    if (r.phase !== 'map') return null;
+    const marker = r.expansionRelics?.markedNode, id = r.frontier.includes(this.focus) ? this.focus : r.frontier[0], node = marker ? C.node(marker, r) : null;
+    return { marked: node ? this.t('薄暮路标', 'Dusk Waymarker') + ' · ' + this.t(node.name, node.en || node.name) : '',
+      mark: C.canMarkRelicRoute(r, id) ? { id, label: this.t('用薄暮路标标记此战', 'Mark this battle with Dusk Waymarker') } : null };
+  }
+  markRoute(id) { if (this.C.markRelicRoute(this.run, id)) this.save(); }
+  rerollPack(i) { if (this.C.rerollRelicPacks(this.run, i)) { this.save(); this.modal = { kind: 'packs' }; } }
   // ---------- Modals ----------
   modalView() {
     const m = this.modal, r = this.run, C = this.C;
     if (!m) return null;
     if (m.kind === 'echoMenu' || m.kind === 'echoScene') return this.echoModal(m);
+    if (m.kind === 'achievements') return this.achievementsModal();
+    if (m.kind === 'burn') return this.burnSelection ? this.burnModal() : null;
     const cap = C.settings(r).deckMax;
     switch (m.kind) {
       case 'packs': return { kind: 'packs', title: '同化成功 · 选择一组卡牌', text: `整组全部获得；当前卡组 ${r.deck.length}/${cap}，超出部分进入本局收藏。`,
         hint: r.mode === 'endless' ? null : this.campHint(C.node(r.current, r)?.next || []),
-        packs: (r.packs || []).map((p, i) => ({ index: i, name: p.name, enemyReward: !!p.enemyReward, cards: p.cards.map(k => this.card(k)), button: '同化这组牌' })),
+        packs: (r.packs || []).map((p, i) => ({ index: i, name: p.name, enemyReward: !!p.enemyReward, cards: p.cards.map(k => this.card(k)), button: '同化这组牌',
+          reroll: C.canRerollRelicPacks?.(r, i) ? this.t('动身前的便签 · 刷新此包', 'Departure Note · Refresh this pack') : '' })),
         ...this.packExtras() };
       case 'shop': return { kind: 'shop', title: this.t('行商 · 单卡与遗物', 'Merchant · Cards and Relics'),
         text: this.t('购买单张卡牌。卡组未满时直接加入，已满时进入本局收藏。', 'Buy individual cards. They join your deck if there is room, or your collection if it is full.'),
@@ -282,12 +391,12 @@ class CampaignController {
         relics: C.relicStock(r).map(x => ({ ...this.relicCard(x.id), disabled: x.sold || r.relics.includes(x.id) || r.gold < x.price, button: x.sold ? this.t('已售出', 'Sold') : x.price + this.t(' 结晶', ' crystals') })),
         leave: this.t('离开行商 · 继续探索', 'Leave the merchant') };
       case 'editor': {
-        const d = this.draft, readonly = m.readonly, min = C.settings(r).deckMin;
-        return { kind: 'editor', readonly, title: readonly ? '本局卡组与收藏' : '失联织点 · 重编自身',
-          text: readonly ? '可查看全部记忆，前往卡组调整地点才能换牌。' : '保存离开时必须满足调试面板设置的数量范围。每种卡的数量不做限制。',
+        const d = this.draft, readonly = m.readonly, min = C.settings(r).deckMin, extra = this.editorExtras(m);
+        return { kind: 'editor', readonly, extra, title: extra.title || (readonly ? '本局卡组与收藏' : '失联织点 · 重编自身'),
+          text: extra.text || (readonly ? '可查看全部记忆，前往卡组调整地点才能换牌。' : '保存离开时必须满足调试面板设置的数量范围。每种卡的数量不做限制。'),
           zones: ['deck', 'collection'].map((zone, i) => ({ zone, title: (i ? '本局收藏' : '当前卡组') + ' · ' + d[zone].length + (i ? '' : ' / ' + cap),
             rows: this.counts(d[zone]).map(([k, n]) => ({ ...this.card(k), count: n, button: i ? '← 加入' : '移出 →', disabled: !!i && d.deck.length >= cap })), empty: '尚无收藏' })),
-          save: { label: '保存并离开织点', disabled: d.deck.length < min || d.deck.length > cap }, status: d.deck.length < min ? '还需加入 ' + (min - d.deck.length) + ' 张牌' : '卡组数量符合要求' };
+          save: { label: extra.saveLabel || '保存并离开织点', disabled: !!extra.saveDisabled || d.deck.length < min || d.deck.length > cap }, status: d.deck.length < min ? '还需加入 ' + (min - d.deck.length) + ' 张牌' : '卡组数量符合要求' };
       }
       case 'enemyDeck': {
         const n = this.focusNode(), enemy = C.enemies.get(n);
@@ -318,6 +427,7 @@ class CampaignController {
   }
 
   view() {
+    this.syncAchievements();
     this.syncChapter();
     const r = this.run, C = this.C, D = this.R.WorldwalkerRelics.DATA;
     return {
@@ -326,6 +436,8 @@ class CampaignController {
       resources: { hp: `${Math.ceil(r.hp)} / ${r.maxHp}`, gold: r.gold, deck: `${r.deck.length}/${C.settings(r).deckMax}`, collection: r.collection.length, battles: r.battles, fragments: r.mode === 'endless' ? null : C.fragments(r) },
       relics: r.relics.map(k => ({ id: k, label: D[k].icon + ' ' + (this.lang === 'en' ? D[k].en : D[k].name) })),
       echoes: r.phase === 'battle' ? 0 : this.echoOptions().length, promises: this.promisesView(),
+      achievements: this.t('成就', 'Achievements') + ' ' + Object.keys(this.ach.profile.unlocked).length + '/' + Object.keys(this.R.WorldwalkerAchievements.DATA).length,
+      achievementToast: this.achievementToastView(), relicRoute: this.relicRouteView(),
       map: this.mapView(), story: this.storyView(), modal: this.modalView(), toast: { text: this.toastText, seq: this.toastSeq }
     };
   }
@@ -357,13 +469,19 @@ class CampaignController {
       if (a === 'relicCatalog') this.modal = { kind: 'relicCatalog' };
       if (a === 'archive') { this.draft = null; this.editor(r.phase !== 'camp'); }
       if (a === 'newRun') this.modal = { kind: 'confirmRestart' };
-      if (a === 'closeModal') this.modal = null;
+      if (a === 'closeModal') { this.modal = null; this.burnSelection = null; if (this.draft?.burn) this.draft = null; }
+      if (a === 'achievements') this.modal = { kind: 'achievements' };
       this.save();
     } catch (err) { this.toast(err.message); }
     return null;
   }
   editor(readonly) { if (!this.draft) this.draft = { deck: [...this.run.deck], collection: [...this.run.collection] }; this.modal = { kind: 'editor', readonly }; }
-  commitDeck() { this.C.edit(this.run, this.draft.deck, this.draft.collection); }
+  commitDeck() {
+    const d = this.draft;
+    if (d.burn) { this.C.editByBurn(this.run, d.deck, d.collection, d.burn.cost, d.burn.cards); this.toast(this.t('已烧牌并完成重组。', 'Cards burned and deck rebuilt.')); }
+    else if (d.remote) { if (this.C.editByFragments(this.run, d.deck, d.collection)) this.toast(this.t('已用 2 个碎片完成编组。', 'Deck rebuilt for 2 fragments.')); }
+    else this.C.edit(this.run, d.deck, d.collection);
+  }
   move(key, from) {
     const d = this.draft, to = from === 'deck' ? 'collection' : 'deck', i = d?.[from].indexOf(key);
     if (i >= 0 && (to !== 'deck' || d.deck.length < this.C.settings(this.run).deckMax)) d[to].push(d[from].splice(i, 1)[0]);
@@ -385,9 +503,10 @@ class CampaignController {
     this.save();
     return this.battle.spec;
   }
-  finishBattle(win, hp) {
+  finishBattle(win, hp, report) {
     const r = this.run;
     if (!this.battle || r.phase !== 'battle' || r.current !== this.battle.id) return;
+    if (report) r.achievementReport = report;
     this.C.result(r, win, hp);
     this.battle = null; this.save();
     if (r.phase === 'reward') this.modal = { kind: 'packs' };

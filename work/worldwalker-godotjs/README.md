@@ -50,7 +50,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 
 1. **骨架**：已完成。包括规则层抽取、桥接、对战原型。
 2. **对战界面**：进行中。见下方「第 2 阶段」。
-3. **战役界面**：待做。长地图、奖励、商店、宝箱、路边事件、遗物、第二章剧情。
+3. **战役界面**：已完成（复活暂缓）。见下方「第 3 阶段」。
 4. **其余**：待做。主菜单、设置、教程、卡组编辑、图鉴、中英文、存档、音效动效。
 5. **导出**：待做。Windows 和安卓，安卓需要 JDK、Android SDK 和 GodotJS 安卓模板。
 
@@ -129,14 +129,12 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
      - 路边事件：选项可附带卡组牌、收藏牌或多张移除，付不起时走兜底；待兑现事件。
      - 旅途余响。
      - 验证：`-- --campaign-test-logic` 从第一章首领胜利打到第二章结局（共享副本或封存，含路边事件）；`-- --chapter-two-test` 截图并真实点击路边事件选项。
-   - **待做**：
-   - 遗物栏、遗物图鉴，以及扩展遗物在战役中的使用
-   - 成就提示与图鉴
-   - 故事回响
-   - 第二章剧情与结局（`chapterScene`、`chapterTwoEnding`）
-   - 路边事件
-   - 编组准备（`showBurnPicker`）
-   - 复活预览
+     - 成就：规则模块从玩家版切出（`WorldwalkerAchievements`），档案存 `user://achievements.json`；战斗结束把 `WorldwalkerBattleAchievements.report` 交给战役；左上角达成提示依次弹出；遗物栏旁"成就 n/58"按钮打开图鉴。
+     - 编组：碎片远程编组、烧牌重组（`showBurnPicker` 选代价→预览→保存）、跳过织点。
+     - 扩展遗物：暮色路标标记路线、启程便笺重抽卡包。
+     - 地点面板和编组提示里的"地图定位"。
+     - 验证：`-- --campaign-test-logic` 增加成就与烧牌行；`-- --campaign-test` 截图达成提示、成就图鉴、编组面板（每次从空存档开始）。
+   - **暂缓**：复活预览。
 
 ## 已知事项
 

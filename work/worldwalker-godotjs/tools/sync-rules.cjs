@@ -109,9 +109,11 @@ write('campaign.js', [
   'globalThis.WorldwalkerRelicExpansion.installCampaign(globalThis.Campaign);',
   // Story echoes (旅途余响) live in the web campaign UI script but are pure rules.
   isolated(moduleFrom([campaignUi], 'root.WorldwalkerStoryEchoes=api'), 'story echoes'),
+  // Achievement rules (install wraps Campaign actions); the profile is stored by the host.
+  isolated(moduleFrom([campaignUi], 'root.WorldwalkerAchievements=api'), 'achievements'),
   'const g=globalThis;',
   'module.exports={Campaign:g.Campaign,CampaignConfig:g.CampaignConfig,CampaignEnemies:g.CampaignEnemies,WorldwalkerRelics:g.WorldwalkerRelics,',
-  ' WorldwalkerRelicExpansion:g.WorldwalkerRelicExpansion,WorldwalkerChapterTwo:g.WorldwalkerChapterTwo,WorldwalkerEndless:g.WorldwalkerEndless,WorldwalkerStoryEchoes:g.WorldwalkerStoryEchoes,CARD_DATA,CAMPAIGN_EN};'
+  ' WorldwalkerRelicExpansion:g.WorldwalkerRelicExpansion,WorldwalkerChapterTwo:g.WorldwalkerChapterTwo,WorldwalkerEndless:g.WorldwalkerEndless,WorldwalkerStoryEchoes:g.WorldwalkerStoryEchoes,WorldwalkerAchievements:g.WorldwalkerAchievements,CARD_DATA,CAMPAIGN_EN};'
 ].join('\n'));
 
 // ---- Battle UI data that the Godot controller reuses verbatim ----

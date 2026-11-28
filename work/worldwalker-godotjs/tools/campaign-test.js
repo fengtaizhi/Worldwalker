@@ -81,6 +81,28 @@ function run(load) {
     else if (phase === 'relic') ctl.relicClaim(null);
   }
   v = ctl.view();
+  // Achievements: first wins and rewards unlock and queue toasts; the catalogue lists all entries.
+  const achView = ctl.view(), cat = (ctl.action('achievements'), ctl.view().modal);
+  const toasts = []; for (let i = 0; i < 30; i++) { const tv = ctl.view().achievementToast; if (!tv) break; toasts.push(tv.title); ctl.achievementNext(); }
+  out.push(['achievements', achView.achievements, cat?.kind, cat?.entries?.length, cat?.entries?.filter(e => e.earned).length, 'toasts', toasts.length]);
+  ctl.action('closeModal');
+  // Burn rebuild: needs 16 collection cards; pick the cost, then change the deck and save.
+  ctl.run.phase = 'map';
+  while (ctl.run.collection.length < 20) ctl.run.collection.push(ctl.run.deck[0]);
+  const collBefore = ctl.run.collection.length;
+  ctl.action('archive');
+  const ex = ctl.view().modal.extra;
+  ctl.burnEdit();
+  let bm = ctl.view().modal;
+  for (const row of bm.rows) while (ctl.view().modal.rows.find(x => x.key === row.key)?.plus) ctl.burnStep(row.key, 1);
+  bm = ctl.view().modal;
+  ctl.burnPreview();
+  const ed = ctl.view().modal;
+  const outKey = ctl.draft.deck[0], inKey = ctl.draft.collection.find(k => k !== outKey);
+  ctl.move(outKey, 'deck'); ctl.move(inKey, 'collection');
+  const canSave = !ctl.view().modal.save.disabled;
+  ctl.action('saveDeck');
+  out.push(['burn', ex.rebuild?.burnOk, bm.canContinue, ed.title, ed.save.label, canSave, collBefore, ctl.run.collection.length, ctl.toastText]);
   out.push(['chapter2-end', v.phase, ctl.run.chapterTwo?.resolution, v.story?.title, 'events', events, 'kinds', kinds, 'scenes', scenes.length, 'guard', guard]);
   return out;
 }

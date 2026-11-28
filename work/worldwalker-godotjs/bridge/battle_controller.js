@@ -545,6 +545,8 @@ class BattleController {
     if (rekindle) handActions.push({ id: rekindle.id, key: 'reignite', op: 'recycle', label: this.t('余火再燃② · 选择五张除外卡', 'Rekindle ② · Select five banished cards'), disabled: deskDisabled || g.reigniteOptions(side, rekindle.id).length < 5 });
     return {
       ended: g.ended, result: g.result, campaignId: g.campaignId, hp: [g.p[0].hp, g.p[1].hp], running: g.running, planning: !!P,
+      // battle-bridge: CampaignBattle.finish(id, win, hp, WorldwalkerBattleAchievements.report(game))
+      report: g.ended ? this.B.WorldwalkerBattleAchievements.report(g) : null,
       clock: String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0'),
       clockSub: g.finalVerdictActive ? '终刻裁决剩余' : '本场已用 · 无时限', state, pause, pauseDisabled,
       endTurn: side === g.active ? '结束我的回合' : '等待对方回合',
