@@ -19,7 +19,7 @@ first.current = firstBoss.id;
 first.phase = 'battle';
 first.packs = [{ id: 'dummy' }];
 const ch1 = C.fixedReplacement(first, 0).map(p => p.id);
-assert(!ch1.some(id => id.startsWith('arms_')), 'arms pack in chapter 1: ' + ch1.join(','));
+assert(!ch1.some(id => id.startsWith('arms_') || id.startsWith('tide_')), 'late pack in chapter 1: ' + ch1.join(','));
 for (const id of ['ember_fire_from_ashes', 'snow_frozen_line', 'neutral_empty_board', 'weave_parallel_lines'])
   assert(ch1.includes(id), id + ' missing from chapter 1');
 
@@ -31,7 +31,8 @@ second.current = secondBoss.id;
 second.phase = 'battle';
 second.packs = [{ id: 'dummy' }];
 const ch2 = C.fixedReplacement(second, 0).map(p => p.id);
-for (const id of ['arms_unquenched_blade', 'arms_blood_tax', 'weave_parallel_lines'])
+for (const id of ['arms_unquenched_blade', 'arms_blood_tax', 'weave_parallel_lines',
+  'tide_first_reading', 'tide_ebb_watch', 'tide_full_call', 'tide_verdict'])
   assert(ch2.includes(id), id + ' missing from chapter 2');
 
 console.log('batch packs ok: ch1', ch1.length, 'ch2', ch2.length);

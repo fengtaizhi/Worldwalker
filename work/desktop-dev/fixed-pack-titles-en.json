@@ -75,5 +75,11 @@
     "Night Watch for a Conjunction",
     "Long-Cycle Observation",
     "Night of the Falling Star"
+  ],
+  "tide": [
+    "First Reading",
+    "Ebb Watch",
+    "Full Tide Call",
+    "Full Tide Verdict"
   ]
 }

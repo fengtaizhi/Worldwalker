@@ -49,6 +49,11 @@ const orbitEncounters=[
  ['c2-orbit-survey','星轨测轨点','Orbit Survey Post','几座测轨架立在山脊上，指针在双方的脚步声里照常走动。','Survey frames stand on the ridge. Their needles keep moving whoever is walking past.'],
  ['c2-orbit-conjunction','合轨观测站','Conjunction Observatory','观测站的环架同时转到一处，守夜人等的正是这一刻。','Every ring of the observatory turns to the same mark. The night watch has been waiting for this moment.']
 ];
+// Tide Level encounters only appear on the long chapter map, at fixed side slots.
+const tideEncounters=[
+ ['c2-tide-ebbwatch','落潮观测点','Ebb Watch Post','退潮后的浅滩上，测潮人正把下一班的潮位刻在木桩上。','On the shallows after the ebb, tide-watchers carve the next shift’s level into the posts.'],
+ ['c2-tide-verdict','满潮裁决庭','Full Tide Verdict Court','潮水漫过石阶，裁决者等的不是涨潮，是你把牌打完的那一刻。','The tide climbs the steps. The verdict-keeper waits not for the flood, but for the moment your hand is empty.']
+];
 const weavingDetour={...supplies[0],id:'c2-weaving-detour',chapter:2,faction:'beat'};
 let configured=false;
 
@@ -122,7 +127,7 @@ function generateLongMap(C,seed){
  const pick=items=>items[Math.floor(C.random(geography)*items.length)];
  const base=C.generateMap(geography.rng);
  const stories=new Map(nodes.map(node=>[node.id,node]));
- const extras=new Map([...extraEncounters,...orbitEncounters].map(([id,name,en,story])=>[id,{id,name,story}]));
+ const extras=new Map([...extraEncounters,...orbitEncounters,...tideEncounters].map(([id,name,en,story])=>[id,{id,name,story}]));
  const checkpoints=new Map([[0,'c2-N01'],[1,'c2-N02'],[10,'c2-N05'],[23,'c2-N08'],[28,'c2-N09'],[29,'c2-N10']]);
  const side=new Map();
  const placeSide=(ids,slots)=>{
@@ -137,6 +142,8 @@ function generateLongMap(C,seed){
  placeSide(extraEncounters.slice(1).map(([id])=>id),[20,21,22,24,25]);
  placeSide(orbitEncounters.filter(([id])=>encounters[id]).slice(0,1).map(([id])=>id),[6,7,8]);
  placeSide(orbitEncounters.filter(([id])=>encounters[id]).slice(1).map(([id])=>id),[16,17,18]);
+ placeSide(tideEncounters.filter(([id])=>encounters[id]).slice(0,1).map(([id])=>id),[2,3,11]);
+ placeSide(tideEncounters.filter(([id])=>encounters[id]).slice(1).map(([id])=>id),[12,14,26]);
  const battles=Object.keys(encounters).filter(id=>encounters[id].tier==='battle');
  const elites=Object.keys(encounters).filter(id=>encounters[id].tier==='elite');
  const rest=stories.get('c2-rest');
@@ -200,7 +207,9 @@ function configureEncounters(recommendations){
   'c2-optional-failed-echo':['Echo of the Failed Rite Register','Uses the graveyard and banished cards to fuel bursts of damage.'],
   'c2-N09':['Detention Line Commander','Uses Snowline rotations and weapons to protect its finishers.'],
   'c2-orbit-survey':['Star Orbit Survey Team','Keeps pulsing on both turns to wear down your deployed monsters.'],
-  'c2-orbit-conjunction':['Conjunction Observatory Watch','Aligns its orbits, shortens your turns and cashes in its pulses with Falling Star.']
+  'c2-orbit-conjunction':['Conjunction Observatory Watch','Aligns its orbits, shortens your turns and cashes in its pulses with Falling Star.'],
+  'c2-tide-ebbwatch':['Ebb Watch Post','Reads the tide level and turns the second half of each turn into chip damage and attrition.'],
+  'c2-tide-verdict':['Full Tide Verdict Court','Builds a wide Tide board, then cashes in its ebb resolutions with an uncapped Full Tide Verdict.']
  };
  for(const deck of recommendations){
   const id=deck.id==='ch2-shadow-probe'?'c2-N04':deck.id;

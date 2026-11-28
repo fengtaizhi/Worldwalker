@@ -17,7 +17,7 @@ const cardData = vm.runInContext(scripts[3].slice(dataStart, dataEnd) + ';CARD_D
 const C = context.Campaign;
 const chapters = [new Map(), new Map()];
 const categories = { battle: '普通', elite: '精英', boss: '首领' };
-const factions = { time: '烬契', beat: '雪线', spellcontrol: '树影', warband: '赤脉战团', orbit: '星轨' };
+const factions = { time: '烬契', beat: '雪线', spellcontrol: '树影', warband: '赤脉战团', orbit: '星轨', tide: '潮位' };
 
 function collect(run, chapter) {
  for (const node of run.nodes) {

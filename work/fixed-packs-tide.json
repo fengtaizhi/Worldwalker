@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tide_first_reading",
+    "name": "初潮",
+    "theme": "潮位",
+    "tier": "早期",
+    "cards": ["tidepicker", "tidewatch", "flowrule", "tidegate", "ebbguard", "backtiderule"],
+    "combo": "拾潮人和观汐学徒负责早期补手与整理牌顶；涨潮尺和逆流尺按潮位调整部署，潮门在涨潮时拖慢直攻。",
+    "risk": "这套牌的低费牌多，但潮位读错会把减时和加攻打反；先看回合计时器，再决定先铺还是先等。"
+  },
+  {
+    "id": "tide_ebb_watch",
+    "name": "落潮守望",
+    "theme": "潮位",
+    "tier": "中期",
+    "cards": ["ebbwarden", "ebbcache", "tidecut", "tidemark", "dualtidemark", "ebbhaul"],
+    "combo": "落潮守望和落潮匣把后段回合变成防线与回收；潮线切口在落潮打4点，潮位标记和双相潮标把伤害或命中时点交给攻击者。",
+    "risk": "落潮牌需要在后段结算，提前下会变成涨潮效果；潮线切口只有一只目标，先想好要让谁过线。"
+  },
+  {
+    "id": "tide_full_call",
+    "name": "满潮号",
+    "theme": "潮位",
+    "tier": "中期",
+    "cards": ["fulltidecall", "flowcall", "doubletide", "tidetable", "sunkentider", "undertowdiver"],
+    "combo": "满潮号在落潮给全队加攻，涨潮号负责找怪或过牌；双潮和潮汐表改写潮位窗口，沉潮者和潮下潜者提供直伤与续航。",
+    "risk": "满潮号要么早下吃涨潮减时，要么晚下吃落潮加攻；用涨潮尺加速它可能反而把它翻回涨潮。"
+  },
+  {
+    "id": "tide_verdict",
+    "name": "满潮裁决",
+    "theme": "潮位",
+    "tier": "后期",
+    "cards": ["fulltideverdict", "tidecolossus", "tidecutline", "ebbguard", "tidewatch", "dualtidemark"],
+    "combo": "先用低费潮位牌在落潮结算，再用满潮裁决按落潮次数造成无上限直伤；涨落巨像和退潮守卫负责拖到那一刻。",
+    "risk": "裁决本身也要在落潮结算；如果前面把回合打得太快，它会变成涨潮的加攻牌。对手可以在后段逼你提前交。"
+  }
+]

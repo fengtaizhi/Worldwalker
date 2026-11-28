@@ -295,5 +295,60 @@
     "hp": 36,
     "location": "第二章随机 · 合轨观测站",
     "note": "第二章精英战。有完整的星轨引擎和终结牌，场上轨期牌越多威胁越大。"
+  },
+  {
+    "id": "c2-tide-ebbwatch",
+    "name": "落潮观测点",
+    "tier": "battle",
+    "faction": "tide",
+    "counts": {
+      "tidepicker": 3,
+      "tidewatch": 3,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 2,
+      "tidecolossus": 1,
+      "tidecut": 3,
+      "backtiderule": 3,
+      "tidemark": 2,
+      "dualtidemark": 2,
+      "undertowdiver": 2,
+      "sunkentider": 2,
+      "tidetable": 1
+    },
+    "plan": "拾潮人和观汐学徒先整理手牌，落潮守望与退潮守卫撑住后段。潮线切口在落潮打四点，潮位标记和双相潮标把攻击时点交给己方怪物；满潮号在落潮给全队加攻，涨落巨像补最后两点。",
+    "counter": "潮位牌要在正确的一半回合结算。把战斗拖进后段之前先处理落潮守望，或用延迟效果把对方的落潮牌推回涨潮。落潮观测点只有一张潮汐表，拆掉后对方的窗口会变窄。",
+    "hp": 31,
+    "location": "第二章随机 · 落潮观测点",
+    "note": "第二章普通战。读潮位、拖后段，单次威胁不高，但连续落潮会累积直伤。"
+  },
+  {
+    "id": "c2-tide-verdict",
+    "name": "满潮裁决庭",
+    "tier": "elite",
+    "faction": "tide",
+    "counts": {
+      "fulltidecall": 3,
+      "flowcall": 2,
+      "tidegate": 2,
+      "ebbcache": 2,
+      "tidecolossus": 2,
+      "fulltideverdict": 1,
+      "doubletide": 1,
+      "tidetable": 2,
+      "tidecutline": 2,
+      "ebbhaul": 2,
+      "tidepicker": 2,
+      "tidewatch": 2,
+      "ebbguard": 2,
+      "undertowdiver": 2,
+      "sunkentider": 2,
+      "backtiderule": 1
+    },
+    "plan": "潮门在白潮时拖慢直攻，在落潮时给后续怪物加盾；满潮号在落潮把全队攻击抬起来。双潮和潮汐表让关键牌改走需要的潮位，最后满潮裁决按本回合落潮结算次数造成无上限直伤。",
+    "counter": "裁决的伤害取决于本回合已经落潮结算的潮位牌数量。不要在後段把牌一次全交，留一张延迟或去除给裁决前的最后一张潮位牌。潮门只保护直攻，不阻止怪物交换。",
+    "hp": 36,
+    "location": "第二章随机 · 满潮裁决庭",
+    "note": "第二章精英战。有完整的潮位引擎和终结牌，后段爆发高，需要拆掉潮汐表或提前结束回合。"
   }
 ]

@@ -34,10 +34,17 @@ function installCampaignShop(C, cards, random) {
   offsetbeacon:({run,deck})=>later(run)&&orbitCards(deck,true)>=2,
   orbitscribe:({run,deck})=>later(run)&&deck.some(key=>cards[key].faction==='orbit'&&cards[key].kind==='spell'),
   fixedchart:({run,deck})=>later(run)&&deck.filter(key=>cards[key].orbit&&cards[key].kind==='unit').length>=3,
-  fallingstar:({run,deck})=>later(run)&&orbitCards(deck,true)>=4
+  fallingstar:({run,deck})=>later(run)&&orbitCards(deck,true)>=4,
+  // Tide Level singles open from chapter two, like Star Orbit.
+  tidewatch:({run,deck})=>later(run)&&tideCards(deck)>=2,
+  ebbwarden:({run,deck})=>later(run)&&tideCards(deck)>=3,
+  fulltidecall:({run,deck})=>later(run)&&tideCards(deck)>=4,
+  tidecut:({run,deck})=>later(run)&&tideCards(deck)>=2,
+  fulltideverdict:({run,deck})=>later(run)&&tideCards(deck)>=5
  };
  function later(run){return run.chapter===2||run.mode==='endless';}
  function orbitCards(deck,withPeriod){return deck.filter(key=>cards[key].faction==='orbit'&&(!withPeriod||cards[key].orbit)).length;}
+ function tideCards(deck){return deck.filter(key=>cards[key].faction==='tide').length;}
  for(const key of [...universal,...counters,...Object.keys(setups)]){
   if(!cards[key])throw Error(`Unknown merchant card: ${key}`);
  }
