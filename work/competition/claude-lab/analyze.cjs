@@ -1,0 +1,11 @@
+const J=require('./judgecore.cjs');const C=J.CARDS;const cv=require('./cardvalues.json');
+const rows=cv.rows.map(r=>({...r,d:C[r.key]})).filter(r=>r.d);
+const grp=(f)=>{const m={};for(const r of rows){const k=f(r);(m[k]??=[]).push(r.delta);}return Object.entries(m).map(([k,v])=>[k,v.length,(v.reduce((a,b)=>a+b,0)/v.length*100).toFixed(1),(v.filter(x=>x>0).length)]).sort((a,b)=>b[2]-a[2]);};
+console.log('starter baseline',(cv.starter*100).toFixed(1)+'%','games/card',cv.n);
+console.log('BY FACTION [faction, cards, avg delta pp, positive count]');grp(r=>r.d.faction||'(none)').forEach(x=>console.log(' ',x.join('  ')));
+console.log('BY KIND');grp(r=>r.d.kind+(r.d.kind==='spell'?(r.d.duration?'-persistent':'-instant'):'')).forEach(x=>console.log(' ',x.join('  ')));
+console.log('BY DEPLOY');grp(r=>{const t=r.d.deploy;return t<=3?'<=3s':t<=6?'4-6s':t<=10?'7-10s':t<=15?'11-15s':'16s+';}).forEach(x=>console.log(' ',x.join('  ')));
+const fmt=r=>`${r.d.short||r.name}(${r.d.faction||'-'},${r.d.kind==='unit'?r.d.atk+'/'+r.d.hp:'魔'},${r.d.deploy}s) ${(r.delta*100).toFixed(1)}`;
+console.log('TOP 15:',rows.slice(0,15).map(fmt).join(' | '));
+console.log('BOTTOM 15:',rows.slice(-15).map(fmt).join(' | '));
+const pos=rows.filter(r=>r.delta>0).length;console.log('positive',pos,'of',rows.length,' within +-2pp',rows.filter(r=>Math.abs(r.delta)<=0.02).length);
