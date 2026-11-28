@@ -53,5 +53,7 @@ work/time-pact-realtime/
 hs_err_pid*.log
 Thumbs.db
 desktop.ini
+# Office lock files left while a workbook is open
+~$*
 # Regenerable page dumps from tools/capture-reference.cjs (≈14 MB each)
 work/worldwalker-godotjs/reference/*-dom.html
