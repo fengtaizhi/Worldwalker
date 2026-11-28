@@ -54,6 +54,18 @@
   ],
   "files": [
     {
+      "page": "design",
+      "path": "outputs/行走异度-戈多版技术交接.md",
+      "sha256": "a09240e7a327c44ad66c4fcb73688047d1eb6be3a46c7d2a8b9a8422bbb0b4a8",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9yM0FGSURRWWROeC1nb0kwbVpQNHVn_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-戈多版技术交接.md\")"
+    },
+    {
+      "page": "design",
+      "path": "outputs/行走异度-工作日志-20261128-戈多迁移.md",
+      "sha256": "cb235f5a7eaf549c5c01c45928ef682f0c084be2d5adb10419f5226d273c2914",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV84YVQ2SXRwSnB4MmJKZnEycERvay1n_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-工作日志-20261128-戈多迁移.md\")"
+    },
+    {
       "page": "drafts",
       "path": "outputs/行走异度-第二章四阵营首领构筑.md",
       "sha256": "4bb387d21d65fd66b00b93319967a608db1129eae0e05e8946c7ca665abd15a2",

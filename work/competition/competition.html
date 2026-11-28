@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行走异度 · AI 通关赛</title>
+<style>
+:root{--bg:#0f1715;--panel:#17231f;--panel2:#1e2d27;--line:#3d5148;--gold:#d8b46b;--ink:#ece2cf;--dim:#a9b8ae;--red:#d98072;--green:#8fcf9d;--blue:#8fbcd8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#20352c,#0f1715 55%);color:var(--ink);font:14px/1.6 "Noto Serif SC","Songti SC",Georgia,serif}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:2px;color:var(--gold)}.sub{color:var(--dim);font-size:12px;letter-spacing:.5px}
+main{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+.panel{background:linear-gradient(180deg,#1b2a24,#141f1b);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0004}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.controls label{color:var(--dim);font-size:12px}
+input,select,button{font:inherit;color:var(--ink);background:#0f1916;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input[type=number]{width:160px}button{cursor:pointer;background:#273c33;transition:.15s}button:hover{background:#345247;border-color:var(--gold)}button.primary{background:linear-gradient(180deg,#8a6a35,#6d5026);border-color:#c9a25b;color:#fff2d6;font-weight:bold}button:disabled{opacity:.5;cursor:wait}
+.status{min-height:22px;color:var(--gold);font-size:13px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.side h2{margin:0 0 4px;font-size:18px;color:var(--gold)}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--dim);margin:2px 4px 2px 0}
+.ok{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--dim)}.small{font-size:12px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.stats b{color:var(--gold)}
+.deck{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.chip{background:#101b17;border:1px solid #2d4238;border-radius:4px;padding:2px 6px;font-size:11px;color:#c9d7cc}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 8px;border-bottom:1px solid #2b3b34;text-align:left;vertical-align:top}th{color:var(--gold);font-weight:normal;position:sticky;top:0;background:#1b2a24}
+.table-wrap{max-height:420px;overflow:auto;border:1px solid #2b3b34;border-radius:8px}
+.battlelog{max-height:180px;overflow:auto;font-size:11px;color:#bdcbbf;background:#0e1714;border:1px solid #26382f;border-radius:6px;padding:8px;margin-top:8px}
+.battlelog div{padding:1px 0;border-bottom:1px dashed #1e2d27}.battlelog .win{color:var(--green)}.battlelog .loss{color:var(--red)}
+.replay{display:none;margin-top:14px}.replay.on{display:block}
+.replay-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hpbar{height:12px;background:#2a1716;border:1px solid #5a3a36;border-radius:8px;overflow:hidden;flex:1;min-width:120px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#b94d42,#e38c6e);width:100%}
+.hpbar.gpt i{background:linear-gradient(90deg,#4c8ab0,#8fc7df)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.slot{min-height:64px;border:1px dashed #2e4138;border-radius:6px;padding:5px;background:#0e1714}.slot.empty{opacity:.45}
+.unit{border:1px solid #405c4d;border-radius:5px;padding:4px 5px;background:linear-gradient(180deg,#23372d,#18261f);height:100%}.unit .n{font-size:11px;line-height:1.25;color:#e8dcc4;word-break:break-all}.unit .s{font-size:10px;color:var(--dim);margin-top:3px}.unit.deploying{border-color:#8d764d}.unit.resolving{border-color:#6f8ba1}
+.replay-log{height:160px;overflow:auto;background:#0b1310;border:1px solid #26382f;border-radius:6px;padding:8px;font-size:11px;color:#b9c9bd}.replay-log div{padding:1px 0}.replay-log .t{color:#6f8b7d;margin-right:6px}
+input[type=range]{width:100%;accent-color:#c9a25b}
+.summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}@media(max-width:700px){.summary{grid-template-columns:repeat(3,1fr)}}
+.stat{background:#101b17;border:1px solid #2b3b34;border-radius:8px;padding:10px;text-align:center}.stat b{display:block;font-size:20px;color:var(--gold)}.stat span{font-size:11px;color:var(--dim)}
+.note{font-size:11px;color:var(--dim);line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>行走异度 · AI 通关赛</h1><div class="sub">Claude v2 vs GPT v2 · 正式赛果 GPT 2:1 Claude · 两章全通 · 同种子</div></div>
+  <div class="sub" id="hash">冻结版本 907a755f…</div>
+</header>
+<main>
+  <section class="panel">
+    <div class="controls">
+      <label>种子 <input id="seed" type="number" min="1" max="2147483647" value="20261203"></label>
+      <button class="primary" id="run">运行这一轮</button>
+      <button id="demo">非正式演示</button>
+      <button id="dice">随机种子</button>
+      <span class="muted">|</span>
+      <label>批量场数 <input id="count" type="number" min="1" max="50" value="50"></label>
+      <button id="batch">批量随机种子</button>
+      <span class="muted small">批量只出结果，不保存回放；v2 Claude 搜索较慢，50 场可能需要十几到几十分钟</span>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section id="single" class="panel" style="display:none">
+    <div class="grid" id="campaigns"></div>
+    <div id="duelBox"></div>
+    <div id="replay" class="replay">
+      <div class="replay-head">
+        <strong>决斗回放</strong>
+        <button id="play">播放</button>
+        <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+        <span id="replayTime" class="muted small"></span>
+        <span id="replayTurn" class="muted small"></span>
+      </div>
+      <input id="scrub" type="range" min="0" max="0" value="0">
+      <div class="grid">
+        <div class="side"><h2>Claude <span id="rHp0" class="small"></span></h2><div class="hpbar"><i id="rBar0"></i></div><div class="board" id="rBoard0"></div></div>
+        <div class="side"><h2>GPT <span id="rHp1" class="small"></span></h2><div class="hpbar gpt"><i id="rBar1"></i></div><div class="board" id="rBoard1"></div></div>
+      </div>
+      <div class="replay-log" id="rLog"></div>
+    </div>
+  </section>
+
+  <section id="batchBox" class="panel" style="display:none">
+    <h2 style="margin:0 0 4px;color:var(--gold);font-size:18px">批量随机种子结果</h2>
+    <div class="summary" id="summary"></div>
+    <div class="table-wrap"><table id="batchTable"></table></div>
+  </section>
+
+  <section class="panel note">
+    <b>判分口径：</b>两章全通才算通关；同一轮双方同种子；一方未通关则另一方赢本轮，双方都未通关则本轮平局。双方都通关才进入决斗；决斗只带卡组、30 生命、无遗物，双方脚本各自接管自己一侧。批量模式使用随机种子，不记录回放。
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let replay = null, index = 0, timer = null;
+function status(text, busy) {
+  $('status').textContent = text || '';
+  $('run').disabled = !!busy; $('batch').disabled = !!busy; $('dice').disabled = !!busy; $('demo').disabled = !!busy;
+}
+async function api(url) {
+  const r = await fetch(url);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || data.error) throw Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+function fmtTime(s) { return Number(s || 0).toFixed(1) + 's'; }
+function outcome(x) { return x.outcome === 'won' ? '<span class="ok">通关</span>' : '<span class="bad">未通关</span>'; }
+function chapter(x) { return x.twoChapter ? 2 : (x.chapter || 1); }
+function deckChips(deck) { return (deck || []).map(k => '<span class="chip">' + esc(k) + '</span>').join(''); }
+function battleRows(log) {
+  return (log || []).map((b, i) => `<tr><td>${i + 1}</td><td>${esc(b.node || '')}</td><td class="${b.win ? 'ok' : 'bad'}">${b.win ? '胜' : '负'}</td><td>${b.hp}/${b.enemyHp}</td><td>${b.turns ?? ''}</td><td>${fmtTime(b.seconds)}</td></tr>`).join('');
+}
+function campaignCard(name, x) {
+  return `<div class="side panel" style="margin:0">
+    <h2>${esc(name)}</h2>
+    <div><span class="tag">${outcome(x)}</span><span class="tag">第 ${chapter(x)} 章</span><span class="tag">${x.deckSize} 张</span><span class="tag">${x.hp}/${x.maxHp} 生命</span></div>
+    <div class="stats"><span><b>${x.battles}</b> 战</span><span><b>${x.wins}</b> 胜</span><span><b>${(x.relics || []).length}</b> 遗物</span><span><b>${(x.route || []).length}</b> 节点</span></div>
+    <div class="small muted">${x.seconds}s · ${x.outcome === 'won' ? '两章完成' : '倒在 ' + (x.route || []).slice(-1)[0]}</div>
+    <div class="deck">${deckChips(x.deck)}</div>
+    <div class="battlelog"><table><thead><tr><th>#</th><th>节点</th><th>结果</th><th>生命</th><th>回合</th><th>用时</th></tr></thead><tbody>${battleRows(x.battleLog)}</tbody></table></div>
+  </div>`;
+}
+function renderRound(row) {
+  $('single').style.display = 'block';
+  $('batchBox').style.display = 'none';
+  $('campaigns').innerHTML = campaignCard('Claude', row.claude) + campaignCard('GPT', row.gpt);
+  const d = row.duel;
+  if (d) {
+    $('duelBox').innerHTML = `<div class="panel" style="margin:14px 0"><h2 style="margin:0;color:var(--gold);font-size:18px">决斗 · ${esc(d.winner === 'draw' ? '平局' : d.winner + ' 获胜')} ${row.demo ? '<span class="tag">非正式演示</span>' : ''}</h2>
+      <div class="stats"><span>生命 <b>${d.hp[0]}</b> : <b>${d.hp[1]}</b></span><span>回合 <b>${d.turns}</b></span><span>用时 <b>${fmtTime(d.seconds)}</b></span></div>
+      <div class="small muted">回放 ${d.replay?.snapshots?.length || 0} 帧 · 日志 ${d.replay?.history?.length || 0} 条</div></div>`;
+    if (d.replay) setupReplay(d.replay); else $('replay').classList.remove('on');
+  } else {
+    $('duelBox').innerHTML = `<div class="panel" style="margin:14px 0"><span class="muted">本轮未进入决斗：${row.claude.outcome === 'won' ? 'GPT' : row.claude.outcome === 'lost' ? 'Claude' : '双方'}未通关。</span></div>`;
+    $('replay').classList.remove('on'); replay = null;
+  }
+}
+function setupReplay(r) {
+  replay = r; index = 0;
+  $('replay').classList.add('on');
+  $('scrub').max = Math.max(0, r.snapshots.length - 1);
+  $('scrub').value = 0;
+  renderReplay(0);
+}
+function renderSide(owner, snap) {
+  const board = snap.board[owner] || [];
+  return board.map(u => `<div class="slot ${u ? '' : 'empty'}">${u ? `<div class="unit ${esc(u.state)}"><div class="n">${esc(u.name)}</div><div class="s">${u.atk ?? '-'} / ${u.hp ?? '-'}${u.shield ? ' · 盾' + u.shield : ''}</div></div>` : ''}</div>`).join('');
+}
+function renderReplay(i) {
+  if (!replay) return;
+  index = Math.max(0, Math.min(replay.snapshots.length - 1, i));
+  const s = replay.snapshots[index];
+  $('scrub').value = index;
+  $('replayTime').textContent = fmtTime(s.time) + ' / ' + fmtTime(replay.snapshots[replay.snapshots.length - 1].time);
+  $('replayTurn').textContent = '第 ' + s.turn + ' 回合 · ' + (s.active === 0 ? 'Claude 行动' : 'GPT 行动');
+  $('rHp0').textContent = s.hp[0] + ' HP'; $('rHp1').textContent = s.hp[1] + ' HP';
+  $('rBar0').style.width = Math.max(0, Math.min(100, s.hp[0] / 30 * 100)) + '%';
+  $('rBar1').style.width = Math.max(0, Math.min(100, s.hp[1] / 30 * 100)) + '%';
+  $('rBoard0').innerHTML = renderSide(0, s);
+  $('rBoard1').innerHTML = renderSide(1, s);
+  const lines = (replay.history || []).filter(x => x.time <= s.time + .01).slice(-18);
+  $('rLog').innerHTML = lines.map(x => `<div><span class="t">${Number(x.time).toFixed(1)}s</span>${esc(x.text)}</div>`).join('');
+}
+function stopReplay() { if (timer) { clearInterval(timer); timer = null; } $('play').textContent = '播放'; }
+$('play').onclick = () => {
+  if (!replay) return;
+  if (timer) { stopReplay(); return; }
+  if (index >= replay.snapshots.length - 1) index = 0;
+  $('play').textContent = '暂停';
+  const speed = Number($('speed').value) || 1;
+  timer = setInterval(() => {
+    if (!replay || index >= replay.snapshots.length - 1) { stopReplay(); return; }
+    renderReplay(index + 1);
+  }, 500 / speed);
+};
+$('scrub').oninput = e => { stopReplay(); renderReplay(Number(e.target.value)); };
+$('speed').onchange = () => { if (timer) { stopReplay(); $('play').click(); } };
+$('dice').onclick = () => { $('seed').value = Math.floor(Math.random() * 2147483646) + 1; };
+
+async function runSeed() {
+  const seed = Number($('seed').value);
+  if (!Number.isInteger(seed) || seed < 1) { status('种子必须是正整数'); return; }
+  status('正在跑种子 ' + seed + '：两章通关 + 必要时决斗…', true);
+  const started = Date.now();
+  const tick = setInterval(() => status('正在跑种子 ' + seed + '… 已用 ' + ((Date.now() - started) / 1000).toFixed(0) + 's', true), 1000);
+  try {
+    const r = await api('/api/run?seed=' + encodeURIComponent(seed));
+    const row = r.results && r.results[0];
+    if (!row) throw Error('裁判没有返回本轮结果');
+    renderRound(row);
+    status('种子 ' + seed + ' 完成：' + (row.winner || '平局'));
+  } catch (e) { status('失败：' + e.message); console.error(e); }
+  finally { clearInterval(tick); $('run').disabled = false; $('batch').disabled = false; $('dice').disabled = false; $('demo').disabled = false; }
+}
+async function runDemo() {
+  const seed = Number($('seed').value);
+  if (!Number.isInteger(seed) || seed < 1) { status('种子必须是正整数'); return; }
+  status('正在跑非正式演示 ' + seed + '：用双方同种子卡组直接决斗，不计分…', true);
+  const started = Date.now();
+  const tick = setInterval(() => status('正在跑演示 ' + seed + '… 已用 ' + ((Date.now() - started) / 1000).toFixed(0) + 's', true), 1000);
+  try {
+    const r = await api('/api/demo?seed=' + encodeURIComponent(seed));
+    const row = r.results && r.results[0];
+    if (!row) throw Error('裁判没有返回演示结果');
+    renderRound(row);
+    status('演示 ' + seed + ' 完成：' + (row.winner || '平局') + '（不计入正式比分）');
+  } catch (e) { status('失败：' + e.message); console.error(e); }
+  finally { clearInterval(tick); $('run').disabled = false; $('batch').disabled = false; $('dice').disabled = false; $('demo').disabled = false; }
+}
+async function runBatch() {
+  const n = Number($('count').value);
+  if (!Number.isInteger(n) || n < 1 || n > 50) { status('批量场数必须在 1–50 之间'); return; }
+  status('正在随机跑 ' + n + ' 场，不保存回放…', true);
+  const started = Date.now();
+  const tick = setInterval(() => status('正在随机跑 ' + n + ' 场… 已用 ' + ((Date.now() - started) / 1000).toFixed(0) + 's', true), 1000);
+  try {
+    const r = await api('/api/batch?n=' + n);
+    renderBatch(r);
+    status('批量完成：' + n + ' 场，用时 ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
+  } catch (e) { status('失败：' + e.message); console.error(e); }
+  finally { clearInterval(tick); $('run').disabled = false; $('batch').disabled = false; $('dice').disabled = false; $('demo').disabled = false; }
+}
+function renderBatch(r) {
+  $('single').style.display = 'none'; $('replay').classList.remove('on'); replay = null;
+  $('batchBox').style.display = 'block';
+  const s = r.summary;
+  $('summary').innerHTML = [
+    ['场数', r.n], ['Claude 通关', s.claudeClears], ['GPT 通关', s.gptClears],
+    ['进入决斗', s.duels], ['Claude 胜', s.claudeWins], ['GPT 胜', s.gptWins]
+  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  const rows = (r.results || []).map((x, i) => {
+    const c = x.claude, g = x.gpt;
+    return `<tr><td>${i + 1}</td><td>${x.seed}</td>
+      <td class="${c.outcome === 'won' ? 'ok' : 'bad'}">${c.outcome === 'won' ? '通关' : '未通关'} · 第${chapter(c)}章 · ${c.battles}战/${c.wins}胜 · ${c.deckSize}张</td>
+      <td class="${g.outcome === 'won' ? 'ok' : 'bad'}">${g.outcome === 'won' ? '通关' : '未通关'} · 第${chapter(g)}章 · ${g.battles}战/${g.wins}胜 · ${g.deckSize}张</td>
+      <td>${x.winner || '平局'}${x.duel ? ' · 决斗 ' + x.duel.hp[0] + ':' + x.duel.hp[1] : ''}</td></tr>`;
+  }).join('');
+  $('batchTable').innerHTML = '<thead><tr><th>#</th><th>种子</th><th>Claude</th><th>GPT</th><th>本轮</th></tr></thead><tbody>' + rows + '</tbody>';
+}
+$('run').onclick = runSeed;
+$('demo').onclick = runDemo;
+$('batch').onclick = runBatch;
+$('seed').addEventListener('keydown', e => { if (e.key === 'Enter') runSeed(); });
+</script>
+</body>
+</html>
