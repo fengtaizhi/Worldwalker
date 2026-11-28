@@ -185,6 +185,15 @@ func _layout_tutorial() -> void:
 		tut_next.position = Vector2(tut_panel.size.x - bw - 7, (minf(tut_panel.size.y, tut_h - 3) - 32) / 2.0)
 
 func _refresh_tutorial() -> void:
+	# exitTutorial() clears the tutorial itself, so check how it ended before anything else:
+	# the last step's "进入战役" enters the campaign, leaving early returns to the title screen.
+	if view.get("tutorialDone") != null:
+		if view.tutorialDone == "finished":
+			if not leaving:
+				prefs.finish_tutorial()
+			_leave("res://scenes/campaign_screen.tscn")
+		else:
+			_leave("res://scenes/menu_screen.tscn")
 	var t = view.get("tutorial")
 	if t == null:
 		focus_rects = []
@@ -221,12 +230,6 @@ func _refresh_tutorial() -> void:
 		rects.append(heroes[1].get_global_rect())
 	focus_rects = rects
 	focus_layer.queue_redraw()
-	if view.get("tutorialDone") != null:
-		if view.tutorialDone == "finished":
-			prefs.finish_tutorial()
-			_leave("res://scenes/campaign_screen.tscn")
-		else:
-			_leave("res://scenes/menu_screen.tscn")
 
 # .tutorial-focus{outline:2px solid #ffda86;outline-offset:3px;box-shadow:0 0 14px #d7b56d66}
 func _draw_focus() -> void:
@@ -1335,6 +1338,10 @@ func run_tutorial_test() -> void:
 	await _save_shot("tutorial-06-complete")
 	log.append("15:" + view.tutorial.title + " next=" + str(view.tutorial.next) + " enemyHp=" + str(view.hp[1]))
 	print("TUTORIAL ", " | ".join(log))
+	# "进入战役" must leave the tutorial for the campaign screen (it reports and quits from there).
+	await _click(center.call(tut_next))
+	await get_tree().create_timer(3.0).timeout
+	print("TUTORIAL->CAMPAIGN failed: still on the battle screen")
 	get_tree().quit()
 
 func _wait_until(cond: Callable, limit: float) -> void:

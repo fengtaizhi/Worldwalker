@@ -74,6 +74,12 @@ func _ready() -> void:
 		run_campaign_shots()
 	if "--chapter-two-test" in OS.get_cmdline_user_args():
 		run_chapter_two_shots()
+	if "--tutorial-test" in OS.get_cmdline_user_args():
+		# Reached from the tutorial's last step.
+		await get_tree().create_timer(0.5).timeout
+		await _shot("tutorial-07-campaign")
+		print("TUTORIAL->CAMPAIGN ok phase=%s tutorial_complete=%s" % [view.phase, prefs.tutorial_complete])
+		get_tree().quit()
 
 # ---------------------------------------------------------------- player shell
 # The campaign page's fixed text is translated like the web page does it: CAMPAIGN_EN over the rendered text.
