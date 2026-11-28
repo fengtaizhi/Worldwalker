@@ -54,6 +54,24 @@
   ],
   "files": [
     {
+      "page": "drafts",
+      "path": "outputs/行走异度-第二章四阵营首领构筑.md",
+      "sha256": "4bb387d21d65fd66b00b93319967a608db1129eae0e05e8946c7ca665abd15a2",
+      "markdown": "[行走异度-第二章四阵营首领构筑.md](library-file:fde1_bGliZmlsZV9iZWNkT3JKS2pLWXJlVWl5Qm1PVmJR_FileDrive_407e75bb22e081919fa79593ba080d76)"
+    },
+    {
+      "page": "packLogs",
+      "path": "outputs/行走异度-卡包工作记录-20261127-潮位四包.md",
+      "sha256": "1ee696c28c2a4b293cd7d475f2eb4c3124a767911b367b81ad591165a8a956ac",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9VbXN4aF9MQ3dpZmRETTdOT3R0UHZR_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡包工作记录-20261127-潮位四包.md\")"
+    },
+    {
+      "page": "design",
+      "path": "outputs/行走异度-工作日志-20261127-DeepSeek接手.md",
+      "sha256": "030caccbd8c455b5106f6b5a5ab712bd456a40eccba14dc03597ad7de06aef80",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9VVE5oMENaVm1pS3dybm5CQjl5bElB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-工作日志-20261127-DeepSeek接手.md\")"
+    },
+    {
       "page": "packLogs",
       "path": "outputs/行走异度-卡包工作记录-20261127-星轨四包.md",
       "sha256": "13abda6e86a86a38113d0deee4a9d44197de0ee3892d3b9651d0edc4a3bf115e",
@@ -116,8 +134,8 @@
     {
       "page": "cards",
       "path": "outputs/行走异度-固定卡包配方-开发版.xlsx",
-      "sha256": "bc9b5ecadc4060601031ecc541a6a6faa2271685ca2a90fad45486130002bc5b",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV91NGllZ2lUTnBMRmx6dnFsQWhvSWpn_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-开发版.xlsx\")"
+      "sha256": "de0bbe3ec152c743bf6cbe238fbd90622b25259a1f6a4ca6612218c03ab10d1b",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9TVndnTmFQbEpPQXQ4SXBfNWVhUnZ3_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-固定卡包配方-开发版.xlsx\")"
     },
     {
       "page": "packSop",
@@ -146,8 +164,8 @@
     {
       "page": "cards",
       "path": "outputs/行走异度-卡牌图鉴编辑表-开发版.xlsx",
-      "sha256": "1976fdc36666d394e58f8bc2a7c37909ac3360165720bf13d8565ae623d62787",
-      "markdown": "![](file:library-file:fde1_bGliZmlsZV9qR25tdG9lRTBEbm1nYzZKXzFsMDBR_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-开发版.xlsx\")"
+      "sha256": "ef39b48fb5f25cf5f28d1ac2d8968827b6a00383b69883576cdc536ecc21548c",
+      "markdown": "![](file:library-file:fde1_bGliZmlsZV9HY0dHQ3RRYTl0aGlyTkljeEtOZnNB_FileDrive_407e75bb22e081919fa79593ba080d76 \"行走异度-卡牌图鉴编辑表-开发版.xlsx\")"
     },
     {
       "page": "design",
@@ -188,8 +206,8 @@
     {
       "page": "design",
       "path": "outputs/行走异度规则书.md",
-      "sha256": "b0d1e13dee80d81a8b44cc838bb687c25c1062a1c607c25a2266ff3153b6e094",
-      "markdown": "[行走异度规则书.md](library-file:fde1_bGliZmlsZV9Ga0pJRTlkeGJ6U2tweDRlc0ZlWmFB_FileDrive_407e75bb22e081919fa79593ba080d76)"
+      "sha256": "431363bac2c13d11fb064f3da3f8019e1ef5fb71f261c82c7bc41214b0a5b018",
+      "markdown": "[行走异度规则书.md](library-file:fde1_bGliZmlsZV9LNEVVR2otQl9ZbkZpRTMzY1NmVWN3_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "design",
@@ -416,8 +434,8 @@
     {
       "page": "enemies",
       "path": "outputs/行走异度-敌人卡组图鉴-测试版实装.md",
-      "sha256": "8e5bb554558c479799e6074a5816c6289c78675c25483b6ebce5a03037c2e81c",
-      "markdown": "[行走异度-敌人卡组图鉴-测试版实装.md](library-file:fde1_bGliZmlsZV95OVdEdDJGbkhzZUtWSlIzQ3lQdTJR_FileDrive_407e75bb22e081919fa79593ba080d76)"
+      "sha256": "f1bbd6c4e1042cb6a44519b0259d6458adb23dfa522916e672dd2f39741eb12f",
+      "markdown": "[行走异度-敌人卡组图鉴-测试版实装.md](library-file:fde1_bGliZmlsZV84UWFpdEUxOFRMYzdUS1J2MHF2ZnJn_FileDrive_407e75bb22e081919fa79593ba080d76)"
     },
     {
       "page": "enemies",
