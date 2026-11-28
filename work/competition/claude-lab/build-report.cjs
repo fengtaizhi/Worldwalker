@@ -40,9 +40,25 @@ const relicTable = '| 遗物 | 胜率变化（百分点） |\n|---|---|\n' +
 const cardTable = '| 排名 | 卡名 | 代号 | 阵营 | 身材 | 部署 | 加 4 张胜率变化（百分点） |\n|---|---|---|---|---|---|---|\n' +
   rows.map((r, i) => `| ${i + 1} | ${r.d.short || r.d.name} | ${r.key} | ${fac(r.d)} | ${r.d.kind === 'unit' ? r.d.atk + '/' + r.d.hp : '魔'} | ${r.d.deploy}s | ${pp(r.delta)} |`).join('\n');
 
+const pv = require('./packvalues.json');
+const avg = (xs, f) => xs.reduce((a, x) => a + f(x), 0) / xs.length;
+const chap = s => s.split('/').sort().map(c => ({ 1: '一', 2: '二' })[c]).join('、');
+const packs = pv.rows.filter(r => r.kind === 'pack').sort((a, b) => b.delta - a.delta);
+const randoms = pv.rows.filter(r => r.kind === 'random');
+const sumLine = (label, xs) => `| ${label} | ${xs.length} | ${pp(avg(xs, r => r.delta))} | ${pp(avg(xs, r => r.predicted))} | ${pp(avg(xs, r => r.synergy))} | ${xs.filter(r => r.delta > 0).length} |`;
+const accum = slot => [1, 2, 3, 4, 5].map(k => { const xs = pv.rows.filter(r => r.kind === 'accum' && r.slot === slot && r.k === k); return pp(avg(xs, r => r.delta)); });
+const packSummary = '| 组别 | 包数 | 整包实测 | 单卡预测 | 配合（实测−预测） | 正价值的包数 |\n|---|---|---|---|---|---|\n' +
+  [sumLine('设计好的卡包', packs), sumLine('对照：随机 6 张', randoms), sumLine('第一章出现的卡包', packs.filter(r => r.chapter.includes('1'))), sumLine('只在第二章出现的卡包', packs.filter(r => r.chapter === '2'))].join('\n') +
+  '\n\n**沿真实路线连拿卡包**（第一章，10 条路线，每个节点固定拿同一个位置的包）：\n\n| 拿第几个位置 | 1 包 | 2 包 | 3 包 | 4 包 | 5 包 |\n|---|---|---|---|---|---|\n' +
+  [0, 1, 2].map(s => `| 第 ${s + 1} 个 | ${accum(s).join(' | ')} |`).join('\n') +
+  '\n\n基准：初始卡组胜率 ' + (pv.starter * 100).toFixed(1) + '%。';
+const packTable = '| 排名 | 卡包 | 章节 | 内容 | 整包实测 | 单卡预测 | 配合 |\n|---|---|---|---|---|---|---|\n' +
+  packs.map((r, i) => `| ${i + 1} | ${r.name} | ${chap(r.chapter)} | ${r.cards.map(k => C[k]?.short || k).join('、')} | ${pp(r.delta)} | ${pp(r.predicted)} | ${pp(r.synergy)} |`).join('\n');
+
 let md = fs.readFileSync(path.join(__dirname, 'report-template.md'), 'utf8');
 md = md.replace('{{STARTER}}', (cv.starter * 100).toFixed(1) + '%').replace('{{CATEGORY_TABLES}}', categories)
-  .replace('{{SWAP_TABLE}}', swapTable).replace('{{RELIC_TABLE}}', relicTable).replace('{{CARD_TABLE}}', cardTable);
+  .replace('{{SWAP_TABLE}}', swapTable).replace('{{RELIC_TABLE}}', relicTable).replace('{{CARD_TABLE}}', cardTable)
+  .replace('{{PACK_SUMMARY}}', packSummary).replace('{{PACK_TABLE}}', packTable);
 if (/\{\{/.test(md)) throw Error('unfilled placeholder');
 const out = path.resolve(__dirname, '../../../outputs/行走异度-平衡分析报告-20261128.md');
 fs.writeFileSync(out, md);
