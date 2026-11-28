@@ -12,22 +12,49 @@ const BG := Color("0e1416")
 static var _sans: Font
 static var _serif: Font
 
+# Bundled fonts (assets/fonts, SIL OFL; licences alongside) so Windows and Android render the same:
+#   思源黑体 Noto Sans SC for the page text (the web's "Microsoft YaHei"),
+#   霞鹜文楷 LXGW WenKai Lite for the title screen (the web's KaiTi).
+# Symbols the CJK faces lack (⚔ ♨ ✥ ⌘ …) fall back to the system symbol/emoji fonts.
+static var NOTO_SC: Font
+static var WENKAI: Font
+
+static var _symbols: SystemFont
+static var _latin: SystemFont
+static var _english := false
+
+static func _symbol_font() -> SystemFont:
+	if _symbols == null:
+		NOTO_SC = load("res://assets/fonts/NotoSansSC-Regular.otf")
+		WENKAI = load("res://assets/fonts/LXGWWenKaiLite-Regular.ttf")
+		_symbols = SystemFont.new()
+		_symbols.font_names = PackedStringArray(["Segoe UI Emoji", "Segoe UI Symbol", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Color Emoji", "sans-serif"])
+		NOTO_SC.fallbacks = [_symbols]
+		WENKAI.fallbacks = [NOTO_SC]
+	return _symbols
+
+# One FontVariation is shared by every control; switching language swaps its base face.
 static func sans() -> Font:
 	if _sans == null:
-		_sans = SystemFont.new()
+		_symbol_font()
+		_sans = FontVariation.new()
 		set_language(_english)
 	return _sans
 
-static var _english := false
-
-# English text puts a Latin face first so punctuation such as ’ is not drawn full-width by the CJK face.
+# English text puts the system Latin face first (Segoe UI / Roboto) so punctuation such as ’ is not
+# drawn full-width by the CJK face; Chinese uses the bundled 思源黑体 throughout.
 static func set_language(english: bool) -> void:
 	_english = english
 	if _sans == null:
 		return
-	var cjk := ["Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Droid Sans Fallback"]
-	var latin := ["Segoe UI", "Roboto"]
-	_sans.font_names = PackedStringArray((latin + cjk if english else cjk + latin) + ["sans-serif"])
+	if english:
+		if _latin == null:
+			_latin = SystemFont.new()
+			_latin.font_names = PackedStringArray(["Segoe UI", "Roboto", "sans-serif"])
+			_latin.fallbacks = [NOTO_SC]
+		(_sans as FontVariation).base_font = _latin
+	else:
+		(_sans as FontVariation).base_font = NOTO_SC
 
 static func serif() -> Font:
 	if _serif == null:
@@ -39,13 +66,13 @@ static func serif() -> Font:
 
 static var _kai: Font
 
-# Title screen lettering: KaiTi, "STKaiti", "SimSun", serif (player shell CSS).
+# Title screen lettering (KaiTi, font-weight 900 in the shell CSS): 霞鹜文楷 with synthetic bold.
 static func kai() -> Font:
 	if _kai == null:
-		var f := SystemFont.new()
-		f.font_names = PackedStringArray(["KaiTi", "STKaiti", "SimSun", "Noto Serif CJK SC", "serif"])
-		f.font_weight = 700
-		f.fallbacks = [sans()]
+		_symbol_font()
+		var f := FontVariation.new()
+		f.base_font = WENKAI
+		f.variation_embolden = 0.6
 		_kai = f
 	return _kai
 

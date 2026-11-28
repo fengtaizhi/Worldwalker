@@ -55,8 +55,8 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 1. **骨架**：已完成。包括规则层抽取、桥接、对战原型。
 2. **对战界面**：进行中。见下方「第 2 阶段」。
 3. **战役界面**：已完成（复活暂缓）。见下方「第 3 阶段」。
-4. **玩家外壳**：已完成（字体待定）。见下方「第 4 阶段」。
-5. **导出**：调试版已能导出。Windows 可运行并已通过测试；安卓 APK 已签名，但还没在真机上跑过。见下方「第 5 阶段」。
+4. **玩家外壳**：已完成。见下方「第 4 阶段」。
+5. **导出**：Windows 正式版已导出并通过测试；安卓调试版 APK 已签名，但还没在真机上跑过。见下方「第 5 阶段」。
 
 ## 第 2 阶段：对战界面
 
@@ -163,7 +163,12 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - `-- --menu-test`：标题、设置、隐私政策，以及切换语言后的重新标注。
 - `-- --campaign-test --lang=en` 和 `-- --chapter-two-test --lang=en`：英文截图。
 
-**待定**：字体。现在用系统字体：Windows 有微软雅黑和楷体；安卓机自带中文字体，但没有楷体，标题会退回黑体。
+**字体**：随包附带两款 SIL OFL 字体，原样未改，许可证放在同目录 `assets/fonts/` 并随导出打包。
+- 思源黑体：Noto Sans SC Regular（简中子集），用于正文，对应网页的微软雅黑。粗体由引擎合成。
+- 霞鹜文楷 Lite Regular v1.530，用于标题画面，对应网页的楷体。
+- 英文界面把系统拉丁字体放在最前，Windows 为 Segoe UI，安卓为 Roboto，以 Noto 补中文。
+- ⚔ ♨ ✥ 等符号由系统表情和符号字体补齐。
+- 与网页版的差别：思源黑体的「·」是全角，「遭遇战 · 雪线」比微软雅黑下略宽。
 
 ## 第 5 阶段：导出
 
@@ -173,13 +178,18 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 | --- | --- |
 | `android-template_debug-4.6.1-qjs-ng.zip` | `433d8b79704be9fe32e705e64f211b407d768642263fdca0a9f23cc684083ac5` |
 | `android-template_release-4.6.1-qjs-ng.zip` | `490ab7852d0b8fbbe60476d3a9aeeb1bb9aadb0bb4a48c5659a5e24957022b45` |
+| `windows-template_release-4.6.1-qjs-ng.zip` | `1c814b942a1971a8919dfa57e3bbcfddd0bed9ebc4dc81a87d6ee1ad88c00a20` |
+| `NotoSansSC-Regular.otf`（notofonts/noto-cjk） | `faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9` |
+| `LXGWWenKaiLite-Regular.ttf`（lxgw/LxgwWenKai-Lite v1.530） | `f799a538a3355877e597a0ae04050e897932c9ae7689eb9227c2953c5dd549ea` |
+
+Windows 正式版模板的压缩包里有两个 exe。`godot.windows.template_release.x86_64.exe` 才是正式模板；另一个 292 KB 的是控制台包装程序，误用时导出会报「pck 区未找到」。
 
 **安卓工具链**：沿用 `work/android-tools/` 里已有的 JDK 17 和 Android SDK（build-tools 35.0.1）。这两个路径写在本机 Godot 4.6 的编辑器设置里。调试签名用 `%APPDATA%\Godot\keystores\debug.keystore`，是标准的 Android 调试密钥。
 
 **导出命令**（在本目录执行，产物在 `build/`，不进 git）：
 
 ```powershell
-& $gd --headless --path . --export-debug Windows build/windows/Worldwalker.exe
+& $gd --headless --path . --export-release Windows build/windows/Worldwalker.exe
 & $gd --headless --path . --export-debug Android build/android/Worldwalker-debug.apk
 & build\windows\Worldwalker.exe -- --campaign-test --lang=en   # 导出的程序同样接受测试参数
 ```
@@ -191,18 +201,16 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - 图标沿用旧安卓版的 `icon.svg`。
 
 **已验证**：
-- 导出的 Windows 程序跑通了冒烟、教程逻辑、战役逻辑、标题画面和英文战役截图。
+- 导出的 Windows 正式版是单个 exe，约 113 MB。跑通了冒烟、教程逻辑、标题画面和英文战役截图。
 - APK 签名校验通过；包名 com.worldwalker.godot，最低 Android 7.0（SDK 24），目标 SDK 35。
 
 **待做**：
 - 安卓真机测试。
-- Windows 正式版模板（尚未下载）和 exe 图标。
+- exe 图标。
 - 安卓正式签名。
-- 字体。
 
 ## 已知事项
 
-- 中文目前用的是系统字体回退。安卓需要随包附带中日韩字体。
 - 卡图已导入（`assets/art/`）。地图图片尚未导入。
 
 
