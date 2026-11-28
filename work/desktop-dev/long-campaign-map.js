@@ -9,6 +9,7 @@ map = function () {
  svg.classList.toggle('extended-map',!!longMap);
  svg.style.aspectRatio=extent.join(' / ');
  svg.setAttribute('viewBox','0 0 '+extent.join(' '));
+ if(svg.dataset.mapScale)svg.style.setProperty('--campaign-map-base-width',extent[0]*Number(svg.dataset.mapScale)+'px');
  const terrain = $('campaignTerrain');
  terrain.setAttribute('width',extent[0]);
  terrain.setAttribute('height',extent[1]);

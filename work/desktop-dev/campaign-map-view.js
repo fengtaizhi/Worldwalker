@@ -1,7 +1,7 @@
 function campaignFaction(node){
  if(!['battle','elite','boss'].includes(node.type))return null;
  return {time:['烬契','烬','E'],beat:['雪线','雪','S'],spellcontrol:['树影','影','T'],
-  arms:['武装','武','A'],warband:['兽脉','兽','B'],orbit:['星轨','轨','O']}[node.faction]||null;
+  arms:['武装','武','A'],warband:['兽脉','兽','B'],orbit:['星轨','轨','O'],tide:['潮位','潮','T']}[node.faction]||null;
 }
 
 function campaignWaypointLabel(node){
@@ -115,8 +115,9 @@ function drawCampaignOverview(){
  }).join('');
 }
 
-function initCampaignOverview(){
+function initCampaignOverview({fixedScale=0}={}){
  const svg=$('map'),pane=svg.parentElement;
+ if(fixedScale)svg.dataset.mapScale=fixedScale;
  pane.insertAdjacentHTML('beforebegin',`<div class="route-tools">
   <div class="route-zoom-controls">
    <button id="routeZoomOut" type="button" aria-label="缩小地图" disabled>−</button>
@@ -127,7 +128,8 @@ function initCampaignOverview(){
   <span class="route-key">${ICON.camp} 编组 · ${ICON.rest} 回复 · ${ICON.chest} 宝箱 · ${ICON.shop} 商店 · ${ICON.routeEvent} 路边事件 · ! 险路 · ${ICON.story} 剧情 · ${ICON.elite} 精英 · ${ICON.boss} 首领</span>
  </div>`);
  const button=$('routeZoom'),plus=$('routeZoomIn'),minus=$('routeZoomOut');
- const levels=[100,150,200,275,350,450];
+ const levels=fixedScale?[0,75,100,125,150]:[100,150,200,275,350,450];
+ const closeUpLevel=fixedScale?levels.indexOf(100):levels.indexOf(275);
  let level=0;
  const zoom=next=>{
   if(next===level)return;
@@ -140,7 +142,10 @@ function initCampaignOverview(){
   button.textContent=level?levels[level]+'%':'全图';
   plus.disabled=level===levels.length-1;
   minus.disabled=level===0;
-  svg.style.setProperty('--chapter-map-width',levels[level]+'%');
+  const width=fixedScale&&level
+   ? `calc(var(--campaign-map-base-width) * ${levels[level]/100})`
+   : levels[level]+'%';
+  svg.style.setProperty('--chapter-map-width',width);
   if(wasOverview){
    delete svg.dataset.mapFocus;
    map();
@@ -152,7 +157,7 @@ function initCampaignOverview(){
  pane.classList.add('route-overview','chapter-route-pane');
  plus.onclick=()=>zoom(level+1);
  minus.onclick=()=>zoom(level-1);
- button.onclick=()=>zoom(level?0:3);
+ button.onclick=()=>zoom(level?0:closeUpLevel);
  let drag=null;
  pane.addEventListener('pointerdown',event=>{
   if(!level||event.pointerType!=='mouse'||event.button!==0||event.target.closest('[data-node]'))return;
@@ -171,9 +176,10 @@ function initCampaignOverview(){
  document.addEventListener('click',event=>{
   const id=event.target.closest('[data-locate-camp]')?.dataset.locateCamp;
   if(!id)return;
-  if(!level)zoom(3);
+  if(!level)zoom(closeUpLevel);
   const marker=[...$('map').querySelectorAll('[data-node]')].find(element=>element.dataset.node===id);
   marker?.scrollIntoView({block:'nearest',inline:'center'});
   marker?.classList.add('located');
  });
+ if(fixedScale)zoom(closeUpLevel);
 }

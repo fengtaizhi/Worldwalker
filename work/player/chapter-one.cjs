@@ -48,7 +48,28 @@ function currentPlayerCampaign(battleHTML){
   .replaceAll('按调试设置回复魔力','恢复魔力')
   .replaceAll('；可导出存档备份','')
   .replaceAll('；请用“导出旅程”保留进度','');
- const style='<style>'+fs.readFileSync('work/player/mobile-campaign.css','utf8')+css+longMapCSS+
+ const overviewInit='initCampaignOverview();';
+ if(!after.includes(overviewInit))throw Error('Missing desktop campaign map controls');
+ after=after.replace(overviewInit,`initCampaignOverview(matchMedia('(pointer:coarse) and (max-width:1100px)').matches
+  ? {fixedScale:0.7} : undefined);`);
+ const storageKey="STORE=endlessMode?WorldwalkerEndless.STORE:'worldwalker-adventure-v1'";
+ const loadSave='valid(JSON.parse(playerStorage.getItem(STORE)))';
+ if(!after.includes(storageKey)||!after.includes(loadSave))throw Error('Missing player campaign save hooks');
+ // Keep the short campaign available to older builds. Resume compatible long saves in the new slot.
+ after=after.replace(storageKey,"STORE=endlessMode?WorldwalkerEndless.STORE:'worldwalker-adventure-long-v1'")
+  .replace("!!playerStorage.getItem('worldwalker-adventure-v1')",
+   "!!(playerStorage.getItem('worldwalker-adventure-long-v1')||playerStorage.getItem('worldwalker-adventure-v1'))")
+  .replace(loadSave,'valid(loadLongPlayerRun())')
+  .replace('function loadCampaignSettings(){',`function loadLongPlayerRun(){
+ const current=playerStorage.getItem(STORE);
+ if(current!==null)return JSON.parse(current);
+ const legacy=JSON.parse(playerStorage.getItem('worldwalker-adventure-v1'));
+ const chapter=legacy?.chapter===2?2:1;
+ if(legacy?.nodes?.some(node=>(node.chapter||1)===chapter&&node.depth===29))return legacy;
+ return null;
+}
+function loadCampaignSettings(){`);
+ const style='<style>'+fs.readFileSync('work/player/mobile-campaign.css','utf8')+css+
   '#export,#import,#newRun{display:none!important}</style>';
  return (before+'const BATTLE_HTML='+JSON.stringify(battleHTML).replaceAll('<','\\u003c')+';'+after)
   .replace('</head>',style+'</head>');
