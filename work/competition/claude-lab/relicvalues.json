@@ -1,0 +1,247 @@
+{
+ "starter": 0.7364130434782609,
+ "n": 368,
+ "rows": [
+  {
+   "id": "banner",
+   "name": "断桥军旗",
+   "rate": 0.7880434782608695,
+   "delta": 0.0516
+  },
+  {
+   "id": "return",
+   "name": "雪线归队扣",
+   "rate": 0.782608695652174,
+   "delta": 0.0462
+  },
+  {
+   "id": "ember",
+   "name": "拾灰骨匣",
+   "rate": 0.7663043478260869,
+   "delta": 0.0299
+  },
+  {
+   "id": "dream",
+   "name": "梦御制残印",
+   "rate": 0.7554347826086957,
+   "delta": 0.019
+  },
+  {
+   "id": "clock",
+   "name": "断流沙漏",
+   "rate": 0.7554347826086957,
+   "delta": 0.019
+  },
+  {
+   "id": "exile",
+   "name": "散逸收集瓶",
+   "rate": 0.7418478260869565,
+   "delta": 0.0054
+  },
+  {
+   "id": "sketch",
+   "name": "预绘符片",
+   "rate": 0.7418478260869565,
+   "delta": 0.0054
+  },
+  {
+   "id": "duskMarker",
+   "name": "薄暮路标",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "snowNeedle",
+   "name": "旧雪缝针",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "missingDocket",
+   "name": "缺页号笺",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "stationTag",
+   "name": "归岗门牌",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "escortClasp",
+   "name": "护送队袖扣",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "leakingCup",
+   "name": "烧漏的双耳杯",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "lastBell",
+   "name": "失仪的末拍钟",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "core",
+   "name": "未熄的结点",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "lockBox",
+   "name": "断锁备件匣",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "blankStamp",
+   "name": "空白行商印",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "staggerGauge",
+   "name": "错齿量规",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "deadlinePendulum",
+   "name": "压线摆锤",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "spareKey",
+   "name": "织室备用钥",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "salvageList",
+   "name": "回收清单",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "invertedBell",
+   "name": "倒挂警钟",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "rearstep",
+   "name": "背线踏板",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "watchBell",
+   "name": "哨楼沙铃",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "bladeSheath",
+   "name": "垫刃皮套",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "unwornInk",
+   "name": "未褪的邀请墨",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "ashTray",
+   "name": "门槛收灰盘",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "archiveMirror",
+   "name": "归档镜",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "fifthClasp",
+   "name": "第五道扣环",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "coin",
+   "name": "行商旧契",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "leyLantern",
+   "name": "地脉借灯",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "departureNote",
+   "name": "动身前的便签",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "scarBanner",
+   "name": "刻伤军旗",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "gapWhistle",
+   "name": "守隙铜哨",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "nameTongs",
+   "name": "忘名者的火钳",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "expiredLedger",
+   "name": "过期祭簿",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "twinDial",
+   "name": "双刻盘",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "silentWeight",
+   "name": "无响秤坠",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "unalteredDial",
+   "name": "断针刻盘",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "id": "openSlotWeight",
+   "name": "空格配重",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  }
+ ],
+ "skipped": []
+}

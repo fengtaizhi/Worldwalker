@@ -1,0 +1,932 @@
+{
+ "starter": 0.7364130434782609,
+ "n": 368,
+ "rows": [
+  {
+   "key": "knot",
+   "name": "初生结点",
+   "rate": 0.8940217391304348,
+   "delta": 0.1576
+  },
+  {
+   "key": "longcyclecolossus",
+   "name": "长周期巨像",
+   "rate": 0.8722826086956522,
+   "delta": 0.1359
+  },
+  {
+   "key": "tidecolossus",
+   "name": "涨落巨像",
+   "rate": 0.8614130434782609,
+   "delta": 0.125
+  },
+  {
+   "key": "siegewalker",
+   "name": "负钟破城者",
+   "rate": 0.8559782608695652,
+   "delta": 0.1196
+  },
+  {
+   "key": "armillary",
+   "name": "天穹仪",
+   "rate": 0.8532608695652174,
+   "delta": 0.1168
+  },
+  {
+   "key": "breaker",
+   "name": "破阵魔剑士",
+   "rate": 0.8260869565217391,
+   "delta": 0.0897
+  },
+  {
+   "key": "armschampion",
+   "name": "武装冠军",
+   "rate": 0.8206521739130435,
+   "delta": 0.0842
+  },
+  {
+   "key": "sunkentider",
+   "name": "沉潮者",
+   "rate": 0.8179347826086957,
+   "delta": 0.0815
+  },
+  {
+   "key": "fulltidecall",
+   "name": "满潮号",
+   "rate": 0.8152173913043478,
+   "delta": 0.0788
+  },
+  {
+   "key": "weaveseed",
+   "name": "记忆结种",
+   "rate": 0.8125,
+   "delta": 0.0761
+  },
+  {
+   "key": "orbitwatch",
+   "name": "轨钟守望",
+   "rate": 0.8125,
+   "delta": 0.0761
+  },
+  {
+   "key": "brokencragguard",
+   "name": "断岩护卫",
+   "rate": 0.8125,
+   "delta": 0.0761
+  },
+  {
+   "key": "ashharvester",
+   "name": "归灰收割者",
+   "rate": 0.8097826086956522,
+   "delta": 0.0734
+  },
+  {
+   "key": "ephemeriskeeper",
+   "name": "星历编纂官",
+   "rate": 0.8043478260869565,
+   "delta": 0.0679
+  },
+  {
+   "key": "conjunctionofficer",
+   "name": "合轨星官",
+   "rate": 0.7934782608695652,
+   "delta": 0.0571
+  },
+  {
+   "key": "lastsupply",
+   "name": "最后一辆补给车",
+   "rate": 0.7907608695652174,
+   "delta": 0.0543
+  },
+  {
+   "key": "arbiter",
+   "name": "终刻裁定官",
+   "rate": 0.7880434782608695,
+   "delta": 0.0516
+  },
+  {
+   "key": "lantern",
+   "name": "持灯者",
+   "rate": 0.779891304347826,
+   "delta": 0.0435
+  },
+  {
+   "key": "balanceinscription",
+   "name": "双衡刻印",
+   "rate": 0.779891304347826,
+   "delta": 0.0435
+  },
+  {
+   "key": "emptyboard",
+   "name": "空场协议",
+   "rate": 0.7744565217391305,
+   "delta": 0.038
+  },
+  {
+   "key": "wayfarer",
+   "name": "拾遗行者",
+   "rate": 0.7717391304347826,
+   "delta": 0.0353
+  },
+  {
+   "key": "shell",
+   "name": "空壳载体",
+   "rate": 0.7608695652173914,
+   "delta": 0.0245
+  },
+  {
+   "key": "rearguard",
+   "name": "断后卫兵",
+   "rate": 0.7581521739130435,
+   "delta": 0.0217
+  },
+  {
+   "key": "perihelionsentry",
+   "name": "近日点哨兵",
+   "rate": 0.7554347826086957,
+   "delta": 0.019
+  },
+  {
+   "key": "unquenchedblade",
+   "name": "未淬的胚刃",
+   "rate": 0.7418478260869565,
+   "delta": 0.0054
+  },
+  {
+   "key": "guard",
+   "name": "灰盾守誓者",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "key": "ebbguard",
+   "name": "退潮守卫",
+   "rate": 0.7364130434782609,
+   "delta": 0
+  },
+  {
+   "key": "weaveanchor",
+   "name": "锚定构体",
+   "rate": 0.7336956521739131,
+   "delta": -0.0027
+  },
+  {
+   "key": "ashdraw",
+   "name": "灰中取火",
+   "rate": 0.7309782608695652,
+   "delta": -0.0054
+  },
+  {
+   "key": "recorder",
+   "name": "影尺执录者",
+   "rate": 0.7282608695652174,
+   "delta": -0.0082
+  },
+  {
+   "key": "ebbwarden",
+   "name": "落潮守望",
+   "rate": 0.7282608695652174,
+   "delta": -0.0082
+  },
+  {
+   "key": "filament",
+   "name": "牵丝微灵",
+   "rate": 0.720108695652174,
+   "delta": -0.0163
+  },
+  {
+   "key": "rebirth",
+   "name": "续脉医者",
+   "rate": 0.717391304347826,
+   "delta": -0.019
+  },
+  {
+   "key": "ashvessel",
+   "name": "藏烬容器",
+   "rate": 0.717391304347826,
+   "delta": -0.019
+  },
+  {
+   "key": "courier",
+   "name": "失约信使",
+   "rate": 0.7146739130434783,
+   "delta": -0.0217
+  },
+  {
+   "key": "lineweaver",
+   "name": "并线工",
+   "rate": 0.7146739130434783,
+   "delta": -0.0217
+  },
+  {
+   "key": "misnamedwitness",
+   "name": "误记的见证人",
+   "rate": 0.7146739130434783,
+   "delta": -0.0217
+  },
+  {
+   "key": "bloodkindlevanguard",
+   "name": "燃脉先锋",
+   "rate": 0.7092391304347826,
+   "delta": -0.0272
+  },
+  {
+   "key": "tidepicker",
+   "name": "拾潮人",
+   "rate": 0.7065217391304348,
+   "delta": -0.0299
+  },
+  {
+   "key": "rewinder",
+   "name": "返式执行官",
+   "rate": 0.7038043478260869,
+   "delta": -0.0326
+  },
+  {
+   "key": "mend",
+   "name": "回流缝合",
+   "rate": 0.6983695652173914,
+   "delta": -0.038
+  },
+  {
+   "key": "undertowdiver",
+   "name": "潮下潜者",
+   "rate": 0.6983695652173914,
+   "delta": -0.038
+  },
+  {
+   "key": "veteran",
+   "name": "久战剑士",
+   "rate": 0.6983695652173914,
+   "delta": -0.038
+  },
+  {
+   "key": "traveler",
+   "name": "逆流旅人",
+   "rate": 0.6875,
+   "delta": -0.0489
+  },
+  {
+   "key": "nailedroad",
+   "name": "钉路",
+   "rate": 0.6875,
+   "delta": -0.0489
+  },
+  {
+   "key": "bloodtax",
+   "name": "血税官",
+   "rate": 0.6847826086956522,
+   "delta": -0.0516
+  },
+  {
+   "key": "offsetbeacon",
+   "name": "时差信标",
+   "rate": 0.6820652173913043,
+   "delta": -0.0543
+  },
+  {
+   "key": "relayrider",
+   "name": "接力骑手",
+   "rate": 0.6766304347826086,
+   "delta": -0.0598
+  },
+  {
+   "key": "thresholdkeeper",
+   "name": "横在门槛的人",
+   "rate": 0.6684782608695652,
+   "delta": -0.0679
+  },
+  {
+   "key": "orbitapprentice",
+   "name": "测轨学徒",
+   "rate": 0.6630434782608695,
+   "delta": -0.0734
+  },
+  {
+   "key": "bulwark",
+   "name": "持盾卫士",
+   "rate": 0.6603260869565217,
+   "delta": -0.0761
+  },
+  {
+   "key": "quartermaster",
+   "name": "雪线整备官",
+   "rate": 0.6521739130434783,
+   "delta": -0.0842
+  },
+  {
+   "key": "understudy",
+   "name": "候场替身",
+   "rate": 0.6494565217391305,
+   "delta": -0.087
+  },
+  {
+   "key": "edgeinscription",
+   "name": "锐锋刻印",
+   "rate": 0.6494565217391305,
+   "delta": -0.087
+  },
+  {
+   "key": "patrol",
+   "name": "巡痕使",
+   "rate": 0.6467391304347826,
+   "delta": -0.0897
+  },
+  {
+   "key": "auroraimpact",
+   "name": "极光冲击",
+   "rate": 0.6467391304347826,
+   "delta": -0.0897
+  },
+  {
+   "key": "rollcall",
+   "name": "归队点名",
+   "rate": 0.6440217391304348,
+   "delta": -0.0924
+  },
+  {
+   "key": "spark",
+   "name": "游离火花",
+   "rate": 0.6440217391304348,
+   "delta": -0.0924
+  },
+  {
+   "key": "scribe",
+   "name": "校律书记",
+   "rate": 0.6385869565217391,
+   "delta": -0.0978
+  },
+  {
+   "key": "gale",
+   "name": "狂风",
+   "rate": 0.6385869565217391,
+   "delta": -0.0978
+  },
+  {
+   "key": "retrogradecomet",
+   "name": "逆行彗芒",
+   "rate": 0.6331521739130435,
+   "delta": -0.1033
+  },
+  {
+   "key": "vigorinscription",
+   "name": "铁脉刻印",
+   "rate": 0.6331521739130435,
+   "delta": -0.1033
+  },
+  {
+   "key": "warhunt",
+   "name": "战后追捕",
+   "rate": 0.6331521739130435,
+   "delta": -0.1033
+  },
+  {
+   "key": "sacrifice",
+   "name": "献焰剑士",
+   "rate": 0.6304347826086957,
+   "delta": -0.106
+  },
+  {
+   "key": "unansweredseat",
+   "name": "无应的席位",
+   "rate": 0.6304347826086957,
+   "delta": -0.106
+  },
+  {
+   "key": "vanguard",
+   "name": "踏雪斥候",
+   "rate": 0.6304347826086957,
+   "delta": -0.106
+  },
+  {
+   "key": "medic",
+   "name": "随军医师",
+   "rate": 0.6304347826086957,
+   "delta": -0.106
+  },
+  {
+   "key": "slopesurveyor",
+   "name": "识坡侦骑",
+   "rate": 0.6304347826086957,
+   "delta": -0.106
+  },
+  {
+   "key": "cinderkeeper",
+   "name": "拾灰祭徒",
+   "rate": 0.625,
+   "delta": -0.1114
+  },
+  {
+   "key": "tidewatch",
+   "name": "观汐学徒",
+   "rate": 0.625,
+   "delta": -0.1114
+  },
+  {
+   "key": "fracture",
+   "name": "断章冲击",
+   "rate": 0.6222826086956522,
+   "delta": -0.1141
+  },
+  {
+   "key": "meshling",
+   "name": "织线幼灵",
+   "rate": 0.6141304347826086,
+   "delta": -0.1223
+  },
+  {
+   "key": "imp",
+   "name": "引火学徒",
+   "rate": 0.6114130434782609,
+   "delta": -0.125
+  },
+  {
+   "key": "sinkline",
+   "name": "共沉线",
+   "rate": 0.6059782608695652,
+   "delta": -0.1304
+  },
+  {
+   "key": "orbitscribe",
+   "name": "轨迹抄手",
+   "rate": 0.6032608695652174,
+   "delta": -0.1332
+  },
+  {
+   "key": "leafcourier",
+   "name": "留页的信差",
+   "rate": 0.6032608695652174,
+   "delta": -0.1332
+  },
+  {
+   "key": "namescribe",
+   "name": "抄名侍祭",
+   "rate": 0.6032608695652174,
+   "delta": -0.1332
+  },
+  {
+   "key": "snowlinecourier",
+   "name": "折返传令兵",
+   "rate": 0.6032608695652174,
+   "delta": -0.1332
+  },
+  {
+   "key": "sundial",
+   "name": "裂纹日晷",
+   "rate": 0.5869565217391305,
+   "delta": -0.1495
+  },
+  {
+   "key": "companionstar",
+   "name": "伴星",
+   "rate": 0.5815217391304348,
+   "delta": -0.1549
+  },
+  {
+   "key": "contract",
+   "name": "未完成的契约",
+   "rate": 0.5788043478260869,
+   "delta": -0.1576
+  },
+  {
+   "key": "derail",
+   "name": "断轨",
+   "rate": 0.5733695652173914,
+   "delta": -0.163
+  },
+  {
+   "key": "weaveloom",
+   "name": "残网重织",
+   "rate": 0.5679347826086957,
+   "delta": -0.1685
+  },
+  {
+   "key": "tidecut",
+   "name": "潮线切口",
+   "rate": 0.5679347826086957,
+   "delta": -0.1685
+  },
+  {
+   "key": "broker",
+   "name": "记忆易货",
+   "rate": 0.5625,
+   "delta": -0.1739
+  },
+  {
+   "key": "hell",
+   "name": "失控余火",
+   "rate": 0.5380434782608695,
+   "delta": -0.1984
+  },
+  {
+   "key": "pulse",
+   "name": "断网脉冲",
+   "rate": 0.532608695652174,
+   "delta": -0.2038
+  },
+  {
+   "key": "backtiderule",
+   "name": "逆流尺",
+   "rate": 0.529891304347826,
+   "delta": -0.2065
+  },
+  {
+   "key": "offbeat",
+   "name": "断拍",
+   "rate": 0.5271739130434783,
+   "delta": -0.2092
+  },
+  {
+   "key": "siphonblade",
+   "name": "汲生刃",
+   "rate": 0.5271739130434783,
+   "delta": -0.2092
+  },
+  {
+   "key": "evacuate",
+   "name": "紧急撤离",
+   "rate": 0.5217391304347826,
+   "delta": -0.2147
+  },
+  {
+   "key": "snowdispatch",
+   "name": "轮换调令",
+   "rate": 0.5217391304347826,
+   "delta": -0.2147
+  },
+  {
+   "key": "orbitaltide",
+   "name": "轨道潮汐",
+   "rate": 0.5217391304347826,
+   "delta": -0.2147
+  },
+  {
+   "key": "winter",
+   "name": "寒冬",
+   "rate": 0.5217391304347826,
+   "delta": -0.2147
+  },
+  {
+   "key": "ritual",
+   "name": "双轨刻写",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "demon",
+   "name": "焚身执仪者",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fulltideverdict",
+   "name": "满潮裁决",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fixedchart",
+   "name": "锚定星图",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fallingstar",
+   "name": "坠星",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "monument",
+   "name": "无名碑",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "eccentricring",
+   "name": "偏心环",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "aphelion",
+   "name": "远日点",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "dephase",
+   "name": "失相",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "emptyinvitation",
+   "name": "发至空席的请柬",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "reverseseating",
+   "name": "逆序归席",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "finalverse",
+   "name": "无人应答的终句",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "lingeringchant",
+   "name": "仍在同诵的人",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "casualtyroll",
+   "name": "前沿伤员册",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fate",
+   "name": "命运",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "borrowed",
+   "name": "三息挪借",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "archive",
+   "name": "残式回录",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "flowrule",
+   "name": "涨潮尺",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "relief",
+   "name": "换防号角",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "edict",
+   "name": "迟滞裁定",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "reprieve",
+   "name": "暂缓裁决",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "temperedsteelblade",
+   "name": "百炼钢剑",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "temperedsteelshield",
+   "name": "百炼钢盾",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "challengebanner",
+   "name": "决斗战旗",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "tacticalinsignia",
+   "name": "战策军徽",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fullsupport",
+   "name": "满编后勤",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "fullsortie",
+   "name": "满编紧急出库",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "recall",
+   "name": "余烬招还",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "lastchair",
+   "name": "撤去最后一把椅子",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "keepbreath",
+   "name": "留一口活气",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "rallyhorn",
+   "name": "雪线集结号",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "snowlinemandate",
+   "name": "接阵密令",
+   "rate": 0.5190217391304348,
+   "delta": -0.2174
+  },
+  {
+   "key": "echo",
+   "name": "迟燃铭文",
+   "rate": 0.5163043478260869,
+   "delta": -0.2201
+  },
+  {
+   "key": "finalverdict",
+   "name": "终刻裁决",
+   "rate": 0.5163043478260869,
+   "delta": -0.2201
+  },
+  {
+   "key": "tidemark",
+   "name": "潮位标记",
+   "rate": 0.5163043478260869,
+   "delta": -0.2201
+  },
+  {
+   "key": "leaveposition",
+   "name": "立刻放弃阵地",
+   "rate": 0.5163043478260869,
+   "delta": -0.2201
+  },
+  {
+   "key": "dualtidemark",
+   "name": "双相潮标",
+   "rate": 0.5135869565217391,
+   "delta": -0.2228
+  },
+  {
+   "key": "stalledastrolabe",
+   "name": "停摆星盘",
+   "rate": 0.5135869565217391,
+   "delta": -0.2228
+  },
+  {
+   "key": "avalanche",
+   "name": "雪崩",
+   "rate": 0.5135869565217391,
+   "delta": -0.2228
+  },
+  {
+   "key": "ember",
+   "name": "速燃铭文",
+   "rate": 0.5108695652173914,
+   "delta": -0.2255
+  },
+  {
+   "key": "reignite",
+   "name": "余火再燃",
+   "rate": 0.5081521739130435,
+   "delta": -0.2283
+  },
+  {
+   "key": "borrowedshape",
+   "name": "借得的形体",
+   "rate": 0.5081521739130435,
+   "delta": -0.2283
+  },
+  {
+   "key": "delaynote",
+   "name": "迟滞封条",
+   "rate": 0.5081521739130435,
+   "delta": -0.2283
+  },
+  {
+   "key": "ebbcache",
+   "name": "落潮匣",
+   "rate": 0.5054347826086957,
+   "delta": -0.231
+  },
+  {
+   "key": "tidegate",
+   "name": "潮门",
+   "rate": 0.5054347826086957,
+   "delta": -0.231
+  },
+  {
+   "key": "frozenline",
+   "name": "冻线",
+   "rate": 0.5027173913043478,
+   "delta": -0.2337
+  },
+  {
+   "key": "seal",
+   "name": "终刻封缄",
+   "rate": 0.5027173913043478,
+   "delta": -0.2337
+  },
+  {
+   "key": "hasteinscription",
+   "name": "迅击刻印",
+   "rate": 0.5027173913043478,
+   "delta": -0.2337
+  },
+  {
+   "key": "flowcall",
+   "name": "涨潮号",
+   "rate": 0.5,
+   "delta": -0.2364
+  },
+  {
+   "key": "ebbhaul",
+   "name": "退潮搬运",
+   "rate": 0.5,
+   "delta": -0.2364
+  },
+  {
+   "key": "tidetable",
+   "name": "潮汐表",
+   "rate": 0.5,
+   "delta": -0.2364
+  },
+  {
+   "key": "ceasefire",
+   "name": "止戈界幕",
+   "rate": 0.5,
+   "delta": -0.2364
+  },
+  {
+   "key": "tidecutline",
+   "name": "潮线切断",
+   "rate": 0.49728260869565216,
+   "delta": -0.2391
+  },
+  {
+   "key": "soulkiln",
+   "name": "余魂窑",
+   "rate": 0.4945652173913043,
+   "delta": -0.2418
+  },
+  {
+   "key": "doubletide",
+   "name": "双潮",
+   "rate": 0.4673913043478261,
+   "delta": -0.269
+  },
+  {
+   "key": "deckindex",
+   "name": "索引",
+   "rate": 0.46195652173913043,
+   "delta": -0.2745
+  },
+  {
+   "key": "tomorrow",
+   "name": "借来的明天",
+   "rate": 0.4483695652173913,
+   "delta": -0.288
+  },
+  {
+   "key": "observatory",
+   "name": "观星塔",
+   "rate": 0.42934782608695654,
+   "delta": -0.3071
+  }
+ ],
+ "skipped": [
+  {
+   "key": "command",
+   "skip": true
+  },
+  {
+   "key": "furnace",
+   "skip": true
+  },
+  {
+   "key": "amulet",
+   "skip": true
+  }
+ ]
+}
