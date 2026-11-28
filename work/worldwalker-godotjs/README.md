@@ -56,7 +56,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 2. **对战界面**：进行中。见下方「第 2 阶段」。
 3. **战役界面**：已完成（复活暂缓）。见下方「第 3 阶段」。
 4. **玩家外壳**：已完成（字体待定）。见下方「第 4 阶段」。
-5. **导出**：待做。Windows 和安卓，安卓需要 JDK、Android SDK 和 GodotJS 安卓模板。
+5. **导出**：调试版已能导出。Windows 可运行并已通过测试；安卓 APK 已签名，但还没在真机上跑过。见下方「第 5 阶段」。
 
 ## 第 2 阶段：对战界面
 
@@ -164,6 +164,41 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 - `-- --campaign-test --lang=en` 和 `-- --chapter-two-test --lang=en`：英文截图。
 
 **待定**：字体。现在用系统字体：Windows 有微软雅黑和楷体；安卓机自带中文字体，但没有楷体，标题会退回黑体。
+
+## 第 5 阶段：导出
+
+**模板**：GodotJS v1.1.0 beta1（4.6.1，QuickJS-ng）的导出模板，从 github.com/godotjs/GodotJS/releases 下载到 `work/godotjs-tools/download/`，解压到 `work/godotjs-tools/template/`。再按标准文件名复制到 `%APPDATA%\Godot\export_templates\4.6.1.stable\`，这样 `export_presets.cfg` 里不用写本机路径。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `android-template_debug-4.6.1-qjs-ng.zip` | `433d8b79704be9fe32e705e64f211b407d768642263fdca0a9f23cc684083ac5` |
+| `android-template_release-4.6.1-qjs-ng.zip` | `490ab7852d0b8fbbe60476d3a9aeeb1bb9aadb0bb4a48c5659a5e24957022b45` |
+
+**安卓工具链**：沿用 `work/android-tools/` 里已有的 JDK 17 和 Android SDK（build-tools 35.0.1）。这两个路径写在本机 Godot 4.6 的编辑器设置里。调试签名用 `%APPDATA%\Godot\keystores\debug.keystore`，是标准的 Android 调试密钥。
+
+**导出命令**（在本目录执行，产物在 `build/`，不进 git）：
+
+```powershell
+& $gd --headless --path . --export-debug Windows build/windows/Worldwalker.exe
+& $gd --headless --path . --export-debug Android build/android/Worldwalker-debug.apk
+& build\windows\Worldwalker.exe -- --campaign-test --lang=en   # 导出的程序同样接受测试参数
+```
+
+**导出设置**：
+- JSON 和 JS 在运行时按路径读取，所以 `include_filter` 显式写了 `*.json, *.js`。
+- 安卓只打 arm64-v8a，不申请联网权限，屏幕横向。
+- 包名暂定 `com.worldwalker.godot`，与旧的网页套壳安卓版（`com.worldwalker.mobile`）分开，两者可以同时安装。
+- 图标沿用旧安卓版的 `icon.svg`。
+
+**已验证**：
+- 导出的 Windows 程序跑通了冒烟、教程逻辑、战役逻辑、标题画面和英文战役截图。
+- APK 签名校验通过；包名 com.worldwalker.godot，最低 Android 7.0（SDK 24），目标 SDK 35。
+
+**待做**：
+- 安卓真机测试。
+- Windows 正式版模板（尚未下载）和 exe 图标。
+- 安卓正式签名。
+- 字体。
 
 ## 已知事项
 
