@@ -35,6 +35,7 @@ class BattleController {
   }
   resetPlanUI() { this.planningError = ''; this.selected = null; this.inspected = null; }
   issue(method, ...args) {
+    if (this.tutorial) return this.tutorialIssue(method, args);
     if (this.planning) {
       const ok = this.planning.add(method, args);
       if (!ok) this.planningError = method === 'play' ? '无法预部署：检查回合归属、格位是否占用、唯一核心限制，以及目标或铭文代价。' : '无法预安排：目标、次数或时机不满足条件；暂停不会推进部署和冷却。';
@@ -45,12 +46,13 @@ class BattleController {
   }
   syncRoundPause() {
     const g = this.game;
-    if (this.planning || g.ended || g.c.aiVsAi || !g.roundPausePending || g.orderRequest || g.triggerRequest) return;
+    if (this.tutorial || this.planning || g.ended || g.c.aiVsAi || !g.roundPausePending || g.orderRequest || g.triggerRequest) return;
     g.roundPausePending = null;
     this.planning = new this.B.TacticalPlan(g, this.side); this.game = this.planning.preview; this.resetPlanUI();
     this.notice('第 ' + this.game.turn + ' 回合开始：自动战术暂停。安排可用效果后，点击执行计划并继续。');
   }
   toggleTacticalPause() {
+    if (this.tutorial) { this.tutorialPause(); return; }
     const g = this.game;
     if (g.ended || g.orderRequest || g.triggerRequest) return;
     if (this.planning) {
@@ -128,7 +130,8 @@ class BattleController {
     // Arena click handler, plus the mobile "tap again for details" rule.
     if (this.selected && el.hand === undefined && this.action(el)) { this.previousTap = null; return; }
     const id = el.hand ?? el.unit;
-    if (id !== undefined) { this.inspecting = this.previousTap === id; this.previousTap = id; }
+    // The tutorial keeps the details drawer closed (second-tap rule is skipped while tutorial is set).
+    if (id !== undefined) { this.inspecting = !this.tutorial && this.previousTap === id; this.previousTap = id; }
     else { this.inspecting = false; this.previousTap = null; }
     if (!this.select(el) && el.unit !== undefined) {
       const u = this.game.get({ owner: el.owner, id: el.unit });
@@ -150,8 +153,146 @@ class BattleController {
     if (this.game.requestEndTurn(this.side)) { this.selected = null; this.notice('回合结束，已结算部署超时除外。'); }
     else this.notice('只能在自己的回合结束回合，并需等待攻击和已发动效果结算。');
   }
-  planUndo() { if (!this.planning) return; this.game = this.planning.undo(); this.resetPlanUI(); this.notice('已撤销最后一项预操作。'); }
-  planClear() { if (!this.planning) return; this.game = this.planning.clear(); this.resetPlanUI(); this.notice('计划已清空，仍处于战术暂停。'); }
+  planUndo() { if (!this.planning) return; this.game = this.planning.undo(); this.resetPlanUI(); this.notice('已撤销最后一项预操作。'); this.syncTutorialPlan(); }
+  planClear() { if (!this.planning) return; this.game = this.planning.clear(); this.resetPlanUI(); this.notice('计划已清空，仍处于战术暂停。'); this.syncTutorialPlan(); }
+
+  // ---------- Tutorial (ui-tutorial.js, as the player tutorial page runs it) ----------
+  // text: rules/tutorial.json[lang] = {steps:[[title, body, button]], short:[mobile captions]}.
+  startTutorial(text) {
+    const { Game, CARDS } = this.B;
+    this.tutorialText = text || this.tutorialText;
+    this.planning = null; this.side = 0; this.selected = null; this.tutorialDone = null;
+    const counts = Object.fromEntries(Object.keys(CARDS).map(k => [k, ['sacrifice', 'rebirth', 'demon'].includes(k) ? 1 : 0]));
+    const g = new Game({ bot: false, aiVsAi: false, fixedOpening: false, startHand: 3, handLimit: 10, turnSeconds: 12, drawInterval: 30, deckCounts: counts, deckTypes: ['custom', 'custom'] });
+    g.autoRoundPause = false; g.running = false; g.interactiveTriggers = false; g.interactiveOrdering = false;
+    this.game = g; this.tutorial = { step: 0 }; this.tutorialExpanded = false; this.tutorialShown = -1;
+    this.previewKey = 'sacrifice'; this.previewId = null; this.resetPlanUI(); this.noticeText = '';
+  }
+  tutorialIssue(method, args) {
+    const t = this.tutorial;
+    if ([11, 13].includes(t.step)) {
+      const g = this.game, key = t.step === 11 ? 'sacrifice' : 'rebirth', u = g.p[0].board.find(u => u?.key === key);
+      if (method !== 'attack' || args[0] !== 0 || args[1] !== u?.id) return false;
+      const target = args[2];
+      if (target?.owner !== 1 || (t.step === 11 ? target.id !== t.defender : target.id !== 'hero')) return false;
+      g.running = true; const ok = g.attack(...args); if (!ok) { g.running = false; return false; }
+      t.step++; return true;
+    }
+    const expected = { 1: 'sacrifice', 3: 'rebirth', 7: 'demon' }[t.step];
+    const card = this.game.p[0].hand.find(u => u.id === args[1]);
+    if (method !== 'play' || args[0] !== 0 || !expected || card?.key !== expected) { this.notice('请按引导使用高亮卡牌。教程期间暂不开放其他操作。'); return false; }
+    let ok;
+    if (this.planning) { ok = this.planning.add(method, args); this.game = this.planning.preview; }
+    else { const g = this.game; g.running = true; try { ok = g.play(...args); } finally { g.running = false; } }
+    if (ok) {
+      t.step++; this.previewKey = card.key; this.previewId = card.id;
+      if (t.step === 8) { const g = this.game, enemy = g.p[1].hand.find(u => u.key === 'demon'); g.active = 1; g.running = true; try { g.play(1, enemy.id, undefined, 0); } finally { g.active = 0; g.running = false; } }
+    }
+    return ok;
+  }
+  advanceTutorial(dt) {
+    const t = this.tutorial, g = this.game;
+    if ([12, 14].includes(t.step)) {
+      if (!g.running) return; g.tick(Math.min(Math.max(0, dt), .25));
+      if (!g.events.length) { g.running = false; t.step++; this.selected = null; }
+      return;
+    }
+    if (this.planning || ![5, 9].includes(t.step) || !g.running) return;
+    const goal = t.step === 5 ? 5 : 12;
+    g.tick(Math.min(Math.max(0, dt), .25, Math.max(0, goal - g.now)));
+    if ((t.step === 5 && g.p[0].board.filter(u => u?.state === 'ready').length === 2) || (t.step === 9 && g.turn === 2)) { g.running = false; t.step++; this.selected = null; }
+  }
+  tutorialNext() {
+    const t = this.tutorial;
+    if (!t) return;
+    if ([0, 4, 5, 9].includes(t.step)) { this.tutorialPause(); return; }
+    if (t.step === this.tutorialText.steps.length - 1) { this.exitTutorial(); return; }
+    if (t.step === 10) {
+      const g = this.game;
+      g.turn = 3; g.active = 0; g.turnEndsAt = g.now + 60; g.running = false; g.autoRoundPause = false;
+      g.events = []; g.effects = []; g.choices = []; g.attackLockTurn = 0;
+      for (const u of g.p[0].board.filter(Boolean)) { u.charges = 1; u.rechargeAt = Infinity; }
+      const swordsman = g.p[0].board.find(u => u?.key === 'sacrifice'); swordsman.atk = 1; swordsman.hp = 2; swordsman.maxHp = 2;
+      const defender = g.card(1, 'shell'); Object.assign(defender, { state: 'ready', hp: 1, maxHp: 1, atk: 1, charges: 0, rechargeAt: Infinity });
+      g.p[1].board[0] = defender; t.defender = defender.id; t.step = 11; this.selected = null; return;
+    }
+    if (![0, 2, 4, 6, 8].includes(t.step)) return;
+    t.step++; this.selected = null;
+    if ([5, 9].includes(t.step)) this.game.running = true;
+  }
+  // Player shell: finishing the last step enters the campaign; leaving early returns to the menu.
+  exitTutorial() {
+    if (!this.tutorial) return;
+    this.tutorialDone = this.tutorial.step === this.tutorialText.steps.length - 1 ? 'finished' : 'home';
+    this.tutorial = null;
+  }
+  tutorialPause() {
+    const t = this.tutorial;
+    if (!t) return;
+    if (t.step === 0) { this.planning = new this.B.TacticalPlan(this.game, this.side); this.game = this.planning.preview; t.step = 1; this.resetPlanUI(); return; }
+    if (![4, 5, 9].includes(t.step)) { this.notice('请先按引导安排好两张牌，再执行计划。'); return; }
+    if (this.planning) { const result = this.planning.commit(); if (!result.ok) { this.notice(result.error); return; } this.game = result.game; this.planning = null; if (t.step === 4) t.step = 5; }
+    else if (this.game.running) { this.planning = new this.B.TacticalPlan(this.game, this.side); this.game = this.planning.preview; }
+    else this.game.running = true;
+    this.resetPlanUI();
+  }
+  syncTutorialPlan() {
+    const t = this.tutorial;
+    if (!t || !this.planning || ![1, 2, 3, 4].includes(t.step)) return;
+    t.step = this.planning.actions.length === 0 ? 1 : this.planning.actions.length === 1 ? 2 : 4;
+  }
+  tutorialToggle() { if (this.tutorial) this.tutorialExpanded = !this.tutorialExpanded; }
+  // renderTutorial() and its mobile override, as view data.
+  tutorialView() {
+    const t = this.tutorial, g = this.game, en = this.lang === 'en';
+    if (!t) return null;
+    if (this.tutorialShown !== t.step) { this.tutorialShown = t.step; this.tutorialExpanded = false; this.inspecting = false; }
+    const [title, body, button] = this.tutorialText.steps[t.step];
+    const watching = [5, 9].includes(t.step);
+    let next = watching ? (g.running ? '暂停倒计时' : '继续倒计时') : (button || null);
+    let state = watching && g.running ? '教程 · 观察倒计时' : '教程 · 时间冻结';
+    let result = t.step === 10 ? '场上保留：2只已登场怪物 · 除外：双方各1只怪物 · 墓地：0张' : (watching ? (g.running ? '计时中' : '已暂停') + ' · ' + this.seconds(g.turnEndsAt - g.now) + '（本回合剩余）' : '教学暂停：时间已冻结');
+    const focus = { pause: t.step === 0 || t.step === 4, turnInfo: [4, 5, 8, 9].includes(t.step), hand: { 1: 'sacrifice', 3: 'rebirth', 7: 'demon' }[t.step] || null, board0: !!{ 1: 1, 3: 1, 7: 1 }[t.step], units: [], hero1: false };
+    if (t.step >= 11) {
+      const attack = [12, 14].includes(t.step);
+      state = attack ? (en ? 'Tutorial · Attack windup' : '教程 · 攻击预告') : (en ? 'Tutorial · Time frozen' : '教程 · 时间冻结');
+      result = t.step === 15 ? (en ? 'Defender defeated · Direct attack completed' : '已击败防守怪物 · 已完成直接攻击') : (attack ? (en ? 'Watch the attack resolve.' : '观察攻击命中。') : (en ? 'Select your monster, then its target.' : '先选己方怪物，再选攻击目标。'));
+      const key = t.step === 11 ? 'sacrifice' : t.step === 13 ? 'rebirth' : null;
+      if (key) { const u = g.p[0].board.find(u => u?.key === key); if (u) focus.units.push(u.id); if (t.step === 11) focus.units.push(t.defender); else focus.hero1 = true; }
+    }
+    return { step: t.step, count: this.tutorialText.steps.length, progress: '新手教程 · ' + (t.step + 1) + ' / ' + this.tutorialText.steps.length,
+      title, body: this.tutorialExpanded ? body : this.tutorialText.short[t.step], expanded: this.tutorialExpanded, next, result, state, focus,
+      pauseDisabled: ![0, 4, 5, 9].includes(t.step) };
+  }
+
+  // ---------- Language (restoreLocaleState: the live match moves to the other language's rules) ----------
+  setLanguage(B, lang, effectNames, tutorialText) {
+    const old = this.B;
+    this.B = B; this.lang = lang; this.effectNames = effectNames; if (tutorialText) this.tutorialText = tutorialText;
+    const names = lang === 'en' ? ['You', 'Opponent'] : ['我方', '对手'];
+    const games = new Set([this.game, this.planning?.live, this.planning?.preview, this.session?.game].filter(Boolean));
+    for (const g of games) {
+      if (Object.getPrototypeOf(g) === old.Game.prototype) Object.setPrototypeOf(g, B.Game.prototype);
+      const cards = {};
+      for (const [key, card] of Object.entries(g.c.cards)) {
+        const local = B.CARDS[key], copy = { ...card };
+        if (local) for (const field of ['name', 'short', 'text', 'lore', 'legacyName']) { if (local[field] !== undefined) copy[field] = local[field]; else delete copy[field]; }
+        cards[key] = copy;
+      }
+      g.c = { ...g.c, cards };
+      g.p.forEach((p, i) => { p.name = names[p.owner ?? i]; });
+    }
+    if (this.planning) {
+      if (Object.getPrototypeOf(this.planning) === old.TacticalPlan.prototype) Object.setPrototypeOf(this.planning, B.TacticalPlan.prototype);
+      const labels = lang === 'en' ? { play: 'Deployment', attack: 'Attack', useAbility: 'Field effect', handAbility: 'Hand effect', graveAbility: 'Graveyard effect', choose: 'Trigger choice', skip: 'Decline trigger' } :
+        { play: '部署', attack: '攻击', useAbility: '场上效果', handAbility: '手牌效果', graveAbility: '墓地效果', choose: '触发选择', skip: '放弃触发' };
+      for (const a of this.planning.actions) { const u = this.planning.preview.locate(a.args[1])?.u || this.planning.live.locate(a.args[1])?.u; a.label = (u ? this.planning.live.c.cards[u.key].short + ' · ' : '') + (labels[a.method] || a.method); }
+    }
+    this.notice(lang === 'en' ? 'Language changed to English. Your match and plan are preserved.' : '已切换为中文，对局与预操作保持不变。');
+  }
+  // PlayerView.pause()/resume() for the settings dialog.
+  viewPause() { const was = !!this.game?.running; if (this.game) this.game.running = false; return was; }
+  viewResume(was) { const g = this.game; if (g && !g.ended && !g.triggerRequest && !g.orderRequest && !this.planning) g.running = was; }
   orderMove(i, up) {
     const j = i + (up ? -1 : 1);
     if (j < 0 || j >= this.orderDraft.length) return;
@@ -424,6 +565,7 @@ class BattleController {
   frame(dt) {
     const g = this.game;
     if (!g) return;
+    if (this.tutorial) { this.advanceTutorial(Math.min(dt, .25)); return; }
     g.autoRoundPause = !g.c.aiVsAi; g.interactiveOrdering = true; g.interactiveTriggers = !this.planning;
     if (this.session) { if (this.session.game !== g || g.ended) this.pickerEnd(); else g.running = false; }
     g.tick(Math.min(dt, .25));
@@ -485,6 +627,7 @@ class BattleController {
         u.hp <= 0 && u.battleDeath ? '破坏替代确认中' : u.state === 'resolving' ? '效果结算中' :
         pending ? (g.keepsRedeployment(u) ? '留场 · 己方回合继续部署 · ' : g.risksTurnEndBanishment(u) ? '⚠ 将除外 · ' : '部署 ') + sec(u.readyAt - g.now) :
         e ? '攻击预告 ' + sec(e.at - g.now) : g.turn === 1 ? '首回合禁止攻击' : g.attackLockTurn === g.turn ? '本回合禁止宣言攻击' : u.charges ? '可攻击 ×' + u.charges : '冷却 ' + sec(u.rechargeAt - g.now);
+      if (this.tutorial && this.tutorial.step < 11 && o === 0 && u.state === 'ready') status = '已登场 · 部署完成';
       if (u.state === 'ready' && Number.isFinite(u.orbitAt)) status += ' · 巡轨 ' + sec(Math.max(0, u.orbitAt - g.now));
       if (u.orbitStars) status += ' · 星位 ' + u.orbitStars;
       const covered = g.coveredBy(u);
@@ -495,7 +638,7 @@ class BattleController {
         valid: refs.some(r => r.owner === o && r.id === u.id), status, progress: Math.max(0, Math.min(1, progress || 0)),
         numbers: u.kind === 'unit' ? '⚔ ' + u.atk + '　♥ ' + u.hp : '✦ 法术', effects: this.effects(u), covered: !!covered };
     }));
-    const heroes = g.p.map((p, o) => ({ label: p.name + '角色 · LP', hp: Math.max(0, p.hp), maxHp: p.maxHp, valid: refs.some(r => r.owner === o && r.id === 'hero'),
+    const heroes = g.p.map((p, o) => ({ label: this.t(p.name + '角色 · LP', (o === side ? 'Your' : 'Enemy') + ' Hero · LP'), hp: Math.max(0, p.hp), maxHp: p.maxHp, valid: refs.some(r => r.owner === o && r.id === 'hero'),
       small: (g.turn < (p.guardUntilTurn || 0) ? '🛡 灰盾护誓 · 伤害为0' : p.board.some(g.isDeployedMonster) ? '🛡 怪物阻挡中' : '可直接攻击') + ' / ' + p.maxHp,
       draw: `手牌 ${p.hand.length}/${g.c.handLimit} · 卡组 ${p.deck.length} · 墓地 ${p.grave.length} · 下回合 +${p.bank}s · 补牌 ${sec(p.nextDraw - g.now)}` }));
     const hand = g.p[side].hand.map(h => { const d = g.c.cards[h.key]; return { id: h.id, key: h.key, name: d.short, kind: d.kind, faction: d.faction || '', selected: s?.id === h.id,
@@ -543,18 +686,24 @@ class BattleController {
     if (recall) handActions.push({ id: recall.id, key: 'recall', op: 'recall', label: g.c.cards.recall.short + ' · ' + this.t('选择回收与代价', 'Choose recovery and cost'), disabled: deskDisabled || side !== g.active });
     const rekindle = g.p[side].grave.find(u => u.key === 'reignite' && g.canUse(u, 2, 'name'));
     if (rekindle) handActions.push({ id: rekindle.id, key: 'reignite', op: 'recycle', label: this.t('余火再燃② · 选择五张除外卡', 'Rekindle ② · Select five banished cards'), disabled: deskDisabled || g.reigniteOptions(side, rekindle.id).length < 5 });
+    // Tutorial locks (renderTutorial): only the guided controls stay enabled.
+    const tutorial = this.tutorialView();
+    let endTurnDisabled = g.c.aiVsAi || !g.running || g.ended || side !== g.active || g.events.length > 0 || g.effects.length > 0;
+    if (tutorial) { state = tutorial.state; pause = P ? '执行计划并继续' : '战术暂停'; pauseDisabled = tutorial.pauseDisabled; endTurnDisabled = true; }
     return {
+      tutorial, tutorialDone: this.tutorialDone || null,
+      chrome: { cancel: '取消选择 · Esc', handHint: '滑动浏览 · 上拖出牌 · 再点查看效果' },
       ended: g.ended, result: g.result, campaignId: g.campaignId, hp: [g.p[0].hp, g.p[1].hp], running: g.running, planning: !!P,
       // battle-bridge: CampaignBattle.finish(id, win, hp, WorldwalkerBattleAchievements.report(game))
       report: g.ended ? this.B.WorldwalkerBattleAchievements.report(g) : null,
       clock: String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0'),
       clockSub: g.finalVerdictActive ? '终刻裁决剩余' : '本场已用 · 无时限', state, pause, pauseDisabled,
       endTurn: side === g.active ? '结束我的回合' : '等待对方回合',
-      endTurnDisabled: g.c.aiVsAi || !g.running || g.ended || side !== g.active || g.events.length > 0 || g.effects.length > 0,
+      endTurnDisabled,
       turnInfo: '第 ' + g.turn + ' 回合 · ' + g.p[g.active].name + '行动' + (g.turn === 1 ? ' · 首回合禁止攻击' : '') + ' · 剩余 ' + sec(g.turnEndsAt - g.now),
       turnWarning: atRisk ? '⚠ ' + atRisk + ' 张牌按当前进度将被除外' : '回合结束会结算部署超时除外',
       roundProgress: Math.max(0, Math.min(1, (g.turnEndsAt - g.now) / g.c.turnSeconds)),
-      heroes, boards, hand, handWaiting: side !== g.active, handTitle: g.p[side].name + '手牌', telegraphs, notice: this.noticeText,
+      heroes, boards, hand, handWaiting: side !== g.active, handTitle: this.t(g.p[side].name + '手牌', (side === 0 ? 'Your' : 'Enemy') + ' Hand'), telegraphs, notice: this.noticeText,
       selected: s, plan: P ? { list: P.actions.map((a, i) => (i + 1) + '. ' + a.label + (a.method === 'play' && a.args[3] !== undefined ? ' → 格位 ' + (a.args[3] + 1) : '')), canUndo: P.actions.length > 0 } : null,
       order, trigger, inspecting: this.inspecting, preview,
       desk: { tabs: field.map(x => ({ id: x.id, name: g.c.cards[x.key].short, chosen: x.id === this.inspected })), source: iu?.id ?? null, sourceName: iu ? g.c.cards[iu.key].name : '', abilities, disabled: deskDisabled, handActions },

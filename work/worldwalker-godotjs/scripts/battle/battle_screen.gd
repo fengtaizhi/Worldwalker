@@ -60,12 +60,35 @@ var finished_sound := false
 # pointer state (mobile-battle.js: horizontal swipe browses, vertical drag plays, tap selects)
 var press: Dictionary = {}
 
+# player shell: settings, tutorial
+var prefs: Node
+var settings: SettingsDialog
+var was_running := false
+var tutorial_mode := false
+var tut_panel: Box
+var tut_title: Label
+var tut_body: Label
+var tut_next: Button
+var tut_h := 0.0
+var focus_layer: Control
+var focus_rects: Array = []
+var leaving := false
+
 func _ready() -> void:
 	theme = UiKit.theme()
 	rules = get_node("/root/Rules")
+	prefs = get_node("/root/Prefs")
 	shot_mode = "--shot" in OS.get_cmdline_user_args()
+	# The title screen's Start opens the tutorial until it has been completed once.
+	tutorial_mode = prefs.launch == "tutorial" or "--tutorial-test" in OS.get_cmdline_user_args()
+	prefs.launch = ""
 	_build()
-	if campaign_spec != "":
+	_build_shell()
+	prefs.changed.connect(_apply_prefs)
+	_apply_prefs()
+	if tutorial_mode:
+		rules.battle_start_tutorial()
+	elif campaign_spec != "":
 		rules.battle_start(campaign_spec)
 	else:
 		rules.battle_start_practice(int(Time.get_unix_time_from_system()) if not shot_mode else 42)
@@ -76,6 +99,143 @@ func _ready() -> void:
 		run_input_test()
 	if "--fx-test" in OS.get_cmdline_user_args():
 		run_fx_test()
+	if "--tutorial-test" in OS.get_cmdline_user_args():
+		run_tutorial_test()
+
+# ---------------------------------------------------------------- player shell
+# Gear → settings (pauses the match like PlayerView.pause, resumes on close); tutorial panel (#tutorialPanel,
+# placed after .turnbar on touch screens) and the .tutorial-focus outlines.
+func _build_shell() -> void:
+	gear_btn.pressed.connect(_open_settings)
+	settings = SettingsDialog.new()
+	settings.closed.connect(func(): rules.battle_cmd(JSON.stringify({"op": "view_resume", "was": was_running})))
+	settings.home_requested.connect(func(): _leave("res://scenes/menu_screen.tscn"))
+	add_child(settings)
+	# #tutorialPanel: linear-gradient(160deg,#253c3c,#131e29), border #e6c186
+	tut_panel = Box.new(Color("253c3c"), Color("131e29"), 160.0, 4.0)
+	tut_panel.border(Color("e6c186"), 1.0)
+	tut_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	tut_panel.clip_contents = true
+	tut_panel.visible = false
+	add_child(tut_panel)
+	tut_title = UiKit.label("", 12, Color("f3e7c8"))
+	tut_title.mouse_filter = Control.MOUSE_FILTER_STOP
+	tut_title.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_cmd({"op": "tutorial_toggle"}))
+	tut_panel.add_child(tut_title)
+	tut_body = UiKit.label("", 11, Color("dfe6dc"))
+	tut_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tut_panel.add_child(tut_body)
+	tut_next = UiKit.primary(UiKit.button("", 11))
+	tut_next.pressed.connect(func(): _cmd({"op": "tutorial_next"}))
+	tut_panel.add_child(tut_next)
+	tut_h = 44.0 if tutorial_mode else 0.0
+	focus_layer = Control.new()
+	focus_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	focus_layer.z_index = 1
+	focus_layer.draw.connect(_draw_focus)
+	add_child(focus_layer)
+	tut_panel.z_index = 2
+	if tutorial_mode:
+		relic_btn.visible = false
+
+func _apply_prefs() -> void:
+	sfx.enabled = prefs.sound
+	sfx.volume = prefs.volume
+	fx.motion = prefs.motion
+
+func _open_settings() -> void:
+	was_running = rules.battle_cmd(JSON.stringify({"op": "view_pause"})) == "1"
+	settings.open()
+
+func _leave(scene: String) -> void:
+	if leaving:
+		return
+	leaving = true
+	get_tree().change_scene_to_file.call_deferred(scene)
+
+func _layout_tutorial() -> void:
+	if not tutorial_mode:
+		return
+	var t = view.get("tutorial")
+	tut_panel.visible = t != null
+	if t == null:
+		return
+	var w := size.x - 2 * PAD_X
+	var bw: float = minf(150.0, tut_next.get_combined_minimum_size().x) if tut_next.visible else 0.0
+	var gap: float = bw + 8.0 if bw > 0.0 else 0.0
+	var text_w: float = w - 14.0 - gap
+	tut_title.position = Vector2(7, 4)
+	tut_title.size = Vector2(text_w, 15)
+	tut_body.position = Vector2(7, 20)
+	tut_body.size = Vector2(text_w, 0)
+	tut_body.add_theme_font_size_override("font_size", 12 if t.expanded else 11)
+	var body_h := tut_body.get_combined_minimum_size().y
+	if t.expanded:
+		# #tutorialPanel.expanded: absolute, top 52px, max-height calc(100dvh - 180px)
+		tut_panel.position = Vector2(0, 52)
+		tut_panel.size = Vector2(size.x, minf(body_h + 28, size.y - 180))
+		tut_body.size = Vector2(size.x - 14.0 - gap, body_h)
+	else:
+		tut_panel.position = Vector2(PAD_X, MATCHBAR_H + TURNBAR_H)
+		tut_panel.size = Vector2(w, tut_h - 3)
+	if tut_next.visible:
+		tut_next.size = Vector2(bw, 32)
+		tut_next.position = Vector2(tut_panel.size.x - bw - 7, (minf(tut_panel.size.y, tut_h - 3) - 32) / 2.0)
+
+func _refresh_tutorial() -> void:
+	var t = view.get("tutorial")
+	if t == null:
+		focus_rects = []
+		focus_layer.queue_redraw()
+		return
+	tut_title.text = t.title
+	tut_body.text = t.body
+	tut_next.visible = t.next != null
+	if t.next != null:
+		tut_next.text = t.next
+	_layout_tutorial()
+	# .tutorial-focus targets
+	var rects := []
+	var f: Dictionary = t.focus
+	if f.pause:
+		rects.append(pause_btn.get_global_rect())
+	if f.turnInfo:
+		rects.append(Rect2(turn_label.global_position, Vector2(turn_label.get_minimum_size().x, 16)))
+	if f.hand != null:
+		for c in hand_box.get_children():
+			if c is HandCard and c.data.get("key", "") == f.hand:
+				rects.append(c.get_global_rect())
+	if f.board0:
+		var r: Rect2 = slots[0][0].get_global_rect()
+		for s in slots[0]:
+			r = r.merge(s.get_global_rect())
+		rects.append(r.grow(2))
+	for id in f.units:
+		for o in 2:
+			for s in slots[o]:
+				if s.data.get("id") != null and int(s.data.id) == int(id):
+					rects.append(s.get_global_rect())
+	if f.hero1:
+		rects.append(heroes[1].get_global_rect())
+	focus_rects = rects
+	focus_layer.queue_redraw()
+	if view.get("tutorialDone") != null:
+		if view.tutorialDone == "finished":
+			prefs.finish_tutorial()
+			_leave("res://scenes/campaign_screen.tscn")
+		else:
+			_leave("res://scenes/menu_screen.tscn")
+
+# .tutorial-focus{outline:2px solid #ffda86;outline-offset:3px;box-shadow:0 0 14px #d7b56d66}
+func _draw_focus() -> void:
+	var inv := focus_layer.get_global_transform().affine_inverse()
+	for g in focus_rects:
+		var r: Rect2 = inv * (g as Rect2)
+		for i in 4:
+			focus_layer.draw_rect(r.grow(3 + 2 + i * 2.5), Color(0.843, 0.71, 0.427, 0.1 - i * 0.02), false, 2.5)
+		focus_layer.draw_rect(r.grow(4), Color("ffda86"), false, 2.0)
 
 # ---------------------------------------------------------------- build
 func _build() -> void:
@@ -226,8 +386,9 @@ func _layout() -> void:
 	progress_fill.position = progress_bg.position
 	progress_fill.size.y = 2
 	# duel mat
-	var mat_top := MATCHBAR_H + TURNBAR_H
+	var mat_top := MATCHBAR_H + TURNBAR_H + tut_h
 	var mat_h := h - mat_top - COMMAND_H - HANDHEAD_H - HAND_H
+	focus_layer.size = size
 	mat.position = Vector2(PAD_X, mat_top)
 	mat.size = Vector2(w - 2 * PAD_X, mat_h)
 	var inner_top := mat_top + 4
@@ -311,7 +472,10 @@ func _refresh() -> void:
 		timeline.text = "  ·  ".join(parts)
 	notice_label.text = view.notice
 	hand_title.text = view.handTitle
+	cancel_btn.text = view.chrome.cancel
+	hand_hint.text = view.chrome.handHint
 	_refresh_hand()
+	_refresh_tutorial()
 	_refresh_picker()
 	_refresh_drawer()
 	_refresh_dialog()
@@ -483,11 +647,11 @@ func _refresh_drawer() -> void:
 	drawer_list.add_child(close)
 	drawer_list.add_child(_preview_frame(view.preview))
 	var full_name := UiKit.label(view.preview.name, 14, Color("cfb684"))
-	full_name.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	full_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	drawer_list.add_child(full_name)
 	for line in view.preview.lines:
 		var l := UiKit.label(("【当前可用】" if line.ready else "") + line.text, 13, Color("e9e2c8") if line.ready else Color("d0d6cf"))
-		l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		drawer_list.add_child(l)
 	_desk_section()
 	_choice_section()
@@ -546,7 +710,7 @@ func _desk_section() -> void:
 			var hb := UiKit.button(a.label, 12)
 			hb.disabled = a.disabled
 			hb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			hb.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+			hb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			hb.custom_minimum_size.y = 38
 			var hid := int(a.id)
 			var hop: String = {"recall": "recall_pick", "recycle": "recycle_pick"}.get(a.get("op", ""), "hand_ability")
@@ -599,7 +763,7 @@ func _choice_section() -> void:
 func _plan_section() -> void:
 	var box := _section("战术暂停")
 	var info := UiKit.label("这是预演，尚未真正出牌。双方计时和AI已冻结。按顺序安排部署、攻击与效果，恢复后执行；不会等待卡牌登场或效果结算。可无限次暂停。", 10, Color("c3c9da"))
-	info.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(info)
 	var items: Array = view.plan.list
 	if items.is_empty():
@@ -717,7 +881,7 @@ func _picker_item(item: Dictionary) -> Control:
 	if not item.has("key"):
 		var opt := UiKit.button(item.label, 12)
 		opt.custom_minimum_size = Vector2(130, 96)
-		opt.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		opt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		opt.pressed.connect(func(): _cmd({"op": "picker_choose", "value": value}))
 		return opt
 	var magic: bool = item.kind != "unit"
@@ -799,7 +963,7 @@ func _layout_dialog() -> void:
 
 func _wrap(text: String, px: int, color := UiKit.TEXT) -> Label:
 	var l := UiKit.label(text, px, color)
-	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
@@ -1107,6 +1271,70 @@ func run_fx_test() -> void:
 		_cmd({"op": "relic_close"})
 	await get_tree().create_timer(0.1).timeout
 	print("RELIC button=%s paused_while_open=%s available=%s used=%s running_after=%s" % [label, paused, avail, used, view.running])
+	get_tree().quit()
+
+# -- --tutorial-test: plays the tutorial with real clicks and drags, screenshots each phase.
+func run_tutorial_test() -> void:
+	var log := []
+	var step := func() -> int: return int(view.tutorial.step) if view.get("tutorial") != null else -1
+	var center := func(c: Control) -> Vector2: return c.get_global_rect().get_center()
+	var card := func(key: String) -> Control:
+		for c in hand_box.get_children():
+			if c is HandCard and c.data.get("key", "") == key:
+				return c
+		return null
+	var free_slot := func() -> Control:
+		for s in slots[0]:
+			if s.data.get("id") == null:
+				return s
+		return null
+	await get_tree().create_timer(0.5).timeout
+	await _save_shot("tutorial-01-start")
+	log.append("0:" + view.tutorial.title)
+	await _click(center.call(tut_next))             # 进入战术暂停
+	await _wait_until(func(): return step.call() == 1, 2.0)
+	await _drag(center.call(card.call("sacrifice")), center.call(free_slot.call()))
+	await _wait_until(func(): return step.call() == 2, 2.0)
+	await _save_shot("tutorial-02-preview")
+	log.append("2:" + view.tutorial.title)
+	await _click(center.call(tut_next))
+	await _drag(center.call(card.call("rebirth")), center.call(free_slot.call()))
+	await _wait_until(func(): return step.call() == 4, 2.0)
+	await _click(center.call(pause_btn))             # 执行计划并继续
+	await _wait_until(func(): return step.call() == 6, 12.0)
+	log.append("6:" + view.tutorial.title)
+	await _click(center.call(tut_next))
+	await _drag(center.call(card.call("demon")), center.call(free_slot.call()))
+	await _wait_until(func(): return step.call() == 8, 2.0)
+	await _save_shot("tutorial-03-deadline")
+	await _click(center.call(tut_next))
+	await _wait_until(func(): return step.call() == 10, 15.0)
+	log.append("10:" + view.tutorial.title)
+	await _click(center.call(tut_title))             # expand the full explanation
+	await get_tree().create_timer(0.2).timeout
+	await _save_shot("tutorial-04-expanded")
+	await _click(center.call(tut_title))
+	await _click(center.call(tut_next))
+	await _wait_until(func(): return step.call() == 11, 2.0)
+	var mine := func(key: String) -> Control:
+		for s in slots[0]:
+			if s.data.get("key", "") == key:
+				return s
+		return null
+	var defender: Control = null
+	for s in slots[1]:
+		if s.data.get("id") != null:
+			defender = s
+	await _save_shot("tutorial-05-attack")
+	await _click(center.call(mine.call("sacrifice")))
+	await _click(center.call(defender))
+	await _wait_until(func(): return step.call() == 13, 6.0)
+	await _click(center.call(mine.call("rebirth")))
+	await _click(center.call(heroes[1]))
+	await _wait_until(func(): return step.call() == 15, 6.0)
+	await _save_shot("tutorial-06-complete")
+	log.append("15:" + view.tutorial.title + " next=" + str(view.tutorial.next) + " enemyHp=" + str(view.hp[1]))
+	print("TUTORIAL ", " | ".join(log))
 	get_tree().quit()
 
 func _wait_until(cond: Callable, limit: float) -> void:

@@ -33,6 +33,21 @@
   "player_rules.json": {
    "bytes": 116,
    "sha256": "9f3d5acb4519d184deb493f856f9c87fe5c218e1cff47f815ecc5d3ca2d77c55"
+  },
+  "battle_ui_en.json": {
+   "bytes": 34730,
+   "sha256": "76f88bf945d1cd5809964be68e6e2e1f0952322e436622fe97d0627d65e9613f"
+  },
+  "tutorial.json": {
+   "bytes": 11336,
+   "sha256": "b821b706c7059aab578355a67570e5653274a568978cd376f2b012551643f4d5"
+  },
+  "../assets/menu-cover.png": {
+   "bytes": 3945665
+  },
+  "privacy_policy.json": {
+   "bytes": 11376,
+   "sha256": "07118bbd6d0e4fae770f670b853bf8a0f94ae2e79a861e10b9b2fd0e5b54b5d8"
   }
  }
 }

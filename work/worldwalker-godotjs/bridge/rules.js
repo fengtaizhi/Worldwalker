@@ -1,6 +1,7 @@
 const godot = require("godot");
 const { BattleController } = require("../bridge/battle_controller");
 const { CampaignController } = require("../bridge/campaign_controller");
+const { translator, BATTLE_EXTRA } = require("../bridge/locale");
 const SAVE = "user://campaign.json";
 const ACH_SAVE = "user://achievements.json";
 const readText = path => godot.FileAccess.file_exists(path) ? godot.FileAccess.get_file_as_string(path) : null;
@@ -21,7 +22,26 @@ class RulesBridge extends godot.Node {
   effect_names(lang) {
     return this.names[lang] ??= JSON.parse(godot.FileAccess.get_file_as_string("res://rules/effect_names_" + (lang === "en" ? "en" : "zh") + ".json"));
   }
-  set_lang(lang) { this.lang = lang === "en" ? "en" : "zh"; }
+  json(path) { return JSON.parse(godot.FileAccess.get_file_as_string(path)); }
+  tutorial_text(lang) { return (this.tutorialJson ??= this.json("res://rules/tutorial.json"))[lang === "en" ? "en" : "zh"]; }
+  // English views: the battle dictionary paired from the web's zh/en battle pages, and CAMPAIGN_EN.
+  translate(kind, view) {
+    if (this.lang !== "en") return view;
+    if (kind === "battle") this.battleTr ??= translator({ ...this.json("res://rules/battle_ui_en.json"), ...BATTLE_EXTRA });
+    else this.campTr ??= translator(this.campaign.CAMPAIGN_EN);
+    return (kind === "battle" ? this.battleTr : this.campTr).deep(view);
+  }
+  // Player shell language switch: the open campaign and the live battle keep their state.
+  set_lang(lang) {
+    lang = lang === "en" ? "en" : "zh";
+    if (lang === this.lang) return;
+    this.lang = lang;
+    if (this.camp) this.camp.lang = lang;
+    if (this.ctl) this.ctl.setLanguage(this.battle(lang), lang, this.effect_names(lang), this.tutorial_text(lang));
+  }
+  get_lang() { return this.lang; }
+  // Fixed strings drawn by GDScript (menu, settings, screen chrome) go through the same dictionaries.
+  tr_text(kind, text) { return this.lang === "en" ? this.translate(kind, { t: text }).t : text; }
 
   // ---------- Battle screen (controller port of the web battle page) ----------
   // spec: campaign battle spec from Campaign.battleSpec (JSON).
@@ -38,8 +58,15 @@ class RulesBridge extends godot.Node {
     C.enter(r, r.frontier[0]);
     return this.battle_start(JSON.stringify(C.battleSpec(r, {})));
   }
+  // Interactive tutorial (the player shell's TUTORIAL page: a battle page that starts in tutorial mode).
+  battle_start_tutorial() {
+    this.steps ??= require("../rules/choice_steps");
+    this.ctl = new BattleController(this.battle(this.lang), this.lang, this.effect_names(this.lang), this.steps);
+    this.ctl.startTutorial(this.tutorial_text(this.lang));
+    return true;
+  }
   battle_frame(dt) { this.ctl?.frame(dt); }
-  battle_view() { return this.ctl ? JSON.stringify(this.ctl.view()) : "null"; }
+  battle_view() { return this.ctl ? JSON.stringify(this.translate("battle", this.ctl.view())) : "null"; }
   // cmd: {op, ...args}. Returns "" or an error message.
   battle_cmd(cmdJson) {
     const c = JSON.parse(cmdJson), ctl = this.ctl;
@@ -78,6 +105,10 @@ class RulesBridge extends godot.Node {
       case "relic_use": ctl.relicUse(c.id); break;
       case "relic_back": ctl.relicBack(); break;
       case "relic_pick": ctl.relicPick(c.index); break;
+      case "tutorial_next": ctl.tutorialNext(); break;
+      case "tutorial_toggle": ctl.tutorialToggle(); break;
+      case "view_pause": return ctl.viewPause() ? "1" : "";
+      case "view_resume": ctl.viewResume(!!c.was); break;
       default: return "unknown op " + c.op;
     }
     return "";
@@ -94,7 +125,7 @@ class RulesBridge extends godot.Node {
       readAch: () => readText(ACH_SAVE), writeAch: text => writeText(ACH_SAVE, text)
     }, this.lang);
   }
-  campaign_view() { return JSON.stringify(this.campaign_controller().view()); }
+  campaign_view() { return JSON.stringify(this.translate("campaign", this.campaign_controller().view())); }
   // Returns "" normally, or a battle spec JSON when the command starts/resumes a battle.
   campaign_cmd(cmdJson) {
     const c = JSON.parse(cmdJson), ctl = this.campaign_controller();
@@ -136,6 +167,12 @@ class RulesBridge extends godot.Node {
   campaign_test() {
     const t = Date.now();
     const rows = require("../tools/campaign-test").run(n => n === "campaign" ? this.campaign : require("../bridge/campaign_controller"));
+    return JSON.stringify({ ms: Date.now() - t, rows });
+  }
+  tutorial_test() {
+    const t = Date.now();
+    const rows = require("../tools/tutorial-test").run(n => n === "controller" ? { BattleController } : n === "tutorial" ? this.json("res://rules/tutorial.json") :
+      n === "choice_steps" ? require("../rules/choice_steps") : n.startsWith("effect_names") ? this.effect_names(n.slice(-2)) : this.battle(n.slice(7)));
     return JSON.stringify({ ms: Date.now() - t, rows });
   }
   smoke() {

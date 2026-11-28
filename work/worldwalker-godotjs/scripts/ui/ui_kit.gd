@@ -14,10 +14,20 @@ static var _serif: Font
 
 static func sans() -> Font:
 	if _sans == null:
-		var f := SystemFont.new()
-		f.font_names = PackedStringArray(["Microsoft YaHei", "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "Droid Sans Fallback", "sans-serif"])
-		_sans = f
+		_sans = SystemFont.new()
+		set_language(_english)
 	return _sans
+
+static var _english := false
+
+# English text puts a Latin face first so punctuation such as ’ is not drawn full-width by the CJK face.
+static func set_language(english: bool) -> void:
+	_english = english
+	if _sans == null:
+		return
+	var cjk := ["Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Droid Sans Fallback"]
+	var latin := ["Segoe UI", "Roboto"]
+	_sans.font_names = PackedStringArray((latin + cjk if english else cjk + latin) + ["sans-serif"])
 
 static func serif() -> Font:
 	if _serif == null:
@@ -26,6 +36,18 @@ static func serif() -> Font:
 		f.fallbacks = [sans()]
 		_serif = f
 	return _serif
+
+static var _kai: Font
+
+# Title screen lettering: KaiTi, "STKaiti", "SimSun", serif (player shell CSS).
+static func kai() -> Font:
+	if _kai == null:
+		var f := SystemFont.new()
+		f.font_names = PackedStringArray(["KaiTi", "STKaiti", "SimSun", "Noto Serif CJK SC", "serif"])
+		f.font_weight = 700
+		f.fallbacks = [sans()]
+		_kai = f
+	return _kai
 
 static func box(bg: Color, border: Color, radius := 3, width := 1, pad := Vector2(9, 4)) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()

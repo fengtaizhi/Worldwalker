@@ -25,6 +25,17 @@ func _ready() -> void:
 		print("CAMPAIGN LOGIC ", text2.left(600))
 		get_tree().quit()
 		return
-	var practice := "--practice" in OS.get_cmdline_user_args() or "--shot" in OS.get_cmdline_user_args() or "--input-test" in OS.get_cmdline_user_args() or "--fx-test" in OS.get_cmdline_user_args()
-	get_tree().change_scene_to_file.call_deferred("res://scenes/battle_screen.tscn" if practice else "res://scenes/campaign_screen.tscn")
+	if "--tutorial-test-logic" in OS.get_cmdline_user_args():
+		print("TUTORIAL LOGIC ", get_node("/root/Rules").tutorial_test())
+		get_tree().quit()
+		return
+	var args := OS.get_cmdline_user_args()
+	var scene := "res://scenes/menu_screen.tscn"
+	for a in ["--practice", "--shot", "--input-test", "--fx-test", "--tutorial-test"]:
+		if a in args:
+			scene = "res://scenes/battle_screen.tscn"
+	for a in ["--campaign", "--campaign-test", "--chapter-two-test"]:
+		if a in args:
+			scene = "res://scenes/campaign_screen.tscn"
+	get_tree().change_scene_to_file.call_deferred(scene)
 

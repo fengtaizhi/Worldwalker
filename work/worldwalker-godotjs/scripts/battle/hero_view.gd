@@ -34,7 +34,7 @@ func element() -> Dictionary:
 	return {"owner": owner_index, "hero": true}
 
 func set_data(d: Dictionary) -> void:
-	caption.text = String(d.label).replace("角色 · LP", "角色\nLP") if size.x < 60 else d.label
+	caption.text = String(d.label).replace("角色 · LP", "角色\nLP").replace(" Hero · LP", " Hero\nLP") if size.x < 60 else d.label
 	hp_label.text = str(int(d.hp))
 	if glow != d.valid:
 		glow = d.valid

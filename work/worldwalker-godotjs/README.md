@@ -1,4 +1,4 @@
-﻿# 行走异度 · Godot 正式版（GodotJS）
+# 行走异度 · Godot 正式版（GodotJS）
 
 目标：用 Godot 原生界面复刻玩家网页版（`outputs/行走异度-玩家网页版-20261127-长地图.html`），导出 Windows 和安卓。
 
@@ -31,11 +31,15 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 & $gd --path . -- --input-test                    # 真实鼠标事件：上拖出牌、横滑浏览手牌
 & $gd --path . -- --fx-test                       # 攻击动效、命中效果、触发窗、场上选目标（真实点击）并截图
 node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\controller.json"   # 对照 Godot 与 Node 的控制器结果
-& $gd --path .                                    # 打开战役（默认）
+& $gd --path .                                    # 打开标题画面（默认）
 & $gd --path . -- --practice                      # 打开练习战
 & $gd --headless --path . -- --campaign-test-logic # 战役控制器连续走 12 个地点（含存档重载）
 & $gd --path . -- --campaign-test                 # 战役画面截图：地图、全图、开战、战后选包
 & $gd --path . -- --chapter-two-test              # 第二章场景、路边事件（真实点击）截图
+& $gd --headless --path . -- --tutorial-test-logic # 教程 16 步与中途切换语言（与 Node 下 tools/tutorial-test.js 对照）
+& $gd --path . -- --tutorial-test                 # 教程：真实点击和拖牌走完并截图
+& $gd --path . -- --menu-test                     # 标题画面、设置、隐私政策、切换语言
+& $gd --path . -- --campaign                      # 跳过标题直接进战役（任一测试参数后加 --lang=en 看英文）
 ```
 
 `user://` 在 Windows 上对应 `%APPDATA%\Godot\app_userdata\行走异度\`。
@@ -51,7 +55,7 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
 1. **骨架**：已完成。包括规则层抽取、桥接、对战原型。
 2. **对战界面**：进行中。见下方「第 2 阶段」。
 3. **战役界面**：已完成（复活暂缓）。见下方「第 3 阶段」。
-4. **其余**：待做。主菜单、设置、教程、卡组编辑、图鉴、中英文、存档、音效动效。
+4. **玩家外壳**：已完成（字体待定）。见下方「第 4 阶段」。
 5. **导出**：待做。Windows 和安卓，安卓需要 JDK、Android SDK 和 GodotJS 安卓模板。
 
 ## 第 2 阶段：对战界面
@@ -135,6 +139,31 @@ node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\
      - 地点面板和编组提示里的"地图定位"。
      - 验证：`-- --campaign-test-logic` 增加成就与烧牌行；`-- --campaign-test` 截图达成提示、成就图鉴、编组面板（每次从空存档开始）。
    - **暂缓**：复活预览。
+
+## 第 4 阶段：玩家外壳
+
+**对照材料**：`reference/player-shell.js` 是玩家版 HTML 外壳的脚本（大段内嵌页面已折叠，隐私政策正文省略），外壳 CSS 见玩家版 HTML 开头的 `<style>`。
+
+**流程**：启动进入标题画面。「开始」在首次完成教程前进入交互教程，完成最后一步「进入战役」后记下完成状态并进入战役；之后「开始」直接进入战役。「退出」关闭程序。
+
+**内容**：
+- **标题画面** `scripts/menu/menu_screen.gd`：封面图（`assets/menu-cover.png`，由 sync-rules 从玩家版切出）、WORLDWALKER、标题与花饰、标语、三块木纹按钮、AI 图片说明。按触屏横屏的 CSS 数值排版。
+- **设置** `scripts/ui/settings_dialog.gd`：语言、音效、音量、动态效果，改动立即生效；隐私政策；主菜单、全屏。标题画面、战役、对战右上角的齿轮都打开它，对战中打开会暂停、关闭后恢复。
+- **偏好** `scripts/prefs.gd`（全局节点 `Prefs`）：存 `user://preferences.json`，首次默认英文，与玩家版相同。测试参数下固定中文且不写盘，`-- --lang=en` 可切英文。
+- **教程**：`battle_controller.js` 移植了 `ui-tutorial.js` 的 16 步（含攻击练习）和玩家版的手机短句；对战画面在回合条下显示教程条，点标题展开全文，引导目标加金色描边。
+- **英文**：
+  - 战役：与网页相同，用 `CAMPAIGN_EN` 对渲染文字做最长优先替换（`bridge/locale.js`）。
+  - 对战：英文规则模块提供卡名和卡文；界面文字用 `rules/battle_ui_en.json`，由 `tools/extract-locale.cjs` 把网页中、英两版对战页的字符串按代码位置配对得到；少数词序不同的句子在控制器里直接写中英两版，或补在 `bridge/locale.js` 的 `BATTLE_EXTRA`。
+  - 对战中切换语言不重开对局：对局对象改用英文规则模块的原型并换上英文卡牌文字，与网页 `restoreLocaleState` 相同。
+- **音效与动效**：设置直接作用于 `sfx.gd` 和 `fx_layer.gd`。
+
+**验证**：
+- `-- --tutorial-test-logic`：Godot 与 Node 下 `tools/tutorial-test.js` 结果一致。16 步走完后得到 `finished`；中途切英文，步骤和手牌保持不变。
+- `-- --tutorial-test`：真实点击、拖牌走完整个教程并截图。
+- `-- --menu-test`：标题、设置、隐私政策，以及切换语言后的重新标注。
+- `-- --campaign-test --lang=en` 和 `-- --chapter-two-test --lang=en`：英文截图。
+
+**待定**：字体。现在用系统字体：Windows 有微软雅黑和楷体；安卓机自带中文字体，但没有楷体，标题会退回黑体。
 
 ## 已知事项
 

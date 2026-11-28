@@ -1,0 +1,206 @@
+{
+ "zh": {
+  "steps": [
+   [
+    "先学会战术暂停",
+    "战术暂停会冻结双方计时和AI，让你有时间规划。点击顶部「战术暂停」、按空格键，或点击下方按钮。接下来先安排两张牌，再恢复时间。这是独立练习，不会覆盖原对局。",
+    "进入战术暂停"
+   ],
+   [
+    "预安排第一张牌",
+    "现在处于暂停中。将「献焰剑士」拖入己方空格，也可以先点牌再点空格。这只是把部署加入计划，真实手牌尚未打出，也没有消耗。牌上的5s表示部署需要5秒。",
+    ""
+   ],
+   [
+    "这是预览，还没有真正出牌",
+    "高亮的剑士只是预部署。真实场地仍为空，5秒倒计时尚未开始。计划列表记录了你的操作。「撤销上一步」可撤回一项；「清空计划」可全部取消，都不会消耗卡牌。",
+    "再安排一张牌"
+   ],
+   [
+    "继续安排第二张牌",
+    "保持暂停，将「续脉医者」放入另一个己方空格。你可以先规划多张牌，确认后再一起开始计时。",
+    ""
+   ],
+   [
+    "执行预操作计划",
+    "现在已安排两次部署，但都还没有真正执行。点击计划面板的「执行计划并继续」、按空格键，或点击下方按钮。两张牌会在同一游戏时刻入场，并一起开始各自的5秒部署倒计时。",
+    "执行计划并继续"
+   ],
+   [
+    "入场，然后开始部署",
+    "计划已执行，两只怪物已经入场，正在部署中。两个倒计时同时推进，只需等待5秒，而不是10秒。你可以按空格或点「战术暂停」停下观察，再执行计划继续。两只怪物登场后，教程会自动暂停。",
+    ""
+   ],
+   [
+    "登场：部署完成",
+    "两只怪物都已登场，留在场上。入场和登场是不同的时点，有些效果会在其中一个时点触发。整局第一回合，怪物不能攻击；之后的回合还需满足攻击冷却等条件。",
+    "试试回合截止时间"
+   ],
+   [
+    "部署一张慢速卡牌",
+    "将「焚身执仪者」放入己方空格。它需要40秒部署，而这个练习回合只剩7秒。此前已经登场的两只怪物会留在场上。",
+    ""
+   ],
+   [
+    "部署时间超过了回合剩余时间",
+    "你的执仪者需要40秒，但回合只剩7秒。为了演示，对方场上也准备了一只需要40秒的执仪者。对方的部署倒计时在你的回合不会推进，但回合结束时，这两张普通部署中的牌都会被除外。",
+    "等待回合结束"
+   ],
+   [
+    "回合即将结束",
+    "观察回合倒计时。归零时，双方这两张普通部署中的牌都会被除外。这不属于破坏，也不会让它们进入墓地。",
+    ""
+   ],
+   [
+    "回合结束后的结果",
+    "双方的执仪者都被除外了；你的剑士和医者已经完成部署，所以仍留在场上。除外区和墓地是不同的区域。正常PvE中，每回合开始会自动进入战术暂停，供你规划。可以及时部署、加速卡牌，或者延长回合来避免部署失败。",
+    "接下来练习攻击"
+   ],
+   [
+    "先击破怪物防线",
+    "练习跳到你的第三回合，跳过对方行动，并为双方设置练习数值。点击己方「献焰剑士」，再点击敌方高亮怪物，也可以将剑士拖向目标。敌方场上只要有已登场怪物，就不能直接攻击敌方角色。试着点击敌方角色会被阻止。",
+    ""
+   ],
+   [
+    "攻击预告与互相伤害",
+    "攻击已宣言，等待攻击预告结束后才会命中。怪物战斗时双方都会受到对方攻击力的伤害。本次剑士与敌方怪物各造成1点伤害；敌方怪物只有1点生命，将被击败。",
+    ""
+   ],
+   [
+    "清空防线后直接攻击",
+    "敌方怪物已进入墓地。现在点击己方「续脉医者」，再点击敌方角色的生命值面板，或将医者拖到该面板上。剑士刚刚攻击过，需要等冷却；我们改用仍有攻击次数的医者。",
+    ""
+   ],
+   [
+    "直接攻击命中",
+    "等待攻击预告结束。敌方场上没有已登场怪物时，可以直接攻击角色并扣除其生命。若命中前敌方有怪物登场，直接攻击会取消。",
+    ""
+   ],
+   [
+    "新手教程完成",
+    "你已学会战术暂停、部署与登场、回合结束除外，以及攻击。先选可攻击的己方怪物，再选敌方目标；敌方有已登场怪物时必须先处理怪物，不能越过防线直接攻击角色。攻击需等预告结束才命中，怪物战斗双方互相造成伤害。",
+    "进入战役"
+   ]
+  ],
+  "short": [
+   "点击「战术暂停」，准备安排两张牌。",
+   "点选或向上拖动「献焰剑士」到己方空格。",
+   "这只是预览，尚未消耗时间或卡牌。",
+   "再将「续脉医者」放进另一个己方空格。",
+   "点击结束回合旁的「执行计划并继续」。",
+   "两张牌同时部署，等待倒计时完成。",
+   "部署完成才叫登场。整局第一回合不能攻击。",
+   "把40秒的「焚身执仪者」放进己方空格。",
+   "回合只剩7秒。点击按钮观察截止时间。",
+   "回合结束，双方未完成部署的牌都会除外。",
+   "已登场怪物保留，未完成部署的牌除外。",
+   "选己方剑士，再选敌方怪物；有怪物时不能直攻角色。",
+   "等待攻击预告；怪物战斗时双方互相伤害。",
+   "敌方怪物已清空，选医者再点敌方角色。",
+   "等待直接攻击命中。",
+   "已学会部署、暂停、除外与攻击。"
+  ]
+ },
+ "en": {
+  "steps": [
+   [
+    "Start with Tactical Pause",
+    "Tactical Pause freezes both clocks and the AI, giving you time to plan. Click Tactical Pause above, press Space, or use the button below. Then queue two cards before resuming. This separate lesson preserves your original match.",
+    "Enter Tactical Pause"
+   ],
+   [
+    "Plan your first deployment",
+    "Time is paused. Drag Flamebound Swordsman into an empty friendly slot, or click the card then the slot. This queues a deployment: the real card has not been played or spent yet. Its 5s badge is its deployment time.",
+    ""
+   ],
+   [
+    "A preview, not a played card",
+    "The highlighted Swordsman is a planned deployment. The real field is still empty and its 5s countdown has not started. The plan lists your action. Undo Last removes one action; Clear Plan removes them all without spending cards.",
+    "Plan a second card"
+   ],
+   [
+    "Queue another deployment",
+    "While still paused, place Lifeline Healer in another empty friendly slot. You can plan several cards before time starts.",
+    ""
+   ],
+   [
+    "Execute the plan",
+    "Two deployments are queued, but neither has actually happened. Select Execute & Resume in the plan panel, press Space, or use the button below. Both cards will enter the field at the same game instant and start their 5s countdowns together.",
+    "Execute & Resume"
+   ],
+   [
+    "Placement and deployment",
+    "Your plan has executed: both monsters are now on the field and DEPLOYING. Their timers run together: 5 seconds, not 10. You can press Space or Tactical Pause to stop and inspect, then Execute & Resume to continue. The tutorial pauses automatically when both arrive.",
+    ""
+   ],
+   [
+    "Arrival: deployment complete",
+    "Both monsters have arrived and stay on the field. Arrival is a different timing event from placement; some cards trigger effects at one or the other. Monsters cannot attack during the first turn of the match. Later turns also use attack cooldowns.",
+    "Test the turn deadline"
+   ],
+   [
+    "Try a slow deployment",
+    "Place Immolating Ritualist in an empty friendly slot. It needs 40 seconds, but this practice turn has only 7 seconds left. The two monsters that already arrived will stay on the field.",
+    ""
+   ],
+   [
+    "Compare deployment with the deadline",
+    "Your Ritualist needs 40s, with only 7s left in the turn. The opponent now has a 40s Ritualist too, prepared for this example. Its deployment clock waits during your turn. Both of these normally deploying cards will be banished when this turn ends.",
+    "Run to turn end"
+   ],
+   [
+    "The turn is ending",
+    "Watch the turn timer. When it reaches zero, unfinished deployments on BOTH sides are banished. This is not destruction and does not send those cards to the graveyard.",
+    ""
+   ],
+   [
+    "After the turn ends",
+    "Both Ritualists were banished. Your Swordsman and Healer remain because they finished deploying. Banished cards are separate from the graveyard. In normal PvE, every turn starts with Tactical Pause so you can plan. Try to finish a card in time, speed it up, or extend the turn.",
+    "Practise attacking"
+   ],
+   [
+    "Break through the defenders",
+    "This exercise skips the enemy turn and moves to your third turn, with practice stats set for both sides. Click your Flamebound Swordsman, then the highlighted enemy monster, or drag the swordsman onto it. Any deployed enemy monster blocks direct attacks on the enemy hero. Clicking the hero now will be rejected.",
+    ""
+   ],
+   [
+    "Attack windup and retaliation",
+    "Your attack is declared. It hits only when the attack windup ends. In monster combat, both monsters deal their ATK as damage to each other. Here, each deals 1 damage. The enemy has only 1 HP and will be defeated.",
+    ""
+   ],
+   [
+    "Attack the undefended hero",
+    "The enemy monster is now in the graveyard. Click your Lifeline Healer, then the enemy hero’s health panel, or drag the medic onto that panel. The swordsman has spent its attack and must cool down; the medic still has an attack available.",
+    ""
+   ],
+   [
+    "A direct hit",
+    "Wait for the attack windup to finish. With no enemy monsters on the field, you can attack the enemy hero and reduce their HP. If an enemy monster finishes deploying before impact, the direct attack is cancelled.",
+    ""
+   ],
+   [
+    "Tutorial complete",
+    "You have practised tactical pause, deployment and arrival, turn-end banishment, and attacking. Select a ready friendly monster with an available attack, then an enemy target. Deployed enemy monsters block direct attacks on the hero. Attacks hit after their windup, and monsters damage each other in combat.",
+    "Enter the campaign"
+   ]
+  ],
+  "short": [
+   "Tap Tactical Pause to plan two cards.",
+   "Tap or drag Flamebound Swordsman up to a friendly slot.",
+   "This is a preview: no time or cards spent yet.",
+   "Place Lifeline Healer in another friendly slot.",
+   "Tap Execute & Resume beside End Turn.",
+   "Both cards deploy together. Wait for their timers.",
+   "Deployment completed: arrival. No attacks on the opening turn.",
+   "Place the 40s Immolation Ritualist in a friendly slot.",
+   "Only 7s remain. Continue to watch the deadline.",
+   "Turn end banishes both sides’ unfinished cards.",
+   "Ready monsters remain; unfinished cards are banished.",
+   "Select your swordsman, then the enemy monster. Monsters block hero attacks.",
+   "Wait for impact. Both monsters damage each other.",
+   "No enemy monsters remain. Select the healer, then the enemy hero.",
+   "Wait for the direct attack to hit.",
+   "You have learned deployment, pause, banishment and attacks."
+  ]
+ }
+}

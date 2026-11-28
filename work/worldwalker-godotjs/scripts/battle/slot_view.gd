@@ -44,7 +44,7 @@ func _init(owner: int, index: int) -> void:
 	name_bg = _strip(Color(0.067, 0.114, 0.137, 0.93))
 	name_label = UiKit.label("", 9, Color("f3e6c8"))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.max_lines_visible = 2
 	name_label.add_theme_constant_override("line_spacing", -2)
 	add_child(name_label)

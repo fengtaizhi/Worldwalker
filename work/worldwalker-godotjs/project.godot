@@ -8,6 +8,7 @@ run/main_scene="res://scenes/boot.tscn"
 
 [autoload]
 Rules="*res://bridge/rules.js"
+Prefs="*res://scripts/prefs.gd"
 
 [display]
 window/size/viewport_width=844

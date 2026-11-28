@@ -48,6 +48,10 @@ var ach_small: Label
 var ach_text: Label
 var ach_seq := 0
 var ach_time := 0.0
+var legend: Label
+var prefs: Node
+var gear: Button
+var settings: SettingsDialog
 
 func _ready() -> void:
 	theme = UiKit.theme()
@@ -58,7 +62,11 @@ func _ready() -> void:
 			if FileAccess.file_exists(p):
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	rules = get_node("/root/Rules")
+	prefs = get_node("/root/Prefs")
 	_build()
+	_build_shell()
+	_relabel()
+	prefs.changed.connect(_on_prefs)
 	resized.connect(_layout)
 	_layout()
 	_refresh()
@@ -66,6 +74,45 @@ func _ready() -> void:
 		run_campaign_shots()
 	if "--chapter-two-test" in OS.get_cmdline_user_args():
 		run_chapter_two_shots()
+
+# ---------------------------------------------------------------- player shell
+# The campaign page's fixed text is translated like the web page does it: CAMPAIGN_EN over the rendered text.
+func _tr(s: String, en := "") -> String:
+	if en != "" and prefs.en():
+		return en
+	return rules.tr_text("campaign", s)
+
+func _relabel() -> void:
+	archive_btn.text = _tr("查看卡组")
+	legend.text = _tr("⌘ 编组 · ♨ 回复 · ◇ 宝箱 · ¤ 商店 · ? 路边事件 · ! 险路 · ✦ 剧情 · ♜ 精英 · ✺ 首领")
+
+# #mobileGear (fixed top right) and the settings dialog; "主菜单" returns to the title screen.
+func _build_shell() -> void:
+	gear = UiKit.button("⚙", 21)
+	gear.add_theme_stylebox_override("normal", UiKit.box(Color("172927"), Color("62645b"), 7, 1, Vector2(0, 0)))
+	gear.add_theme_color_override("font_color", Color("ecdbb8"))
+	# right:max(4px, safe area); top:2px; 32×30
+	gear.anchor_left = 1.0
+	gear.anchor_right = 1.0
+	gear.offset_left = -36
+	gear.offset_right = -4
+	gear.offset_top = 2
+	gear.offset_bottom = 32
+	gear.pressed.connect(func(): settings.open())
+	add_child(gear)
+	# An open <dialog> sits in the top layer above the gear.
+	move_child(gear, modal_layer.get_index())
+	settings = SettingsDialog.new()
+	settings.home_requested.connect(func(): get_tree().change_scene_to_file("res://scenes/menu_screen.tscn"))
+	add_child(settings)
+
+func _on_prefs() -> void:
+	_relabel()
+	rack_key = ""
+	story_key = ""
+	modal_key = ""
+	_refresh()
+	_layout()
 
 # ---------------------------------------------------------------- build
 func _build() -> void:
@@ -112,7 +159,8 @@ func _build() -> void:
 	for b in [zoom_out, zoom_btn, zoom_in]:
 		b.custom_minimum_size = Vector2(40, 40)
 		tools.add_child(b)
-	var key := UiKit.label("⌘ 编组 · ♨ 回复 · ◇ 宝箱 · ¤ 商店 · ? 路边事件 · ! 险路 · ✦ 剧情 · ♜ 精英 · ✺ 首领", 12, Color("3d3429"))
+	legend = UiKit.label("", 12, Color("3d3429"))
+	var key := legend
 	key.clip_text = true
 	key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tools.add_child(key)
@@ -164,7 +212,7 @@ func _build() -> void:
 	ach_text = UiKit.label("", 13, Color("f1e1bc"))
 	ach_text.position = Vector2(70, 60)
 	ach_text.size = Vector2(280, 30)
-	ach_text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	ach_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ach_panel.add_child(ach_text)
 
 func _header_button(text: String) -> Button:
@@ -250,8 +298,8 @@ func _refresh() -> void:
 	chapter_small.text = view.chapterNumber
 	chapter_title.text = view.chapterTitle
 	var res: Dictionary = view.resources
-	resources.text = "魔力 %s　结晶 %d\n卡组 %s　收藏 %d　已同化战局 %d%s" % [res.hp, int(res.gold), res.deck, int(res.collection), int(res.battles),
-		("　重组碎片 %d" % int(res.fragments)) if res.fragments != null else ""]
+	resources.text = _tr("魔力 %s　结晶 %d\n卡组 %s　收藏 %d　已同化战局 %d%s" % [res.hp, int(res.gold), res.deck, int(res.collection), int(res.battles),
+		(_tr("　重组碎片 %d", "　Reassembly fragments %d") % int(res.fragments)) if res.fragments != null else ""])
 	_refresh_rack()
 	_apply_map()
 	_refresh_story()
@@ -272,14 +320,14 @@ func _refresh_rack() -> void:
 	rack_key = sig
 	for c in rack_box.get_children():
 		c.queue_free()
-	rack_box.add_child(UiKit.label("旅程遗物", 12, Color("f3e4c6")))
+	rack_box.add_child(UiKit.label(_tr("旅程遗物", "Run relics"), 12, Color("f3e4c6")))
 	for r in view.relics:
 		var b := _parchment_button(r.label, 11)
 		b.custom_minimum_size.y = 26
 		var rid: String = r.id
 		b.pressed.connect(func(): _cmd({"op": "relic_detail", "id": rid}))
 		rack_box.add_child(b)
-	var cat := _parchment_button("遗物图鉴", 11)
+	var cat := _parchment_button(_tr("遗物图鉴", "Relic catalogue"), 11)
 	cat.custom_minimum_size.y = 26
 	cat.pressed.connect(func(): _cmd({"op": "action", "action": "relicCatalog"}))
 	rack_box.add_child(cat)
@@ -288,14 +336,14 @@ func _refresh_rack() -> void:
 	achb.pressed.connect(func(): _cmd({"op": "action", "action": "achievements"}))
 	rack_box.add_child(achb)
 	if int(view.echoes) > 0:
-		var echo := _parchment_button("旅途余响 · %d" % int(view.echoes), 11)
+		var echo := _parchment_button(_tr("旅途余响 · %d", "Journey Echoes · %d") % int(view.echoes), 11)
 		echo.custom_minimum_size.y = 26
 		echo.pressed.connect(func(): _cmd({"op": "echo_menu"}))
 		rack_box.add_child(echo)
 	if not view.promises.is_empty():
-		var pr := _parchment_button("待兑现的事件 (%d)" % view.promises.size(), 11)
+		var pr := _parchment_button(_tr("待兑现的事件 (%d)", "Pending route events (%d)") % view.promises.size(), 11)
 		pr.custom_minimum_size.y = 26
-		pr.pressed.connect(func(): _show_local_modal({"kind": "promises", "title": "待兑现的事件", "lines": view.promises}))
+		pr.pressed.connect(func(): _show_local_modal({"kind": "promises", "title": _tr("待兑现的事件", "Pending route events"), "lines": view.promises}))
 		rack_box.add_child(pr)
 
 func _update_achievement(delta: float) -> void:
@@ -305,6 +353,11 @@ func _update_achievement(delta: float) -> void:
 		ach_small.text = a.small
 		ach_title.text = a.title
 		ach_text.text = a.text
+		# The toast grows with its text (English descriptions often take two lines).
+		ach_text.size = Vector2(280, 0)
+		var text_h: float = ach_text.get_combined_minimum_size().y
+		ach_text.size.y = text_h
+		ach_panel.size.y = maxf(96.0, 60.0 + text_h + 10.0)
 		ach_time = 0.0
 	if ach_seq == 0 or a == null:
 		ach_panel.position.x = -400
@@ -331,7 +384,7 @@ func _apply_map() -> void:
 	if view.is_empty() or map_scroll == null:
 		return
 	canvas.set_view(view.map, level == 0, _map_scale())
-	zoom_btn.text = ("%d%%" % LEVELS[level]) if level else "全图"
+	zoom_btn.text = ("%d%%" % LEVELS[level]) if level else _tr("全图")
 	zoom_in.disabled = level == LEVELS.size() - 1
 	zoom_out.disabled = level == 0
 	# map(): when zoomed, centre the selected stop once per (seed, stop).
@@ -391,7 +444,7 @@ func _refresh_story() -> void:
 		story_list.add_child(_text(s.chapterTag, 9, Color("877152")))
 	story_list.add_child(_text(s.title, 20, Color("2f2820")))
 	if s.get("enemyDeck", false) and s.kind == "place" and s.text == "":
-		story_list.add_child(_story_button("查看敌方构筑", "enemyDeck"))
+		story_list.add_child(_story_button(_tr("查看敌方构筑"), "enemyDeck"))
 	if s.get("tag", "") != "":
 		var tag := _text(s.tag, 11, Color("6e593d"))
 		tag.add_theme_stylebox_override("normal", UiKit.box(Color("d9c9a9"), Color("d9c9a9"), 3, 0, Vector2(8, 5)))
@@ -401,7 +454,7 @@ func _refresh_story() -> void:
 		story_list.add_child(_text(s.text, 13, Color("3a3027")))
 	if s.get("enemy", "") != "":
 		story_list.add_child(_text(s.enemy, 13, Color("3a3027")))
-		story_list.add_child(_story_button("查看敌方构筑", "enemyDeck"))
+		story_list.add_child(_story_button(_tr("查看敌方构筑"), "enemyDeck"))
 	if s.get("stats", "") != "":
 		story_list.add_child(_text(s.stats, 13, Color("3a3027")))
 	if s.get("quote", "") != "":
@@ -428,7 +481,7 @@ func _refresh_story() -> void:
 			story_list.add_child(mb)
 	var camps: Array = s.get("camps", [])
 	if not camps.is_empty():
-		story_list.add_child(_text("各支路的编组机会", 13, Color("2f2820")))
+		story_list.add_child(_text(_tr("各支路的编组机会", "Deck camps by route"), 13, Color("2f2820")))
 		for c in camps:
 			story_list.add_child(_text("• %s · %s" % [c.label, c.text], 12, Color("3a3027")))
 			if c.locate != null:
@@ -449,7 +502,7 @@ func _story_scene(s: Dictionary) -> void:
 		var b := _primary(c.label, 12) if c.primary else _parchment_button(c.label, 12)
 		b.custom_minimum_size.y = 38
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var id: String = c.id
 		b.pressed.connect(func(): _cmd({"op": "chapter_choice", "id": id}))
 		story_list.add_child(b)
@@ -486,7 +539,7 @@ func _story_route_event(s: Dictionary) -> void:
 			box.add_child(trim_list)
 		var b := _parchment_button(c.text, 12)
 		b.disabled = not c.available
-		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size.y = 38
 		var index := int(c.index)
@@ -518,7 +571,7 @@ func _card_options(cards: Array) -> OptionButton:
 
 # "地图定位": close any dialog, zoom in if needed and centre the deck camp.
 func _locate_button(id: String) -> Button:
-	var b := _parchment_button("地图定位", 11)
+	var b := _parchment_button(_tr("地图定位", "Locate on map"), 11)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	b.pressed.connect(func(): _locate(id))
 	return b
@@ -543,7 +596,7 @@ func _quote_box() -> StyleBoxFlat:
 
 func _text(t: String, px: int, color: Color) -> Label:
 	var l := UiKit.label(t, px, color)
-	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
@@ -594,7 +647,7 @@ func _refresh_modal() -> void:
 	var title := UiKit.label(m.title, 18, Color("3a3027"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	var close := _parchment_button("关闭", 12)
+	var close := _parchment_button(_tr("关闭"), 12)
 	close.pressed.connect(func():
 		local_modal = null
 		_cmd({"op": "action", "action": "closeModal"}))
@@ -636,7 +689,7 @@ func _refresh_modal() -> void:
 			_modal_text(m.hint.text, 12, Color("83745d"))
 			if m.hint.locate != null:
 				modal_list.add_child(_locate_button(m.hint.locate))
-			modal_list.add_child(_text("行商遗物", 15, Color("3a3027")))
+			modal_list.add_child(_text(_tr("行商遗物", "Merchant relic"), 15, Color("3a3027")))
 			_relic_grid(m.relics, "relic_buy")
 			var leave := _parchment_button(m.leave, 12)
 			leave.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -808,7 +861,7 @@ func _pack_grid(packs: Array, op: String) -> void:
 		if p.has("name"):
 			vb.add_child(_text(p.name, 15, Color("3a3027")))
 		if p.get("enemyReward", false):
-			vb.add_child(_text("敌方阵营奖励", 11, Color("7a6954")))
+			vb.add_child(_text(_tr("敌方阵营奖励"), 11, Color("7a6954")))
 		for c in p.cards:
 			vb.add_child(_mini(c))
 		var b := _primary(p.button, 12)

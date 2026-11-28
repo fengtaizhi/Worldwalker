@@ -24,7 +24,7 @@ func _init(d: Dictionary) -> void:
 		frame.fill(Color("6c6853"), Color("303b3d"), 140.0).border(Color("b6a47a"), 1.0)
 	add_child(frame)
 	name_label = UiKit.label(d.name, 10, Color("fff0cf"))
-	name_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.max_lines_visible = 2
 	name_label.add_theme_constant_override("line_spacing", -3)
 	add_child(name_label)
