@@ -1,0 +1,1428 @@
+{
+ "target": 0.03,
+ "at": "2026-11-28T22:52:44.235Z",
+ "rows": [
+  {
+   "key": "demon",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 10,
+    "hp": 10,
+    "deploy": 37
+   },
+   "change": "atk 5→10, hp 5→10, deploy 40→37",
+   "delta": -0.2174,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.2174
+    }
+   ],
+   "before": -0.2174
+  },
+  {
+   "key": "companionstar",
+   "reached": true,
+   "step": 7,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 2
+   },
+   "change": "atk 1→3, hp 2→5, deploy 3→2",
+   "delta": 0.0326,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1168
+    },
+    {
+     "step": 6,
+     "delta": 0.0272
+    },
+    {
+     "step": 9,
+     "delta": 0.0951
+    },
+    {
+     "step": 8,
+     "delta": 0.0679
+    },
+    {
+     "step": 7,
+     "delta": 0.0326
+    }
+   ],
+   "before": -0.1549
+  },
+  {
+   "key": "leafcourier",
+   "reached": true,
+   "step": 6,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 7
+   },
+   "change": "atk 1→3, hp 2→5",
+   "delta": 0.0679,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1495
+    },
+    {
+     "step": 6,
+     "delta": 0.0679
+    },
+    {
+     "step": 3,
+     "delta": -0.0408
+    },
+    {
+     "step": 5,
+     "delta": 0.0245
+    }
+   ],
+   "before": -0.1332
+  },
+  {
+   "key": "namescribe",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0516,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1386
+    },
+    {
+     "step": 6,
+     "delta": 0.0734
+    },
+    {
+     "step": 3,
+     "delta": -0.0217
+    },
+    {
+     "step": 5,
+     "delta": 0.0516
+    },
+    {
+     "step": 4,
+     "delta": -0.0082
+    }
+   ],
+   "before": -0.1332
+  },
+  {
+   "key": "snowlinecourier",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0462,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1196
+    },
+    {
+     "step": 6,
+     "delta": 0.0625
+    },
+    {
+     "step": 3,
+     "delta": -0.0136
+    },
+    {
+     "step": 5,
+     "delta": 0.0462
+    },
+    {
+     "step": 4,
+     "delta": 0.0136
+    }
+   ],
+   "before": -0.1332
+  },
+  {
+   "key": "orbitscribe",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0516,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1304
+    },
+    {
+     "step": 6,
+     "delta": 0.0679
+    },
+    {
+     "step": 3,
+     "delta": -0.0245
+    },
+    {
+     "step": 5,
+     "delta": 0.0516
+    },
+    {
+     "step": 4,
+     "delta": -0.0109
+    }
+   ],
+   "before": -0.1332
+  },
+  {
+   "key": "imp",
+   "reached": true,
+   "step": 8,
+   "of": 12,
+   "stats": {
+    "atk": 4,
+    "hp": 4,
+    "deploy": 4
+   },
+   "change": "atk 1→4, hp 1→4, deploy 5→4",
+   "delta": 0.038,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1087
+    },
+    {
+     "step": 6,
+     "delta": 0.0027
+    },
+    {
+     "step": 9,
+     "delta": 0.0897
+    },
+    {
+     "step": 8,
+     "delta": 0.038
+    },
+    {
+     "step": 7,
+     "delta": 0.0054
+    }
+   ],
+   "before": -0.125
+  },
+  {
+   "key": "tidewatch",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 3
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0353,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.144
+    },
+    {
+     "step": 6,
+     "delta": 0.0598
+    },
+    {
+     "step": 3,
+     "delta": -0.0408
+    },
+    {
+     "step": 5,
+     "delta": 0.0353
+    },
+    {
+     "step": 4,
+     "delta": -0.0299
+    }
+   ],
+   "before": -0.1114
+  },
+  {
+   "key": "cinderkeeper",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0353,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.0679
+    },
+    {
+     "step": 6,
+     "delta": 0.0462
+    },
+    {
+     "step": 3,
+     "delta": -0.0136
+    },
+    {
+     "step": 5,
+     "delta": 0.0353
+    },
+    {
+     "step": 4,
+     "delta": -0.019
+    }
+   ],
+   "before": -0.1114
+  },
+  {
+   "key": "sacrifice",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 6,
+    "hp": 7,
+    "deploy": 2
+   },
+   "change": "atk 1→6, hp 2→7, deploy 5→2",
+   "delta": -0.0054,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.0054
+    }
+   ],
+   "before": -0.106
+  },
+  {
+   "key": "vanguard",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 7,
+    "hp": 7,
+    "deploy": 1
+   },
+   "change": "atk 2→7, hp 2→7, deploy 3→1",
+   "delta": -0.0136,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.0136
+    }
+   ],
+   "before": -0.106
+  },
+  {
+   "key": "unansweredseat",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 4,
+    "hp": 4,
+    "deploy": 5
+   },
+   "change": "atk 2→4, hp 2→4",
+   "delta": 0.0326,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1223
+    },
+    {
+     "step": 6,
+     "delta": 0.0924
+    },
+    {
+     "step": 3,
+     "delta": -0.0462
+    },
+    {
+     "step": 5,
+     "delta": 0.0326
+    },
+    {
+     "step": 4,
+     "delta": -0.0082
+    }
+   ],
+   "before": -0.106
+  },
+  {
+   "key": "medic",
+   "reached": true,
+   "step": 7,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 6,
+    "deploy": 3
+   },
+   "change": "atk 1→3, hp 3→6, deploy 4→3",
+   "delta": 0.0326,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.0462
+    },
+    {
+     "step": 6,
+     "delta": 0.0245
+    },
+    {
+     "step": 9,
+     "delta": 0.0516
+    },
+    {
+     "step": 8,
+     "delta": 0.038
+    },
+    {
+     "step": 7,
+     "delta": 0.0326
+    }
+   ],
+   "before": -0.106
+  },
+  {
+   "key": "slopesurveyor",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 4,
+    "hp": 4,
+    "deploy": 5
+   },
+   "change": "atk 2→4, hp 2→4",
+   "delta": 0.038,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1386
+    },
+    {
+     "step": 6,
+     "delta": 0.0924
+    },
+    {
+     "step": 3,
+     "delta": -0.0435
+    },
+    {
+     "step": 5,
+     "delta": 0.038
+    },
+    {
+     "step": 4,
+     "delta": -0.0054
+    }
+   ],
+   "before": -0.106
+  },
+  {
+   "key": "scribe",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 6,
+    "deploy": 5
+   },
+   "change": "atk 1→2, hp 4→6",
+   "delta": 0.0326,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1304
+    },
+    {
+     "step": 6,
+     "delta": 0.1005
+    },
+    {
+     "step": 3,
+     "delta": -0.0054
+    },
+    {
+     "step": 5,
+     "delta": 0.0815
+    },
+    {
+     "step": 4,
+     "delta": 0.0326
+    }
+   ],
+   "before": -0.0978
+  },
+  {
+   "key": "patrol",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→3, hp 3→5",
+   "delta": 0.0679,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1332
+    },
+    {
+     "step": 6,
+     "delta": 0.087
+    },
+    {
+     "step": 3,
+     "delta": 0
+    },
+    {
+     "step": 5,
+     "delta": 0.0679
+    },
+    {
+     "step": 4,
+     "delta": 0.0245
+    }
+   ],
+   "before": -0.0897
+  },
+  {
+   "key": "understudy",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 7,
+    "deploy": 8
+   },
+   "change": "atk 1→3, hp 5→7",
+   "delta": 0.1005,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1658
+    },
+    {
+     "step": 6,
+     "delta": 0.125
+    },
+    {
+     "step": 3,
+     "delta": 0.019
+    },
+    {
+     "step": 5,
+     "delta": 0.1005
+    },
+    {
+     "step": 4,
+     "delta": 0.0217
+    }
+   ],
+   "before": -0.087
+  },
+  {
+   "key": "quartermaster",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 6,
+    "hp": 10,
+    "deploy": 3
+   },
+   "change": "atk 1→6, hp 5→10, deploy 6→3",
+   "delta": -0.038,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.038
+    }
+   ],
+   "before": -0.0842
+  },
+  {
+   "key": "bulwark",
+   "reached": true,
+   "step": 5,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 7,
+    "deploy": 5
+   },
+   "change": "atk 1→3, hp 5→7",
+   "delta": 0.0543,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.0815
+    },
+    {
+     "step": 6,
+     "delta": 0.0707
+    },
+    {
+     "step": 3,
+     "delta": 0.0054
+    },
+    {
+     "step": 5,
+     "delta": 0.0543
+    },
+    {
+     "step": 4,
+     "delta": -0.0109
+    }
+   ],
+   "before": -0.0761
+  },
+  {
+   "key": "orbitapprentice",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→2, hp 3→5",
+   "delta": 0.0462,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1386
+    },
+    {
+     "step": 6,
+     "delta": 0.087
+    },
+    {
+     "step": 3,
+     "delta": 0.0109
+    },
+    {
+     "step": 5,
+     "delta": 0.0761
+    },
+    {
+     "step": 4,
+     "delta": 0.0462
+    }
+   ],
+   "before": -0.0734
+  },
+  {
+   "key": "thresholdkeeper",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 8,
+    "deploy": 6
+   },
+   "change": "atk 1→2, hp 6→8",
+   "delta": 0.0571,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1739
+    },
+    {
+     "step": 6,
+     "delta": 0.1277
+    },
+    {
+     "step": 3,
+     "delta": 0.0272
+    },
+    {
+     "step": 5,
+     "delta": 0.1223
+    },
+    {
+     "step": 4,
+     "delta": 0.0571
+    }
+   ],
+   "before": -0.0679
+  },
+  {
+   "key": "relayrider",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 7,
+    "hp": 7,
+    "deploy": 1
+   },
+   "change": "atk 2→7, hp 2→7, deploy 4→1",
+   "delta": -0.0299,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.0299
+    }
+   ],
+   "before": -0.0598
+  },
+  {
+   "key": "offsetbeacon",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 5
+   },
+   "change": "atk 2→3, hp 3→5",
+   "delta": 0.0571,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1332
+    },
+    {
+     "step": 6,
+     "delta": 0.0924
+    },
+    {
+     "step": 3,
+     "delta": 0.0082
+    },
+    {
+     "step": 5,
+     "delta": 0.0924
+    },
+    {
+     "step": 4,
+     "delta": 0.0571
+    }
+   ],
+   "before": -0.0543
+  },
+  {
+   "key": "bloodtax",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0408,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1196
+    },
+    {
+     "step": 6,
+     "delta": 0.0842
+    },
+    {
+     "step": 3,
+     "delta": 0.0408
+    },
+    {
+     "step": 2,
+     "delta": -0.0217
+    }
+   ],
+   "before": -0.0516
+  },
+  {
+   "key": "traveler",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 6
+   },
+   "change": "atk 2→3, hp 3→5",
+   "delta": 0.038,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1495
+    },
+    {
+     "step": 6,
+     "delta": 0.1033
+    },
+    {
+     "step": 3,
+     "delta": -0.0054
+    },
+    {
+     "step": 5,
+     "delta": 0.0679
+    },
+    {
+     "step": 4,
+     "delta": 0.038
+    }
+   ],
+   "before": -0.0489
+  },
+  {
+   "key": "undertowdiver",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 5
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0543,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1467
+    },
+    {
+     "step": 6,
+     "delta": 0.1168
+    },
+    {
+     "step": 3,
+     "delta": 0.0543
+    },
+    {
+     "step": 2,
+     "delta": -0.0217
+    }
+   ],
+   "before": -0.038
+  },
+  {
+   "key": "veteran",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 15
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0516,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1223
+    },
+    {
+     "step": 6,
+     "delta": 0.1005
+    },
+    {
+     "step": 3,
+     "delta": 0.0516
+    },
+    {
+     "step": 2,
+     "delta": 0.0136
+    }
+   ],
+   "before": -0.038
+  },
+  {
+   "key": "rewinder",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 8
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0326,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1549
+    },
+    {
+     "step": 6,
+     "delta": 0.106
+    },
+    {
+     "step": 3,
+     "delta": 0.0326
+    },
+    {
+     "step": 2,
+     "delta": -0.0027
+    }
+   ],
+   "before": -0.0326
+  },
+  {
+   "key": "tidepicker",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 5,
+    "deploy": 3
+   },
+   "change": "atk 1→2, hp 3→5",
+   "delta": 0.0652,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1549
+    },
+    {
+     "step": 6,
+     "delta": 0.1196
+    },
+    {
+     "step": 3,
+     "delta": 0.0272
+    },
+    {
+     "step": 5,
+     "delta": 0.1087
+    },
+    {
+     "step": 4,
+     "delta": 0.0652
+    }
+   ],
+   "before": -0.0299
+  },
+  {
+   "key": "bloodkindlevanguard",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 5
+   },
+   "change": "atk 2→3, hp 3→5",
+   "delta": 0.0815,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1386
+    },
+    {
+     "step": 6,
+     "delta": 0.1114
+    },
+    {
+     "step": 3,
+     "delta": 0.0082
+    },
+    {
+     "step": 5,
+     "delta": 0.0815
+    },
+    {
+     "step": 4,
+     "delta": 0.0815
+    }
+   ],
+   "before": -0.0272
+  },
+  {
+   "key": "misnamedwitness",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 7
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0571,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1658
+    },
+    {
+     "step": 6,
+     "delta": 0.125
+    },
+    {
+     "step": 3,
+     "delta": 0.0571
+    },
+    {
+     "step": 2,
+     "delta": 0.0027
+    }
+   ],
+   "before": -0.0217
+  },
+  {
+   "key": "lineweaver",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 5,
+    "deploy": 4
+   },
+   "change": "atk 1→2, hp 4→5",
+   "delta": 0.0462,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1549
+    },
+    {
+     "step": 6,
+     "delta": 0.1141
+    },
+    {
+     "step": 3,
+     "delta": 0.0462
+    },
+    {
+     "step": 2,
+     "delta": 0.0245
+    }
+   ],
+   "before": -0.0217
+  },
+  {
+   "key": "courier",
+   "reached": true,
+   "step": 4,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 4,
+    "deploy": 12
+   },
+   "change": "atk 2→3, hp 2→4",
+   "delta": 0.0516,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1848
+    },
+    {
+     "step": 6,
+     "delta": 0.1223
+    },
+    {
+     "step": 3,
+     "delta": 0.0299
+    },
+    {
+     "step": 5,
+     "delta": 0.0842
+    },
+    {
+     "step": 4,
+     "delta": 0.0516
+    }
+   ],
+   "before": -0.0217
+  },
+  {
+   "key": "rebirth",
+   "reached": true,
+   "step": 9,
+   "of": 12,
+   "stats": {
+    "atk": 5,
+    "hp": 5,
+    "deploy": 3
+   },
+   "change": "atk 2→5, hp 1→5, deploy 5→3",
+   "delta": 0.0462,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.0598
+    },
+    {
+     "step": 6,
+     "delta": 0.0245
+    },
+    {
+     "step": 9,
+     "delta": 0.0462
+    },
+    {
+     "step": 8,
+     "delta": 0.0217
+    }
+   ],
+   "before": -0.019
+  },
+  {
+   "key": "ashvessel",
+   "reached": true,
+   "step": 3,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 6
+   },
+   "change": "atk 2→3, hp 4→5",
+   "delta": 0.0543,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.125
+    },
+    {
+     "step": 6,
+     "delta": 0.1223
+    },
+    {
+     "step": 3,
+     "delta": 0.0543
+    },
+    {
+     "step": 2,
+     "delta": 0
+    }
+   ],
+   "before": -0.019
+  },
+  {
+   "key": "recorder",
+   "reached": true,
+   "step": 2,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 6
+   },
+   "change": "atk 2→3",
+   "delta": 0.0598,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.0951
+    },
+    {
+     "step": 6,
+     "delta": 0.0951
+    },
+    {
+     "step": 3,
+     "delta": 0.0707
+    },
+    {
+     "step": 2,
+     "delta": 0.0598
+    },
+    {
+     "step": 1,
+     "delta": 0.0217
+    }
+   ],
+   "before": -0.0082
+  },
+  {
+   "key": "ebbwarden",
+   "reached": true,
+   "step": 2,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 6
+   },
+   "change": "atk 2→3",
+   "delta": 0.0516,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1576
+    },
+    {
+     "step": 6,
+     "delta": 0.1304
+    },
+    {
+     "step": 3,
+     "delta": 0.0679
+    },
+    {
+     "step": 2,
+     "delta": 0.0516
+    },
+    {
+     "step": 1,
+     "delta": 0.0217
+    }
+   ],
+   "before": -0.0082
+  },
+  {
+   "key": "ebbguard",
+   "reached": true,
+   "step": 2,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 5,
+    "deploy": 5
+   },
+   "change": "atk 2→3",
+   "delta": 0.0571,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.144
+    },
+    {
+     "step": 6,
+     "delta": 0.1277
+    },
+    {
+     "step": 3,
+     "delta": 0.0734
+    },
+    {
+     "step": 2,
+     "delta": 0.0571
+    },
+    {
+     "step": 1,
+     "delta": 0.0163
+    }
+   ],
+   "before": 0
+  },
+  {
+   "key": "guard",
+   "reached": true,
+   "step": 2,
+   "of": 12,
+   "stats": {
+    "atk": 2,
+    "hp": 6,
+    "deploy": 6
+   },
+   "change": "atk 1→2",
+   "delta": 0.0897,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.163
+    },
+    {
+     "step": 6,
+     "delta": 0.1359
+    },
+    {
+     "step": 3,
+     "delta": 0.0951
+    },
+    {
+     "step": 2,
+     "delta": 0.0897
+    },
+    {
+     "step": 1,
+     "delta": 0.0272
+    }
+   ],
+   "before": 0
+  },
+  {
+   "key": "unquenchedblade",
+   "reached": true,
+   "step": 1,
+   "of": 12,
+   "stats": {
+    "atk": 5,
+    "hp": 3,
+    "deploy": 4
+   },
+   "change": "hp 2→3",
+   "delta": 0.0543,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1549
+    },
+    {
+     "step": 6,
+     "delta": 0.1304
+    },
+    {
+     "step": 3,
+     "delta": 0.0598
+    },
+    {
+     "step": 2,
+     "delta": 0.038
+    },
+    {
+     "step": 1,
+     "delta": 0.0543
+    }
+   ],
+   "before": 0.0054
+  },
+  {
+   "key": "perihelionsentry",
+   "reached": true,
+   "step": 2,
+   "of": 12,
+   "stats": {
+    "atk": 3,
+    "hp": 6,
+    "deploy": 7
+   },
+   "change": "atk 2→3",
+   "delta": 0.0761,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": 0.1467
+    },
+    {
+     "step": 6,
+     "delta": 0.1359
+    },
+    {
+     "step": 3,
+     "delta": 0.0951
+    },
+    {
+     "step": 2,
+     "delta": 0.0761
+    },
+    {
+     "step": 1,
+     "delta": 0.0272
+    }
+   ],
+   "before": 0.019
+  },
+  {
+   "key": "rearguard",
+   "reached": false,
+   "step": 12,
+   "of": 12,
+   "stats": {
+    "atk": 7,
+    "hp": 11,
+    "deploy": 4
+   },
+   "change": "atk 2→7, hp 6→11, deploy 7→4",
+   "delta": -0.0761,
+   "base": 0.7364130434782609,
+   "tried": [
+    {
+     "step": 12,
+     "delta": -0.0761
+    }
+   ],
+   "before": 0.0217
+  }
+ ]
+}

@@ -1,0 +1,4031 @@
+{
+ "label": "old",
+ "html": "907a755fc396ae051ce1b41be0f4b608ec7f1dece6ce92f49abf20df14727732",
+ "iso": "none",
+ "ai": "entry-v2d-base (engine AI battles, v2 routing/packs/camps)",
+ "contestantSha": "70c05991b744b108766131b17182780c1fa32e475dec1976b2219f3ebebc7c28",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "at": "2026-11-29T00:06:53.713Z",
+ "seconds": 14,
+ "rows": [
+  {
+   "seed": 101,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 119.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 102,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_5_2",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 7
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0",
+    "route_2_2",
+    "route_3_2",
+    "route_5_2"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 29,
+     "hpAfter": 32,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 149.5
+    },
+    {
+     "node": "route_2_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_2_2",
+     "startHp": 32,
+     "endHp": 34,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 36,
+     "seconds": 77.5
+    },
+    {
+     "node": "route_3_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_3_2",
+     "startHp": 36,
+     "endHp": 4,
+     "hpAfter": 7,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 185
+    },
+    {
+     "node": "route_5_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_5_2",
+     "startHp": 7,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 48,
+     "seconds": 48
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 32,
+     "deckSize": 30,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "河谷值哨",
+      "碎网放电",
+      "静哨交接"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 32,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        32,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": false,
+      "battles": 3,
+      "wins": 2,
+      "survived": false,
+      "hpLost": 39,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": [
+       [
+        "battle",
+        32,
+        34,
+        1
+       ],
+       [
+        "battle",
+        36,
+        4,
+        1
+       ],
+       [
+        "battle",
+        7,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_2_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 36,
+     "pack": "河谷值哨",
+     "packCards": [
+      "rearguard",
+      "relayrider",
+      "medic",
+      "quartermaster",
+      "snowdispatch",
+      "lantern"
+     ],
+     "offered": [
+      "河谷值哨",
+      "断网急救站",
+      "林口交班"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 48,
+      "endHp": 9,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        18,
+        1
+       ],
+       [
+        "elite",
+        36,
+        6,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": true,
+      "battles": 2,
+      "wins": 1,
+      "survived": false,
+      "hpLost": 39,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": [
+       [
+        "battle",
+        36,
+        4,
+        1
+       ],
+       [
+        "battle",
+        7,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_3_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 7,
+     "deckSize": 42,
+     "pack": "并线试通",
+     "packCards": [
+      "meshling",
+      "meshling",
+      "filament",
+      "weaveloom",
+      "weaveanchor",
+      "knot"
+     ],
+     "offered": [
+      "封哨守夜",
+      "并线试通",
+      "越线取证"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 7,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        7,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 7,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": [
+       [
+        "battle",
+        7,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "finalDeck": 48
+  },
+  {
+   "seed": 103,
+   "outcome": "won",
+   "chapterReached": 2,
+   "cleared": true,
+   "reachedBoss1": true,
+   "reachedBoss2": true,
+   "deathBeforeBoss": false,
+   "firstLoss": null,
+   "finalHp": 36,
+   "bossWins": [
+    1,
+    2
+   ],
+   "encounters": [
+    "route_0_0",
+    "route_6_2",
+    "route_9_2",
+    "route_10_1",
+    "route_14_1",
+    "route_17_0",
+    "route_19_0",
+    "route_20_0",
+    "route_21_0",
+    "route_22_0",
+    "route_24_0",
+    "route_29_0",
+    "c2-N02",
+    "c2-route_2_2",
+    "c2-route_3_2",
+    "c2-route_7_2",
+    "c2-N04",
+    "c2-route_13_0",
+    "c2-tide-verdict",
+    "c2-N06",
+    "c2-route_20_0",
+    "c2-route_21_0",
+    "c2-route_27_1",
+    "c2-N09"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 35,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 88.5
+    },
+    {
+     "node": "route_6_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_6_2",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 320
+    },
+    {
+     "node": "route_9_2",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_9_2",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 54,
+     "seconds": 81.5
+    },
+    {
+     "node": "route_10_1",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_10_1",
+     "startHp": 36,
+     "endHp": 11,
+     "hpAfter": 14,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 185.5
+    },
+    {
+     "node": "route_14_1",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_14_1",
+     "startHp": 28,
+     "endHp": 32,
+     "hpAfter": 35,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 71.5
+    },
+    {
+     "node": "route_17_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_17_0",
+     "startHp": 35,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 77.5
+    },
+    {
+     "node": "route_19_0",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_19_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 36,
+     "seconds": 79.5
+    },
+    {
+     "node": "route_20_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_20_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 81.5
+    },
+    {
+     "node": "route_21_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_21_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 48,
+     "seconds": 77.5
+    },
+    {
+     "node": "route_22_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_22_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 54,
+     "seconds": 83.5
+    },
+    {
+     "node": "route_24_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_24_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 37,
+     "seconds": 79.5
+    },
+    {
+     "node": "route_29_0",
+     "chapter": 1,
+     "type": "boss",
+     "enemy": "route_29_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 39,
+     "seconds": 79.5
+    },
+    {
+     "node": "c2-N02",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-N02",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 45,
+     "seconds": 75.5
+    },
+    {
+     "node": "c2-route_2_2",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_2_2",
+     "startHp": 36,
+     "endHp": 10,
+     "hpAfter": 13,
+     "win": true,
+     "deckSize": 51,
+     "seconds": 202.5
+    },
+    {
+     "node": "c2-route_3_2",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_3_2",
+     "startHp": 13,
+     "endHp": 13,
+     "hpAfter": 16,
+     "win": true,
+     "deckSize": 57,
+     "seconds": 81.5
+    },
+    {
+     "node": "c2-route_7_2",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_7_2",
+     "startHp": 30,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 45,
+     "seconds": 79.5
+    },
+    {
+     "node": "c2-N04",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-N04",
+     "startHp": 36,
+     "endHp": 34,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 51,
+     "seconds": 75.5
+    },
+    {
+     "node": "c2-route_13_0",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_13_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 50,
+     "seconds": 84.5
+    },
+    {
+     "node": "c2-tide-verdict",
+     "chapter": 2,
+     "type": "elite",
+     "enemy": "c2-tide-verdict",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 56,
+     "seconds": 78.5
+    },
+    {
+     "node": "c2-N06",
+     "chapter": 2,
+     "type": "elite",
+     "enemy": "c2-N06",
+     "startHp": 36,
+     "endHp": 14,
+     "hpAfter": 17,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 89.5
+    },
+    {
+     "node": "c2-route_20_0",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_20_0",
+     "startHp": 17,
+     "endHp": 19,
+     "hpAfter": 22,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 88.5
+    },
+    {
+     "node": "c2-route_21_0",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_21_0",
+     "startHp": 22,
+     "endHp": 30,
+     "hpAfter": 33,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 81.5
+    },
+    {
+     "node": "c2-route_27_1",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_27_1",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 82.5
+    },
+    {
+     "node": "c2-N09",
+     "chapter": 2,
+     "type": "boss",
+     "enemy": "c2-N09",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 205.5
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 30,
+     "pack": "封山巡查簿",
+     "packCards": [
+      "recorder",
+      "delaynote",
+      "archive",
+      "spark",
+      "shell",
+      "fracture"
+     ],
+     "offered": [
+      "封山巡查簿",
+      "押信过站",
+      "灰中取火"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 31,
+      "endHp": 9,
+      "reachedBoss": false,
+      "deckSize": 54,
+      "log": [
+       [
+        "battle",
+        36,
+        35,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        6,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 25,
+      "endHp": 14,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        11,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_6_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 42,
+     "pack": "拾遗回程",
+     "packCards": [
+      "wayfarer",
+      "wayfarer",
+      "rebirth",
+      "guard",
+      "broker",
+      "pulse"
+     ],
+     "offered": [
+      "失败以后仍在走的钟",
+      "拾遗回程",
+      "冻伤清算"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 33,
+      "endHp": 30,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        3,
+        1
+       ],
+       [
+        "battle",
+        20,
+        27,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 25,
+      "endHp": 35,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        11,
+        1
+       ],
+       [
+        "battle",
+        28,
+        32,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_9_2",
+     "chapter": 1,
+     "type": "elite",
+     "hp": 36,
+     "deckSize": 54,
+     "pack": "钉路守望",
+     "packCards": [
+      "nailedroad",
+      "warhunt",
+      "fracture",
+      "lantern",
+      "shell",
+      "pulse"
+     ],
+     "offered": [
+      "铁脉后卫",
+      "钉路守望",
+      "名册末行"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 33,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        36,
+        3,
+        1
+       ],
+       [
+        "battle",
+        20,
+        29,
+        1
+       ],
+       [
+        "battle",
+        32,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 25,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        36,
+        11,
+        1
+       ],
+       [
+        "battle",
+        28,
+        32,
+        1
+       ],
+       [
+        "battle",
+        35,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_10_1",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 14,
+     "deckSize": 60,
+     "pack": "空场协议",
+     "packCards": [
+      "emptyboard",
+      "fracture",
+      "lantern",
+      "traveler",
+      "broker",
+      "contract"
+     ],
+     "offered": [
+      "最后一个守门人",
+      "空场协议",
+      "名册末行"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        28,
+        32,
+        1
+       ],
+       [
+        "battle",
+        35,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        28,
+        32,
+        1
+       ],
+       [
+        "battle",
+        35,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_14_1",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 35,
+     "deckSize": 60,
+     "pack": "终刻守线",
+     "packCards": [
+      "finalverdict",
+      "shell",
+      "mend",
+      "rearguard",
+      "leaveposition",
+      "pulse"
+     ],
+     "offered": [
+      "第二班旗手",
+      "伤口齐沉",
+      "终刻守线"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        35,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        35,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_17_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 30,
+     "pack": "拾遗回程",
+     "packCards": [
+      "wayfarer",
+      "wayfarer",
+      "rebirth",
+      "guard",
+      "broker",
+      "pulse"
+     ],
+     "offered": [
+      "背风后勤站",
+      "拾遗回程",
+      "改签撤路"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_19_0",
+     "chapter": 1,
+     "type": "elite",
+     "hp": 36,
+     "deckSize": 36,
+     "pack": "延期交割",
+     "packCards": [
+      "evacuate",
+      "evacuate",
+      "siegewalker",
+      "traveler",
+      "lantern",
+      "contract"
+     ],
+     "offered": [
+      "最后一趟交接",
+      "延期交割",
+      "终刻守线"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 54,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_20_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 42,
+     "pack": "暂借躯壳",
+     "packCards": [
+      "borrowedshape",
+      "borrowedshape",
+      "shell",
+      "knot",
+      "weaveseed",
+      "meshling"
+     ],
+     "offered": [
+      "剑士的接防密令",
+      "暂借躯壳",
+      "熄灯后仍有人同诵"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 32,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 37,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_21_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 48,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "最后一趟交接",
+      "碎网放电",
+      "熄灯后仍有人同诵"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 11,
+      "endHp": 28,
+      "reachedBoss": true,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        25,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 39,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_22_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 54,
+     "pack": "暂借躯壳",
+     "packCards": [
+      "borrowedshape",
+      "borrowedshape",
+      "shell",
+      "knot",
+      "weaveseed",
+      "meshling"
+     ],
+     "offered": [
+      "铁脉后卫",
+      "暂借躯壳",
+      "背风后勤站"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 11,
+      "endHp": 28,
+      "reachedBoss": true,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        25,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 45,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_24_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 37,
+     "pack": "空场协议",
+     "packCards": [
+      "emptyboard",
+      "fracture",
+      "lantern",
+      "traveler",
+      "broker",
+      "contract"
+     ],
+     "offered": [
+      "林口交班",
+      "空场协议",
+      "改签撤路"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 43,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 45,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_29_0",
+     "chapter": 1,
+     "type": "boss",
+     "hp": 36,
+     "deckSize": 39,
+     "pack": "空场协议",
+     "packCards": [
+      "emptyboard",
+      "fracture",
+      "lantern",
+      "traveler",
+      "broker",
+      "contract"
+     ],
+     "offered": [
+      "封哨守夜",
+      "空场协议",
+      "改签撤路"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 39,
+      "log": []
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 45,
+      "log": []
+     }
+    },
+    {
+     "node": "c2-N02",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 45,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "河谷值哨",
+      "碎网放电",
+      "窑门余温"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 29,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        7,
+        1
+       ],
+       [
+        "battle",
+        10,
+        14,
+        1
+       ],
+       [
+        "battle",
+        31,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 26,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 45,
+      "log": [
+       [
+        "battle",
+        36,
+        10,
+        1
+       ],
+       [
+        "battle",
+        13,
+        13,
+        1
+       ],
+       [
+        "battle",
+        30,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_2_2",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 13,
+     "deckSize": 51,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "被划掉的名册",
+      "碎网放电",
+      "押信过站"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 9,
+      "endHp": 30,
+      "reachedBoss": false,
+      "deckSize": 51,
+      "log": [
+       [
+        "battle",
+        13,
+        17,
+        1
+       ],
+       [
+        "battle",
+        34,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        27,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 2,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 51,
+      "log": [
+       [
+        "battle",
+        13,
+        13,
+        1
+       ],
+       [
+        "battle",
+        30,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        34,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_3_2",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 16,
+     "deckSize": 57,
+     "pack": "断网急救站",
+     "packCards": [
+      "shell",
+      "weaveanchor",
+      "mend",
+      "mend",
+      "pulse",
+      "meshling"
+     ],
+     "offered": [
+      "落潮守望",
+      "断网急救站",
+      "借时传令"
+     ],
+     "toDeck": 3,
+     "toCollection": 3,
+     "skip": {
+      "end": "dead",
+      "short": false,
+      "battles": 3,
+      "wins": 2,
+      "survived": false,
+      "hpLost": 39,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 56,
+      "log": [
+       [
+        "battle",
+        30,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        25,
+        1
+       ],
+       [
+        "elite",
+        28,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 2,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 50,
+      "log": [
+       [
+        "battle",
+        30,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        34,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_7_2",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 45,
+     "pack": "双刻守时",
+     "packCards": [
+      "balanceinscription",
+      "hasteinscription",
+      "weaveanchor",
+      "knot",
+      "filament",
+      "fracture"
+     ],
+     "offered": [
+      "初潮",
+      "双刻守时",
+      "借甲出阵"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 54,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 2,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 56,
+      "log": [
+       [
+        "battle",
+        36,
+        34,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-N04",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 51,
+     "pack": "对岸空位",
+     "packCards": [
+      "leaveposition",
+      "leaveposition",
+      "relayrider",
+      "rearguard",
+      "shell",
+      "lantern"
+     ],
+     "offered": [
+      "改签撤路",
+      "对岸空位",
+      "名册末行"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 59,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 22,
+      "endHp": 17,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        14,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_13_0",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 50,
+     "pack": "钉路守望",
+     "packCards": [
+      "nailedroad",
+      "warhunt",
+      "fracture",
+      "lantern",
+      "shell",
+      "pulse"
+     ],
+     "offered": [
+      "借时传令",
+      "钉路守望",
+      "背风后勤站"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 22,
+      "endHp": 26,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        14,
+        1
+       ],
+       [
+        "battle",
+        17,
+        23,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 22,
+      "endHp": 22,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        14,
+        1
+       ],
+       [
+        "battle",
+        17,
+        19,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_20_0",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 22,
+     "deckSize": 60,
+     "pack": "满潮号",
+     "packCards": [
+      "fulltidecall",
+      "flowcall",
+      "doubletide",
+      "tidetable",
+      "sunkentider",
+      "undertowdiver"
+     ],
+     "offered": [
+      "满潮号",
+      "钉路守望",
+      "封山前的裁定"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 24,
+      "endHp": 15,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        22,
+        30,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        12,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        22,
+        30,
+        1
+       ],
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_21_0",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 33,
+     "deckSize": 60,
+     "pack": "双刻守时",
+     "packCards": [
+      "balanceinscription",
+      "hasteinscription",
+      "weaveanchor",
+      "knot",
+      "filament",
+      "fracture"
+     ],
+     "offered": [
+      "长周期观测",
+      "双刻守时",
+      "改签撤路"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 24,
+      "endHp": 15,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        12,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_27_1",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 60,
+     "pack": "断拍破阵",
+     "packCards": [
+      "offbeat",
+      "auroraimpact",
+      "warhunt",
+      "nailedroad",
+      "shell",
+      "lantern"
+     ],
+     "offered": [
+      "初潮",
+      "伤口齐沉",
+      "断拍破阵"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 60,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-N09",
+     "chapter": 2,
+     "type": "boss",
+     "hp": 36,
+     "deckSize": 60,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "矮墙后三声号",
+      "碎网放电",
+      "幕后换防"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": []
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": []
+     }
+    }
+   ],
+   "finalDeck": 60
+  },
+  {
+   "seed": 104,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_1_2",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0",
+    "route_1_2"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 85.5
+    },
+    {
+     "node": "route_1_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_1_2",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 36,
+     "seconds": 109
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 30,
+     "pack": "被划掉的名册",
+     "packCards": [
+      "cinderkeeper",
+      "rebirth",
+      "sacrifice",
+      "ashharvester",
+      "broker",
+      "lantern"
+     ],
+     "offered": [
+      "河谷值哨",
+      "押信过站",
+      "被划掉的名册"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": false,
+      "battles": 3,
+      "wins": 2,
+      "survived": false,
+      "hpLost": 57,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        36,
+        15,
+        1
+       ],
+       [
+        "battle",
+        32,
+        35,
+        1
+       ],
+       [
+        "battle",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        36,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "finalDeck": 36
+  },
+  {
+   "seed": 105,
+   "outcome": "won",
+   "chapterReached": 2,
+   "cleared": true,
+   "reachedBoss1": true,
+   "reachedBoss2": true,
+   "deathBeforeBoss": false,
+   "firstLoss": null,
+   "finalHp": 36,
+   "bossWins": [
+    1,
+    2
+   ],
+   "encounters": [
+    "route_0_0",
+    "route_9_2",
+    "route_10_2",
+    "route_12_2",
+    "route_19_2",
+    "route_20_2",
+    "route_21_1",
+    "route_29_0",
+    "c2-N02",
+    "c2-route_6_1",
+    "c2-orbit-survey",
+    "c2-route_11_2",
+    "c2-orbit-conjunction",
+    "c2-route_20_0",
+    "c2-route_21_1",
+    "c2-N09"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 27,
+     "hpAfter": 30,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 201.5
+    },
+    {
+     "node": "route_9_2",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_9_2",
+     "startHp": 36,
+     "endHp": 12,
+     "hpAfter": 15,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 89.5
+    },
+    {
+     "node": "route_10_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_10_2",
+     "startHp": 15,
+     "endHp": 25,
+     "hpAfter": 28,
+     "win": true,
+     "deckSize": 36,
+     "seconds": 79.5
+    },
+    {
+     "node": "route_12_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_12_2",
+     "startHp": 36,
+     "endHp": 30,
+     "hpAfter": 33,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 148.5
+    },
+    {
+     "node": "route_19_2",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_19_2",
+     "startHp": 36,
+     "endHp": 12,
+     "hpAfter": 15,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 86.5
+    },
+    {
+     "node": "route_20_2",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_20_2",
+     "startHp": 15,
+     "endHp": 23,
+     "hpAfter": 26,
+     "win": true,
+     "deckSize": 36,
+     "seconds": 94.5
+    },
+    {
+     "node": "route_21_1",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_21_1",
+     "startHp": 26,
+     "endHp": 15,
+     "hpAfter": 18,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 79.5
+    },
+    {
+     "node": "route_29_0",
+     "chapter": 1,
+     "type": "boss",
+     "enemy": "route_29_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 42,
+     "seconds": 80.5
+    },
+    {
+     "node": "c2-N02",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-N02",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 48,
+     "seconds": 82.5
+    },
+    {
+     "node": "c2-route_6_1",
+     "chapter": 2,
+     "type": "elite",
+     "enemy": "c2-route_6_1",
+     "startHp": 33,
+     "endHp": 16,
+     "hpAfter": 19,
+     "win": true,
+     "deckSize": 54,
+     "seconds": 93.5
+    },
+    {
+     "node": "c2-orbit-survey",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-orbit-survey",
+     "startHp": 33,
+     "endHp": 35,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 77.5
+    },
+    {
+     "node": "c2-route_11_2",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_11_2",
+     "startHp": 36,
+     "endHp": 27,
+     "hpAfter": 30,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 84.5
+    },
+    {
+     "node": "c2-orbit-conjunction",
+     "chapter": 2,
+     "type": "elite",
+     "enemy": "c2-orbit-conjunction",
+     "startHp": 36,
+     "endHp": 24,
+     "hpAfter": 27,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 89.5
+    },
+    {
+     "node": "c2-route_20_0",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_20_0",
+     "startHp": 36,
+     "endHp": 21,
+     "hpAfter": 24,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 139.5
+    },
+    {
+     "node": "c2-route_21_1",
+     "chapter": 2,
+     "type": "battle",
+     "enemy": "c2-route_21_1",
+     "startHp": 24,
+     "endHp": 8,
+     "hpAfter": 11,
+     "win": true,
+     "deckSize": 60,
+     "seconds": 88.5
+    },
+    {
+     "node": "c2-N09",
+     "chapter": 2,
+     "type": "boss",
+     "enemy": "c2-N09",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 49,
+     "seconds": 90.5
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 30,
+     "deckSize": 30,
+     "pack": "钉路守望",
+     "packCards": [
+      "nailedroad",
+      "warhunt",
+      "fracture",
+      "lantern",
+      "shell",
+      "pulse"
+     ],
+     "offered": [
+      "封山巡查簿",
+      "钉路守望",
+      "静哨交接"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "elite",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 30,
+      "endHp": 33,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "elite",
+        36,
+        12,
+        1
+       ],
+       [
+        "battle",
+        15,
+        25,
+        1
+       ],
+       [
+        "battle",
+        36,
+        30,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_9_2",
+     "chapter": 1,
+     "type": "elite",
+     "hp": 15,
+     "deckSize": 30,
+     "pack": "隘口试锋",
+     "packCards": [
+      "edgeinscription",
+      "leaveposition",
+      "knot",
+      "shell",
+      "rearguard",
+      "lantern"
+     ],
+     "offered": [
+      "静哨交接",
+      "隘口试锋",
+      "封山前的裁定"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 15,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        15,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 30,
+      "endHp": 15,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "battle",
+        15,
+        25,
+        1
+       ],
+       [
+        "battle",
+        36,
+        30,
+        1
+       ],
+       [
+        "elite",
+        36,
+        12,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_10_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 28,
+     "deckSize": 36,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "越线取证",
+      "碎网放电",
+      "失败以后仍在走的钟"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 20,
+      "endHp": 30,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        36,
+        36,
+        1
+       ],
+       [
+        "elite",
+        36,
+        16,
+        1
+       ],
+       [
+        "battle",
+        19,
+        27,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 30,
+      "endHp": 26,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "battle",
+        36,
+        30,
+        1
+       ],
+       [
+        "elite",
+        36,
+        12,
+        1
+       ],
+       [
+        "battle",
+        15,
+        23,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_12_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 33,
+     "deckSize": 42,
+     "pack": "向明日借火",
+     "packCards": [
+      "tomorrow",
+      "traveler",
+      "sundial",
+      "auroraimpact",
+      "knot",
+      "lantern"
+     ],
+     "offered": [
+      "河谷值哨",
+      "向明日借火",
+      "名册末行"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 39,
+      "endHp": 14,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "elite",
+        36,
+        8,
+        1
+       ],
+       [
+        "battle",
+        11,
+        19,
+        1
+       ],
+       [
+        "elite",
+        22,
+        11,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 35,
+      "endHp": 18,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "elite",
+        36,
+        12,
+        1
+       ],
+       [
+        "battle",
+        15,
+        23,
+        1
+       ],
+       [
+        "elite",
+        26,
+        15,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_19_2",
+     "chapter": 1,
+     "type": "elite",
+     "hp": 15,
+     "deckSize": 30,
+     "pack": "向明日借火",
+     "packCards": [
+      "tomorrow",
+      "traveler",
+      "sundial",
+      "auroraimpact",
+      "knot",
+      "lantern"
+     ],
+     "offered": [
+      "越线取证",
+      "向明日借火",
+      "矮墙后三声号"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 16,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        15,
+        19,
+        1
+       ],
+       [
+        "elite",
+        22,
+        6,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 11,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 42,
+      "log": [
+       [
+        "battle",
+        15,
+        23,
+        1
+       ],
+       [
+        "elite",
+        26,
+        15,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_20_2",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 26,
+     "deckSize": 36,
+     "pack": "剑士的接防密令",
+     "packCards": [
+      "breaker",
+      "snowlinemandate",
+      "snowlinecourier",
+      "vanguard",
+      "traveler",
+      "rearguard"
+     ],
+     "offered": [
+      "封档复查",
+      "拾遗回程",
+      "剑士的接防密令"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 16,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 48,
+      "log": [
+       [
+        "elite",
+        26,
+        10,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 11,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 48,
+      "log": [
+       [
+        "elite",
+        26,
+        15,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_21_1",
+     "chapter": 1,
+     "type": "elite",
+     "hp": 18,
+     "deckSize": 42,
+     "pack": "隘口试锋",
+     "packCards": [
+      "edgeinscription",
+      "leaveposition",
+      "knot",
+      "shell",
+      "rearguard",
+      "lantern"
+     ],
+     "offered": [
+      "散席前留一息",
+      "断拍破阵",
+      "隘口试锋"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 48,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 48,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "route_29_0",
+     "chapter": 1,
+     "type": "boss",
+     "hp": 36,
+     "deckSize": 42,
+     "pack": "断网急救站",
+     "packCards": [
+      "shell",
+      "weaveanchor",
+      "mend",
+      "mend",
+      "pulse",
+      "meshling"
+     ],
+     "offered": [
+      "封档复查",
+      "断网急救站",
+      "熄灯后仍有人同诵"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": []
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 48,
+      "log": []
+     }
+    },
+    {
+     "node": "c2-N02",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 48,
+     "pack": "碎网放电",
+     "packCards": [
+      "spark",
+      "pulse",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial"
+     ],
+     "offered": [
+      "短号传令",
+      "押信过站",
+      "碎网放电"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 25,
+      "endHp": 17,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        33,
+        36,
+        1
+       ],
+       [
+        "battle",
+        36,
+        14,
+        1
+       ],
+       [
+        "battle",
+        17,
+        14,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 26,
+      "endHp": 30,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        33,
+        16,
+        1
+       ],
+       [
+        "battle",
+        33,
+        35,
+        1
+       ],
+       [
+        "battle",
+        36,
+        27,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-orbit-survey",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 60,
+     "pack": "合轨夜观",
+     "packCards": [
+      "offsetbeacon",
+      "conjunctionofficer",
+      "companionstar",
+      "orbitwatch",
+      "orbitapprentice",
+      "aphelion"
+     ],
+     "offered": [
+      "合轨夜观",
+      "断拍破阵",
+      "满编观测站"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 36,
+      "endHp": 24,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        27,
+        1
+       ],
+       [
+        "elite",
+        36,
+        24,
+        1
+       ],
+       [
+        "battle",
+        36,
+        21,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 36,
+      "endHp": 24,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "battle",
+        36,
+        27,
+        1
+       ],
+       [
+        "elite",
+        36,
+        24,
+        1
+       ],
+       [
+        "battle",
+        36,
+        21,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_11_2",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 30,
+     "deckSize": 60,
+     "pack": "押信过站",
+     "packCards": [
+      "courier",
+      "traveler",
+      "filament",
+      "weaveloom",
+      "evacuate",
+      "shell"
+     ],
+     "offered": [
+      "背风后勤站",
+      "押信过站",
+      "改签撤路"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 43,
+      "endHp": 11,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        24,
+        1
+       ],
+       [
+        "battle",
+        36,
+        21,
+        1
+       ],
+       [
+        "battle",
+        24,
+        8,
+        1
+       ]
+      ]
+     },
+     "claim": {
+      "end": "full",
+      "short": false,
+      "battles": 3,
+      "wins": 3,
+      "survived": true,
+      "hpLost": 43,
+      "endHp": 11,
+      "reachedBoss": false,
+      "deckSize": 60,
+      "log": [
+       [
+        "elite",
+        36,
+        24,
+        1
+       ],
+       [
+        "battle",
+        36,
+        21,
+        1
+       ],
+       [
+        "battle",
+        24,
+        8,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_20_0",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 24,
+     "deckSize": 60,
+     "pack": "断拍破阵",
+     "packCards": [
+      "offbeat",
+      "auroraimpact",
+      "warhunt",
+      "nailedroad",
+      "shell",
+      "lantern"
+     ],
+     "offered": [
+      "封进罐里的残火",
+      "残网回收站",
+      "断拍破阵"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 2,
+      "wins": 1,
+      "survived": false,
+      "hpLost": 52,
+      "endHp": 0,
+      "reachedBoss": true,
+      "deckSize": 47,
+      "log": [
+       [
+        "battle",
+        24,
+        8,
+        1
+       ],
+       [
+        "boss",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 2,
+      "wins": 2,
+      "survived": true,
+      "hpLost": 16,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 55,
+      "log": [
+       [
+        "battle",
+        24,
+        8,
+        1
+       ],
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-route_21_1",
+     "chapter": 2,
+     "type": "battle",
+     "hp": 11,
+     "deckSize": 60,
+     "pack": "剑士的接防密令",
+     "packCards": [
+      "breaker",
+      "snowlinemandate",
+      "snowlinecourier",
+      "vanguard",
+      "traveler",
+      "rearguard"
+     ],
+     "offered": [
+      "改签撤路",
+      "伤口齐沉",
+      "剑士的接防密令"
+     ],
+     "toDeck": 0,
+     "toCollection": 6,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": true,
+      "deckSize": 47,
+      "log": [
+       [
+        "boss",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 1,
+      "wins": 1,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": true,
+      "deckSize": 55,
+      "log": [
+       [
+        "boss",
+        36,
+        36,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "node": "c2-N09",
+     "chapter": 2,
+     "type": "boss",
+     "hp": 36,
+     "deckSize": 49,
+     "pack": "第二班旗手",
+     "packCards": [
+      "snowlinemandate",
+      "snowlinecourier",
+      "quartermaster",
+      "relayrider",
+      "veteran",
+      "rearguard"
+     ],
+     "offered": [
+      "第二班旗手",
+      "伤口齐沉",
+      "矮墙后三声号"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 49,
+      "log": []
+     },
+     "claim": {
+      "end": "chapterEnd",
+      "short": true,
+      "battles": 0,
+      "wins": 0,
+      "survived": true,
+      "hpLost": 0,
+      "endHp": 36,
+      "reachedBoss": false,
+      "deckSize": 55,
+      "log": []
+     }
+    }
+   ],
+   "finalDeck": 55
+  },
+  {
+   "seed": 106,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_4_1",
+    "chapter": 1,
+    "type": "elite",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0",
+    "route_4_1"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 36,
+     "hpAfter": 36,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 73.5
+    },
+    {
+     "node": "route_4_1",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_4_1",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 42,
+     "seconds": 119.5
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 36,
+     "deckSize": 30,
+     "pack": "钉路守望",
+     "packCards": [
+      "nailedroad",
+      "warhunt",
+      "fracture",
+      "lantern",
+      "shell",
+      "pulse"
+     ],
+     "offered": [
+      "河谷值哨",
+      "钉路守望",
+      "林口交班"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 36,
+      "log": [
+       [
+        "elite",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 42,
+      "log": [
+       [
+        "elite",
+        36,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "finalDeck": 42
+  },
+  {
+   "seed": 107,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 118.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 108,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_9_1",
+    "chapter": 1,
+    "type": "elite",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0",
+    "route_9_1"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 17,
+     "hpAfter": 20,
+     "win": true,
+     "deckSize": 30,
+     "seconds": 69.5
+    },
+    {
+     "node": "route_9_1",
+     "chapter": 1,
+     "type": "elite",
+     "enemy": "route_9_1",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 177.5
+    }
+   ],
+   "branches": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "hp": 20,
+     "deckSize": 30,
+     "pack": "并线试通",
+     "packCards": [
+      "meshling",
+      "meshling",
+      "filament",
+      "weaveloom",
+      "weaveanchor",
+      "knot"
+     ],
+     "offered": [
+      "遗页上的两笔",
+      "断网急救站",
+      "并线试通"
+     ],
+     "toDeck": 6,
+     "toCollection": 0,
+     "skip": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "elite",
+        36,
+        0,
+        0
+       ]
+      ]
+     },
+     "claim": {
+      "end": "dead",
+      "short": true,
+      "battles": 1,
+      "wins": 0,
+      "survived": false,
+      "hpLost": 36,
+      "endHp": 0,
+      "reachedBoss": false,
+      "deckSize": 30,
+      "log": [
+       [
+        "elite",
+        36,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "finalDeck": 30
+  }
+ ]
+}

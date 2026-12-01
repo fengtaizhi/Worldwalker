@@ -1,0 +1,604 @@
+[
+ {
+  "key": "finalverse",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "aphelion",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "ritual",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "snowlinemandate",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "lastchair",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "keepbreath",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "rallyhorn",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "echo",
+  "games": 48,
+  "drawn": 85,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "relief",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "archive",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "reverseseating",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "lingeringchant",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "emptyinvitation",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "tacticalinsignia",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fullsortie",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "edict",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "reprieve",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fixedchart",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fate",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "temperedsteelblade",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "temperedsteelshield",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "casualtyroll",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "eccentricring",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fallingstar",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "borrowed",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "challengebanner",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "recall",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fullsupport",
+  "games": 48,
+  "drawn": 90,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "monument",
+  "games": 48,
+  "drawn": 89,
+  "casts": 3,
+  "gamesWithCast": 1
+ },
+ {
+  "key": "fulltideverdict",
+  "games": 48,
+  "drawn": 90,
+  "casts": 5,
+  "gamesWithCast": 5
+ },
+ {
+  "key": "evacuate",
+  "games": 48,
+  "drawn": 90,
+  "casts": 14,
+  "gamesWithCast": 7
+ },
+ {
+  "key": "broker",
+  "games": 48,
+  "drawn": 91,
+  "casts": 19,
+  "gamesWithCast": 16
+ },
+ {
+  "key": "ember",
+  "games": 48,
+  "drawn": 57,
+  "casts": 19,
+  "gamesWithCast": 18
+ },
+ {
+  "key": "leaveposition",
+  "games": 48,
+  "drawn": 87,
+  "casts": 33,
+  "gamesWithCast": 19
+ },
+ {
+  "key": "siphonblade",
+  "games": 48,
+  "drawn": 86,
+  "casts": 38,
+  "gamesWithCast": 19
+ },
+ {
+  "key": "borrowedshape",
+  "games": 48,
+  "drawn": 84,
+  "casts": 41,
+  "gamesWithCast": 30
+ },
+ {
+  "key": "derail",
+  "games": 48,
+  "drawn": 83,
+  "casts": 48,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "finalverdict",
+  "games": 48,
+  "drawn": 80,
+  "casts": 48,
+  "gamesWithCast": 41
+ },
+ {
+  "key": "dephase",
+  "games": 48,
+  "drawn": 85,
+  "casts": 52,
+  "gamesWithCast": 40
+ },
+ {
+  "key": "avalanche",
+  "games": 48,
+  "drawn": 88,
+  "casts": 57,
+  "gamesWithCast": 29
+ },
+ {
+  "key": "sinkline",
+  "games": 48,
+  "drawn": 89,
+  "casts": 62,
+  "gamesWithCast": 36
+ },
+ {
+  "key": "offbeat",
+  "games": 48,
+  "drawn": 85,
+  "casts": 62,
+  "gamesWithCast": 41
+ },
+ {
+  "key": "hell",
+  "games": 48,
+  "drawn": 83,
+  "casts": 67,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "deckindex",
+  "games": 48,
+  "drawn": 89,
+  "casts": 73,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "gale",
+  "games": 48,
+  "drawn": 83,
+  "casts": 72,
+  "gamesWithCast": 40
+ },
+ {
+  "key": "winter",
+  "games": 48,
+  "drawn": 89,
+  "casts": 79,
+  "gamesWithCast": 34
+ },
+ {
+  "key": "warhunt",
+  "games": 48,
+  "drawn": 82,
+  "casts": 76,
+  "gamesWithCast": 43
+ },
+ {
+  "key": "tidecut",
+  "games": 48,
+  "drawn": 80,
+  "casts": 76,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "stalledastrolabe",
+  "games": 48,
+  "drawn": 77,
+  "casts": 74,
+  "gamesWithCast": 41
+ },
+ {
+  "key": "nailedroad",
+  "games": 48,
+  "drawn": 81,
+  "casts": 79,
+  "gamesWithCast": 44
+ },
+ {
+  "key": "auroraimpact",
+  "games": 48,
+  "drawn": 81,
+  "casts": 79,
+  "gamesWithCast": 43
+ },
+ {
+  "key": "retrogradecomet",
+  "games": 48,
+  "drawn": 78,
+  "casts": 77,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "seal",
+  "games": 48,
+  "drawn": 77,
+  "casts": 78,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "ceasefire",
+  "games": 48,
+  "drawn": 77,
+  "casts": 78,
+  "gamesWithCast": 41
+ },
+ {
+  "key": "fracture",
+  "games": 48,
+  "drawn": 78,
+  "casts": 80,
+  "gamesWithCast": 44
+ },
+ {
+  "key": "delaynote",
+  "games": 48,
+  "drawn": 77,
+  "casts": 79,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "emptyboard",
+  "games": 48,
+  "drawn": 73,
+  "casts": 90,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "mend",
+  "games": 48,
+  "drawn": 145,
+  "casts": 186,
+  "gamesWithCast": 48
+ },
+ {
+  "key": "orbitaltide",
+  "games": 48,
+  "drawn": 64,
+  "casts": 87,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "doubletide",
+  "games": 48,
+  "drawn": 63,
+  "casts": 87,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "observatory",
+  "games": 48,
+  "drawn": 66,
+  "casts": 92,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "contract",
+  "games": 48,
+  "drawn": 63,
+  "casts": 89,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "hasteinscription",
+  "games": 48,
+  "drawn": 60,
+  "casts": 85,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "snowdispatch",
+  "games": 48,
+  "drawn": 60,
+  "casts": 86,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "tidetable",
+  "games": 48,
+  "drawn": 60,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "rollcall",
+  "games": 48,
+  "drawn": 60,
+  "casts": 89,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "pulse",
+  "games": 48,
+  "drawn": 99,
+  "casts": 149,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "sundial",
+  "games": 48,
+  "drawn": 58,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "dualtidemark",
+  "games": 48,
+  "drawn": 56,
+  "casts": 86,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "tidemark",
+  "games": 48,
+  "drawn": 56,
+  "casts": 86,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "edgeinscription",
+  "games": 48,
+  "drawn": 54,
+  "casts": 84,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "weaveloom",
+  "games": 48,
+  "drawn": 91,
+  "casts": 143,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "tidegate",
+  "games": 48,
+  "drawn": 56,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "soulkiln",
+  "games": 48,
+  "drawn": 55,
+  "casts": 87,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "ashdraw",
+  "games": 48,
+  "drawn": 60,
+  "casts": 95,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "reignite",
+  "games": 48,
+  "drawn": 55,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "tidecutline",
+  "games": 48,
+  "drawn": 55,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "ebbhaul",
+  "games": 48,
+  "drawn": 56,
+  "casts": 91,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "flowcall",
+  "games": 48,
+  "drawn": 53,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "vigorinscription",
+  "games": 48,
+  "drawn": 52,
+  "casts": 88,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "flowrule",
+  "games": 48,
+  "drawn": 52,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "frozenline",
+  "games": 48,
+  "drawn": 52,
+  "casts": 88,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "balanceinscription",
+  "games": 48,
+  "drawn": 50,
+  "casts": 85,
+  "gamesWithCast": 46
+ },
+ {
+  "key": "ebbcache",
+  "games": 48,
+  "drawn": 53,
+  "casts": 92,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "tomorrow",
+  "games": 48,
+  "drawn": 51,
+  "casts": 90,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "backtiderule",
+  "games": 48,
+  "drawn": 49,
+  "casts": 88,
+  "gamesWithCast": 45
+ }
+]

@@ -1,0 +1,210 @@
+{
+ "from": "907a755fc396ae051ce1b41be0f4b608ec7f1dece6ce92f49abf20df14727732",
+ "cards": {
+  "companionstar": {
+   "atk": 1,
+   "hp": 2,
+   "deploy": 3
+  },
+  "leafcourier": {
+   "atk": 1,
+   "hp": 2,
+   "deploy": 7
+  },
+  "namescribe": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "snowlinecourier": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "orbitscribe": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "imp": {
+   "atk": 1,
+   "hp": 1,
+   "deploy": 5
+  },
+  "tidewatch": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 3
+  },
+  "cinderkeeper": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "unansweredseat": {
+   "atk": 2,
+   "hp": 2,
+   "deploy": 5
+  },
+  "medic": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "slopesurveyor": {
+   "atk": 2,
+   "hp": 2,
+   "deploy": 5
+  },
+  "scribe": {
+   "atk": 1,
+   "hp": 4,
+   "deploy": 5
+  },
+  "patrol": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "understudy": {
+   "atk": 1,
+   "hp": 5,
+   "deploy": 8
+  },
+  "bulwark": {
+   "atk": 1,
+   "hp": 5,
+   "deploy": 5
+  },
+  "orbitapprentice": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 4
+  },
+  "thresholdkeeper": {
+   "atk": 1,
+   "hp": 6,
+   "deploy": 6
+  },
+  "offsetbeacon": {
+   "atk": 2,
+   "hp": 3,
+   "deploy": 5
+  },
+  "bloodtax": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 4
+  },
+  "traveler": {
+   "atk": 2,
+   "hp": 3,
+   "deploy": 6
+  },
+  "undertowdiver": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 5
+  },
+  "veteran": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 15
+  },
+  "rewinder": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 8
+  },
+  "tidepicker": {
+   "atk": 1,
+   "hp": 3,
+   "deploy": 3
+  },
+  "bloodkindlevanguard": {
+   "atk": 2,
+   "hp": 3,
+   "deploy": 5
+  },
+  "misnamedwitness": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 7
+  },
+  "lineweaver": {
+   "atk": 1,
+   "hp": 4,
+   "deploy": 4
+  },
+  "courier": {
+   "atk": 2,
+   "hp": 2,
+   "deploy": 12
+  },
+  "rebirth": {
+   "atk": 2,
+   "hp": 1,
+   "deploy": 5
+  },
+  "ashvessel": {
+   "atk": 2,
+   "hp": 4,
+   "deploy": 6
+  },
+  "recorder": {
+   "atk": 2,
+   "hp": 5,
+   "deploy": 6
+  },
+  "ebbwarden": {
+   "atk": 2,
+   "hp": 5,
+   "deploy": 6
+  },
+  "ebbguard": {
+   "atk": 2,
+   "hp": 5,
+   "deploy": 5
+  },
+  "guard": {
+   "atk": 1,
+   "hp": 6,
+   "deploy": 6
+  },
+  "unquenchedblade": {
+   "atk": 5,
+   "hp": 2,
+   "deploy": 4
+  },
+  "perihelionsentry": {
+   "atk": 2,
+   "hp": 6,
+   "deploy": 7
+  },
+  "quartermaster": {
+   "atk": 1,
+   "hp": 5,
+   "deploy": 6
+  },
+  "vanguard": {
+   "atk": 2,
+   "hp": 2,
+   "deploy": 3
+  },
+  "relayrider": {
+   "atk": 2,
+   "hp": 2,
+   "deploy": 4
+  },
+  "sacrifice": {
+   "atk": 1,
+   "hp": 2,
+   "deploy": 5
+  },
+  "rearguard": {
+   "atk": 2,
+   "hp": 6,
+   "deploy": 7
+  }
+ }
+}

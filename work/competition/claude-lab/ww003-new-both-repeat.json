@@ -1,0 +1,309 @@
+{
+ "label": "new-both-repeat",
+ "html": "26026718f32423901c1e916fc8a62a0df789e6ea28a436722287c1c4b48bbbdc",
+ "iso": "none",
+ "ai": "entry-v2d-base (engine AI battles, v2 routing/packs/camps)",
+ "contestantSha": "70c05991b744b108766131b17182780c1fa32e475dec1976b2219f3ebebc7c28",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "at": "2026-11-29T00:07:10.263Z",
+ "seconds": 0,
+ "rows": [
+  {
+   "seed": 101,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 95.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 102,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 51.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 103,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 57.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 104,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 98.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 105,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 109.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 106,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 104.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 107,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 118.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  },
+  {
+   "seed": 108,
+   "outcome": "lost",
+   "chapterReached": 1,
+   "cleared": false,
+   "reachedBoss1": false,
+   "reachedBoss2": false,
+   "deathBeforeBoss": true,
+   "firstLoss": {
+    "node": "route_0_0",
+    "chapter": 1,
+    "type": "battle",
+    "startHp": 36
+   },
+   "finalHp": 0,
+   "bossWins": [],
+   "encounters": [
+    "route_0_0"
+   ],
+   "battles": [
+    {
+     "node": "route_0_0",
+     "chapter": 1,
+     "type": "battle",
+     "enemy": "route_0_0",
+     "startHp": 36,
+     "endHp": 0,
+     "hpAfter": 0,
+     "win": false,
+     "deckSize": 30,
+     "seconds": 173.5
+    }
+   ],
+   "branches": [],
+   "finalDeck": 30
+  }
+ ]
+}
