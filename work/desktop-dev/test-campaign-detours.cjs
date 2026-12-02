@@ -150,8 +150,10 @@ assert.equal(JSON.stringify(burnRun),snapshot);
 C.editByBurn(burnRun,rebuilt,nextCollection,cost,offered);
 assert.equal(burnRun.deck[0],'tomorrow');
 assert.equal(burnRun.collection.length,12);
+// 2026-12-02: repeatable. Below 16 collection cards it is unavailable; at 16 again it can be used in the same chapter.
+assert(!C.canBurnRebuild(burnRun));
 burnRun.collection.push(...Array(16).fill('spark'));
-assert(!C.canBurnRebuild(JSON.parse(JSON.stringify(burnRun))));
+assert(C.canBurnRebuild(JSON.parse(JSON.stringify(burnRun))));
 realm.WorldwalkerChapterTwo.start(C,burnRun,true);
 assert.equal(burnRun.chapter,2);
 assert(C.canBurnRebuild(burnRun));

@@ -164,8 +164,9 @@ function installCampaignPreparation(C) {
   return true;
  };
  C.burnRebuildCost=run=>Math.ceil(run.collection.length/2);
- C.canBurnRebuild=run=>run.mode!=='endless'&&run.phase==='map'&&run.collection.length>=16&&
-  !(run.burnRebuildChapters||[]).includes(run.chapter||1);
+ // 2026-12-02 (owner): no longer once per chapter. Each use burns half the collection, so the 16-card threshold is
+ // the natural cooldown. burnRebuildChapters is still written (old saves, statistics) but no longer blocks a rebuild.
+ C.canBurnRebuild=run=>run.mode!=='endless'&&run.phase==='map'&&run.collection.length>=16;
  C.reserveAfterBurn=(run,cost,cards)=>{
   if(!C.canBurnRebuild(run)||cost!==C.burnRebuildCost(run)||cards.length!==cost)
    throw Error('烧牌数量或本章使用资格已变更。 / Burn cost or chapter eligibility changed.');

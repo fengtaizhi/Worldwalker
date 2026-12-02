@@ -41,9 +41,8 @@ editor=function(readonly=false){
   body.insertAdjacentHTML('afterbegin',`<p>${prepText('重组碎片','Reassembly fragments')} ${count} ·
    <button type="button" data-fragment-edit ${count<2?'disabled':''}>${prepText('使用 2 个碎片远程编组','Rebuild for 2 fragments')}</button>
    <button type="button" data-burn-edit ${C.canBurnRebuild(run)?'':'disabled'}>${prepText('烧牌重组','Burn cards to rebuild')}</button>
-   <small>${(run.burnRebuildChapters||[]).includes(run.chapter||1)?prepText('本章已使用','Used this chapter'):
-    run.collection.length<16?prepText('需要至少 16 张收藏牌','Requires 16 cards in your collection'):
-    prepText(`本章一次 · 烧 ${C.burnRebuildCost(run)} 张收藏牌`,`Once this chapter · Burn ${C.burnRebuildCost(run)} collection cards`)}</small></p>`);
+   <small>${run.collection.length<16?prepText('需要至少 16 张收藏牌','Requires 16 cards in your collection'):
+    prepText(`烧 ${C.burnRebuildCost(run)} 张收藏牌 · 收藏满 16 张即可再用`,`Burn ${C.burnRebuildCost(run)} collection cards · Usable again at 16 cards`)}</small></p>`);
  }else if(draft?.burn){
   $('modalTitle').textContent=prepText('烧牌重组','Burn cards to rebuild');
   const burn=draft.burn;

@@ -1,0 +1,1623 @@
+{
+ "html": "cb73848173bcaee052915ba52fd5a80dbe988f5332c108ca75672d621b746b36",
+ "games": 24,
+ "rows": [
+  {
+   "id": "c2-N02",
+   "name": "雪线扣查巡逻队",
+   "base": {
+    "win": 0.8333333333333334,
+    "hpLost": 11.458333333333334
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1.3,
+    "hp": 40,
+    "win": 0.8333333333333334,
+    "hpLost": 16.541666666666668,
+    "counts": {
+     "balanceinscription": 2,
+     "fracture": 1,
+     "lantern": 4,
+     "medic": 1,
+     "quartermaster": 4,
+     "rearguard": 2,
+     "relayrider": 3,
+     "siegewalker": 2,
+     "snowlinecourier": 1,
+     "vanguard": 2,
+     "wayfarer": 2,
+     "bulwark": 4,
+     "breaker": 2
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.8333333333333334,
+     "hpLost": 11.458333333333334,
+     "counts": {
+      "balanceinscription": 2,
+      "fracture": 4,
+      "lantern": 4,
+      "medic": 1,
+      "quartermaster": 2,
+      "rearguard": 2,
+      "relayrider": 3,
+      "relief": 3,
+      "siegewalker": 2,
+      "snowdispatch": 2,
+      "snowlinecourier": 1,
+      "vanguard": 2,
+      "wayfarer": 2
+     },
+     "hp": 31
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.9166666666666666,
+     "hpLost": 12.958333333333334,
+     "counts": {
+      "balanceinscription": 2,
+      "fracture": 4,
+      "lantern": 4,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowdispatch": 1,
+      "snowlinecourier": 1,
+      "vanguard": 2,
+      "wayfarer": 2,
+      "bulwark": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.9166666666666666,
+     "hpLost": 12.958333333333334,
+     "counts": {
+      "balanceinscription": 2,
+      "fracture": 4,
+      "lantern": 4,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowdispatch": 1,
+      "snowlinecourier": 1,
+      "vanguard": 2,
+      "wayfarer": 2,
+      "bulwark": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.8333333333333334,
+     "hpLost": 16.208333333333332,
+     "counts": {
+      "balanceinscription": 2,
+      "fracture": 1,
+      "lantern": 4,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowlinecourier": 1,
+      "vanguard": 2,
+      "wayfarer": 2,
+      "bulwark": 4,
+      "breaker": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.8333333333333334,
+     "hpLost": 16.541666666666668,
+     "counts": {
+      "balanceinscription": 2,
+      "fracture": 1,
+      "lantern": 4,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowlinecourier": 1,
+      "vanguard": 2,
+      "wayfarer": 2,
+      "bulwark": 4,
+      "breaker": 2
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.9166666666666666,
+     "hpLost": 12.375,
+     "counts": {
+      "balanceinscription": 2,
+      "lantern": 1,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowlinecourier": 1,
+      "vanguard": 4,
+      "wayfarer": 2,
+      "bulwark": 4,
+      "breaker": 4
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.9166666666666666,
+     "hpLost": 12.375,
+     "counts": {
+      "balanceinscription": 2,
+      "lantern": 1,
+      "medic": 1,
+      "quartermaster": 4,
+      "rearguard": 2,
+      "relayrider": 3,
+      "siegewalker": 2,
+      "snowlinecourier": 1,
+      "vanguard": 4,
+      "wayfarer": 2,
+      "bulwark": 4,
+      "breaker": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch2-shadow-probe",
+   "skipped": true
+  },
+  {
+   "id": "c2-optional-ember-buyers",
+   "name": "带着余火的流亡买家",
+   "base": {
+    "win": 0.9583333333333334,
+    "hpLost": 7.958333333333333
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1.3,
+    "hp": 40,
+    "win": 0.75,
+    "hpLost": 14.708333333333334,
+    "counts": {
+     "ashharvester": 4,
+     "ashvessel": 2,
+     "cinderkeeper": 4,
+     "guard": 4,
+     "imp": 4,
+     "mend": 2,
+     "namescribe": 2,
+     "sacrifice": 2,
+     "unansweredseat": 1,
+     "thresholdkeeper": 4,
+     "rebirth": 1
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.9583333333333334,
+     "hpLost": 7.958333333333333,
+     "counts": {
+      "ashharvester": 4,
+      "ashvessel": 2,
+      "broker": 1,
+      "cinderkeeper": 4,
+      "emptyinvitation": 2,
+      "guard": 2,
+      "imp": 3,
+      "lingeringchant": 1,
+      "mend": 2,
+      "namescribe": 2,
+      "reverseseating": 1,
+      "sacrifice": 3,
+      "soulkiln": 2,
+      "unansweredseat": 1
+     },
+     "hp": 31
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.7916666666666666,
+     "hpLost": 14.333333333333334,
+     "counts": {
+      "ashharvester": 4,
+      "ashvessel": 2,
+      "broker": 1,
+      "cinderkeeper": 4,
+      "guard": 4,
+      "imp": 3,
+      "mend": 2,
+      "namescribe": 2,
+      "sacrifice": 3,
+      "soulkiln": 2,
+      "unansweredseat": 1,
+      "thresholdkeeper": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.7916666666666666,
+     "hpLost": 14.333333333333334,
+     "counts": {
+      "ashharvester": 4,
+      "ashvessel": 2,
+      "broker": 1,
+      "cinderkeeper": 4,
+      "guard": 4,
+      "imp": 3,
+      "mend": 2,
+      "namescribe": 2,
+      "sacrifice": 3,
+      "soulkiln": 2,
+      "unansweredseat": 1,
+      "thresholdkeeper": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.7916666666666666,
+     "hpLost": 14.625,
+     "counts": {
+      "ashharvester": 4,
+      "ashvessel": 2,
+      "cinderkeeper": 4,
+      "guard": 4,
+      "imp": 4,
+      "mend": 2,
+      "namescribe": 2,
+      "sacrifice": 2,
+      "unansweredseat": 1,
+      "thresholdkeeper": 4,
+      "rebirth": 1
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.75,
+     "hpLost": 14.708333333333334,
+     "counts": {
+      "ashharvester": 4,
+      "ashvessel": 2,
+      "cinderkeeper": 4,
+      "guard": 4,
+      "imp": 4,
+      "mend": 2,
+      "namescribe": 2,
+      "sacrifice": 2,
+      "unansweredseat": 1,
+      "thresholdkeeper": 4,
+      "rebirth": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-N06",
+   "name": "山侧伤员接替队",
+   "base": {
+    "win": 0.8333333333333334,
+    "hpLost": 16.541666666666668
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1.3,
+    "hp": 47,
+    "win": 0.875,
+    "hpLost": 15.416666666666666,
+    "counts": {
+     "rearguard": 5,
+     "relayrider": 2,
+     "medic": 1,
+     "quartermaster": 4,
+     "veteran": 2,
+     "snowlinecourier": 1,
+     "vanguard": 3,
+     "siegewalker": 3,
+     "fracture": 2,
+     "balanceinscription": 1,
+     "bulwark": 4,
+     "breaker": 2
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.8333333333333334,
+     "hpLost": 16.541666666666668,
+     "counts": {
+      "rearguard": 5,
+      "relayrider": 2,
+      "medic": 1,
+      "quartermaster": 2,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 3,
+      "siegewalker": 3,
+      "relief": 3,
+      "snowdispatch": 2,
+      "snowlinemandate": 1,
+      "fracture": 3,
+      "casualtyroll": 1,
+      "balanceinscription": 1
+     },
+     "hp": 36
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 36,
+     "win": 1,
+     "hpLost": 8.666666666666666,
+     "counts": {
+      "rearguard": 5,
+      "relayrider": 2,
+      "medic": 1,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 3,
+      "siegewalker": 3,
+      "snowdispatch": 2,
+      "fracture": 3,
+      "casualtyroll": 1,
+      "balanceinscription": 1,
+      "bulwark": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 1,
+     "hpLost": 8.666666666666666,
+     "counts": {
+      "rearguard": 5,
+      "relayrider": 2,
+      "medic": 1,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 3,
+      "siegewalker": 3,
+      "snowdispatch": 2,
+      "fracture": 3,
+      "casualtyroll": 1,
+      "balanceinscription": 1,
+      "bulwark": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 36,
+     "win": 0.875,
+     "hpLost": 15.291666666666666,
+     "counts": {
+      "rearguard": 5,
+      "relayrider": 2,
+      "medic": 1,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 3,
+      "siegewalker": 3,
+      "fracture": 2,
+      "balanceinscription": 1,
+      "bulwark": 4,
+      "breaker": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 0.875,
+     "hpLost": 15.416666666666666,
+     "counts": {
+      "rearguard": 5,
+      "relayrider": 2,
+      "medic": 1,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 3,
+      "siegewalker": 3,
+      "fracture": 2,
+      "balanceinscription": 1,
+      "bulwark": 4,
+      "breaker": 2
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1,
+     "hp": 36,
+     "win": 0.9583333333333334,
+     "hpLost": 16.625,
+     "counts": {
+      "rearguard": 5,
+      "medic": 2,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 4,
+      "siegewalker": 3,
+      "balanceinscription": 1,
+      "bulwark": 4,
+      "breaker": 4
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 0.9583333333333334,
+     "hpLost": 16.625,
+     "counts": {
+      "rearguard": 5,
+      "medic": 2,
+      "quartermaster": 4,
+      "veteran": 2,
+      "snowlinecourier": 1,
+      "vanguard": 4,
+      "siegewalker": 3,
+      "balanceinscription": 1,
+      "bulwark": 4,
+      "breaker": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch2-shadow-seal",
+   "name": "封缄复核队",
+   "base": {
+    "win": 0.75,
+    "hpLost": 16.25
+   },
+   "chosen": {
+    "k": 4,
+    "hpx": 1,
+    "hp": 37,
+    "win": 0.7083333333333334,
+    "hpLost": 18.916666666666668,
+    "counts": {
+     "arbiter": 6,
+     "balanceinscription": 2,
+     "delaynote": 3,
+     "recorder": 7,
+     "scribe": 1,
+     "shell": 2,
+     "siegewalker": 3,
+     "patrol": 4,
+     "rewinder": 2
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.75,
+     "hpLost": 16.25,
+     "counts": {
+      "arbiter": 6,
+      "balanceinscription": 2,
+      "borrowed": 1,
+      "delaynote": 3,
+      "recorder": 7,
+      "scribe": 1,
+      "seal": 3,
+      "shell": 2,
+      "siegewalker": 3,
+      "patrol": 2
+     },
+     "hp": 37
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.7083333333333334,
+     "hpLost": 18.916666666666668,
+     "counts": {
+      "arbiter": 6,
+      "balanceinscription": 2,
+      "delaynote": 3,
+      "recorder": 7,
+      "scribe": 1,
+      "shell": 2,
+      "siegewalker": 3,
+      "patrol": 4,
+      "rewinder": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.7083333333333334,
+     "hpLost": 18.958333333333332,
+     "counts": {
+      "arbiter": 6,
+      "balanceinscription": 2,
+      "delaynote": 3,
+      "recorder": 7,
+      "scribe": 1,
+      "shell": 2,
+      "siegewalker": 3,
+      "patrol": 4,
+      "rewinder": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch2-shadow-blackbox",
+   "name": "黑箱转运组",
+   "base": {
+    "win": 0.8333333333333334,
+    "hpLost": 18
+   },
+   "chosen": {
+    "k": 4,
+    "hpx": 1,
+    "hp": 37,
+    "win": 0.7083333333333334,
+    "hpLost": 21.5,
+    "counts": {
+     "auroraimpact": 1,
+     "balanceinscription": 2,
+     "edgeinscription": 2,
+     "nailedroad": 2,
+     "recorder": 5,
+     "scribe": 1,
+     "shell": 3,
+     "siegewalker": 3,
+     "warhunt": 2,
+     "weaveanchor": 2,
+     "arbiter": 2,
+     "patrol": 4,
+     "rewinder": 1
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.8333333333333334,
+     "hpLost": 18,
+     "counts": {
+      "auroraimpact": 1,
+      "balanceinscription": 2,
+      "edgeinscription": 2,
+      "fracture": 3,
+      "nailedroad": 2,
+      "recorder": 5,
+      "scribe": 1,
+      "seal": 1,
+      "shell": 3,
+      "siegewalker": 3,
+      "warhunt": 2,
+      "weaveanchor": 2,
+      "arbiter": 2,
+      "patrol": 1
+     },
+     "hp": 37
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.7083333333333334,
+     "hpLost": 21.5,
+     "counts": {
+      "auroraimpact": 1,
+      "balanceinscription": 2,
+      "edgeinscription": 2,
+      "nailedroad": 2,
+      "recorder": 5,
+      "scribe": 1,
+      "shell": 3,
+      "siegewalker": 3,
+      "warhunt": 2,
+      "weaveanchor": 2,
+      "arbiter": 2,
+      "patrol": 4,
+      "rewinder": 1
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.625,
+     "hpLost": 25.291666666666668,
+     "counts": {
+      "auroraimpact": 1,
+      "balanceinscription": 2,
+      "edgeinscription": 2,
+      "nailedroad": 2,
+      "recorder": 5,
+      "scribe": 1,
+      "shell": 3,
+      "siegewalker": 3,
+      "warhunt": 2,
+      "weaveanchor": 2,
+      "arbiter": 2,
+      "patrol": 4,
+      "rewinder": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-optional-gray-crate",
+   "name": "灰箱押运队",
+   "base": {
+    "win": 0.875,
+    "hpLost": 13
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1,
+    "hp": 37,
+    "win": 0.75,
+    "hpLost": 16.166666666666668,
+    "counts": {
+     "bloodkindlevanguard": 4,
+     "brokencragguard": 2,
+     "fracture": 1,
+     "lantern": 5,
+     "mend": 2,
+     "rearguard": 3,
+     "siegewalker": 2,
+     "traveler": 3,
+     "wayfarer": 1,
+     "armschampion": 4,
+     "bloodtax": 3
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.875,
+     "hpLost": 13,
+     "counts": {
+      "bloodkindlevanguard": 3,
+      "brokencragguard": 2,
+      "challengebanner": 1,
+      "fracture": 3,
+      "lantern": 5,
+      "mend": 2,
+      "rearguard": 3,
+      "siegewalker": 2,
+      "temperedsteelblade": 3,
+      "temperedsteelshield": 2,
+      "traveler": 3,
+      "wayfarer": 1
+     },
+     "hp": 37
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.875,
+     "hpLost": 11.541666666666666,
+     "counts": {
+      "bloodkindlevanguard": 3,
+      "brokencragguard": 2,
+      "fracture": 3,
+      "lantern": 5,
+      "mend": 2,
+      "rearguard": 3,
+      "siegewalker": 2,
+      "temperedsteelshield": 2,
+      "traveler": 3,
+      "wayfarer": 1,
+      "armschampion": 4
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.8333333333333334,
+     "hpLost": 13.041666666666666,
+     "counts": {
+      "bloodkindlevanguard": 3,
+      "brokencragguard": 2,
+      "fracture": 3,
+      "lantern": 5,
+      "mend": 2,
+      "rearguard": 3,
+      "siegewalker": 2,
+      "temperedsteelshield": 2,
+      "traveler": 3,
+      "wayfarer": 1,
+      "armschampion": 4
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.75,
+     "hpLost": 16.166666666666668,
+     "counts": {
+      "bloodkindlevanguard": 4,
+      "brokencragguard": 2,
+      "fracture": 1,
+      "lantern": 5,
+      "mend": 2,
+      "rearguard": 3,
+      "siegewalker": 2,
+      "traveler": 3,
+      "wayfarer": 1,
+      "armschampion": 4,
+      "bloodtax": 3
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.75,
+     "hpLost": 18.083333333333332,
+     "counts": {
+      "bloodkindlevanguard": 4,
+      "brokencragguard": 2,
+      "fracture": 1,
+      "lantern": 5,
+      "mend": 2,
+      "rearguard": 3,
+      "siegewalker": 2,
+      "traveler": 3,
+      "wayfarer": 1,
+      "armschampion": 4,
+      "bloodtax": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-optional-failed-echo",
+   "name": "废仪名册的余响",
+   "base": {
+    "win": 0.8333333333333334,
+    "hpLost": 18.375
+   },
+   "chosen": {
+    "k": 4,
+    "hpx": 1.3,
+    "hp": 48,
+    "win": 0.7916666666666666,
+    "hpLost": 17.625,
+    "counts": {
+     "ashharvester": 3,
+     "ashvessel": 2,
+     "cinderkeeper": 2,
+     "fracture": 3,
+     "guard": 4,
+     "lantern": 3,
+     "misnamedwitness": 1,
+     "namescribe": 3,
+     "rearguard": 2,
+     "reverseseating": 1,
+     "siegewalker": 2,
+     "unansweredseat": 2,
+     "thresholdkeeper": 2
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.8333333333333334,
+     "hpLost": 18.375,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 2,
+      "emptyinvitation": 3,
+      "finalverse": 1,
+      "fracture": 3,
+      "guard": 2,
+      "lantern": 3,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "reverseseating": 1,
+      "siegewalker": 2,
+      "unansweredseat": 2
+     },
+     "hp": 37
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.7916666666666666,
+     "hpLost": 15.833333333333334,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 2,
+      "fracture": 3,
+      "guard": 4,
+      "lantern": 3,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "reverseseating": 1,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.7916666666666666,
+     "hpLost": 17.625,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 2,
+      "fracture": 3,
+      "guard": 4,
+      "lantern": 3,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "reverseseating": 1,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.8333333333333334,
+     "hpLost": 15,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 2,
+      "guard": 4,
+      "lantern": 3,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 4,
+      "imp": 2
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.8333333333333334,
+     "hpLost": 15,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 2,
+      "guard": 4,
+      "lantern": 3,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 4,
+      "imp": 2
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1,
+     "hp": 37,
+     "win": 0.7916666666666666,
+     "hpLost": 13.083333333333334,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 1,
+      "guard": 4,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 4,
+      "imp": 4,
+      "rebirth": 2
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1.3,
+     "hp": 48,
+     "win": 0.7916666666666666,
+     "hpLost": 13.541666666666666,
+     "counts": {
+      "ashharvester": 3,
+      "ashvessel": 2,
+      "cinderkeeper": 1,
+      "guard": 4,
+      "misnamedwitness": 1,
+      "namescribe": 3,
+      "rearguard": 2,
+      "siegewalker": 2,
+      "unansweredseat": 2,
+      "thresholdkeeper": 4,
+      "imp": 4,
+      "rebirth": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-N09",
+   "name": "扣留线驻防指挥官",
+   "base": {
+    "win": 0.7083333333333334,
+    "hpLost": 23.25
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1.3,
+    "hp": 57,
+    "win": 0.7916666666666666,
+    "hpLost": 22,
+    "counts": {
+     "breaker": 4,
+     "vanguard": 3,
+     "rearguard": 3,
+     "veteran": 2,
+     "quartermaster": 4,
+     "relayrider": 2,
+     "bulwark": 4,
+     "fracture": 4,
+     "auroraimpact": 2,
+     "siegewalker": 1,
+     "balanceinscription": 1
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.7083333333333334,
+     "hpLost": 23.25,
+     "counts": {
+      "breaker": 3,
+      "vanguard": 2,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 1,
+      "relayrider": 2,
+      "bulwark": 1,
+      "offbeat": 2,
+      "fracture": 4,
+      "relief": 3,
+      "snowlinemandate": 2,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1,
+      "hasteinscription": 1
+     },
+     "hp": 44
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 44,
+     "win": 0.875,
+     "hpLost": 16.416666666666668,
+     "counts": {
+      "breaker": 3,
+      "vanguard": 2,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 2,
+      "fracture": 4,
+      "relief": 1,
+      "snowlinemandate": 2,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1,
+      "hasteinscription": 1
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 57,
+     "win": 0.875,
+     "hpLost": 16.333333333333332,
+     "counts": {
+      "breaker": 3,
+      "vanguard": 2,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 2,
+      "fracture": 4,
+      "relief": 1,
+      "snowlinemandate": 2,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1,
+      "hasteinscription": 1
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 44,
+     "win": 0.7916666666666666,
+     "hpLost": 21.791666666666668,
+     "counts": {
+      "breaker": 4,
+      "vanguard": 3,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 4,
+      "fracture": 4,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 57,
+     "win": 0.7916666666666666,
+     "hpLost": 22,
+     "counts": {
+      "breaker": 4,
+      "vanguard": 3,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 4,
+      "fracture": 4,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1,
+     "hp": 44,
+     "win": 1,
+     "hpLost": 11.875,
+     "counts": {
+      "breaker": 4,
+      "vanguard": 4,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 4,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1,
+      "medic": 3
+     }
+    },
+    {
+     "k": 12,
+     "hpx": 1.3,
+     "hp": 57,
+     "win": 0.9583333333333334,
+     "hpLost": 11.458333333333334,
+     "counts": {
+      "breaker": 4,
+      "vanguard": 4,
+      "rearguard": 3,
+      "veteran": 2,
+      "quartermaster": 4,
+      "relayrider": 2,
+      "bulwark": 4,
+      "auroraimpact": 2,
+      "siegewalker": 1,
+      "balanceinscription": 1,
+      "medic": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-orbit-survey",
+   "name": "星轨测轨队",
+   "base": {
+    "win": 0.875,
+    "hpLost": 12.916666666666666
+   },
+   "chosen": {
+    "k": 4,
+    "hpx": 1,
+    "hp": 30,
+    "win": 0.6666666666666666,
+    "hpLost": 24.041666666666668,
+    "counts": {
+     "companionstar": 2,
+     "conjunctionofficer": 2,
+     "longcyclecolossus": 4,
+     "offsetbeacon": 2,
+     "orbitapprentice": 3,
+     "orbitscribe": 2,
+     "orbitwatch": 4,
+     "perihelionsentry": 3,
+     "retrogradecomet": 3,
+     "siegewalker": 2,
+     "armillary": 3
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.875,
+     "hpLost": 12.916666666666666,
+     "counts": {
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "dephase": 1,
+      "eccentricring": 2,
+      "longcyclecolossus": 2,
+      "offsetbeacon": 2,
+      "orbitapprentice": 3,
+      "orbitscribe": 2,
+      "orbitwatch": 4,
+      "perihelionsentry": 3,
+      "retrogradecomet": 3,
+      "siegewalker": 2,
+      "stalledastrolabe": 1,
+      "armillary": 1
+     },
+     "hp": 30
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 30,
+     "win": 0.6666666666666666,
+     "hpLost": 24.041666666666668,
+     "counts": {
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "longcyclecolossus": 4,
+      "offsetbeacon": 2,
+      "orbitapprentice": 3,
+      "orbitscribe": 2,
+      "orbitwatch": 4,
+      "perihelionsentry": 3,
+      "retrogradecomet": 3,
+      "siegewalker": 2,
+      "armillary": 3
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 39,
+     "win": 0.5833333333333334,
+     "hpLost": 24.583333333333332,
+     "counts": {
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "longcyclecolossus": 4,
+      "offsetbeacon": 2,
+      "orbitapprentice": 3,
+      "orbitscribe": 2,
+      "orbitwatch": 4,
+      "perihelionsentry": 3,
+      "retrogradecomet": 3,
+      "siegewalker": 2,
+      "armillary": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-orbit-conjunction",
+   "name": "合轨观测站",
+   "base": {
+    "win": 0.8333333333333334,
+    "hpLost": 11.041666666666666
+   },
+   "chosen": {
+    "k": 4,
+    "hpx": 1,
+    "hp": 36,
+    "win": 0.75,
+    "hpLost": 20.208333333333332,
+    "counts": {
+     "armillary": 4,
+     "companionstar": 2,
+     "conjunctionofficer": 2,
+     "derail": 1,
+     "ephemeriskeeper": 3,
+     "fallingstar": 1,
+     "fixedchart": 1,
+     "longcyclecolossus": 4,
+     "offsetbeacon": 2,
+     "orbitapprentice": 3,
+     "orbitwatch": 4,
+     "shell": 1,
+     "siegewalker": 2
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.8333333333333334,
+     "hpLost": 11.041666666666666,
+     "counts": {
+      "aphelion": 2,
+      "armillary": 2,
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "derail": 1,
+      "ephemeriskeeper": 3,
+      "fallingstar": 1,
+      "fixedchart": 1,
+      "longcyclecolossus": 3,
+      "offsetbeacon": 2,
+      "orbitaltide": 2,
+      "orbitapprentice": 3,
+      "orbitwatch": 3,
+      "shell": 1,
+      "siegewalker": 2
+     },
+     "hp": 36
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 36,
+     "win": 0.75,
+     "hpLost": 20.208333333333332,
+     "counts": {
+      "armillary": 4,
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "derail": 1,
+      "ephemeriskeeper": 3,
+      "fallingstar": 1,
+      "fixedchart": 1,
+      "longcyclecolossus": 4,
+      "offsetbeacon": 2,
+      "orbitapprentice": 3,
+      "orbitwatch": 4,
+      "shell": 1,
+      "siegewalker": 2
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 0.75,
+     "hpLost": 20.416666666666668,
+     "counts": {
+      "armillary": 4,
+      "companionstar": 2,
+      "conjunctionofficer": 2,
+      "derail": 1,
+      "ephemeriskeeper": 3,
+      "fallingstar": 1,
+      "fixedchart": 1,
+      "longcyclecolossus": 4,
+      "offsetbeacon": 2,
+      "orbitapprentice": 3,
+      "orbitwatch": 4,
+      "shell": 1,
+      "siegewalker": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-tide-ebbwatch",
+   "name": "落潮观测点",
+   "base": {
+    "win": 0.9166666666666666,
+    "hpLost": 8.291666666666666
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1,
+    "hp": 31,
+    "win": 0.75,
+    "hpLost": 16.208333333333332,
+    "counts": {
+     "tidepicker": 3,
+     "tidewatch": 4,
+     "ebbwarden": 3,
+     "ebbguard": 3,
+     "fulltidecall": 4,
+     "tidecolossus": 4,
+     "undertowdiver": 2,
+     "sunkentider": 4,
+     "fracture": 2,
+     "mend": 1
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.9166666666666666,
+     "hpLost": 8.291666666666666,
+     "counts": {
+      "tidepicker": 3,
+      "tidewatch": 3,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 2,
+      "tidecolossus": 1,
+      "tidecut": 3,
+      "backtiderule": 2,
+      "tidemark": 1,
+      "dualtidemark": 2,
+      "undertowdiver": 2,
+      "sunkentider": 2,
+      "fracture": 2,
+      "mend": 1
+     },
+     "hp": 31
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.8333333333333334,
+     "hpLost": 15.875,
+     "counts": {
+      "tidepicker": 3,
+      "tidewatch": 3,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 3,
+      "tidecolossus": 4,
+      "tidecut": 3,
+      "dualtidemark": 1,
+      "undertowdiver": 2,
+      "sunkentider": 2,
+      "fracture": 2,
+      "mend": 1
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.7916666666666666,
+     "hpLost": 18.166666666666668,
+     "counts": {
+      "tidepicker": 3,
+      "tidewatch": 3,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 3,
+      "tidecolossus": 4,
+      "tidecut": 3,
+      "dualtidemark": 1,
+      "undertowdiver": 2,
+      "sunkentider": 2,
+      "fracture": 2,
+      "mend": 1
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 31,
+     "win": 0.75,
+     "hpLost": 16.208333333333332,
+     "counts": {
+      "tidepicker": 3,
+      "tidewatch": 4,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 4,
+      "tidecolossus": 4,
+      "undertowdiver": 2,
+      "sunkentider": 4,
+      "fracture": 2,
+      "mend": 1
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 40,
+     "win": 0.7083333333333334,
+     "hpLost": 16.833333333333332,
+     "counts": {
+      "tidepicker": 3,
+      "tidewatch": 4,
+      "ebbwarden": 3,
+      "ebbguard": 3,
+      "fulltidecall": 4,
+      "tidecolossus": 4,
+      "undertowdiver": 2,
+      "sunkentider": 4,
+      "fracture": 2,
+      "mend": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2-tide-verdict",
+   "name": "满潮裁决庭",
+   "base": {
+    "win": 0.75,
+    "hpLost": 14.541666666666666
+   },
+   "chosen": {
+    "k": 8,
+    "hpx": 1,
+    "hp": 36,
+    "win": 0.75,
+    "hpLost": 15.541666666666666,
+    "counts": {
+     "ebbguard": 4,
+     "fulltidecall": 5,
+     "sunkentider": 4,
+     "tidecolossus": 5,
+     "tidepicker": 4,
+     "tidewatch": 4,
+     "undertowdiver": 4
+    }
+   },
+   "tried": [
+    {
+     "k": 0,
+     "hpx": 1,
+     "win": 0.75,
+     "hpLost": 14.541666666666666,
+     "counts": {
+      "ebbcache": 2,
+      "ebbguard": 2,
+      "ebbhaul": 1,
+      "flowcall": 2,
+      "fulltidecall": 5,
+      "fulltideverdict": 1,
+      "sunkentider": 4,
+      "tidecolossus": 5,
+      "tidecutline": 2,
+      "tidepicker": 2,
+      "tidewatch": 2,
+      "undertowdiver": 2
+     },
+     "hp": 36
+    },
+    {
+     "k": 4,
+     "hpx": 1,
+     "hp": 36,
+     "win": 0.875,
+     "hpLost": 11.083333333333334,
+     "counts": {
+      "ebbcache": 2,
+      "ebbguard": 2,
+      "fulltidecall": 5,
+      "sunkentider": 4,
+      "tidecolossus": 5,
+      "tidecutline": 2,
+      "tidepicker": 2,
+      "tidewatch": 4,
+      "undertowdiver": 4
+     }
+    },
+    {
+     "k": 4,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 0.7916666666666666,
+     "hpLost": 11.583333333333334,
+     "counts": {
+      "ebbcache": 2,
+      "ebbguard": 2,
+      "fulltidecall": 5,
+      "sunkentider": 4,
+      "tidecolossus": 5,
+      "tidecutline": 2,
+      "tidepicker": 2,
+      "tidewatch": 4,
+      "undertowdiver": 4
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1,
+     "hp": 36,
+     "win": 0.75,
+     "hpLost": 15.541666666666666,
+     "counts": {
+      "ebbguard": 4,
+      "fulltidecall": 5,
+      "sunkentider": 4,
+      "tidecolossus": 5,
+      "tidepicker": 4,
+      "tidewatch": 4,
+      "undertowdiver": 4
+     }
+    },
+    {
+     "k": 8,
+     "hpx": 1.3,
+     "hp": 47,
+     "win": 0.7083333333333334,
+     "hpLost": 15.541666666666666,
+     "counts": {
+      "ebbguard": 4,
+      "fulltidecall": 5,
+      "sunkentider": 4,
+      "tidecolossus": 5,
+      "tidepicker": 4,
+      "tidewatch": 4,
+      "undertowdiver": 4
+     }
+    }
+   ]
+  }
+ ]
+}
