@@ -1,0 +1,70 @@
+[
+ [
+  "Include this resolution. Once per battle per name.']\n };",
+  "Include this resolution. Once per battle per name.'],\n  tidescribe: ['抄潮录事', 'Tide Scribe', 4, [3, 5],\n   '①登场时，从牌组将一张潮位魔法加入手牌。此牌名的①效果每回合一次。',\n   '① On arrival, add a Tide spell from your deck to hand. Once per turn per name.'],\n  flowchronicle: ['涨潮编年录', 'Flow Chronicle', 3, 40,\n   '①留场期间，己方其他潮位牌每在涨潮结算一次，抽1张。此效果每回合最多抽2张。',\n   '① While in play, whenever another friendly Tide card resolves in flow, draw a card (at most 2 per turn).'],\n  ebbreaper: ['落潮收割者', 'Ebb Reaper', 6, [3, 6],\n   '①在场期间，己方潮位牌每在落潮结算一次（包括此牌），对敌方角色造成1点伤害，此牌攻击+1直到回合结束。',\n   '① While deployed, whenever a friendly Tide card resolves in ebb (including this), deal 1 damage to the enemy hero and this gains +1 ATK until end of turn.'],\n  tidechorus: ['潮信齐鸣', 'Tide Chorus', 3, null,\n   '①结算时，己方所有部署中的潮位牌剩余部署时间减至至多1秒。此牌名的①效果每回合一次。',\n   '① On completion, every friendly deploying Tide card has at most 1s remaining. Once per turn per name.'],\n  tideoath: ['潮岸守誓者', 'Tideshore Oathkeeper', 6, [2, 7],\n   '①登场时，落潮：获得2点护盾。②从场上进入墓地时，直到己方下回合开始，己方角色受到的伤害为0。此牌名的②效果每回合一次。',\n   '① On arrival, ebb: gain 2 shields. ② When this goes from the field to the graveyard, your hero takes no damage until your next turn starts. ② once per turn per name.']\n };"
+ ],
+ [
+  "'dualtidemark', 'fulltideverdict']);",
+  "'dualtidemark', 'fulltideverdict', 'tidechorus']);"
+ ],
+ [
+  "const REPEATABLE = new Set(['tidegate', 'doubletide', 'tidetable']);",
+  "const REPEATABLE = new Set(['tidegate', 'doubletide', 'tidetable', 'flowchronicle']);"
+ ],
+ [
+  "  row[u.owner]++;\n }",
+  "  row[u.owner]++;\n  tideEngines(g, u, mode);\n }\n function tideEngines(g, u, mode) {\n  const o = u.owner;\n  if (mode === 'flow') {\n   for (const x of board(g, o)) {\n    if (x?.key !== 'flowchronicle' || x === u || !live(g, x)) continue;\n    g.tideChronicle ??= {};\n    const row = (g.tideChronicle[g.turn] ??= [0, 0]);\n    if (row[o] >= 2) break;\n    row[o]++; g.draw(o);\n   }\n  } else {\n   for (const x of deployed(g, o)) if (x.key === 'ebbreaper') { g.damage(g.p[1 - o], 1); buffAtk(g, x, 1); }\n  }\n }"
+ ],
+ [
+  "   case 'fulltideverdict':\n    if (mode === 'flow') {\n     const count",
+  "   case 'tidechorus':\n    for (const x of deploying(g, o)) if (isTide(g, x) && x !== u) x.readyAt = Math.min(x.readyAt, g.now + 1);\n    return null;\n   case 'fulltideverdict':\n    if (mode === 'flow') {\n     const count"
+ ],
+ [
+  "   case 'tidecolossus':\n    if (mode === 'flow') addShield(g, u, 2);",
+  "   case 'tidescribe': {\n    const want = ['tidechorus', 'flowcall', 'flowchronicle', 'fulltideverdict', 'tidecut', 'ebbcache', 'ebbhaul', 'dualtidemark'];\n    const pool = g.p[o].deck.filter(x => x.kind !== 'unit' && isTide(g, x));\n    const t = pool.sort((a, b) => (want.indexOf(a.key) + 1 || 99) - (want.indexOf(b.key) + 1 || 99))[0];\n    if (t) g.search(o, t.key, g.c.cards[u.key].short, t.id);\n    break;\n   }\n   case 'tideoath':\n    if (mode === 'ebb') addShield(g, u, 2);\n    break;\n   case 'tidecolossus':\n    if (mode === 'flow') addShield(g, u, 2);"
+ ],
+ [
+  " const baseEndTurn = p.endTurn;\n function clearAttackBuff(u) {",
+  " const baseSendGrave = p.sendGrave;\n p.sendGrave = function (u, ...rest) {\n  const fromField = u?.key === 'tideoath' && u.kind === 'unit' && this.locate(u.id)?.zone === 'board';\n  const out = baseSendGrave.call(this, u, ...rest);\n  if (fromField && this.canUse(u, 2, 'name')) {\n   this.spend(u, 2, 'name');\n   const o = u.owner;\n   this.p[o].guardUntilTurn = Math.max(this.p[o].guardUntilTurn || 0, this.turn + (this.active === o ? 2 : 1));\n   this.log(tr('潮岸守誓者：直到己方下回合开始，己方角色受到的伤害为0', 'Tideshore Oathkeeper: your hero takes no damage until your next turn'));\n  }\n  return out;\n };\n const baseEndTurn = p.endTurn;\n function clearAttackBuff(u) {"
+ ],
+ [
+  "options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, u.owner) : deploying(g, 1 - u.owner),\n   apply: (g, c, u, t) => { if (c.data.mode === 'flow') t.readyAt = Math.max(g.now, t.readyAt - 2); else t.readyAt += 2; }",
+  "options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, u.owner) : deployed(g, u.owner),\n   apply: (g, c, u, t) => { if (c.data.mode === 'flow') t.readyAt = Math.max(g.now, t.readyAt - 2); else addShield(g, t, 2); }"
+ ],
+ [
+  "options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, 1 - u.owner) : deployed(g, 1 - u.owner),\n   apply: (g, c, u, t) => {\n    if (c.data.mode === 'flow') t.readyAt += 3;",
+  "options: (g, c, u) => deployed(g, 1 - u.owner),\n   apply: (g, c, u, t) => {\n    if (c.data.mode === 'flow') t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 3;"
+ ],
+ [
+  "case 'tideShift': return c.data.mode === 'flow' ? best(x => x.readyAt) : best(x => -x.readyAt);",
+  "case 'tideShift': return c.data.mode === 'flow' ? best(x => x.readyAt) : best(x => (x.shieldTurn === g.turn ? -(x.shield || 0) : 0) + x.atk + x.hp / 3);"
+ ],
+ [
+  "case 'tideDelay': return c.data.mode === 'flow' ? best(x => -x.readyAt) : best(x => x.atk || 0);",
+  "case 'tideDelay': return best(x => x.atk || 0);"
+ ],
+ [
+  "const other = deploying(this, foe);\n    const targets = mode === 'flow' ? pending.filter(u => u.readyAt > at) : other;",
+  "const other = deployed(this, o);\n    const targets = mode === 'flow' ? pending.filter(u => u.readyAt > at) : other;"
+ ],
+ [
+  "const other = deploying(this, foe), enemies = deployed(this, foe);\n    return plan((mode === 'flow' ? other : enemies).length ? 7 : -5, other.length || enemies.length ? 7 : 2);",
+  "const enemies = deployed(this, foe);\n    return plan(enemies.length ? 7 : 5, 6);"
+ ],
+ [
+  "   case 'tidecutline': return offer(g, u, 'tideDelay', { mode });",
+  "   case 'tidecutline': {\n    const c = offer(g, u, 'tideDelay', { mode });\n    if (!c) g.tideNextDiscount = { ...(g.tideNextDiscount || {}), [o]: Math.max(2, g.tideNextDiscount?.[o] || 0) };\n    return c;\n   }"
+ ],
+ [
+  "'①结算时，涨潮：选择一张己方部署中的牌，其剩余部署−2秒；落潮：选择一张敌方部署中的牌，其剩余部署+2秒。此牌名的①效果每回合一次。'",
+  "'①结算时，涨潮：选择一张己方部署中的牌，其剩余部署−2秒；落潮：选择一只己方已登场怪物，获得2点护盾。此牌名的①效果每回合一次。'"
+ ],
+ [
+  "'①结算时，涨潮：选择一张敌方部署中的牌，其剩余+3秒；落潮：选择一只敌方已登场怪物，其攻击预告+2秒。此牌名的①效果每回合一次。'",
+  "'①结算时，选择一只敌方已登场怪物；涨潮：其下次攻击预告+3秒；落潮：其下次攻击预告+2秒。若敌方没有已登场怪物，改为使己方下一张从手牌部署的潮位牌部署−2秒。此牌名的①效果每回合一次。'"
+ ],
+ [
+  "   case 'doubletide': return plan(",
+  "   case 'tidechorus': {\n    const tide = pending.filter(u => isTide(this, u) && u.readyAt > at + 2);\n    const reaper = deployed(this, o).some(u => u.key === 'ebbreaper') && mode === 'ebb';\n    return plan(tide.length ? 6 + 2 * tide.length + (reaper ? 3 : 0) : -5);\n   }\n   case 'flowchronicle':\n    return plan(mode === 'flow' && slots >= 2 && !board(this, o).some(u => u?.key === key) ? 8 : -5);\n   case 'doubletide': return plan("
+ ]
+]

@@ -1,0 +1,3 @@
+[
+ ["((n.depth===0||n.id==='ash')&&n.type==='battle'&&(n.chapter||1)===1?{scout:{}}:{})", "((n.depth<=3||n.id==='ash')&&n.type==='battle'&&(n.chapter||1)===1?{scout:{}}:{})"]
+]

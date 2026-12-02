@@ -1,0 +1,19 @@
+{"lines":[
+ {"id":"owner-breaker-cover-wipe","name":"魔剑士在对方回合末盖放狂风+共沉线解场（所有者，无封攻）","goal":"clear",
+  "scene":{"enemyBoard":0,"enemyHand":6},
+  "when":{"board":["breaker"],"deck":["gale","sinkline"]},
+  "steps":[
+   {"do":"enemy_turn_end","secondsLeft":12,"note":"等对方铺完场，回合剩约 12 秒"},
+   {"do":"ability","card":"breaker","n":2,"target":"deck:gale","note":"从卡组盖放狂风，4 秒后所有已登场敌怪受 3 点"},
+   {"do":"ability","card":"breaker","n":2,"target":"deck:sinkline","note":"狂风结算后下方空出，再盖放共沉线，破坏所有未满血怪物"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":4,"cardsDrawn":0,"turnsProtected":0},"source":"owner"},
+ {"id":"owner-lock-breaker-cover-wipe","name":"持盾卫士封攻 + 魔剑士对方回合末盖放狂风、共沉线（所有者）","goal":"clear",
+  "scene":{"enemyBoard":0,"enemyHand":6},
+  "when":{"board":["breaker"],"hand":["bulwark"],"deck":["gale","sinkline"]},
+  "steps":[
+   {"do":"ability","card":"bulwark","n":1,"target":"none","note":"对方回合一开始从手牌丢弃，本回合双方不能宣言攻击"},
+   {"do":"enemy_turn_end","secondsLeft":12,"note":"对方铺满、结点登场后，回合剩约 12 秒"},
+   {"do":"ability","card":"breaker","n":2,"target":"deck:gale","note":"盖放狂风，约 5 秒后全体已登场敌怪受 3 点"},
+   {"do":"ability","card":"breaker","n":2,"target":"deck:sinkline","note":"再盖放共沉线，破坏所有未满血怪物"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":6,"cardsDrawn":0,"turnsProtected":0},"source":"owner"}
+]}

@@ -11,4 +11,10 @@ let applied;els.campaignFrame.contentWindow.applyCampaignSettings=c=>{applied=c;
 console.log('PASS campaign config: validation, custom starting HP/deck, per-node rewards, reward size/options, overflow, rest; original duel UI, AI, campaign entry/return, saved cap synchronized and inherited battle rules');
 
 
-assert(hub.window.saveCampaignSettings(settingsPanel,'reset'));assert.equal(applied.deckMax,60);assert.equal(applied.startHp,36);assert.equal(JSON.parse(memory.get('worldwalker-campaign-config')).deckMax,60);console.log('PASS restore campaign defaults replaces saved and active settings');
+assert(hub.window.saveCampaignSettings(settingsPanel,'reset'));assert.equal(applied.deckMax,60);assert.equal(applied.startHp,50);assert.equal(JSON.parse(memory.get('worldwalker-campaign-config')).deckMax,60);console.log('PASS restore campaign defaults replaces saved and active settings');
+// 2026-11-30: settings saved under older defaults (no stamp, startHp 36) fall back to the current defaults; a stamped
+// save keeps its values; per-node overrides survive.
+assert.equal(CFG.normalize(CFG.fromStorage({startHp:36,deckMax:60,nodes:{ash:{hp:12}}})).startHp,50);
+assert.equal(CFG.normalize(CFG.fromStorage({startHp:36,nodes:{ash:{hp:12}}})).nodes.ash.hp,12);
+assert.equal(CFG.normalize(CFG.fromStorage({...CFG.defaults(),startHp:44})).startHp,44);
+console.log('PASS stale campaign settings fall back to the new defaults; stamped edits and node overrides are kept');

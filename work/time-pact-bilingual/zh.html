@@ -1265,22 +1265,39 @@ function decorate(select){
  host.dataset.draft=JSON.stringify(draft);
 }
 function incomplete(select){return select?.hidden&&select.nextElementSibling?.classList.contains('step-picker')&&!select.value;}
+// Dry run of confirmTriggers on a copy of the game: can these trigger choices all be activated together? Covers every
+// usage limit (once per name, per turn, per battle). The first legal option stands in for the target.
+function triggerFeasible(ids){
+ const r=game.triggerRequest;if(!r)return false;
+ let trial;try{trial=Object.assign(Object.create(Object.getPrototypeOf(game)),JSON.parse(JSON.stringify(game)));}catch(e){return true;}
+ trial.used=new Set(game.used);if(trial.graveLedger)trial.graveLedger[trial.turn]=trial.graveCount;
+ trial.confirmingTriggers=true;trial.running=true;trial.triggerRequest=null;
+ try{for(const id of ids){const c=trial.choices.find(x=>x.id===id),opt=c&&trial.choiceOptions(c)[0];if(!opt||!trial.choose(r.owner,id,opt.value))return false;}}catch(e){return true;}
+ return true;
+}
+window.triggerFeasible=triggerFeasible;
+let triggerUsageKey='',triggerUsageBlocked=new Set();
+// Grey out a row only when it works alone and the checked set works, but not both (a dry-run limit never blocks a legal pick).
 function updateTriggerUsage(){
  const request=game.triggerRequest;
- if(!request)return;
- const entries=game.choices.filter(c=>request.ids.includes(c.id)&&c.data?.oncePerName)
-  .map(c=>({input:$('triggerUse'+c.id),key:game.controlUsage(c)}))
-  .filter(entry=>entry.input);
- const selected=new Set(entries.filter(entry=>entry.input.checked).map(entry=>entry.key));
- for(const {input,key} of entries){
-  const blocked=!input.checked&&selected.has(key);
+ if(!request){triggerUsageKey='';return;}
+ const required=id=>!!game.choices.find(c=>c.id===id)?.data?.required;
+ const base=request.ids.filter(id=>$('triggerUse'+id)?.checked||required(id));
+ const key=request.ids.join(',')+'|'+base.join(',')+'|'+game.turn+'|'+game.now;
+ if(key!==triggerUsageKey){
+  triggerUsageKey=key;
+  triggerUsageBlocked=new Set(base.length&&triggerFeasible(base)?request.ids.filter(id=>!base.includes(id)&&triggerFeasible([id])&&!triggerFeasible([...base,id])):[]);
+ }
+ for(const id of request.ids){
+  const input=$('triggerUse'+id);if(!input||required(id))continue;
+  const blocked=!input.checked&&triggerUsageBlocked.has(id);
   input.disabled=blocked;
   const label=input.closest('label');
   let note=label.querySelector('.trigger-usage-note');
   if(blocked&&!note){
    note=document.createElement('small');
    note.className='trigger-usage-note';
-   note.textContent='同名效果每回合只能发动一次。取消另一张的勾选后可改选这张。';
+   note.textContent="与已勾选的效果不能同时发动（同名一回合一次或每场一次）。取消另一个的勾选后可改选这个。";
    label.append(document.createTextNode(' '),note);
   }
   if(note)note.hidden=!blocked;
@@ -1448,7 +1465,8 @@ document.addEventListener('click',e=>{
  const select=ability?$('abilityTarget'+ability):choice?$('choiceTarget'+choice):null;
  if(select){e.preventDefault();e.stopImmediatePropagation();const source=+b.dataset.source;launch(select,value=>{const ok=ability?issue('useAbility',side,source,+ability,+value):issue('choose',side,+choice,+value);notice(ok?t('效果已发动。','Effect activated.'):t('目标已失效，请重试。','Target is no longer valid.'));panelKey='';});return;}
  if(b.id==='triggerConfirm'||b.id==='triggerSkip'){
-  const r=game.triggerRequest;if(!r)return;const ids=r.ids.filter(id=>b.id==='triggerSkip'?game.choices.find(c=>c.id===id)?.data?.required:$('triggerUse'+id)?.checked),tasks=ids.map(id=>spec($('triggerTarget'+id))).filter(Boolean);
+  const r=game.triggerRequest;if(!r)return;
+  if(b.id==='triggerConfirm'&&window.triggerFeasible){const chosen=r.ids.filter(id=>$('triggerUse'+id)?.checked||game.choices.find(c=>c.id===id)?.data?.required);if(chosen.length>1&&chosen.every(id=>window.triggerFeasible([id]))&&!window.triggerFeasible(chosen)){e.preventDefault();e.stopImmediatePropagation();const err=$('triggerError');if(err)err.textContent="所选效果不能同时发动（例如同名一回合一次），请取消其中一个的勾选。";notice("所选效果不能同时发动（例如同名一回合一次），请取消其中一个的勾选。");return;}}const ids=r.ids.filter(id=>b.id==='triggerSkip'?game.choices.find(c=>c.id===id)?.data?.required:$('triggerUse'+id)?.checked),tasks=ids.map(id=>spec($('triggerTarget'+id))).filter(Boolean);
   if(!tasks.length)return;e.preventDefault();e.stopImmediatePropagation();begin(tasks,results=>{if(!game.confirmTriggers(r.owner,results.map((o,i)=>({id:tasks[i].c.id,value:o.value}))))notice(t('选择不满足发动条件，请重选。','These effects cannot activate together. Please choose again.'));});return;
  }
  const v=b.dataset.visualSelect;if(v){e.preventDefault();e.stopImmediatePropagation();const s=$(v);launch(s,value=>{s.value=value;if(v.startsWith('choiceTarget'))chosenSearch.set(+v.slice(12),+value);});}

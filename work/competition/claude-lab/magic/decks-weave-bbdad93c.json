@@ -1,0 +1,231 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": null,
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.24456521739130435,
+   "burnPerGame": 12.1,
+   "hpLeftOnWin": 23.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:断网急救站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.20652173913043478,
+   "burnPerGame": 10.94,
+   "hpLeftOnWin": 25,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:断网急救站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.33967391304347827,
+   "burnPerGame": 14.44,
+   "hpLeftOnWin": 27.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:并线试通",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.21739130434782608,
+   "burnPerGame": 11.11,
+   "hpLeftOnWin": 24.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:并线试通",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.328804347826087,
+   "burnPerGame": 13.93,
+   "hpLeftOnWin": 25.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:碎网放电",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22826086956521738,
+   "burnPerGame": 11.7,
+   "hpLeftOnWin": 24.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:碎网放电",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3016304347826087,
+   "burnPerGame": 14.01,
+   "hpLeftOnWin": 25.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:残网回收站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.19021739130434784,
+   "burnPerGame": 10.11,
+   "hpLeftOnWin": 23.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:残网回收站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22554347826086957,
+   "burnPerGame": 11,
+   "hpLeftOnWin": 24.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:暂借躯壳",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2554347826086957,
+   "burnPerGame": 12.05,
+   "hpLeftOnWin": 25.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:暂借躯壳",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.35597826086956524,
+   "burnPerGame": 14.99,
+   "hpLeftOnWin": 24.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:押信过站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23097826086956522,
+   "burnPerGame": 11.05,
+   "hpLeftOnWin": 24.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:押信过站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.26358695652173914,
+   "burnPerGame": 12.01,
+   "hpLeftOnWin": 25.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:钉路守望",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23097826086956522,
+   "burnPerGame": 11.72,
+   "hpLeftOnWin": 24,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:钉路守望",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.296195652173913,
+   "burnPerGame": 13.11,
+   "hpLeftOnWin": 24.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:伤口齐沉",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.1793478260869565,
+   "burnPerGame": 10.9,
+   "hpLeftOnWin": 23.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:伤口齐沉",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.28532608695652173,
+   "burnPerGame": 12.7,
+   "hpLeftOnWin": 25.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:终刻守线",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.1793478260869565,
+   "burnPerGame": 10.46,
+   "hpLeftOnWin": 25.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:终刻守线",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23641304347826086,
+   "burnPerGame": 11.05,
+   "hpLeftOnWin": 26.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:拾遗回程",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2907608695652174,
+   "burnPerGame": 13.93,
+   "hpLeftOnWin": 27.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:拾遗回程",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.32065217391304346,
+   "burnPerGame": 14.26,
+   "hpLeftOnWin": 28,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:并线工",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2608695652173913,
+   "burnPerGame": 12.52,
+   "hpLeftOnWin": 24.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:并线工",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.391304347826087,
+   "burnPerGame": 15.54,
+   "hpLeftOnWin": 24.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:四个早期包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.28532608695652173,
+   "burnPerGame": 12.92,
+   "hpLeftOnWin": 24.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:四个早期包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.41304347826086957,
+   "burnPerGame": 15.98,
+   "hpLeftOnWin": 27.5,
+   "tideCasts": {}
+  }
+ ]
+}

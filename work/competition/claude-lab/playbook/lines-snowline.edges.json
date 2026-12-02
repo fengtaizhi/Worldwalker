@@ -1,0 +1,82 @@
+{
+ "bulwark|snowlinecourier": {
+  "ok": true,
+  "why": "盾卫弃墓封攻，传令兵洗回即时魔法再利用"
+ },
+ "command|breaker": {
+  "ok": true,
+  "why": "指挥中心减费加速魔剑士登场"
+ },
+ "command|snowlinecourier": {
+  "ok": true,
+  "why": "回手缩指挥中心，传令兵洗回魔法"
+ },
+ "command|veteran": {
+  "ok": true,
+  "why": "指挥中心减费加速剑士登场积累战意"
+ },
+ "quartermaster|breaker": {
+  "ok": true,
+  "why": "整备官减费魔剑士，加速登场破坏"
+ },
+ "quartermaster|lastsupply": {
+  "ok": true,
+  "why": "整备官减费补给车，加速检索"
+ },
+ "quartermaster|veteran": {
+  "ok": true,
+  "why": "整备官减费剑士，加速战意积累"
+ },
+ "relief|traveler": {
+  "ok": false,
+  "why": "换防号角不除外旅人，无联动"
+ },
+ "relief|veteran": {
+  "ok": true,
+  "why": "换防号角加速剑士再登场积累战意"
+ },
+ "sinkline|snowlinecourier": {
+  "ok": true,
+  "why": "共沉线清场后传令兵洗回魔法再利用"
+ },
+ "snowlinecourier|lastsupply": {
+  "ok": true,
+  "why": "传令兵加速补给车登场检索"
+ },
+ "snowlinecourier|veteran": {
+  "ok": true,
+  "why": "传令兵加速剑士登场积累战意"
+ },
+ "snowlinemandate|lastsupply": {
+  "ok": true,
+  "why": "接阵密令换防加速补给车登场"
+ },
+ "snowlinemandate|veteran": {
+  "ok": true,
+  "why": "接阵密令换防加速剑士登场"
+ },
+ "traveler|breaker": {
+  "ok": true,
+  "why": "旅人加速魔剑士登场破坏"
+ },
+ "traveler|lastsupply": {
+  "ok": true,
+  "why": "旅人加速补给车登场检索"
+ },
+ "traveler|veteran": {
+  "ok": true,
+  "why": "旅人加速剑士登场积累战意"
+ },
+ "veteran|relief": {
+  "ok": false,
+  "why": "剑士不进墓地，换防号角无联动"
+ },
+ "veteran|sinkline": {
+  "ok": false,
+  "why": "共沉线不造成伤害，无联动"
+ },
+ "veteran|snowlinecourier": {
+  "ok": true,
+  "why": "剑士回手积累战意，传令兵加速部署"
+ }
+}

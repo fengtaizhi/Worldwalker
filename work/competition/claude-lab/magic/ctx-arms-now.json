@@ -1,0 +1,117 @@
+{
+ "build": "7bbfac203a2d8e2b762ad8634d581e03efa590d4b4c449ee26ea3f343dc76e32",
+ "patch": null,
+ "faction": "arms",
+ "units": [
+  "武装冠军",
+  "未淬的胚刃",
+  "未淬的胚刃",
+  "负钟破城者",
+  "燃脉先锋",
+  "断岩护卫",
+  "血税官",
+  "燃脉先锋"
+ ],
+ "base": 0.3967391304347826,
+ "blank": 0.32065217391304346,
+ "n": 368,
+ "sec": 32,
+ "rows": [
+  {
+   "key": "siegewalker",
+   "name": "负钟破城者",
+   "rate": 0.6385869565217391,
+   "vsBlank": 0.3179,
+   "vsBase": 0.2418,
+   "castsPerGame": 1.76
+  },
+  {
+   "key": "armschampion",
+   "name": "武装冠军",
+   "rate": 0.5706521739130435,
+   "vsBlank": 0.25,
+   "vsBase": 0.1739,
+   "castsPerGame": 1.38
+  },
+  {
+   "key": "bloodtax",
+   "name": "血税官",
+   "rate": 0.5407608695652174,
+   "vsBlank": 0.2201,
+   "vsBase": 0.144,
+   "castsPerGame": 1.66
+  },
+  {
+   "key": "bloodkindlevanguard",
+   "name": "燃脉先锋",
+   "rate": 0.5217391304347826,
+   "vsBlank": 0.2011,
+   "vsBase": 0.125,
+   "castsPerGame": 1.94
+  },
+  {
+   "key": "unquenchedblade",
+   "name": "未淬的胚刃",
+   "rate": 0.5190217391304348,
+   "vsBlank": 0.1984,
+   "vsBase": 0.1223,
+   "castsPerGame": 2.09
+  },
+  {
+   "key": "lantern",
+   "name": "持灯者",
+   "rate": 0.5108695652173914,
+   "vsBlank": 0.1902,
+   "vsBase": 0.1141,
+   "castsPerGame": 1.5
+  },
+  {
+   "key": "brokencragguard",
+   "name": "断岩护卫",
+   "rate": 0.483695652173913,
+   "vsBlank": 0.163,
+   "vsBase": 0.087,
+   "castsPerGame": 1.69
+  },
+  {
+   "key": "temperedsteelshield",
+   "name": "百炼钢盾",
+   "rate": 0.42391304347826086,
+   "vsBlank": 0.1033,
+   "vsBase": 0.0272,
+   "castsPerGame": 1.39
+  },
+  {
+   "key": "tacticalinsignia",
+   "name": "战策军徽",
+   "rate": 0.4157608695652174,
+   "vsBlank": 0.0951,
+   "vsBase": 0.019,
+   "castsPerGame": 1.41
+  },
+  {
+   "key": "challengebanner",
+   "name": "决斗战旗",
+   "rate": 0.4076086956521739,
+   "vsBlank": 0.087,
+   "vsBase": 0.0109,
+   "castsPerGame": 1.35
+  },
+  {
+   "key": "temperedsteelblade",
+   "name": "百炼钢剑",
+   "rate": 0.38858695652173914,
+   "vsBlank": 0.0679,
+   "vsBase": -0.0082,
+   "castsPerGame": 1.35
+  },
+  {
+   "key": "siphonblade",
+   "name": "汲生刃",
+   "rate": 0.3233695652173913,
+   "vsBlank": 0.0027,
+   "vsBase": -0.0734,
+   "castsPerGame": 0.6
+  }
+ ]
+}

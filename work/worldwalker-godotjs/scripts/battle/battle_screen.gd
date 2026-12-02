@@ -1041,9 +1041,14 @@ func _build_trigger(t: Dictionary) -> void:
 		check.focus_mode = Control.FOCUS_NONE
 		vb.add_child(check)
 		vb.add_child(_wrap(r.text, 12, Color("c1cfe0")))
+		# Shown while this row cannot be checked together with the checked ones (e.g. a second once-per-name copy).
+		var note := _wrap("", 11, Color("e0a86a"))
+		note.visible = false
+		vb.add_child(note)
 		row.custom_minimum_size.y = 96
 		dialog_list.add_child(row)
-		trigger_rows.append({"id": int(r.id), "check": check})
+		trigger_rows.append({"id": int(r.id), "check": check, "note": note, "required": bool(r.required)})
+		check.toggled.connect(func(_on): _trigger_update_blocked())
 	var err := _wrap(trigger_error, 12, UiKit.RED)
 	dialog_list.add_child(err)
 	var buttons := HBoxContainer.new()
@@ -1057,6 +1062,29 @@ func _build_trigger(t: Dictionary) -> void:
 	buttons.add_child(confirm)
 	buttons.add_child(skip)
 	dialog_list.add_child(buttons)
+	_trigger_update_blocked()
+
+# Grey out rows that cannot be activated together with the checked ones (ports and generalises the page's
+# updateTriggerUsage). Asks the controller directly so the dialog is not rebuilt and the checks are kept.
+func _trigger_update_blocked() -> void:
+	var ids := []
+	for r in trigger_rows:
+		if r.check.button_pressed:
+			ids.append(r.id)
+	var out = JSON.parse_string(rules.battle_cmd(JSON.stringify({"op": "trigger_blocked", "ids": ids})))
+	if typeof(out) != TYPE_DICTIONARY:
+		return
+	var blocked: Array = out.get("blocked", [])
+	for r in trigger_rows:
+		var is_blocked := false
+		for b in blocked:
+			if int(b) == r.id:
+				is_blocked = true
+		if r.required:
+			continue
+		r.check.disabled = is_blocked and not r.check.button_pressed
+		r.note.text = out.get("note", "")
+		r.note.visible = r.check.disabled
 
 # #battleRelicDialog: available active relics, the private mark, and every carried relic.
 func _build_relics(d: Dictionary) -> void:

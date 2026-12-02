@@ -1,0 +1,185 @@
+{
+ "starter": {
+  "packs": []
+ },
+ "封山巡查簿": {
+  "packs": [
+   [
+    "recorder",
+    "delaynote",
+    "archive",
+    "spark",
+    "shell",
+    "fracture"
+   ]
+  ]
+ },
+ "静哨交接": {
+  "packs": [
+   [
+    "ceasefire",
+    "delaynote",
+    "weaveanchor",
+    "shell",
+    "mend",
+    "lantern"
+   ]
+  ]
+ },
+ "借时传令": {
+  "packs": [
+   [
+    "borrowed",
+    "delaynote",
+    "seal",
+    "recorder",
+    "filament",
+    "evacuate"
+   ]
+  ]
+ },
+ "改签撤路": {
+  "packs": [
+   [
+    "scribe",
+    "rewinder",
+    "recorder",
+    "delaynote",
+    "lantern",
+    "fracture"
+   ]
+  ]
+ },
+ "封档复查": {
+  "packs": [
+   [
+    "recorder",
+    "archive",
+    "delaynote",
+    "seal",
+    "traveler",
+    "weaveloom"
+   ]
+  ]
+ },
+ "越线取证": {
+  "packs": [
+   [
+    "ceasefire",
+    "delaynote",
+    "nailedroad",
+    "warhunt",
+    "sinkline",
+    "shell"
+   ]
+  ]
+ },
+ "封山前的裁定": {
+  "packs": [
+   [
+    "patrol",
+    "edict",
+    "arbiter",
+    "meshling",
+    "mend",
+    "evacuate"
+   ]
+  ]
+ },
+ "前四包": {
+  "packs": [
+   [
+    "recorder",
+    "delaynote",
+    "archive",
+    "spark",
+    "shell",
+    "fracture"
+   ],
+   [
+    "ceasefire",
+    "delaynote",
+    "weaveanchor",
+    "shell",
+    "mend",
+    "lantern"
+   ],
+   [
+    "borrowed",
+    "delaynote",
+    "seal",
+    "recorder",
+    "filament",
+    "evacuate"
+   ],
+   [
+    "scribe",
+    "rewinder",
+    "recorder",
+    "delaynote",
+    "lantern",
+    "fracture"
+   ]
+  ]
+ },
+ "全部七包": {
+  "packs": [
+   [
+    "recorder",
+    "delaynote",
+    "archive",
+    "spark",
+    "shell",
+    "fracture"
+   ],
+   [
+    "ceasefire",
+    "delaynote",
+    "weaveanchor",
+    "shell",
+    "mend",
+    "lantern"
+   ],
+   [
+    "borrowed",
+    "delaynote",
+    "seal",
+    "recorder",
+    "filament",
+    "evacuate"
+   ],
+   [
+    "scribe",
+    "rewinder",
+    "recorder",
+    "delaynote",
+    "lantern",
+    "fracture"
+   ],
+   [
+    "recorder",
+    "archive",
+    "delaynote",
+    "seal",
+    "traveler",
+    "weaveloom"
+   ],
+   [
+    "ceasefire",
+    "delaynote",
+    "nailedroad",
+    "warhunt",
+    "sinkline",
+    "shell"
+   ],
+   [
+    "patrol",
+    "edict",
+    "arbiter",
+    "meshling",
+    "mend",
+    "evacuate"
+   ]
+  ]
+ }
+}

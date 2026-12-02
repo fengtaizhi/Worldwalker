@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tide_first_reading",
+    "name": "初潮",
+    "theme": "潮位",
+    "tier": "早期",
+    "cards": ["tidepicker", "tidewatch", "tidescribe", "flowchronicle", "ebbguard", "backtiderule"],
+    "combo": "回合开头先放涨潮编年录，之后拾潮人、观汐学徒和逆流尺在涨潮结算时各补一张牌，一回合最多补两张；抄潮录事从牌组找编年录或其他潮位魔法。退潮守卫负责前排。",
+    "risk": "编年录只在涨潮收益，回合后半段才放就只剩占格；逆流尺的落潮效果给己方怪物护盾，不再拖慢敌方部署。"
+  },
+  {
+    "id": "tide_ebb_watch",
+    "name": "落潮守望",
+    "theme": "潮位",
+    "tier": "中期",
+    "cards": ["ebbwarden", "ebbreaper", "tideoath", "ebbcache", "tidecut", "ebbhaul"],
+    "combo": "落潮收割者在场时，后半段每一次潮位结算都烧敌方角色1点并给它加攻；落潮匣、退潮搬运和潮线切口都是便宜的落潮结算。潮岸守誓者被打倒后，到己方下回合开始角色免伤。",
+    "risk": "收割者要先登场才开始计数，前半段的结算不算；守誓者的免伤每回合一次，被连续击倒也只保护一次。"
+  },
+  {
+    "id": "tide_full_call",
+    "name": "满潮号",
+    "theme": "潮位",
+    "tier": "中期",
+    "cards": ["fulltidecall", "flowcall", "sunkentider", "undertowdiver", "ebbreaper", "tidechorus"],
+    "combo": "涨潮号找怪，满潮号在涨潮给部署中的潮位牌减时；后半段排好几张潮位牌后用潮信齐鸣把它们压到1秒，一起在落潮结算，收割者按次数烧血，沉潮者落潮再补2点。",
+    "risk": "潮信齐鸣只压部署中的潮位牌，手里没铺够时等于空过；太早压会让本该落潮的牌在涨潮结算。"
+  },
+  {
+    "id": "tide_verdict",
+    "name": "满潮裁决",
+    "theme": "潮位",
+    "tier": "后期",
+    "cards": ["fulltideverdict", "tidecolossus", "tideoath", "ebbreaper", "tidescribe", "ebbguard"],
+    "combo": "抄潮录事从牌组拿满潮裁决；落潮收割者和涨落巨像在后半段累积落潮结算，再用满潮裁决按落潮次数一次结清。潮岸守誓者和退潮守卫负责拖到那一刻。",
+    "risk": "裁决每场一次，且自己也要在落潮结算；收割者的烧血和裁决都按落潮次数，前半段铺得太快会把它们翻成涨潮。"
+  }
+]

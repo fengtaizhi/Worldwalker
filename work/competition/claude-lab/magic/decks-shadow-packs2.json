@@ -1,0 +1,19 @@
+{
+ "starter": { "packs": [] },
+ "新:封山巡查簿": { "packs": [["recorder", "patrol", "delaynote", "edict", "archive", "shell"]] },
+ "新:静哨交接": { "packs": [["scribe", "ceasefire", "delaynote", "borrowed", "shell", "lantern"]] },
+ "新:越线取证": { "packs": [["arbiter", "rewinder", "ceasefire", "delaynote", "seal", "shell"]] },
+ "新:前四包": { "packs": [
+   ["recorder", "patrol", "delaynote", "edict", "archive", "shell"],
+   ["scribe", "ceasefire", "delaynote", "borrowed", "shell", "lantern"],
+   ["borrowed", "delaynote", "seal", "recorder", "filament", "evacuate"],
+   ["scribe", "rewinder", "recorder", "delaynote", "lantern", "fracture"]] },
+ "新:全部七包": { "packs": [
+   ["recorder", "patrol", "delaynote", "edict", "archive", "shell"],
+   ["scribe", "ceasefire", "delaynote", "borrowed", "shell", "lantern"],
+   ["borrowed", "delaynote", "seal", "recorder", "filament", "evacuate"],
+   ["scribe", "rewinder", "recorder", "delaynote", "lantern", "fracture"],
+   ["recorder", "archive", "delaynote", "seal", "traveler", "weaveloom"],
+   ["arbiter", "rewinder", "ceasefire", "delaynote", "seal", "shell"],
+   ["patrol", "edict", "arbiter", "meshling", "mend", "evacuate"]] }
+}

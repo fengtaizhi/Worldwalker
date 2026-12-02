@@ -1,0 +1,140 @@
+{
+ "build": "bbdad93c30d35a47c0b3d786726b1f4d8901e8e61478b36635bd6ca364f7d25b",
+ "patch": null,
+ "faction": "none",
+ "units": [],
+ "base": 0.24456521739130435,
+ "blank": 0.15217391304347827,
+ "n": 368,
+ "sec": 31,
+ "rows": [
+  {
+   "key": "balanceinscription",
+   "name": "双衡刻印",
+   "rate": 0.328804347826087,
+   "vsBlank": 0.1766,
+   "vsBase": 0.0842,
+   "castsPerGame": 1.55
+  },
+  {
+   "key": "emptyboard",
+   "name": "空场协议",
+   "rate": 0.28804347826086957,
+   "vsBlank": 0.1359,
+   "vsBase": 0.0435,
+   "castsPerGame": 1.7
+  },
+  {
+   "key": "vigorinscription",
+   "name": "铁脉刻印",
+   "rate": 0.22554347826086957,
+   "vsBlank": 0.0734,
+   "vsBase": -0.019,
+   "castsPerGame": 1.48
+  },
+  {
+   "key": "edgeinscription",
+   "name": "锐锋刻印",
+   "rate": 0.21739130434782608,
+   "vsBlank": 0.0652,
+   "vsBase": -0.0272,
+   "castsPerGame": 1.45
+  },
+  {
+   "key": "auroraimpact",
+   "name": "极光冲击",
+   "rate": 0.20923913043478262,
+   "vsBlank": 0.0571,
+   "vsBase": -0.0353,
+   "castsPerGame": 0.77
+  },
+  {
+   "key": "warhunt",
+   "name": "战后追捕",
+   "rate": 0.20380434782608695,
+   "vsBlank": 0.0516,
+   "vsBase": -0.0408,
+   "castsPerGame": 0.76
+  },
+  {
+   "key": "sundial",
+   "name": "裂纹日晷",
+   "rate": 0.20108695652173914,
+   "vsBlank": 0.0489,
+   "vsBase": -0.0435,
+   "castsPerGame": 1.61
+  },
+  {
+   "key": "fracture",
+   "name": "断章冲击",
+   "rate": 0.20108695652173914,
+   "vsBlank": 0.0489,
+   "vsBase": -0.0435,
+   "castsPerGame": 0.79
+  },
+  {
+   "key": "nailedroad",
+   "name": "钉路",
+   "rate": 0.1983695652173913,
+   "vsBlank": 0.0462,
+   "vsBase": -0.0462,
+   "castsPerGame": 0.85
+  },
+  {
+   "key": "sinkline",
+   "name": "共沉线",
+   "rate": 0.19293478260869565,
+   "vsBlank": 0.0408,
+   "vsBase": -0.0516,
+   "castsPerGame": 0.67
+  },
+  {
+   "key": "gale",
+   "name": "狂风",
+   "rate": 0.18478260869565216,
+   "vsBlank": 0.0326,
+   "vsBase": -0.0598,
+   "castsPerGame": 0.69
+  },
+  {
+   "key": "broker",
+   "name": "记忆易货",
+   "rate": 0.1766304347826087,
+   "vsBlank": 0.0245,
+   "vsBase": -0.0679,
+   "castsPerGame": 0.41
+  },
+  {
+   "key": "contract",
+   "name": "未完成的契约",
+   "rate": 0.16847826086956522,
+   "vsBlank": 0.0163,
+   "vsBase": -0.0761,
+   "castsPerGame": 1.57
+  },
+  {
+   "key": "leaveposition",
+   "name": "立刻放弃阵地",
+   "rate": 0.15760869565217392,
+   "vsBlank": 0.0054,
+   "vsBase": -0.087,
+   "castsPerGame": 0.35
+  },
+  {
+   "key": "monument",
+   "name": "无名碑",
+   "rate": 0.15217391304347827,
+   "vsBlank": 0,
+   "vsBase": -0.0924,
+   "castsPerGame": 0.09
+  },
+  {
+   "key": "hasteinscription",
+   "name": "迅击刻印",
+   "rate": 0.15217391304347827,
+   "vsBlank": 0,
+   "vsBase": -0.0924,
+   "castsPerGame": 1.41
+  }
+ ]
+}

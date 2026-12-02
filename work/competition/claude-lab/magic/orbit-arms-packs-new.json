@@ -1,0 +1,82 @@
+{
+ "orbit_first_reading": [
+  "orbitapprentice",
+  "orbitwatch",
+  "orbitscribe",
+  "companionstar",
+  "offsetbeacon",
+  "eccentricring"
+ ],
+ "orbit_conjunction_watch": [
+  "offsetbeacon",
+  "conjunctionofficer",
+  "companionstar",
+  "orbitwatch",
+  "orbitapprentice",
+  "ephemeriskeeper"
+ ],
+ "orbit_long_cycle": [
+  "longcyclecolossus",
+  "observatory",
+  "retrogradecomet",
+  "perihelionsentry",
+  "orbitwatch",
+  "orbitapprentice"
+ ],
+ "orbit_falling_star": [
+  "fallingstar",
+  "armillary",
+  "ephemeriskeeper",
+  "conjunctionofficer",
+  "perihelionsentry",
+  "orbitwatch"
+ ],
+ "arms_first_fitting": [
+  "bloodkindlevanguard",
+  "brokencragguard",
+  "temperedsteelblade",
+  "unquenchedblade",
+  "temperedsteelshield",
+  "bloodtax"
+ ],
+ "arms_shield_delivery": [
+  "brokencragguard",
+  "siegewalker",
+  "temperedsteelshield",
+  "unquenchedblade",
+  "bloodkindlevanguard",
+  "challengebanner"
+ ],
+ "arms_blood_debt_repaid": [
+  "bloodkindlevanguard",
+  "brokencragguard",
+  "siphonblade",
+  "temperedsteelshield",
+  "unquenchedblade",
+  "bloodtax"
+ ],
+ "arms_banners_at_gate": [
+  "bloodkindlevanguard",
+  "brokencragguard",
+  "challengebanner",
+  "temperedsteelshield",
+  "siegewalker",
+  "unquenchedblade"
+ ],
+ "arms_borrowed_parade": [
+  "armschampion",
+  "brokencragguard",
+  "temperedsteelblade",
+  "temperedsteelshield",
+  "tacticalinsignia",
+  "bloodkindlevanguard"
+ ],
+ "arms_blood_tax": [
+  "bloodtax",
+  "bloodkindlevanguard",
+  "brokencragguard",
+  "challengebanner",
+  "temperedsteelshield",
+  "unquenchedblade"
+ ]
+}

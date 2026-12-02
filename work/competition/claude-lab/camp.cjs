@@ -9,7 +9,7 @@ if (process.argv[2] === 'one') {
   const entry = J.loadContestant(path.resolve(process.argv[3]));
   const r = J.campaign(entry, Number(process.argv[4]));
   console.log(JSON.stringify({ seed: r.seed, outcome: r.outcome, twoChapter: r.twoChapter, battles: r.battles, wins: r.wins, deckSize: r.deckSize, sec: r.seconds, deck: r.deck,
-    losses: r.battleLog.filter(b => !b.win).map(b => ({ type: b.nodeType, startHp: b.startHp, enemyHp: b.enemyHp, deck: b.deckSize })), log: r.battleLog.map(b => [b.nodeType, b.startHp, b.win ? 1 : 0, b.deckSize]) }));
+    losses: r.battleLog.filter(b => !b.win).map(b => ({ type: b.nodeType, enemy: b.enemy, startHp: b.startHp, hp: b.hp, enemyHp: b.enemyHp, ended: b.ended, deck: b.deckSize })), log: r.battleLog.map(b => [b.nodeType, b.startHp, b.win ? 1 : 0, b.deckSize, b.turns, Math.round(b.seconds), b.hp, b.enemyHp, b.enemy]) }));
 } else {
   const [entry, from, to, workers] = [process.argv[2], Number(process.argv[3]), Number(process.argv[4]), Number(process.argv[5] || 24)];
   const seeds = []; for (let s = from; s <= to; s++) seeds.push(s);

@@ -14,7 +14,8 @@ async function main(){
   await view.locator('#openMatch').click();
   await view.locator('#editDeck0').click();
   await view.locator('#deckFilter').selectOption('drafts');
-  assert.equal(await view.locator('#deckCatalogue .deck-row').count(),25);
+  // The "new cards" filter lists build.py selected_names (35 named + orbit + tide keys).
+  assert.equal(await view.locator('#deckCatalogue .deck-row').count(),80);
   await view.locator('[data-deck-plus="avalanche"]').click();
   assert.equal(await view.locator('[data-editor-count="avalanche"]').inputValue(),'1');
   await view.locator('#closeDeckEditor').click();

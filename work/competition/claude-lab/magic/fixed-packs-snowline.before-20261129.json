@@ -1,0 +1,242 @@
+[
+  {
+    "id": "snow_outpost_handover",
+    "name": "林口交班",
+    "theme": "雪线",
+    "tier": "早期",
+    "cards": [
+      "vanguard",
+      "relief",
+      "relayrider",
+      "medic",
+      "rearguard",
+      "snowdispatch"
+    ],
+    "combo": "踏雪斥候入场找换防号角。斥候完成部署后可让号角撤下自己，再从牌组安排断后卫兵站回原格。接力骑手和轮换调令提供另外两条回手路径。",
+    "risk": "需留下魔法格。换防对象必须已登场，接替者部署期间无法阻挡直攻。"
+  },
+  {
+    "id": "snow_valley_watch",
+    "name": "河谷值哨",
+    "theme": "雪线",
+    "tier": "早期",
+    "cards": [
+      "rearguard",
+      "relayrider",
+      "medic",
+      "quartermaster",
+      "snowdispatch",
+      "lantern"
+    ],
+    "combo": "让断后卫兵站住，随后用接力骑手或轮换调令撤回卫兵，换角色回血。雪线整备官先登场可补盾，并可预先缩短手中雪线怪物的下一次部署。",
+    "risk": "先撤再补会暂时失去盾墙。持灯者提供可独立打出的补牌，场上需要给法术留位。"
+  },
+  {
+    "id": "snow_short_horn_correspondence",
+    "name": "短号传令",
+    "theme": "雪线",
+    "tier": "早期",
+    "cards": [
+      "relief",
+      "vanguard",
+      "quartermaster",
+      "snowlinecourier",
+      "snowdispatch",
+      "snowlinemandate"
+    ],
+    "combo": "先用换防号角或轮换调令，再让折返传令兵登场把已用的短法术洗回牌组。接阵密令把传令兵换下时，还能给场上部署中的雪线牌减时。",
+    "risk": "效果循环靠手牌与场格，洗回并非即时入手。三个怪物都是组件，也是缺牌时可先上场的低时长单位。"
+  },
+  {
+    "id": "snow_first_aid_registry",
+    "name": "伤员签收册",
+    "theme": "雪线",
+    "tier": "中期",
+    "cards": [
+      "casualtyroll",
+      "rearguard",
+      "medic",
+      "relief",
+      "snowlinemandate",
+      "quartermaster"
+    ],
+    "combo": "让前沿伤员册先留场，等负伤的雪线怪物被号角或接阵密令撤回。下个己方行动回合结束前让它再次登场，兑现抽牌和回血。",
+    "risk": "伤员册必须赶在回手前完成部署。想用断后卫兵满足受伤条件，需要承受超过护盾的伤害并存活。"
+  },
+  {
+    "id": "snow_keep_watch",
+    "name": "封哨守夜",
+    "theme": "雪线",
+    "tier": "早期",
+    "cards": [
+      "bulwark",
+      "rearguard",
+      "medic",
+      "snowdispatch",
+      "pulse",
+      "mend"
+    ],
+    "combo": "看对局进展决定让持盾卫士登场，还是留在手里阻止敌方后续攻击宣言。回到己方行动后安排断后卫兵和轮换调令，用回流缝合或随军医师稳住生命。",
+    "risk": "持盾卫士只放一张，且无法取消已宣言攻击。封攻主要保护一轮，下一轮仍需实际建立场面。"
+  },
+  {
+    "id": "snow_pass_evacuation",
+    "name": "关口疏散线",
+    "theme": "雪线",
+    "tier": "中期",
+    "cards": [
+      "leaveposition",
+      "rearguard",
+      "snowlinecourier",
+      "medic",
+      "relayrider",
+      "snowlinemandate"
+    ],
+    "combo": "把断后卫兵或折返传令兵放在关键敌怪正对的格位，等待立刻放弃阵地完成，同时撤下对位敌怪，并触发己方回手收益。",
+    "risk": "敌怪必须已登场且仍在正对的格。若对方没有合适目标，可让接力骑手或接阵密令正常运转换班。"
+  },
+  {
+    "id": "snow_second_watch",
+    "name": "第二班旗手",
+    "theme": "雪线",
+    "tier": "中期",
+    "cards": [
+      "snowlinemandate",
+      "snowlinecourier",
+      "quartermaster",
+      "relayrider",
+      "veteran",
+      "rearguard"
+    ],
+    "combo": "先立久战剑士，再用接阵密令和接力骑手让其他雪线怪物登场或回手。选择把战意留作自保，还是转给当前能攻击的单位。",
+    "risk": "剑士基础部署 15 秒，先铺完轻兵会漏掉他们的首批登场。前期有断后卫兵和整备官独立稳场。"
+  },
+  {
+    "id": "snow_avalanche_window",
+    "name": "雪崩警报",
+    "theme": "雪线",
+    "tier": "中期",
+    "cards": [
+      "avalanche",
+      "slopesurveyor",
+      "relayrider",
+      "snowdispatch",
+      "medic",
+      "rearguard"
+    ],
+    "combo": "识坡侦骑登场找雪崩。雪崩部署中，用接力骑手或轮换调令撤回侦骑，决定是否把清场时点提前五秒。随军医师和断后卫兵可接着重新布防。",
+    "risk": "雪崩会一并卷走己方已登场怪物，仍在部署的牌会留在场上。提前结算也可能漏掉稍晚登场的敌怪。"
+  },
+  {
+    "id": "snow_logistics_hub",
+    "name": "背风后勤站",
+    "theme": "雪线",
+    "tier": "后期",
+    "cards": [
+      "command",
+      "vanguard",
+      "relief",
+      "snowdispatch",
+      "relayrider",
+      "snowlinecourier"
+    ],
+    "combo": "指挥中心先入场，随后由接力骑手、号角和轮换调令安排多次己方回手，每次给指挥中心减五秒。完成后用短暂的持续窗口补回雪线怪物。",
+    "risk": "指挥中心本身占格，基础部署 30 秒。回手发生太早便无法用于减时，也要避免检索时手牌已满。"
+  },
+  {
+    "id": "snow_rally_behind_wall",
+    "name": "矮墙后三声号",
+    "theme": "雪线",
+    "tier": "后期",
+    "cards": [
+      "rallyhorn",
+      "rearguard",
+      "quartermaster",
+      "veteran",
+      "relayrider",
+      "relief"
+    ],
+    "combo": "雪线集结号结算时至少留三个空格，按所需速度挑三只不同名雪线怪物开始部署。断后卫兵先补阻挡，久战剑士保留作下一轮支点。",
+    "risk": "集结号一局限一次，而且从牌组中挑牌。已抽到手里的成员须自己部署，局面缺格时先靠号角与接力骑手调防。"
+  },
+  {
+    "id": "snow_sword_dispatch",
+    "name": "剑士的接防密令",
+    "theme": "雪线",
+    "tier": "后期",
+    "cards": [
+      "breaker",
+      "snowlinemandate",
+      "snowlinecourier",
+      "vanguard",
+      "traveler",
+      "rearguard"
+    ],
+    "combo": "先部署魔剑士，再让逆流旅人拿自己的时间为魔剑士提前。魔剑士登场后可盖放接阵密令，把后续轮换排进下一段时间；折返传令兵能把已使用的短法术洗回。",
+    "risk": "只放一张魔剑士，不配断拍、全场清扫或整回合禁攻。旅人会推晚自己，拖到回合末可能无法完成。"
+  },
+  {
+    "id": "snow_frostline_clearance",
+    "name": "冻伤清算",
+    "theme": "雪线",
+    "tier": "后期",
+    "cards": [
+      "sinkline",
+      "casualtyroll",
+      "medic",
+      "rearguard",
+      "relayrider",
+      "snowdispatch"
+    ],
+    "combo": "先准备伤员册，再让怪物交战。安排接力骑手或轮换调令把己方伤员提前撤走，然后用共沉线清除场上尚未撤离的伤员。",
+    "risk": "共沉线会破坏双方未满血的已登场怪物。自己的撤离若晚一步，预备救援的牌反而会被清掉。"
+  },
+  {
+    "id": "snow_iron_blood_watch",
+    "name": "铁脉后卫",
+    "theme": "雪线／无字段 · 前排留场",
+    "tier": "中期",
+    "cards": [
+      "vigorinscription",
+      "veteran",
+      "rearguard",
+      "relayrider",
+      "snowdispatch",
+      "pulse"
+    ],
+    "combo": "让久战剑士或断后卫兵先登场，再用铁脉刻印给承担主要交战的怪物加5生命。用接力骑手和轮换调令周转其他位置；久战剑士留场积累战意，断网脉冲可处理敌方小怪。",
+    "risk": "刻印结算时需有已登场目标，且增加生命不会消除原有伤势。被强化的怪物回手后会失去加成，优先周转其他怪物。"
+  },
+  {
+    "id": "snow_last_convoy",
+    "name": "最后一趟交接",
+    "theme": "雪线 · 换防与牌顶",
+    "tier": "中期",
+    "cards": [
+      "lastsupply",
+      "vanguard",
+      "relief",
+      "snowlinemandate",
+      "leafcourier",
+      "rearguard"
+    ],
+    "combo": "补给车还在牌组时，用换防号角从牌组接替已登场的踏雪斥候；已在手中则改用接阵密令。让留页的信差赶在补给车登场前整理牌顶，断后卫兵留在场上维持防线。",
+    "risk": "补给车只看牌顶五张，不能选与己方已登场怪物同名的牌。先换走唯一的前排可能给对方留下空窗。"
+  },
+  {
+    "id": "snow_frozen_line",
+    "name": "冻线轮换",
+    "theme": "雪线",
+    "tier": "中期",
+    "cards": [
+      "frozenline",
+      "rollcall",
+      "relayrider",
+      "relief",
+      "rearguard",
+      "medic"
+    ],
+    "combo": "冻线延长敌方直攻预告，归队点名把本回合的回手次数变成手牌；接力骑手、换防号角和断后卫兵负责制造回手与护盾。",
+    "risk": "冻线只延长直攻，不阻止怪物交换；回手次数不够时归队点名只抽一张。"
+  }
+]

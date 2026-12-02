@@ -1,0 +1,118 @@
+[
+ [
+  "flowcall: ['涨潮号', 'Flow Call', 4, null,",
+  "flowcall: ['涨潮号', 'Flow Call', 2, null,"
+ ],
+ [
+  "tidecut: ['潮线切口', 'Tide Cut', 4, null,",
+  "tidecut: ['潮线切口', 'Tide Cut', 3, null,"
+ ],
+ [
+  "dualtidemark: ['双相潮标', 'Dual Tide Mark', 4, null,",
+  "dualtidemark: ['双相潮标', 'Dual Tide Mark', 2, null,"
+ ],
+ [
+  "tidemark: ['潮位标记', 'Tide Mark', 3, null,",
+  "tidemark: ['潮位标记', 'Tide Mark', 2, null,"
+ ],
+ [
+  "ebbhaul: ['退潮搬运', 'Ebb Haul', 4, null,",
+  "ebbhaul: ['退潮搬运', 'Ebb Haul', 3, null,"
+ ],
+ [
+  "ebbcache: ['落潮匣', 'Ebb Cache', 3, null,",
+  "ebbcache: ['落潮匣', 'Ebb Cache', 2, null,"
+ ],
+ [
+  "tidecutline: ['潮线切断', 'Tide Cutline', 3, null,",
+  "tidecutline: ['潮线切断', 'Tide Cutline', 2, null,"
+ ],
+ [
+  "doubletide: ['双潮', 'Double Tide', 5, 15,",
+  "doubletide: ['双潮', 'Double Tide', 2, 15,"
+ ],
+ [
+  "tidegate: ['潮门', 'Tide Gate', 4, 12,",
+  "tidegate: ['潮门', 'Tide Gate', 2, 18,"
+ ],
+ [
+  "tidetable: ['潮汐表', 'Tide Table', 4, 12,",
+  "tidetable: ['潮汐表', 'Tide Table', 2, 18,"
+ ],
+ [
+  "apply: (g, c, u, t) => g.damage(t, c.data.mode === 'flow' ? 2 : 4)",
+  "apply: (g, c, u, t) => g.damage(t, c.data.mode === 'flow' ? 4 : 7)"
+ ],
+ [
+  "const damage = c.data.mode === 'flow' ? 2 : 4;",
+  "const damage = c.data.mode === 'flow' ? 4 : 7;"
+ ],
+ [
+  "const damage = mode === 'ebb' ? 4 : 2;",
+  "const damage = mode === 'ebb' ? 7 : 4;"
+ ],
+ [
+  "if (c.data.mode === 'flow') buffAtk(g, t, 2);\n    else t.tideWindup = (t.tideWindup || 0) + 0.5;",
+  "if (c.data.mode === 'flow') buffAtk(g, t, 5);\n    else t.tideWindup = (t.tideWindup || 0) + 1;"
+ ],
+ [
+  "if (c.data.mode === 'flow') buffAtk(g, t, 2);\n    else { t.tideWindup = (t.tideWindup || 0) + 0.5; t.tideDrawOnHit = 1; }",
+  "if (c.data.mode === 'flow') buffAtk(g, t, 5);\n    else { t.tideWindup = (t.tideWindup || 0) + 1; t.tideDrawOnHit = 1; }"
+ ],
+ [
+  "g.damage(g.p[1 - o], 2 * x);",
+  "g.damage(g.p[1 - o], 2 * x + 4);"
+ ],
+ [
+  "const damage = 2 * (accumulated + ebbBefore(this, o, at) + 1);",
+  "const damage = 2 * (accumulated + ebbBefore(this, o, at) + 1) + 4;"
+ ],
+ [
+  "return { score: damage >= 6 && gap <= wait ? 24 : -100 };",
+  "return { score: damage >= 4 && gap <= wait ? 24 : -100 };"
+ ],
+ [
+  "case 'ebbhaul': return offer(g, u, 'tideHaul', { mode });",
+  "case 'ebbhaul': { g.draw(o); const c = offer(g, u, 'tideHaul', { mode }); if (!c) g.draw(o); return c; }"
+ ],
+ [
+  "else exiledToDeckBottom(g, t);",
+  "else exiledToHand(g, t);"
+ ],
+ [
+  "if (mode === 'flow') return offer(g, u, 'tideHandDown');\n    return offer(g, u, 'tideGrave');",
+  "if (mode === 'flow') { g.draw(o); g.draw(o); return null; }\n    { const c = offer(g, u, 'tideGrave'); if (!c) g.draw(o); return c; }"
+ ],
+ [
+  "t.tideNextDiscount = (t.tideNextDiscount || 0) + 3;",
+  "t.tideNextDiscount = (t.tideNextDiscount || 0) + 6;"
+ ],
+ [
+  "return offer(g, u, 'tideBuff', { amount: 1 });",
+  "return offer(g, u, 'tideBuff', { amount: 3, anyMonster: true });"
+ ],
+ [
+  "if (c.data.mode === 'flow') t.readyAt += 3;\n    else t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 2;",
+  "if (c.data.mode === 'flow') t.readyAt += 6;\n    else t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 4;"
+ ],
+ [
+  "t.readyAt = Math.max(g.now, t.readyAt - 2); else t.readyAt += 2;",
+  "t.readyAt = Math.max(g.now, t.readyAt - 5); else t.readyAt += 5;"
+ ],
+ [
+  "x.tideMode === 'flow').length;",
+  "x.tideMode === 'flow').length * 3;"
+ ],
+ [
+  "x.tideMode === 'ebb')) addShield(g, u, 1);",
+  "x.tideMode === 'ebb')) addShield(g, u, 3);"
+ ],
+ [
+  "  markTide(this, u, mode);\n  if (u.key === 'tidegate')",
+  "  markTide(this, u, mode);\n  if ([\"doubletide\",\"tidetable\"].includes(u.key)) this.draw(o);\n  if (u.key === 'tidegate') this.draw(o);\n  if (u.key === 'tidegate')"
+ ],
+ [
+  " if (!choiceOptions(g, c).length) { g.choices = g.choices.filter(x => x !== c); return null; }",
+  " if (!choiceOptions(g, c).length) { g.choices = g.choices.filter(x => x !== c); if ([\"tidecutline\",\"backtiderule\",\"flowrule\",\"tidecut\",\"tidemark\",\"dualtidemark\"].includes(u.key)) g.draw(u.owner); return null; }"
+ ]
+]

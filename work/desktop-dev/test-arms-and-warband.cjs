@@ -106,18 +106,20 @@ for(const lang of ['zh','en']){
   assert(!g.attackTargets(0).some(r=>r.id==='hero'));
  }
  {
-  const g=make(),pending=card(g,'shell',1,'deploying');
+  // 断章冲击 deals 7 since the 2026-11-29 neutral buff; the target gets extra HP so it survives and the +2s rule is checked.
+  const tough=CARDS.shell.hp+4;
+  const g=make(),pending=card(g,'shell',1,'deploying',{hp:tough,maxHp:tough});
   const fracture=card(g,'fracture',0,'deploying',{readyAt:0});
   g.drain();
   const choice=g.choices.find(c=>c.sourceId===fracture.id);
   assert(g.choiceOptions(choice).some(t=>t.value===pending.id));
   assert(g.choose(0,choice.id,pending.id));settle(g);
-  assert.equal(pending.hp,CARDS.shell.hp-4);
+  assert.equal(pending.hp,tough-7);
   assert.equal(pending.readyAt,12);
   const pulse=card(g,'pulse',0,'deploying',{readyAt:g.now});
   const hp=g.p[1].hp;
   g.drain();settle(g);
-  assert.equal(pending.hp,CARDS.shell.hp-4);
+  assert.equal(pending.hp,tough-7);
   assert.equal(g.p[1].hp,hp-2);
   assert.equal(g.locate(pulse.id).zone,'grave');
  }
@@ -160,13 +162,15 @@ for(const lang of ['zh','en']){
  {
   const g=make(),ally=card(g,vanguard,0);
   const start=g.p[0].hp;
+  // Base ATK comes from the card table (燃脉先锋 is 3/5 since the 2026-11-28 full-buff pass); the effects add +3 and +2.
+  const baseAtk=CARDS[vanguard].atk;
   assert(g.useAbility(0,ally.id,1));settle(g);
-  assert.equal(ally.atk,5);
+  assert.equal(ally.atk,baseAtk+3);
   g.damage(ally,1);
   const choice=g.choices.find(c=>c.sourceId===ally.id);
   assert(g.choose(0,choice.id,1));settle(g);
   assert.equal(g.p[0].hp,start-7);
-  assert.equal(ally.atk,7);
+  assert.equal(ally.atk,baseAtk+5);
   g.damage(ally,1);
   assert(!g.choices.some(c=>c.sourceId===ally.id),'reaction is once per copy per turn');
   const other=card(g,vanguard,0);

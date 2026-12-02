@@ -1,0 +1,18 @@
+{
+ "ashvessel|ashharvester": {
+  "ok": true,
+  "why": "容器除外减时，收割者回卡组底涨攻"
+ },
+ "ashvessel|demon": {
+  "ok": true,
+  "why": "容器除外减时，助执仪更快登场"
+ },
+ "furnace|ashharvester": {
+  "ok": true,
+  "why": "熔炉入墓烧血，收割者入墓涨攻"
+ },
+ "furnace|demon": {
+  "ok": true,
+  "why": "熔炉入墓烧血，执仪送墓再烧"
+ }
+}

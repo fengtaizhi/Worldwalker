@@ -1,0 +1,389 @@
+{
+ "starter": {
+  "packs": []
+ },
+ "旧:林口交班": {
+  "packs": [
+   [
+    "vanguard",
+    "relief",
+    "relayrider",
+    "medic",
+    "rearguard",
+    "snowdispatch"
+   ]
+  ]
+ },
+ "新:林口交班": {
+  "packs": [
+   [
+    "vanguard",
+    "relief",
+    "relayrider",
+    "medic",
+    "rearguard",
+    "bulwark"
+   ]
+  ]
+ },
+ "旧:河谷值哨": {
+  "packs": [
+   [
+    "rearguard",
+    "relayrider",
+    "medic",
+    "quartermaster",
+    "snowdispatch",
+    "lantern"
+   ]
+  ]
+ },
+ "新:河谷值哨": {
+  "packs": [
+   [
+    "rearguard",
+    "relayrider",
+    "medic",
+    "quartermaster",
+    "relief",
+    "lantern"
+   ]
+  ]
+ },
+ "旧:短号传令": {
+  "packs": [
+   [
+    "relief",
+    "vanguard",
+    "quartermaster",
+    "snowlinecourier",
+    "snowdispatch",
+    "snowlinemandate"
+   ]
+  ]
+ },
+ "新:短号传令": {
+  "packs": [
+   [
+    "relief",
+    "vanguard",
+    "quartermaster",
+    "snowlinecourier",
+    "medic",
+    "bulwark"
+   ]
+  ]
+ },
+ "旧:伤员签收册": {
+  "packs": [
+   [
+    "casualtyroll",
+    "rearguard",
+    "medic",
+    "relief",
+    "snowlinemandate",
+    "quartermaster"
+   ]
+  ]
+ },
+ "新:伤员签收册": {
+  "packs": [
+   [
+    "casualtyroll",
+    "rearguard",
+    "medic",
+    "relief",
+    "vanguard",
+    "quartermaster"
+   ]
+  ]
+ },
+ "旧:封哨守夜": {
+  "packs": [
+   [
+    "bulwark",
+    "rearguard",
+    "medic",
+    "snowdispatch",
+    "pulse",
+    "mend"
+   ]
+  ]
+ },
+ "新:封哨守夜": {
+  "packs": [
+   [
+    "bulwark",
+    "rearguard",
+    "medic",
+    "relief",
+    "quartermaster",
+    "mend"
+   ]
+  ]
+ },
+ "旧:关口疏散线": {
+  "packs": [
+   [
+    "leaveposition",
+    "rearguard",
+    "snowlinecourier",
+    "medic",
+    "relayrider",
+    "snowlinemandate"
+   ]
+  ]
+ },
+ "新:关口疏散线": {
+  "packs": [
+   [
+    "leaveposition",
+    "rearguard",
+    "snowlinecourier",
+    "medic",
+    "relayrider",
+    "relief"
+   ]
+  ]
+ },
+ "旧:第二班旗手": {
+  "packs": [
+   [
+    "snowlinemandate",
+    "snowlinecourier",
+    "quartermaster",
+    "relayrider",
+    "veteran",
+    "rearguard"
+   ]
+  ]
+ },
+ "新:第二班旗手": {
+  "packs": [
+   [
+    "rallyhorn",
+    "snowlinecourier",
+    "quartermaster",
+    "relayrider",
+    "vanguard",
+    "rearguard"
+   ]
+  ]
+ },
+ "旧:雪崩警报": {
+  "packs": [
+   [
+    "avalanche",
+    "slopesurveyor",
+    "relayrider",
+    "snowdispatch",
+    "medic",
+    "rearguard"
+   ]
+  ]
+ },
+ "新:雪崩警报": {
+  "packs": [
+   [
+    "avalanche",
+    "slopesurveyor",
+    "relayrider",
+    "relief",
+    "medic",
+    "rearguard"
+   ]
+  ]
+ },
+ "旧:背风后勤站": {
+  "packs": [
+   [
+    "command",
+    "vanguard",
+    "relief",
+    "snowdispatch",
+    "relayrider",
+    "snowlinecourier"
+   ]
+  ]
+ },
+ "新:背风后勤站": {
+  "packs": [
+   [
+    "command",
+    "vanguard",
+    "relief",
+    "lastsupply",
+    "relayrider",
+    "snowlinecourier"
+   ]
+  ]
+ },
+ "旧:矮墙后三声号": {
+  "packs": [
+   [
+    "rallyhorn",
+    "rearguard",
+    "quartermaster",
+    "veteran",
+    "relayrider",
+    "relief"
+   ]
+  ]
+ },
+ "新:矮墙后三声号": {
+  "packs": [
+   [
+    "rallyhorn",
+    "rearguard",
+    "quartermaster",
+    "bulwark",
+    "relayrider",
+    "relief"
+   ]
+  ]
+ },
+ "旧:冻伤清算": {
+  "packs": [
+   [
+    "sinkline",
+    "casualtyroll",
+    "medic",
+    "rearguard",
+    "relayrider",
+    "snowdispatch"
+   ]
+  ]
+ },
+ "新:冻伤清算": {
+  "packs": [
+   [
+    "sinkline",
+    "casualtyroll",
+    "medic",
+    "rearguard",
+    "relayrider",
+    "relief"
+   ]
+  ]
+ },
+ "旧:铁脉后卫": {
+  "packs": [
+   [
+    "vigorinscription",
+    "veteran",
+    "rearguard",
+    "relayrider",
+    "snowdispatch",
+    "pulse"
+   ]
+  ]
+ },
+ "新:铁脉后卫": {
+  "packs": [
+   [
+    "vigorinscription",
+    "veteran",
+    "rearguard",
+    "relayrider",
+    "bulwark",
+    "medic"
+   ]
+  ]
+ },
+ "旧:最后一趟交接": {
+  "packs": [
+   [
+    "lastsupply",
+    "vanguard",
+    "relief",
+    "snowlinemandate",
+    "leafcourier",
+    "rearguard"
+   ]
+  ]
+ },
+ "新:最后一趟交接": {
+  "packs": [
+   [
+    "lastsupply",
+    "vanguard",
+    "relief",
+    "medic",
+    "leafcourier",
+    "rearguard"
+   ]
+  ]
+ },
+ "旧:前四包": {
+  "packs": [
+   [
+    "vanguard",
+    "relief",
+    "relayrider",
+    "medic",
+    "rearguard",
+    "snowdispatch"
+   ],
+   [
+    "rearguard",
+    "relayrider",
+    "medic",
+    "quartermaster",
+    "snowdispatch",
+    "lantern"
+   ],
+   [
+    "relief",
+    "vanguard",
+    "quartermaster",
+    "snowlinecourier",
+    "snowdispatch",
+    "snowlinemandate"
+   ],
+   [
+    "casualtyroll",
+    "rearguard",
+    "medic",
+    "relief",
+    "snowlinemandate",
+    "quartermaster"
+   ]
+  ]
+ },
+ "新:前四包": {
+  "packs": [
+   [
+    "vanguard",
+    "relief",
+    "relayrider",
+    "medic",
+    "rearguard",
+    "bulwark"
+   ],
+   [
+    "rearguard",
+    "relayrider",
+    "medic",
+    "quartermaster",
+    "relief",
+    "lantern"
+   ],
+   [
+    "relief",
+    "vanguard",
+    "quartermaster",
+    "snowlinecourier",
+    "medic",
+    "bulwark"
+   ],
+   [
+    "casualtyroll",
+    "rearguard",
+    "medic",
+    "relief",
+    "vanguard",
+    "quartermaster"
+   ]
+  ]
+ }
+}

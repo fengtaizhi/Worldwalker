@@ -1,0 +1,341 @@
+{
+ "starter": {
+  "packs": []
+ },
+ "旧:断网急救站": {
+  "packs": [
+   [
+    "shell",
+    "weaveanchor",
+    "mend",
+    "mend",
+    "pulse",
+    "meshling"
+   ]
+  ]
+ },
+ "新:断网急救站": {
+  "packs": [
+   [
+    "shell",
+    "weaveanchor",
+    "mend",
+    "lineweaver",
+    "leafcourier",
+    "knot"
+   ]
+  ]
+ },
+ "旧:并线试通": {
+  "packs": [
+   [
+    "meshling",
+    "meshling",
+    "filament",
+    "weaveloom",
+    "weaveanchor",
+    "knot"
+   ]
+  ]
+ },
+ "新:并线试通": {
+  "packs": [
+   [
+    "meshling",
+    "filament",
+    "weaveanchor",
+    "knot",
+    "lineweaver",
+    "shell"
+   ]
+  ]
+ },
+ "旧:碎网放电": {
+  "packs": [
+   [
+    "spark",
+    "pulse",
+    "pulse",
+    "filament",
+    "knot",
+    "sundial"
+   ]
+  ]
+ },
+ "新:碎网放电": {
+  "packs": [
+   [
+    "spark",
+    "pulse",
+    "filament",
+    "knot",
+    "sundial",
+    "leafcourier"
+   ]
+  ]
+ },
+ "旧:残网回收站": {
+  "packs": [
+   [
+    "meshling",
+    "weaveanchor",
+    "weaveseed",
+    "weaveloom",
+    "monument",
+    "contract"
+   ]
+  ]
+ },
+ "新:残网回收站": {
+  "packs": [
+   [
+    "weaveseed",
+    "weaveanchor",
+    "weaveloom",
+    "monument",
+    "contract",
+    "wayfarer"
+   ]
+  ]
+ },
+ "旧:暂借躯壳": {
+  "packs": [
+   [
+    "borrowedshape",
+    "borrowedshape",
+    "shell",
+    "knot",
+    "weaveseed",
+    "meshling"
+   ]
+  ]
+ },
+ "新:暂借躯壳": {
+  "packs": [
+   [
+    "borrowedshape",
+    "shell",
+    "knot",
+    "weaveseed",
+    "understudy",
+    "lineweaver"
+   ]
+  ]
+ },
+ "旧:押信过站": {
+  "packs": [
+   [
+    "courier",
+    "traveler",
+    "filament",
+    "weaveloom",
+    "evacuate",
+    "shell"
+   ]
+  ]
+ },
+ "新:押信过站": {
+  "packs": [
+   [
+    "courier",
+    "traveler",
+    "filament",
+    "evacuate",
+    "shell",
+    "leafcourier"
+   ]
+  ]
+ },
+ "旧:钉路守望": {
+  "packs": [
+   [
+    "nailedroad",
+    "warhunt",
+    "fracture",
+    "lantern",
+    "shell",
+    "pulse"
+   ]
+  ]
+ },
+ "新:钉路守望": {
+  "packs": [
+   [
+    "nailedroad",
+    "warhunt",
+    "fracture",
+    "lantern",
+    "shell",
+    "understudy"
+   ]
+  ]
+ },
+ "旧:伤口齐沉": {
+  "packs": [
+   [
+    "sinkline",
+    "sinkline",
+    "vanguard",
+    "spark",
+    "pulse",
+    "weaveanchor"
+   ]
+  ]
+ },
+ "新:伤口齐沉": {
+  "packs": [
+   [
+    "sinkline",
+    "sinkline",
+    "vanguard",
+    "shell",
+    "weaveanchor",
+    "wayfarer"
+   ]
+  ]
+ },
+ "旧:终刻守线": {
+  "packs": [
+   [
+    "finalverdict",
+    "shell",
+    "mend",
+    "rearguard",
+    "leaveposition",
+    "pulse"
+   ]
+  ]
+ },
+ "新:终刻守线": {
+  "packs": [
+   [
+    "finalverdict",
+    "shell",
+    "mend",
+    "rearguard",
+    "leaveposition",
+    "weaveseed"
+   ]
+  ]
+ },
+ "旧:拾遗回程": {
+  "packs": [
+   [
+    "wayfarer",
+    "wayfarer",
+    "rebirth",
+    "guard",
+    "broker",
+    "pulse"
+   ]
+  ]
+ },
+ "新:拾遗回程": {
+  "packs": [
+   [
+    "wayfarer",
+    "wayfarer",
+    "rebirth",
+    "guard",
+    "broker",
+    "shell"
+   ]
+  ]
+ },
+ "旧:并线工": {
+  "packs": [
+   [
+    "lineweaver",
+    "meshling",
+    "filament",
+    "weaveloom",
+    "weaveanchor",
+    "knot"
+   ]
+  ]
+ },
+ "新:并线工": {
+  "packs": [
+   [
+    "lineweaver",
+    "filament",
+    "weaveanchor",
+    "knot",
+    "shell",
+    "leafcourier"
+   ]
+  ]
+ },
+ "旧:四个早期包": {
+  "packs": [
+   [
+    "shell",
+    "weaveanchor",
+    "mend",
+    "mend",
+    "pulse",
+    "meshling"
+   ],
+   [
+    "meshling",
+    "meshling",
+    "filament",
+    "weaveloom",
+    "weaveanchor",
+    "knot"
+   ],
+   [
+    "spark",
+    "pulse",
+    "pulse",
+    "filament",
+    "knot",
+    "sundial"
+   ],
+   [
+    "courier",
+    "traveler",
+    "filament",
+    "weaveloom",
+    "evacuate",
+    "shell"
+   ]
+  ]
+ },
+ "新:四个早期包": {
+  "packs": [
+   [
+    "shell",
+    "weaveanchor",
+    "mend",
+    "lineweaver",
+    "leafcourier",
+    "knot"
+   ],
+   [
+    "meshling",
+    "filament",
+    "weaveanchor",
+    "knot",
+    "lineweaver",
+    "shell"
+   ],
+   [
+    "spark",
+    "pulse",
+    "filament",
+    "knot",
+    "sundial",
+    "leafcourier"
+   ],
+   [
+    "courier",
+    "traveler",
+    "filament",
+    "evacuate",
+    "shell",
+    "leafcourier"
+   ]
+  ]
+ }
+}

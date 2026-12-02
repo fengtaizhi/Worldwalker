@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 
 const TIDE = ('tidepicker backtiderule ebbwarden flowcall tidecut doubletide ebbhaul tidemark sunkentider ' +
  'tidetable tidewatch flowrule ebbcache tidegate ebbguard fulltidecall tidecutline dualtidemark ' +
- 'undertowdiver tidecolossus fulltideverdict').split(' ');
+ 'undertowdiver tidecolossus fulltideverdict ' +
+ 'tidescribe flowchronicle ebbreaper tidechorus tideoath').split(' ');
 
 const html = fs.readFileSync('work/desktop-dev/pages/zh.html', 'utf8');
 const engine = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].find(x => x[1].includes('const CARDS=') && x[1].includes('class Game'))[1];
@@ -84,8 +85,8 @@ const pick = (g, code, value) => {
  const a = add(g, 'tidewatch'), b = add(g, 'ebbguard');
  a.state = 'ready'; b.state = 'ready';
  play(g, 'fulltidecall');
- assert.equal(a.atk, 2);
- assert.equal(b.atk, 3);
+ assert.equal(a.atk, CARDS.tidewatch.atk + 1);
+ assert.equal(b.atk, CARDS.ebbguard.atk + 1);
 }
 
 {
@@ -136,9 +137,9 @@ const pick = (g, code, value) => {
  const monster = add(g, 'tidepicker');
  play(g, 'flowrule');
  pick(g, 'tideBuff', monster);
- assert.equal(monster.atk, 2);
+ assert.equal(monster.atk, CARDS.tidepicker.atk + 1);
  g.endTurn();
- assert.equal(monster.atk, 1);
+ assert.equal(monster.atk, CARDS.tidepicker.atk);
 }
 
 {
@@ -210,6 +211,90 @@ const pick = (g, code, value) => {
  assert.equal(ally.atk, g.c.cards.spark.atk);
  assert(!Object.keys(g.tideFlow).length);
  assert(g.tideVerdictUsed[0]);
+}
+
+// ---- 2026-11-29 tide system completion ----
+// 逆流尺, ebb: a deployed friendly monster gains 2 shields (the enemy has no deploying cards on our turn).
+{
+ const g = create();
+ g.now = 20;
+ const ally = add(g, 'shell');
+ play(g, 'backtiderule');
+ pick(g, 'tideShift', ally);
+ assert.equal(ally.shield, 2);
+}
+// 潮线切断 with an enemy monster: its next attack windup grows; without one: next Tide card from hand is 2s faster.
+{
+ const g = create();
+ g.now = 5;
+ const enemy = add(g, 'spark', 'board', 1);
+ play(g, 'tidecutline');
+ pick(g, 'tideDelay', enemy);
+ assert.equal(enemy.tideWindupPenalty, 3);
+}
+{
+ const g = create();
+ g.now = 5;
+ play(g, 'tidecutline');
+ assert.equal(g.tideNextDiscount[0], 2);
+ const next = add(g, 'tidepicker', 'hand');
+ const at = g.now;
+ assert(g.play(0, next.id));
+ assert(Math.abs(next.readyAt - (at + CARDS.tidepicker.deploy * g.c.deployScale - 2)) < 1e-6, 'discounted ' + (next.readyAt - at));
+}
+// 抄潮录事: arrival adds a Tide spell from the deck.
+{
+ const g = create();
+ g.now = 5;
+ g.p[0].deck = [add(g, 'shell', 'deck'), add(g, 'flowcall', 'deck')];
+ play(g, 'tidescribe');
+ assert(g.p[0].hand.some(u => u.key === 'flowcall'));
+ assert(!g.p[0].deck.some(u => u.key === 'flowcall'));
+}
+// 涨潮编年录: each other Tide resolution in flow draws, at most 2 per turn.
+{
+ const g = create();
+ g.turnEndsAt = 40; g.now = 2; // flow lasts while more than 15s remain, i.e. until 25s
+ g.p[0].deck = ['spark', 'spark', 'spark', 'spark', 'spark'].map(k => add(g, k, 'deck'));
+ play(g, 'flowchronicle');
+ const handAfterChronicle = g.p[0].hand.length;
+ for (const key of ['tidepicker', 'tidewatch', 'ebbguard']) play(g, key);
+ assert(g.now < 25, 'still flow: ' + g.now);
+ // 拾潮人 draws one by itself in flow; three flow resolutions would give three chronicle draws, capped at two.
+ assert.equal(g.p[0].hand.length - handAfterChronicle - 1, 2);
+}
+// 落潮收割者: each friendly Tide resolution in ebb deals 1 to the enemy hero and gives it +1 ATK this turn.
+{
+ const g = create();
+ g.now = 16;
+ const reaper = play(g, 'ebbreaper');
+ const hp = g.p[1].hp;
+ play(g, 'ebbguard');
+ assert.equal(g.p[1].hp, hp - 1);
+ assert.equal(reaper.atk, CARDS.ebbreaper.atk + 2);
+ g.endTurn();
+ assert.equal(reaper.atk, CARDS.ebbreaper.atk);
+}
+// 潮信齐鸣: every friendly deploying Tide card is set to at most 1s remaining.
+{
+ const g = create();
+ g.now = 5;
+ const a = add(g, 'tidecolossus', 'board', 0, 0); Object.assign(a, { state: 'deploying', readyAt: 20 });
+ const b = add(g, 'shell', 'board', 0, 1); Object.assign(b, { state: 'deploying', readyAt: 20 });
+ play(g, 'tidechorus');
+ assert(a.state === 'ready' || a.readyAt <= g.now + 1 + 1e-6, 'tide card hurried');
+ assert.equal(b.readyAt, 20, 'non-tide card untouched');
+}
+// 潮岸守誓者: leaving the field for the graveyard protects the hero until our next turn.
+{
+ const g = create();
+ g.now = 5;
+ const oath = play(g, 'tideoath');
+ g.sendGrave(oath);
+ const hp = g.p[0].hp;
+ g.damage(g.p[0], 5);
+ assert.equal(g.p[0].hp, hp);
+ assert(g.p[0].guardUntilTurn > g.turn);
 }
 
 console.log('tide cards ok');

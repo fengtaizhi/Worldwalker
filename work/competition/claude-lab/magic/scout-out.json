@@ -1,0 +1,245 @@
+[
+ {
+  "label": "开局:spellcontrol 侦察-3/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": {
+   "atk": 3,
+   "hp": 3
+  },
+  "battles": 21,
+  "games": 126,
+  "win": 1,
+  "cost": 0.031746031746031744
+ },
+ {
+  "label": "开局:spellcontrol 侦察-2/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": {
+   "atk": 2,
+   "hp": 3
+  },
+  "battles": 21,
+  "games": 126,
+  "win": 1,
+  "cost": 0.031746031746031744
+ },
+ {
+  "label": "开局:spellcontrol 侦察-2/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": {
+   "atk": 2,
+   "hp": 2
+  },
+  "battles": 21,
+  "games": 126,
+  "win": 1,
+  "cost": 0.2222222222222222
+ },
+ {
+  "label": "开局:spellcontrol 侦察-1/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": {
+   "atk": 1,
+   "hp": 2
+  },
+  "battles": 21,
+  "games": 126,
+  "win": 0.9761904761904762,
+  "cost": 1.7777777777777777
+ },
+ {
+  "label": "开局:spellcontrol 侦察-1/-1",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": {
+   "atk": 1,
+   "hp": 1
+  },
+  "battles": 21,
+  "games": 126,
+  "win": 0.9047619047619048,
+  "cost": 5.007936507936508
+ },
+ {
+  "label": "开局:beat 侦察-1/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": {
+   "atk": 1,
+   "hp": 2
+  },
+  "battles": 20,
+  "games": 120,
+  "win": 1,
+  "cost": 0
+ },
+ {
+  "label": "开局:beat 侦察-2/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": {
+   "atk": 2,
+   "hp": 2
+  },
+  "battles": 20,
+  "games": 120,
+  "win": 1,
+  "cost": 0
+ },
+ {
+  "label": "开局:beat 侦察-2/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": {
+   "atk": 2,
+   "hp": 3
+  },
+  "battles": 20,
+  "games": 120,
+  "win": 1,
+  "cost": 0
+ },
+ {
+  "label": "开局:spellcontrol 侦察-0/-0",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "scout": null,
+  "battles": 21,
+  "games": 126,
+  "win": 0.3253968253968254,
+  "cost": 25.865079365079364
+ },
+ {
+  "label": "开局:beat 侦察-3/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": {
+   "atk": 3,
+   "hp": 3
+  },
+  "battles": 20,
+  "games": 120,
+  "win": 1,
+  "cost": 0
+ },
+ {
+  "label": "开局:time 侦察-0/-0",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": null,
+  "battles": 19,
+  "games": 114,
+  "win": 0.4473684210526316,
+  "cost": 27.44736842105263
+ },
+ {
+  "label": "开局:beat 侦察-0/-0",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": null,
+  "battles": 20,
+  "games": 120,
+  "win": 0.39166666666666666,
+  "cost": 24.066666666666666
+ },
+ {
+  "label": "开局:beat 侦察-1/-1",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "scout": {
+   "atk": 1,
+   "hp": 1
+  },
+  "battles": 20,
+  "games": 120,
+  "win": 1,
+  "cost": 0.21666666666666667
+ },
+ {
+  "label": "开局:time 侦察-1/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": {
+   "atk": 1,
+   "hp": 2
+  },
+  "battles": 19,
+  "games": 114,
+  "win": 0.9824561403508771,
+  "cost": 18.394736842105264
+ },
+ {
+  "label": "开局:time 侦察-2/-2",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": {
+   "atk": 2,
+   "hp": 2
+  },
+  "battles": 19,
+  "games": 114,
+  "win": 1,
+  "cost": 19.00877192982456
+ },
+ {
+  "label": "开局:time 侦察-3/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": {
+   "atk": 3,
+   "hp": 3
+  },
+  "battles": 19,
+  "games": 114,
+  "win": 0.9912280701754386,
+  "cost": 20.710526315789473
+ },
+ {
+  "label": "开局:time 侦察-2/-3",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": {
+   "atk": 2,
+   "hp": 3
+  },
+  "battles": 19,
+  "games": 114,
+  "win": 1,
+  "cost": 20
+ },
+ {
+  "label": "开局:time 侦察-1/-1",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "scout": {
+   "atk": 1,
+   "hp": 1
+  },
+  "battles": 19,
+  "games": 114,
+  "win": 0.9298245614035088,
+  "cost": 18.719298245614034
+ }
+]

@@ -1,0 +1,202 @@
+{
+ "faction": "snowline",
+ "pool": 26,
+ "lines": 32,
+ "cardsCovered": 26,
+ "uncoveredCards": [],
+ "edges": 132,
+ "edgesCovered": 126,
+ "edgesJudged": 6,
+ "generic": [
+  "bounce"
+ ],
+ "genericPayoffsMissing": {
+  "bounce": []
+ },
+ "openEdges": [],
+ "roles": {
+  "avalanche": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": []
+  },
+  "breaker": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "speed"
+   ]
+  },
+  "bulwark": {
+   "prov": [
+    "grave",
+    "lock",
+    "search"
+   ],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "casualtyroll": {
+   "prov": [],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "command": {
+   "prov": [
+    "grave",
+    "bounce",
+    "speed",
+    "search"
+   ],
+   "pay": []
+  },
+  "frozenline": {
+   "prov": [],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "lantern": {
+   "prov": [],
+   "pay": []
+  },
+  "lastsupply": {
+   "prov": [],
+   "pay": [
+    "speed"
+   ]
+  },
+  "leafcourier": {
+   "prov": [],
+   "pay": []
+  },
+  "leaveposition": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": []
+  },
+  "medic": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "quartermaster": {
+   "prov": [
+    "bounce",
+    "speed"
+   ],
+   "pay": []
+  },
+  "rallyhorn": {
+   "prov": [],
+   "pay": []
+  },
+  "rearguard": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "relayrider": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "relief": {
+   "prov": [
+    "grave",
+    "bounce",
+    "banish",
+    "speed"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "rollcall": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": []
+  },
+  "sinkline": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "damage"
+   ]
+  },
+  "slopesurveyor": {
+   "prov": [],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "snowlinecourier": {
+   "prov": [
+    "speed"
+   ],
+   "pay": [
+    "grave",
+    "bounce"
+   ]
+  },
+  "snowlinemandate": {
+   "prov": [
+    "bounce",
+    "speed"
+   ],
+   "pay": []
+  },
+  "traveler": {
+   "prov": [
+    "banish",
+    "speed"
+   ],
+   "pay": [
+    "banish"
+   ]
+  },
+  "vanguard": {
+   "prov": [
+    "bounce",
+    "search"
+   ],
+   "pay": [
+    "bounce"
+   ]
+  },
+  "veteran": {
+   "prov": [
+    "grave",
+    "bounce",
+    "damage"
+   ],
+   "pay": [
+    "speed"
+   ]
+  },
+  "vigorinscription": {
+   "prov": [],
+   "pay": []
+  },
+  "winter": {
+   "prov": [],
+   "pay": []
+  }
+ }
+}

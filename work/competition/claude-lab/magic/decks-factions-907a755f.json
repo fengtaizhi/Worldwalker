@@ -1,0 +1,59 @@
+{
+ "patch": null,
+ "rows": [
+  {
+   "label": "orbit:前四包(初次测轨/合轨夜观/长周期观测/坠星之夜)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.6440217391304348,
+   "burnPerGame": 23.52,
+   "hpLeftOnWin": 28.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "snowline:前四包(林口交班/河谷值哨/短号传令/伤员签收册)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5543478260869565,
+   "burnPerGame": 20.09,
+   "hpLeftOnWin": 25.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "ember:前四包(被划掉的名册/遗页上的两笔/窑门余温/无人应誓)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5597826086956522,
+   "burnPerGame": 21.15,
+   "hpLeftOnWin": 29.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "shadow:前四包(封山巡查簿/静哨交接/借时传令/改签撤路)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5353260869565217,
+   "burnPerGame": 19.86,
+   "hpLeftOnWin": 26.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "arms:前四包(第一副重装/护盾过隘/还血一程/阵旗挡路)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.6277173913043478,
+   "burnPerGame": 23.7,
+   "hpLeftOnWin": 22.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "weave-neutral:前四包(断网急救站/并线试通/碎网放电/残网回收站)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.625,
+   "burnPerGame": 23.02,
+   "hpLeftOnWin": 28.6,
+   "tideCasts": {}
+  }
+ ]
+}

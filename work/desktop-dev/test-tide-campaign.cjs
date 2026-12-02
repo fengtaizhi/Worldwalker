@@ -16,7 +16,7 @@ const load = mode => {
 const realm = load('campaign');
 const C = realm.Campaign, cards = realm.cards;
 const TIDE = Object.keys(cards).filter(key => cards[key].faction === 'tide');
-assert.equal(TIDE.length, 21);
+assert.equal(TIDE.length, 26); // 21 original + 5 added in the 2026-11-29 tide system completion
 const tidePacks = JSON.parse(fs.readFileSync('work/fixed-packs-tide.json', 'utf8')).map(p => p.id);
 const isTidePack = pack => pack.cards.some(key => TIDE.includes(key));
 

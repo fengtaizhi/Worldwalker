@@ -1,0 +1,11 @@
+{"lines":[
+ {"id":"owner-ram-into-board","name":"主动撞怪送墓（所有者）","goal":"burn",
+  "when":{"board":["cinderkeeper","sacrifice","guard"],"hand":["soulkiln"],"deck":["imp","rebirth","ashvessel","finalverse"]},
+  "steps":[
+   {"do":"play","card":"soulkiln","target":"none","note":"余魂窑部署 8 秒，期间每有己方怪物入墓打 1"},
+   {"do":"attack","card":"cinderkeeper","target":"enemy_unit_best","note":"撞初生结点，死了入墓：窑 1 点、祭徒回 1 血"},
+   {"do":"attack","card":"sacrifice","target":"enemy_unit_best","note":"撞死入墓：窑 1 点，②除外检索魔法"},
+   {"do":"attack","card":"guard","target":"enemy_unit_best","note":"撞死入墓：②直到己方下回合开始角色不受伤害"},
+   {"do":"wait","note":"敌方回合：灰盾的保护生效"}],
+  "payoff":{"heroDamage":3,"enemyUnitsRemoved":0,"cardsDrawn":1,"turnsProtected":1},"source":"owner"}
+]}

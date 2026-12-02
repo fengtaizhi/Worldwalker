@@ -17,7 +17,9 @@ const arg = (name, fallback) => {
   const i = args.indexOf('--' + name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const htmlPath = path.resolve(ROOT, arg('html', 'outputs/行走异度-电脑开发版-长战役.html'));
+// Lab extension: env WW_HTML points at any dev build and skips the contest freeze check.
+// Default is the frozen contest build (local copy from git, ignored), since outputs/ now holds newer builds.
+const htmlPath = path.resolve(ROOT, process.env.WW_HTML || arg('html', 'work/competition/claude-lab/frozen-907a755f.html'));
 const claudePath = path.resolve(ROOT, arg('claude', 'work/competition/worldwalker-claude.cjs'));
 const gptPath = path.resolve(ROOT, arg('gpt', 'work/competition/worldwalker-gpt.cjs'));
 const outPath = path.resolve(ROOT, arg('out', 'outputs/行走异度-AI通关赛-结果-20261128.json'));
@@ -25,7 +27,7 @@ const seeds = arg('seeds', '20261128,20261129,20261130').split(',').map(s => Num
 const FROZEN = '907a755fc396ae051ce1b41be0f4b608ec7f1dece6ce92f49abf20df14727732';
 const hash = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const htmlHash = hash(htmlPath);
-if (htmlHash !== FROZEN) throw Error('HTML 不是冻结版本：' + htmlHash);
+if (htmlHash !== FROZEN && !process.env.WW_HTML) throw Error('HTML 不是冻结版本：' + htmlHash);
 
 function loadFrozen() {
   const html = fs.readFileSync(htmlPath, 'utf8');
@@ -35,6 +37,25 @@ function loadFrozen() {
   const scripts = source => [...source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   const campaignScripts = scripts(campaign);
   const battleScripts = scripts(page);
+  // Lab extension (2026-11-29): env WW_SRC_PATCH = JSON file of [find, replace] pairs applied to the battle
+  // engine script before it runs. Each find must occur exactly once. Used to try card changes without rebuilding.
+  if (process.env.WW_SRC_PATCH) {
+    const i = battleScripts.findIndex(s => s.includes('const CARDS=') && s.includes('root.TimePact=api'));
+    for (const [find, replace] of JSON.parse(fs.readFileSync(path.resolve(process.env.WW_SRC_PATCH), 'utf8').replace(/^﻿/, ''))) {
+      const n = battleScripts[i].split(find).length - 1;
+      if (n !== 1) throw Error(`WW_SRC_PATCH: ${n} matches for ${JSON.stringify(find).slice(0, 80)}`);
+      battleScripts[i] = battleScripts[i].replace(find, () => replace);
+    }
+  }
+  // Lab extension: env WW_CAMP_PATCH = same format, applied to the campaign scripts (enemies, campaign rules).
+  if (process.env.WW_CAMP_PATCH) {
+    for (const [find, replace] of JSON.parse(fs.readFileSync(path.resolve(process.env.WW_CAMP_PATCH), 'utf8').replace(/^﻿/, ''))) {
+      // The enemies script is embedded more than once (campaign core and adventure page); patch every copy.
+      const hits = campaignScripts.map((s, i) => [i, s.split(find).length - 1]).filter(([, n]) => n);
+      if (!hits.length) throw Error(`WW_CAMP_PATCH: no match for ${JSON.stringify(find).slice(0, 80)}`);
+      for (const [i] of hits) campaignScripts[i] = campaignScripts[i].split(find).join(replace);
+    }
+  }
   const context = vm.createContext({ window: {} });
   const run = (source, name) => {
     if (!source) throw Error('缺少 ' + name);
@@ -98,7 +119,8 @@ function battle(run, contestant) {
   g.interactiveOrdering = true;
   g.interactiveTriggers = true;
   g.autoRoundPause = false;
-  for (let tick = 0; tick < 6400 && !g.ended; tick++) g.tick(.05);
+  // Lab extension: env WW_TICKS raises the per-battle tick cap (6400 × 0.05 s = 320 s) for longer match limits.
+  for (let tick = 0; tick < Number(process.env.WW_TICKS || 6400) && !g.ended; tick++) g.tick(.05);
   const [hp, enemyHp] = g.p.map(p => Math.max(0, p.hp));
   const win = hp > 0 && (enemyHp === 0 || hp > enemyHp);
   const error = g.__judgeBotError || null;

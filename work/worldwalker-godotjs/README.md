@@ -31,6 +31,7 @@ node tools/sync-rules.cjs                         # 在仓库根执行：node wo
 & $gd --path . -- --input-test                    # 真实鼠标事件：上拖出牌、横滑浏览手牌
 & $gd --path . -- --fx-test                       # 攻击动效、命中效果、触发窗、场上选目标（真实点击）并截图
 node tools/compare-controller.cjs "$env:APPDATA\Godot\app_userdata\行走异度\controller.json"   # 对照 Godot 与 Node 的控制器结果
+node tools/trigger-usage-test.js                  # 触发窗同名限次：勾一个后其余变灰，不能同时发动的组合不进入选目标
 & $gd --path .                                    # 打开标题画面（默认）
 & $gd --path . -- --practice                      # 打开练习战
 & $gd --headless --path . -- --campaign-test-logic # 战役控制器连续走 12 个地点（含存档重载）
@@ -208,6 +209,13 @@ Windows 正式版模板的压缩包里有两个 exe。`godot.windows.template_re
 - 安卓真机测试。
 - exe 图标。
 - 安卓正式签名。
+
+## 修复记录
+
+- **2026-11-29 触发窗循环**：触发窗里同时出现两个同名限次效果（如两只拾灰祭徒同时登场）时，两个都勾选会先进入选目标，选完后 `confirmTriggers` 拒绝，又回到触发窗，形成循环。网页版的 `updateTriggerUsage`（勾一个后同名的变灰）没有移植过来，而且它只认 `oncePerName`。
+  - `battle_controller.js`：`triggerFeasible` 在游戏副本上试算与 `confirmTriggers` 相同的流程，覆盖所有限次（同名每回合、每场等）；`triggerBlocked` 给出与已勾选项不能同时发动的行；`triggerPick` 在进入选目标前拒绝不能同时发动的组合。
+  - `battle_screen.gd`：勾选变化时调用 `trigger_blocked`，把不能同时发动的行变灰并显示原因；取消勾选后恢复。
+  - 回归测试 `tools/trigger-usage-test.js`；`--controller-test` 结果仍与 Node 一致；Windows 版已重新导出。
 
 ## 已知事项
 

@@ -1,0 +1,486 @@
+[
+ {
+  "key": "fullsortie",
+  "name": "满编紧急出库",
+  "packs": [
+   "满编观测站",
+   "幕后换防",
+   "断网急救站"
+  ],
+  "ownPacks": 2,
+  "deck": 48,
+  "games": 96,
+  "drawn": 52,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fate",
+  "name": "命运",
+  "packs": [
+   "满编观测站",
+   "断网急救站",
+   "并线试通"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 20,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "reprieve",
+  "name": "暂缓裁决",
+  "packs": [],
+  "ownPacks": 0,
+  "deck": 30,
+  "games": 96,
+  "drawn": 0,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "tacticalinsignia",
+  "name": "战策军徽",
+  "packs": [],
+  "ownPacks": 0,
+  "deck": 30,
+  "games": 96,
+  "drawn": 0,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "fullsupport",
+  "name": "满编后勤",
+  "packs": [
+   "满编观测站",
+   "断网急救站",
+   "并线试通"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 37,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "edict",
+  "name": "迟滞裁定",
+  "packs": [
+   "封山前的裁定",
+   "封山巡查簿",
+   "静哨交接"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 44,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "echo",
+  "name": "迟燃铭文",
+  "packs": [
+   "遗页上的两笔",
+   "被划掉的名册",
+   "窑门余温"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 74,
+  "casts": 0,
+  "gamesWithCast": 0
+ },
+ {
+  "key": "evacuate",
+  "name": "紧急撤离",
+  "packs": [
+   "借时传令",
+   "封山前的裁定",
+   "押信过站",
+   "延期交割"
+  ],
+  "ownPacks": 4,
+  "deck": 54,
+  "games": 96,
+  "drawn": 160,
+  "casts": 7,
+  "gamesWithCast": 5
+ },
+ {
+  "key": "monument",
+  "name": "无名碑",
+  "packs": [
+   "残网回收站",
+   "断网急救站",
+   "并线试通"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 35,
+  "casts": 3,
+  "gamesWithCast": 3
+ },
+ {
+  "key": "broker",
+  "name": "记忆易货",
+  "packs": [
+   "被划掉的名册",
+   "拾遗回程",
+   "空场协议"
+  ],
+  "ownPacks": 3,
+  "deck": 48,
+  "games": 96,
+  "drawn": 109,
+  "casts": 16,
+  "gamesWithCast": 13
+ },
+ {
+  "key": "fulltideverdict",
+  "name": "满潮裁决",
+  "packs": [
+   "满潮裁决",
+   "初潮",
+   "落潮守望"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 23,
+  "casts": 6,
+  "gamesWithCast": 6
+ },
+ {
+  "key": "keepbreath",
+  "name": "留一口活气",
+  "packs": [
+   "散席前留一息",
+   "被划掉的名册",
+   "遗页上的两笔"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 66,
+  "casts": 20,
+  "gamesWithCast": 19
+ },
+ {
+  "key": "lastchair",
+  "name": "撤去最后一把椅子",
+  "packs": [
+   "撤席单",
+   "被划掉的名册",
+   "遗页上的两笔"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 23,
+  "casts": 7,
+  "gamesWithCast": 7
+ },
+ {
+  "key": "borrowed",
+  "name": "三息挪借",
+  "packs": [
+   "借时传令",
+   "封山巡查簿",
+   "静哨交接"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 27,
+  "casts": 10,
+  "gamesWithCast": 10
+ },
+ {
+  "key": "recall",
+  "name": "余烬招还",
+  "packs": [
+   "遗页上的两笔",
+   "无人应誓",
+   "被划掉的名册"
+  ],
+  "ownPacks": 2,
+  "deck": 48,
+  "games": 96,
+  "drawn": 79,
+  "casts": 30,
+  "gamesWithCast": 28
+ },
+ {
+  "key": "snowlinemandate",
+  "name": "接阵密令",
+  "packs": [
+   "短号传令",
+   "伤员签收册",
+   "关口疏散线",
+   "第二班旗手",
+   "剑士的接防密令",
+   "最后一趟交接"
+  ],
+  "ownPacks": 6,
+  "deck": 66,
+  "games": 96,
+  "drawn": 112,
+  "casts": 45,
+  "gamesWithCast": 32
+ },
+ {
+  "key": "rallyhorn",
+  "name": "雪线集结号",
+  "packs": [
+   "矮墙后三声号",
+   "林口交班",
+   "河谷值哨"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 21,
+  "casts": 11,
+  "gamesWithCast": 11
+ },
+ {
+  "key": "archive",
+  "name": "残式回录",
+  "packs": [
+   "封山巡查簿",
+   "封档复查",
+   "静哨交接"
+  ],
+  "ownPacks": 2,
+  "deck": 48,
+  "games": 96,
+  "drawn": 70,
+  "casts": 39,
+  "gamesWithCast": 28
+ },
+ {
+  "key": "aphelion",
+  "name": "远日点",
+  "packs": [
+   "合轨夜观",
+   "初次测轨",
+   "长周期观测"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 29,
+  "casts": 20,
+  "gamesWithCast": 20
+ },
+ {
+  "key": "challengebanner",
+  "name": "决斗战旗",
+  "packs": [
+   "阵旗挡路",
+   "血税官",
+   "封山巡查簿"
+  ],
+  "ownPacks": 2,
+  "deck": 48,
+  "games": 96,
+  "drawn": 52,
+  "casts": 36,
+  "gamesWithCast": 33
+ },
+ {
+  "key": "temperedsteelshield",
+  "name": "百炼钢盾",
+  "packs": [
+   "护盾过隘",
+   "还血一程",
+   "阵旗挡路",
+   "借甲出阵",
+   "未淬的胚刃",
+   "血税官"
+  ],
+  "ownPacks": 6,
+  "deck": 66,
+  "games": 96,
+  "drawn": 119,
+  "casts": 87,
+  "gamesWithCast": 58
+ },
+ {
+  "key": "casualtyroll",
+  "name": "前沿伤员册",
+  "packs": [
+   "伤员签收册",
+   "冻伤清算",
+   "林口交班"
+  ],
+  "ownPacks": 2,
+  "deck": 48,
+  "games": 96,
+  "drawn": 56,
+  "casts": 49,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "relief",
+  "name": "换防号角",
+  "packs": [
+   "林口交班",
+   "短号传令",
+   "伤员签收册",
+   "背风后勤站",
+   "矮墙后三声号",
+   "最后一趟交接",
+   "冻线轮换"
+  ],
+  "ownPacks": 7,
+  "deck": 72,
+  "games": 96,
+  "drawn": 142,
+  "casts": 128,
+  "gamesWithCast": 77
+ },
+ {
+  "key": "fixedchart",
+  "name": "锚定星图",
+  "packs": [
+   "坠星之夜",
+   "初次测轨",
+   "合轨夜观"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 26,
+  "casts": 24,
+  "gamesWithCast": 24
+ },
+ {
+  "key": "ritual",
+  "name": "双轨刻写",
+  "packs": [
+   "遗页上的两笔",
+   "被划掉的名册",
+   "窑门余温"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 30,
+  "casts": 29,
+  "gamesWithCast": 29
+ },
+ {
+  "key": "fallingstar",
+  "name": "坠星",
+  "packs": [
+   "坠星之夜",
+   "初次测轨",
+   "合轨夜观"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 19,
+  "casts": 22,
+  "gamesWithCast": 22
+ },
+ {
+  "key": "finalverse",
+  "name": "无人应答的终句",
+  "packs": [
+   "名册末行",
+   "被划掉的名册",
+   "遗页上的两笔"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 38,
+  "casts": 45,
+  "gamesWithCast": 45
+ },
+ {
+  "key": "reverseseating",
+  "name": "逆序归席",
+  "packs": [
+   "无人收取的请柬",
+   "被划掉的名册",
+   "遗页上的两笔"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 44,
+  "casts": 57,
+  "gamesWithCast": 57
+ },
+ {
+  "key": "temperedsteelblade",
+  "name": "百炼钢剑",
+  "packs": [
+   "第一副重装",
+   "借甲出阵",
+   "未淬的胚刃"
+  ],
+  "ownPacks": 3,
+  "deck": 48,
+  "games": 96,
+  "drawn": 44,
+  "casts": 63,
+  "gamesWithCast": 54
+ },
+ {
+  "key": "eccentricring",
+  "name": "偏心环",
+  "packs": [
+   "初次测轨",
+   "合轨夜观",
+   "长周期观测"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 24,
+  "casts": 42,
+  "gamesWithCast": 42
+ },
+ {
+  "key": "lingeringchant",
+  "name": "仍在同诵的人",
+  "packs": [
+   "熄灯后仍有人同诵",
+   "被划掉的名册",
+   "遗页上的两笔"
+  ],
+  "ownPacks": 1,
+  "deck": 48,
+  "games": 96,
+  "drawn": 28,
+  "casts": 53,
+  "gamesWithCast": 44
+ },
+ {
+  "key": "emptyinvitation",
+  "name": "发至空席的请柬",
+  "packs": [
+   "无人收取的请柬",
+   "撤席单",
+   "熄灯后仍有人同诵",
+   "名册末行"
+  ],
+  "ownPacks": 4,
+  "deck": 54,
+  "games": 96,
+  "drawn": 91,
+  "casts": 194,
+  "gamesWithCast": 75
+ }
+]

@@ -1,0 +1,19 @@
+{"lines":[
+ {"id":"owner-lock-gale-sinkline","name":"盾卫封攻→狂风+共沉线全解（所有者）","goal":"clear",
+  "when":{"board":["breaker"],"hand":["bulwark","gale","sinkline"]},
+  "steps":[
+   {"do":"ability","card":"bulwark","n":1,"target":"none","note":"对方回合从手牌丢弃，封住攻击宣言"},
+   {"do":"wait","target":"none","note":"等到己方下回合"},
+   {"do":"play","card":"gale","target":"none","note":"所有已登场敌方怪物受 3 点伤害"},
+   {"do":"play","card":"sinkline","target":"none","note":"在狂风之后结算，破坏所有未满血怪物"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":4,"cardsDrawn":0,"turnsProtected":1},"source":"owner"},
+ {"id":"owner-lock-aurora-sinkline","name":"盾卫封攻→极光冲击+共沉线全解（所有者）","goal":"clear",
+  "when":{"board":["breaker"],"hand":["bulwark","auroraimpact","sinkline"]},
+  "steps":[
+   {"do":"ability","card":"bulwark","n":1,"target":"none","note":"对方回合从手牌丢弃，封住攻击宣言"},
+   {"do":"wait","target":"none","note":"等到己方下回合"},
+   {"do":"play","card":"auroraimpact","target":"none","note":"8 秒后所有敌方怪物受 4 点伤害"},
+   {"do":"delay","seconds":4.5,"note":"共沉线部署 4 秒，晚 4.5 秒出才会在极光之后结算"},
+   {"do":"play","card":"sinkline","target":"none","note":"破坏所有未满血怪物"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":4,"cardsDrawn":0,"turnsProtected":1},"source":"owner"}
+]}

@@ -22,6 +22,7 @@ C.result(run,true,10);
 assert(profile.unlocked.first,'normal victory after map synchronization unlocks first win');
 C.claim(run,0);
 assert(profile.unlocked.reward);
-window.applyCampaignSettings({...CFG.defaults(),startHp:50});
+// A real debug edit: any value other than the default (the default start HP became 50 on 2026-11-30).
+window.applyCampaignSettings({...CFG.defaults(),startHp:CFG.defaults().startHp+10});
 assert.equal(run.ach.eligible,false,'actual rules edit invalidates run');
 console.log('PASS map return -> unchanged sync -> victory -> reward unlock; actual debug edits excluded');

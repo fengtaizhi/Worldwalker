@@ -61,7 +61,7 @@ if (process.argv[2] === 'worker') {
       if (--running === 0) {
         const base = out.__starter__?.rate;
         const rows = Object.values(out).filter(r => r.rate !== undefined && r.key !== '__starter__').map(r => ({ key: r.key, name: CARDS[r.key]?.short, rate: r.rate, delta: +(r.rate - base).toFixed(4) })).sort((x, y) => y.delta - x.delta);
-        fs.writeFileSync(path.join(__dirname, 'cardvalues.json'), JSON.stringify({ starter: base, n: out.__starter__?.n, rows, skipped: Object.values(out).filter(r => r.skip || r.error) }, null, 1));
+        fs.writeFileSync(path.join(__dirname, process.env.CV_OUT || 'cardvalues.json'), JSON.stringify({ starter: base, n: out.__starter__?.n, rows, skipped: Object.values(out).filter(r => r.skip || r.error) }, null, 1));
         console.log('starter', base, 'cards', rows.length, 'sec', Math.round((Date.now() - t) / 1000));
         console.log('top', rows.slice(0, 15).map(r => r.name + ' ' + r.delta).join(' | '));
         console.log('bottom', rows.slice(-10).map(r => r.name + ' ' + r.delta).join(' | '));

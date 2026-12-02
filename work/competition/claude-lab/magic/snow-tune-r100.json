@@ -1,0 +1,119 @@
+[
+ {
+  "label": "1|battle|开局:beat",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "group": "1|battle|开局:beat",
+  "deck": "custom",
+  "battles": 20,
+  "games": 80,
+  "win": 0.0125,
+  "cost": 35.5875
+ },
+ {
+  "label": "1|boss|封锁区统领",
+  "chapter": 1,
+  "type": "boss",
+  "name": "封锁区统领",
+  "deck": "custom",
+  "group": "1|boss|封锁区统领",
+  "battles": 21,
+  "games": 84,
+  "win": 0.30952380952380953,
+  "cost": 26.857142857142858
+ },
+ {
+  "label": "2|c2-N06",
+  "chapter": 2,
+  "encounter": "c2-N06",
+  "deck": "custom",
+  "group": "2|c2-N06",
+  "battles": 26,
+  "games": 104,
+  "win": 0.41346153846153844,
+  "cost": 25.028846153846153
+ },
+ {
+  "label": "1|elite|雪线重装队",
+  "chapter": 1,
+  "type": "elite",
+  "name": "雪线重装队",
+  "deck": "custom",
+  "group": "1|elite|雪线重装队",
+  "battles": 20,
+  "games": 80,
+  "win": 0.1875,
+  "cost": 30.6
+ },
+ {
+  "label": "1|elite|灰垒指挥官",
+  "chapter": 1,
+  "type": "elite",
+  "name": "灰垒指挥官",
+  "deck": "custom",
+  "group": "1|elite|灰垒指挥官",
+  "battles": 26,
+  "games": 104,
+  "win": 0.25961538461538464,
+  "cost": 29.990384615384617
+ },
+ {
+  "label": "1|battle|流动补给队",
+  "chapter": 1,
+  "type": "battle",
+  "name": "流动补给队",
+  "deck": "custom",
+  "group": "1|battle|流动补给队",
+  "battles": 36,
+  "games": 144,
+  "win": 0.22916666666666666,
+  "cost": 30.395833333333332
+ },
+ {
+  "label": "1|battle|雪线巡逻队",
+  "chapter": 1,
+  "type": "battle",
+  "name": "雪线巡逻队",
+  "deck": "custom",
+  "group": "1|battle|雪线巡逻队",
+  "battles": 39,
+  "games": 156,
+  "win": 0.21153846153846154,
+  "cost": 31.064102564102566
+ },
+ {
+  "label": "1|battle|驻防哨卡",
+  "chapter": 1,
+  "type": "battle",
+  "name": "驻防哨卡",
+  "deck": "custom",
+  "group": "1|battle|驻防哨卡",
+  "battles": 35,
+  "games": 140,
+  "win": 0.4642857142857143,
+  "cost": 22.507142857142856
+ },
+ {
+  "label": "2|c2-N09",
+  "chapter": 2,
+  "encounter": "c2-N09",
+  "deck": "custom",
+  "group": "2|c2-N09",
+  "battles": 60,
+  "games": 240,
+  "win": 0.45,
+  "cost": 23.4375
+ },
+ {
+  "label": "2|c2-N02",
+  "chapter": 2,
+  "encounter": "c2-N02",
+  "deck": "custom",
+  "group": "2|c2-N02",
+  "battles": 101,
+  "games": 404,
+  "win": 0.2301980198019802,
+  "cost": 30.435643564356436
+ }
+]

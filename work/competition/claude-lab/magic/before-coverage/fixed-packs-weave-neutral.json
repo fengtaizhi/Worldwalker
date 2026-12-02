@@ -1,0 +1,324 @@
+[
+  {
+    "id": "mesh-first-aid",
+    "name": "断网急救站",
+    "theme": "魔网",
+    "tier": "早期",
+    "cards": [
+      "shell",
+      "weaveanchor",
+      "mend",
+      "lineweaver",
+      "leafcourier",
+      "knot"
+    ],
+    "combo": "载体或构体先挡直攻，初生结点登场补牌；并线工在两张牌同时部署时抽牌，留页的信差整理牌顶。缝合把掉的生命补回来。",
+    "risk": "保守路线，只留一张缝合；满血时缝合收益会下降。"
+  },
+  {
+    "id": "mesh-quickstart",
+    "name": "并线试通",
+    "theme": "魔网",
+    "tier": "早期",
+    "cards": [
+      "meshling",
+      "filament",
+      "weaveanchor",
+      "knot",
+      "lineweaver",
+      "shell"
+    ],
+    "combo": "两种早到的怪物都能加速；先确定让构体提前挡刀，还是让结点提前补牌。并线工把同时部署的两张变成抽牌，载体负责前排。",
+    "risk": "幼灵只留一张；并线工需要场上同时有两张以上在部署。"
+  },
+  {
+    "id": "mesh-pulse",
+    "name": "碎网放电",
+    "theme": "魔网",
+    "tier": "早期",
+    "cards": [
+      "spark",
+      "pulse",
+      "filament",
+      "knot",
+      "sundial",
+      "leafcourier"
+    ],
+    "combo": "先用脉冲压低血怪或清理阻挡，结点再接战。微灵或日晷有机会把正卡在回合末的脉冲或结点提前；信差整理牌顶找下一张。",
+    "risk": "适合对付散铺；脉冲只剩一张，需要精确指定目标时会自动选最低血目标。"
+  },
+  {
+    "id": "mesh-return",
+    "name": "残网回收站",
+    "theme": "魔网",
+    "tier": "中期",
+    "cards": [
+      "weaveseed",
+      "weaveanchor",
+      "weaveloom",
+      "monument",
+      "contract",
+      "wayfarer"
+    ],
+    "combo": "构体已就绪时，一张赶不及的怪物还能转成回血。结种可回收墓地的构体，拾遗行者把低攻怪物置底并回血；重织与契约在窗口不足时仍有结算分支。",
+    "risk": "优先正常部署。被除外的收益仅作补救，勿把无名碑当成直接回手。"
+  },
+  {
+    "id": "mesh-shape",
+    "name": "暂借躯壳",
+    "theme": "魔网",
+    "tier": "中期",
+    "cards": [
+      "borrowedshape",
+      "shell",
+      "knot",
+      "weaveseed",
+      "understudy",
+      "lineweaver"
+    ],
+    "combo": "把载体、结点或结种提前送进场，先拿回复、抽牌或回收，再利用临时留场窗口。候场替身在敌方攻击时改写目标，并线工补足多线部署。",
+    "risk": "借形只剩一张；回到手里的怪物要重新安排部署。"
+  },
+  {
+    "id": "mesh-fullwatch",
+    "requiresFullDeck": true,
+    "name": "满编观测站",
+    "theme": "魔网／无字段",
+    "tier": "后期",
+    "cards": [
+      "fate",
+      "fullsupport",
+      "fullsortie",
+      "leafcourier",
+      "filament",
+      "weaveanchor"
+    ],
+    "combo": "开局满编后，后勤找可用牌，命运指定下次定时补牌，紧急出库把翻到的低部署怪送上场。",
+    "risk": "仅向本次领取后下战可达牌组上限的玩家提供；出库仍需空格，命运会被离场打断。"
+  },
+  {
+    "id": "neutral-courier",
+    "name": "押信过站",
+    "theme": "无字段／魔网",
+    "tier": "早期",
+    "cards": [
+      "courier",
+      "traveler",
+      "filament",
+      "evacuate",
+      "shell",
+      "leafcourier"
+    ],
+    "combo": "信使押上一张暂时不用的牌，旅人或微灵帮它赶到；有被除外风险时用撤离止损。载体可以先独立上场，信差整理牌顶。",
+    "risk": "信使离场时仍在下方的牌会送墓，别押本回合必须使用的牌。"
+  },
+  {
+    "id": "neutral-watchline",
+    "name": "钉路守望",
+    "theme": "无字段／魔网",
+    "tier": "早期",
+    "cards": [
+      "nailedroad",
+      "warhunt",
+      "fracture",
+      "lantern",
+      "shell",
+      "understudy"
+    ],
+    "combo": "先布钉路让下一轮攻击带伤，载体拖住战线，候场替身在敌方攻击时接下关键一击；攻击过的敌怪可以用战后追捕处理，其余目标交给断章冲击。",
+    "risk": "钉路只在攻击途中出伤；追捕要等目标真正完成过攻击。"
+  },
+  {
+    "id": "neutral-sinkline",
+    "name": "伤口齐沉",
+    "theme": "无字段／混合",
+    "tier": "中期",
+    "cards": [
+      "sinkline",
+      "sinkline",
+      "vanguard",
+      "shell",
+      "weaveanchor",
+      "wayfarer"
+    ],
+    "combo": "踏雪斥候和载体先交战把敌怪打成伤员，共沉线只破坏敌方伤员；构体先用护盾吸收伤害，拾遗行者回收低攻怪物。",
+    "risk": "两张共沉线提高见牌率；敌方怪物满血时共沉线没有目标。"
+  },
+  {
+    "id": "neutral-line-exchange",
+    "name": "对岸空位",
+    "theme": "无字段／雪线",
+    "tier": "中期",
+    "cards": [
+      "leaveposition",
+      "leaveposition",
+      "relayrider",
+      "rearguard",
+      "shell",
+      "lantern"
+    ],
+    "combo": "提前跟敌怪对位，等放弃阵地完成时交换双方场面；回手的骑手提供补牌，断后卫兵补生命，剩下的低部署身材仍能保留阵面。",
+    "risk": "只影响原格正对的已登场敌怪。满手或对方换位会削弱结果。"
+  },
+  {
+    "id": "neutral-borrowed-clock",
+    "name": "向明日借火",
+    "theme": "无字段／魔网",
+    "tier": "中期",
+    "cards": [
+      "tomorrow",
+      "traveler",
+      "sundial",
+      "auroraimpact",
+      "knot",
+      "lantern"
+    ],
+    "combo": "用日晷或旅人先试着赶上极光或结点。仍差几秒且这一轮值得抢时再借时间，持灯者给下轮补资源。",
+    "risk": "下一次己方回合会缩短，包内只放一张借来的明天，避免早期连续支取。"
+  },
+  {
+    "id": "neutral-withdrawal",
+    "name": "延期交割",
+    "theme": "无字段",
+    "tier": "中期",
+    "cards": [
+      "evacuate",
+      "evacuate",
+      "siegewalker",
+      "traveler",
+      "lantern",
+      "contract"
+    ],
+    "combo": "低压时正常完成破城者。若被拖到回合末，选择撤回换下一次短部署，或保留它迎接除外伤害；契约也能承担末段安排。",
+    "risk": "两张紧急撤离主要确保抽到；同名次数有限。破城者身材高，这包限中期后。"
+  },
+  {
+    "id": "neutral_understudy_relay",
+    "name": "幕后换防",
+    "theme": "无字段／雪线 · 敌回合接击",
+    "tier": "后期",
+    "requiresFullDeck": true,
+    "cards": [
+      "understudy",
+      "breaker",
+      "fullsortie",
+      "leafcourier",
+      "weaveanchor",
+      "lineweaver"
+    ],
+    "combo": "让已登场的魔剑士在对方回合盖放满编紧急出库。若牌顶六张有候场替身，从空格让它以3秒开始部署；攻击预告出现后用替身改写攻击目标。信差可先理牌顶，并线工在多线部署时补牌，锚定构体可在替身后来被除外时为角色回血。",
+    "risk": "拿完可满编才出这包。出库要求该场以满编开局，并有空格及合法牌顶目标。替身已在手中就不能用这条链路。"
+  },
+  {
+    "id": "neutral_splitbeat_breach",
+    "name": "断拍破阵",
+    "theme": "无字段 · 抢在进攻前清场",
+    "tier": "后期",
+    "cards": [
+      "offbeat",
+      "auroraimpact",
+      "warhunt",
+      "nailedroad",
+      "shell",
+      "lantern"
+    ],
+    "combo": "让极光冲击先开始部署，再让断拍结算，把极光的剩余部署设为3秒。根据敌方登场和进攻的时点安排极光与钉路。已经完成过攻击的大怪可以交给战后追捕。空壳载体和持灯者也能单独站场。",
+    "risk": "断拍是设为3秒，目标只剩不到3秒时会拖慢。极光对每只敌方已登场怪物造成3点伤害，过早结算会漏掉还在部署的怪物。"
+  },
+  {
+    "id": "neutral_final_watch",
+    "name": "终刻守线",
+    "theme": "无字段／雪线 · 守住生命差",
+    "tier": "后期",
+    "cards": [
+      "finalverdict",
+      "shell",
+      "mend",
+      "rearguard",
+      "leaveposition",
+      "weaveseed"
+    ],
+    "combo": "用载体和缝合找回血差，将断后卫兵部署到敌方威胁正对的格子；记忆结种回收倒下的怪物。必要时用立刻放弃阵地让双方对位怪物回手，触发卫兵回血。先判断能守住领先，再安排终刻裁决结算。",
+    "risk": "比较的是本场累计5分钟时的当前生命。落后时使用裁决可能替对方收尾，同血会平局。"
+  },
+  {
+    "id": "neutral_dual_tempo_marks",
+    "name": "双刻守时",
+    "theme": "魔网／无字段 · 加固与冷却",
+    "tier": "中期",
+    "cards": [
+      "balanceinscription",
+      "hasteinscription",
+      "weaveanchor",
+      "knot",
+      "filament",
+      "fracture"
+    ],
+    "combo": "先让锚定构体或初生结点登场，用双衡刻印加强承受反击的怪物。打出一次攻击后，再让迅击刻印缩短它当下的冷却和之后的攻击间隔。微灵可提前宿主登场，断章冲击可处理挡路的敌怪。",
+    "risk": "刻印必须选已登场怪物。迅击缩短时间，攻击次数仍随正常冷却规则恢复。过早结算刻印可能没有合适目标，被强化怪物回手会失去加成。"
+  },
+  {
+    "id": "neutral_edge_at_crossing",
+    "name": "隘口试锋",
+    "theme": "无字段／雪线 · 对位开路",
+    "tier": "后期",
+    "cards": [
+      "edgeinscription",
+      "leaveposition",
+      "knot",
+      "shell",
+      "rearguard",
+      "lantern"
+    ],
+    "combo": "把载体或卫兵部署到阻挡者正对的格子，另留一只已登场怪物接锐锋刻印。用立刻放弃阵地撤回未强化的对位前排，同时让正对敌怪回手，再用留下的高攻怪接战。结点和持灯者补牌。",
+    "risk": "换位或满手会影响回手。对方仍有已登场怪物时，强化后的怪物要先处理阻挡。把获加成的怪物撤回也会丢失加成。"
+  },
+  {
+    "id": "neutral_wayfarer_return",
+    "name": "拾遗回程",
+    "theme": "无字段／烬契 · 送墓再搜",
+    "tier": "中期",
+    "cards": [
+      "wayfarer",
+      "wayfarer",
+      "rebirth",
+      "guard",
+      "broker",
+      "shell"
+    ],
+    "combo": "从场上送墓的拾遗行者可以补牌，记忆易货也能先把低基础攻击怪物送墓。另一只行者登场后可将墓地低攻怪置底并回血；续脉医者的墓地检索可以再从牌组找回那张怪物。灰盾与载体独立稳场。",
+    "risk": "墓地没有基础攻击不超过2的怪物时，行者的回收不会生效。两只行者共享各自编号效果的同名每回合限制。"
+  },
+  {
+    "id": "neutral_empty_board",
+    "name": "空场协议",
+    "theme": "无字段",
+    "tier": "中期",
+    "cards": [
+      "emptyboard",
+      "fracture",
+      "lantern",
+      "traveler",
+      "broker",
+      "contract"
+    ],
+    "combo": "空场协议在己方没有已登场怪物时抽两张；断章冲击、逆流旅人和记忆易货帮助清场、调时和过牌。",
+    "risk": "空场协议要求真的空场；先铺怪再打会退化成三秒抽一。未完成的契约会挤占手牌。"
+  },
+  {
+    "id": "weave_parallel_lines",
+    "name": "并线工",
+    "theme": "魔网",
+    "tier": "中期",
+    "cards": [
+      "lineweaver",
+      "filament",
+      "weaveanchor",
+      "knot",
+      "shell",
+      "leafcourier"
+    ],
+    "combo": "并线工在两张以上部署中时抽牌，并在每次部署完成时累积护盾；牵丝微灵加速、载体挡前排、初生结点补牌，信差整理牌顶。",
+    "risk": "并线工需要宽场；牌组太薄时抽不到第二张部署中的牌。护盾每回合只加一次。"
+  }
+]

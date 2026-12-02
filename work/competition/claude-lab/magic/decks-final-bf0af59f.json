@@ -1,0 +1,206 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": null,
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.22282608695652173,
+   "burnPerGame": 11.57,
+   "hpLeftOnWin": 22.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:断网急救站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.32065217391304346,
+   "burnPerGame": 13.38,
+   "hpLeftOnWin": 26.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:并线试通",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.30434782608695654,
+   "burnPerGame": 13.1,
+   "hpLeftOnWin": 24.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:碎网放电",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.31521739130434784,
+   "burnPerGame": 13.86,
+   "hpLeftOnWin": 25.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:残网回收站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.21195652173913043,
+   "burnPerGame": 10.33,
+   "hpLeftOnWin": 25.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:暂借躯壳",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3233695652173913,
+   "burnPerGame": 13.94,
+   "hpLeftOnWin": 24.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:押信过站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.25271739130434784,
+   "burnPerGame": 11.27,
+   "hpLeftOnWin": 25,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:钉路守望",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3016304347826087,
+   "burnPerGame": 13.2,
+   "hpLeftOnWin": 24.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:伤口齐沉",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2826086956521739,
+   "burnPerGame": 12.51,
+   "hpLeftOnWin": 23.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:终刻守线",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22554347826086957,
+   "burnPerGame": 10.67,
+   "hpLeftOnWin": 25.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:拾遗回程",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.30434782608695654,
+   "burnPerGame": 13.49,
+   "hpLeftOnWin": 27.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:并线工",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.36141304347826086,
+   "burnPerGame": 14.47,
+   "hpLeftOnWin": 24.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:四个早期包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.39945652173913043,
+   "burnPerGame": 15.5,
+   "hpLeftOnWin": 26.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "shadow v3:前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5108695652173914,
+   "burnPerGame": 20.02,
+   "hpLeftOnWin": 30.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "orbit:前四包(初次测轨/合轨夜观/长周期观测/坠星之夜)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.296195652173913,
+   "burnPerGame": 13.22,
+   "hpLeftOnWin": 26.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "snowline:前四包(林口交班/河谷值哨/短号传令/伤员签收册)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5353260869565217,
+   "burnPerGame": 19.04,
+   "hpLeftOnWin": 23.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "ember:前四包(被划掉的名册/遗页上的两笔/窑门余温/无人应誓)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.38315217391304346,
+   "burnPerGame": 16.42,
+   "hpLeftOnWin": 30.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "arms:前四包(第一副重装/护盾过隘/还血一程/阵旗挡路)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.2798913043478261,
+   "burnPerGame": 12,
+   "hpLeftOnWin": 20.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "weave-neutral:前四包(断网急救站/并线试通/碎网放电/残网回收站)",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.23097826086956522,
+   "burnPerGame": 10.54,
+   "hpLeftOnWin": 24.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "tide v2:四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.4157608695652174,
+   "burnPerGame": 16.23,
+   "hpLeftOnWin": 24.2,
+   "tideCasts": {
+    "抄潮录事": 0.51,
+    "潮下潜者": 0.33,
+    "落潮匣": 0.42,
+    "观汐学徒": 0.23,
+    "落潮收割者": 0.83,
+    "涨潮编年录": 0.26,
+    "涨潮号": 0.48,
+    "退潮守卫": 0.56,
+    "涨落巨像": 0.48,
+    "满潮号": 0.3,
+    "拾潮人": 0.35,
+    "沉潮者": 0.28,
+    "潮信齐鸣": 0.19,
+    "退潮搬运": 0.2,
+    "潮线切口": 0.14,
+    "满潮裁决": 0.11,
+    "逆流尺": 0.24,
+    "落潮守望": 0.31,
+    "潮岸守誓者": 0.37
+   }
+  }
+ ]
+}

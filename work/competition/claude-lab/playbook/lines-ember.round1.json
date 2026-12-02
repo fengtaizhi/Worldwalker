@@ -1,0 +1,1342 @@
+{
+ "lines": [
+  {
+   "id": "furnace-vessel-recycle",
+   "name": "熔炉送容器回收魔法",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "furnace",
+     "ashvessel"
+    ],
+    "grave": [
+     "ember"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先备好残响熔炉"
+    },
+    {
+     "do": "play",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "容器部署中，等熔炉送它入墓"
+    },
+    {
+     "do": "ability",
+     "card": "furnace",
+     "n": 1,
+     "target": "own_unit:ashvessel",
+     "slot": "any",
+     "note": "熔炉减2秒破坏部署中的容器"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "grave:ember",
+     "slot": "any",
+     "note": "容器入墓除外自身，回收墓地烬契魔法"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 2,
+     "target": "none",
+     "slot": "any",
+     "note": "被除外时最长部署牌减2秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "墓地没有烬契魔法",
+    "容器同名限制未解除"
+   ],
+   "source": "封进罐里的残火"
+  },
+  {
+   "id": "keepbreath-finisher",
+   "name": "留一口气收尾补牌",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "keepbreath",
+     "namescribe"
+    ],
+    "deck": [
+     "imp",
+     "sacrifice",
+     "ashvessel"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "namescribe",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "抄名侍祭检索留一口活气"
+    },
+    {
+     "do": "ability",
+     "card": "namescribe",
+     "n": 1,
+     "target": "deck:keepbreath",
+     "slot": "any",
+     "note": "从牌组拿留一口活气"
+    },
+    {
+     "do": "play",
+     "card": "keepbreath",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "等烧血收尾后再结算回手补牌"
+    },
+    {
+     "do": "ability",
+     "card": "keepbreath",
+     "n": 1,
+     "target": "own_unit:imp",
+     "slot": "any",
+     "note": "回手一只怪，洗回除外区抽两张"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "本回合还需继续烧血",
+    "除外区无烬契牌"
+   ],
+   "source": "散席前留一息"
+  },
+  {
+   "id": "namescribe-invitation",
+   "name": "抄名找请柬送席",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "namescribe"
+    ],
+    "deck": [
+     "emptyinvitation",
+     "unansweredseat"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "namescribe",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "侍祭登场检索请柬"
+    },
+    {
+     "do": "ability",
+     "card": "namescribe",
+     "n": 1,
+     "target": "deck:emptyinvitation",
+     "slot": "any",
+     "note": "从牌组拿请柬"
+    },
+    {
+     "do": "play",
+     "card": "emptyinvitation",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "请柬结算送两只低时值怪"
+    },
+    {
+     "do": "ability",
+     "card": "emptyinvitation",
+     "n": 1,
+     "target": "deck:unansweredseat",
+     "slot": "any",
+     "note": "送无应的席位入墓，准备换逆序"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "席位已在手则改送其他低时值怪",
+    "请柬同名本回合已用"
+   ],
+   "source": "无人收取的请柬"
+  },
+  {
+   "id": "broker-filter",
+   "name": "记忆易货滤牌",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "broker",
+     "sacrifice"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "broker",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "易货倒计时结束可发动"
+    },
+    {
+     "do": "ability",
+     "card": "broker",
+     "n": 1,
+     "target": "hand:sacrifice",
+     "slot": "any",
+     "note": "送手牌入墓抽两张，处理多余祭品"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "同名①本回合已用",
+    "手牌不足一张"
+   ],
+   "source": "被划掉的名册"
+  },
+  {
+   "id": "mend-sustain",
+   "name": "回流缝合续航",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "mend"
+    ],
+    "myHpAtMost": 12
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "mend",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "低血时补血并补牌"
+    },
+    {
+     "do": "ability",
+     "card": "mend",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "结算回3血再抽一张"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "血量安全可留作后续",
+    "倒计时被打断"
+   ],
+   "source": "无人应誓"
+  },
+  {
+   "id": "vessel-demon-clock",
+   "name": "容器催执仪",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "ashvessel",
+     "demon"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "none",
+     "note": "先部署容器"
+    },
+    {
+     "do": "play",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "再部署执仪者"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "grave:ashvessel",
+     "note": "容器入墓除外自身，减最长部署2秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "容器未进墓地"
+   ],
+   "covers": [
+    "ashvessel|demon"
+   ]
+  },
+  {
+   "id": "reignite-burn-engine",
+   "name": "余火再燃烧血引擎",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "reignite",
+     "imp"
+    ],
+    "deck": [
+     "sacrifice",
+     "rebirth",
+     "ashvessel"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "imp",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先下学徒，4秒后登场"
+    },
+    {
+     "do": "ability",
+     "card": "imp",
+     "n": 2,
+     "target": "deck:sacrifice",
+     "slot": "any",
+     "note": "登场送献焰入墓"
+    },
+    {
+     "do": "ability",
+     "card": "sacrifice",
+     "n": 2,
+     "target": "deck:reignite",
+     "slot": "any",
+     "note": "除外献焰检索余火再燃"
+    },
+    {
+     "do": "play",
+     "card": "reignite",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "本回合剩余约24秒，15秒可完成部署"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "余火再燃未成功部署",
+    "献焰未送墓"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "demon-borrowedshape-oneshot",
+   "name": "借形执仪一回合斩杀",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "demon",
+     "borrowedshape",
+     "ember"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先让40秒执仪者开始部署"
+    },
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 1,
+     "target": "own_unit:demon",
+     "slot": "any",
+     "note": "速燃铭文把执仪者剩余部署减3秒"
+    },
+    {
+     "do": "play",
+     "card": "borrowedshape",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "借形把执仪者剩余部署改为1秒"
+    },
+    {
+     "do": "ability",
+     "card": "demon",
+     "n": 1,
+     "target": "enemy_hero",
+     "slot": "any",
+     "note": "登场后送墓自身，造成攻+血伤害"
+    },
+    {
+     "do": "ability",
+     "card": "demon",
+     "n": 2,
+     "target": "none",
+     "slot": "any",
+     "note": "送墓可除外自身，当前回合±10秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 10,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "借形被拆或先离场导致执仪者回手",
+    "执仪者未成功登场"
+   ],
+   "source": "失败以后仍在走的钟"
+  },
+  {
+   "id": "lingeringchant-burst",
+   "name": "同诵三墓爆发",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "lingeringchant",
+     "emptyinvitation"
+    ],
+    "deck": [
+     "sacrifice",
+     "cinderkeeper",
+     "ashvessel"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "lingeringchant",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先让同诵完成部署并留场"
+    },
+    {
+     "do": "play",
+     "card": "emptyinvitation",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "请柬结算时从牌组送两只低时值怪"
+    },
+    {
+     "do": "ability",
+     "card": "emptyinvitation",
+     "n": 1,
+     "target": "deck:sacrifice",
+     "slot": "any",
+     "note": "送献焰与拾灰祭徒入墓，触发同诵前两墓"
+    },
+    {
+     "do": "ability",
+     "card": "sacrifice",
+     "n": 2,
+     "target": "deck:ashvessel",
+     "slot": "any",
+     "note": "除外献焰检索藏烬容器，补第三种入墓"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "同诵自然到期强制结算，不再手动发动"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 12,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "同诵未留场就结算请柬",
+    "本回合已有更早入墓事件占掉名额"
+   ],
+   "source": "熄灯后仍有人同诵"
+  },
+  {
+   "id": "finalverse-burst",
+   "name": "终句多墓斩杀",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "finalverse",
+     "misnamedwitness",
+     "emptyinvitation"
+    ],
+    "deck": [
+     "cinderkeeper",
+     "sacrifice",
+     "unansweredseat"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "emptyinvitation",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "请柬从牌组送见证人与祭徒"
+    },
+    {
+     "do": "ability",
+     "card": "misnamedwitness",
+     "n": 1,
+     "target": "deck:finalverse",
+     "slot": "any",
+     "note": "见证人从牌组送墓时除外检索终句"
+    },
+    {
+     "do": "play",
+     "card": "finalverse",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "终句结算时牺牲已登场烬契怪"
+    },
+    {
+     "do": "ability",
+     "card": "finalverse",
+     "n": 1,
+     "target": "enemy_hero",
+     "slot": "any",
+     "note": "按本回合不同名入墓数造成伤害"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 12,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "终句本场已用过",
+    "已登场祭体不足一只"
+   ],
+   "source": "名册末行"
+  },
+  {
+   "id": "soulkiln-imp-early",
+   "name": "窑门余温早期并行",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "soulkiln",
+     "imp",
+     "ember"
+    ],
+    "deck": [
+     "cinderkeeper",
+     "ashvessel"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "soulkiln",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先让余魂窑进入部署"
+    },
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 1,
+     "target": "own_unit:soulkiln",
+     "slot": "any",
+     "note": "速燃铭文减窑3秒，使其在送墓前就位"
+    },
+    {
+     "do": "play",
+     "card": "imp",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "学徒登场拿速燃铭文"
+    },
+    {
+     "do": "ability",
+     "card": "imp",
+     "n": 2,
+     "target": "deck:cinderkeeper",
+     "slot": "any",
+     "note": "从牌组送祭徒入墓，触发窑部署期伤害"
+    },
+    {
+     "do": "ability",
+     "card": "soulkiln",
+     "n": 2,
+     "target": "deck:ashvessel",
+     "slot": "any",
+     "note": "窑结算再从牌组送容器入墓"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 2,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "窑未在送墓前进入部署",
+    "同名窑伤害本回合已触发"
+   ],
+   "source": "窑门余温"
+  },
+  {
+   "id": "guard-protect-turn",
+   "name": "灰盾送墓保命回合",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "guard"
+    ],
+    "board": [
+     "imp"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "guard",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "提前部署灰盾，确保本回合内登场"
+    },
+    {
+     "do": "wait",
+     "card": "guard",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "等灰盾登场并进入敌方回合，让敌方攻击触发送墓保护"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "灰盾未能在本回合内登场",
+    "敌方只直攻角色无法替换"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "threshold-bodyguard",
+   "name": "门槛替身护队友",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "thresholdkeeper",
+     "sacrifice"
+    ],
+    "grave": [
+     "ember"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "thresholdkeeper",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "门槛先登场"
+    },
+    {
+     "do": "play",
+     "card": "sacrifice",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "献焰作被保护队友"
+    },
+    {
+     "do": "ability",
+     "card": "thresholdkeeper",
+     "n": 1,
+     "target": "own_unit:sacrifice",
+     "slot": "any",
+     "note": "除外墓地速燃，指定献焰为保护对象"
+    },
+    {
+     "do": "attack",
+     "card": "sacrifice",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "slot": "any",
+     "note": "献焰攻击，伤害由门槛承担"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "首回合禁攻",
+    "墓地无烬契魔法",
+    "门槛未登场"
+   ],
+   "source": "最后一个守门人"
+  },
+  {
+   "id": "reverseseating-redeploy",
+   "name": "逆序归席重部署",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "reverseseating",
+     "rebirth"
+    ],
+    "grave": [
+     "unansweredseat"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rebirth",
+     "n": 1,
+     "target": "own_unit:unansweredseat",
+     "slot": "empty",
+     "note": "续脉医者送墓自身，触发②检索并制造除外区"
+    },
+    {
+     "do": "ability",
+     "card": "rebirth",
+     "n": 1,
+     "target": "deck:unansweredseat",
+     "slot": "empty",
+     "note": "送墓可除外自身，检索一只怪物；将无应的席位除外"
+    },
+    {
+     "do": "play",
+     "card": "reverseseating",
+     "n": 1,
+     "target": "none",
+     "slot": "empty",
+     "note": "需己方留空格"
+    },
+    {
+     "do": "ability",
+     "card": "reverseseating",
+     "n": 1,
+     "target": "grave:unansweredseat",
+     "slot": "empty",
+     "note": "除外区低时值怪按基础时间重新部署"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "没有空格",
+    "除外怪基础部署超过7秒",
+    "续脉医者未能检索/除外无应的席位"
+   ],
+   "source": "无人收取的请柬"
+  },
+  {
+   "id": "ashdraw-refill",
+   "name": "灰中取火补牌",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "ashdraw"
+    ],
+    "grave": [
+     "imp"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ashdraw",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "墓地需已有烬契牌"
+    },
+    {
+     "do": "wait",
+     "note": "等待灰中取火倒计时结束，进入可发动时点"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 1,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "墓地没有烬契牌",
+    "同名①本回合已用"
+   ],
+   "source": "灰中取火"
+  },
+  {
+   "id": "ritual-marks",
+   "name": "双轨刻写找铭文",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "ritual"
+    ],
+    "deck": [
+     "ember",
+     "echo"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ritual",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "刻写倒计时结束自动检索速燃与迟燃铭文，然后送墓"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "牌组铭文已耗尽",
+    "刻写未成功结算"
+   ],
+   "source": "遗页上的两笔"
+  },
+  {
+   "id": "recall-sacrifice-loop",
+   "name": "余烬招还回收祭品",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "recall",
+     "ember",
+     "echo"
+    ],
+    "grave": [
+     "sacrifice"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先部署速燃铭文作为支付素材"
+    },
+    {
+     "do": "play",
+     "card": "echo",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "再部署迟燃铭文作为支付素材"
+    },
+    {
+     "do": "wait",
+     "note": "等待两张铭文部署完成进入手牌/可用状态"
+    },
+    {
+     "do": "play",
+     "card": "recall",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "支付两张铭文选定墓地怪物"
+    },
+    {
+     "do": "ability",
+     "card": "recall",
+     "n": 1,
+     "target": "grave:sacrifice",
+     "slot": "any",
+     "note": "两张铭文回收墓地献焰，结算后回手再送墓"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "手牌铭文不足两张",
+    "同名招还本回合已部署"
+   ],
+   "source": "遗页上的两笔"
+  },
+  {
+   "id": "anti-token-burn",
+   "name": "对铺场白板烧血",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "guard",
+     "reignite",
+     "imp"
+    ],
+    "enemyUnitsAtLeast": 3
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "guard",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "灰盾挡一回合，不跟白板比身材"
+    },
+    {
+     "do": "play",
+     "card": "reignite",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "余火再燃做长局烧血引擎"
+    },
+    {
+     "do": "play",
+     "card": "imp",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "学徒送墓换除外抽牌"
+    },
+    {
+     "do": "ability",
+     "card": "imp",
+     "n": 2,
+     "target": "deck:sacrifice",
+     "slot": "any",
+     "note": "从牌组送祭品入墓，转成烧血"
+    },
+    {
+     "do": "attack",
+     "card": "guard",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "slot": "any",
+     "note": "灰盾主动撞怪送墓，触发②保护到己方下回合"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 3,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "敌方只直攻角色",
+    "灰盾未成功登场"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "amulet-clock",
+   "name": "余时锚补时钟",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "amulet",
+     "imp",
+     "echo"
+    ],
+    "board": [
+     "demon"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "echo",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先制造一张部署中的牌作为锚的代价"
+    },
+    {
+     "do": "play",
+     "card": "amulet",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "余时锚场上限一张"
+    },
+    {
+     "do": "ability",
+     "card": "amulet",
+     "n": 1,
+     "target": "own_unit:echo",
+     "slot": "any",
+     "note": "破坏部署中的迟燃铭文，锚剩余部署+3秒"
+    },
+    {
+     "do": "play",
+     "card": "imp",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "引火学徒登场获得速燃铭文"
+    },
+    {
+     "do": "ability",
+     "card": "imp",
+     "n": 3,
+     "target": "none",
+     "slot": "any",
+     "note": "学徒送墓除外自身，触发锚的回合加时"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "场上已有余时锚",
+    "没有可破坏的未登场牌"
+   ],
+   "source": "失败以后仍在走的钟"
+  },
+  {
+   "id": "deckindex-dig",
+   "name": "索引定向翻牌",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "deckindex",
+     "soulkiln"
+    ],
+    "deck": [
+     "sacrifice"
+    ]
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "soulkiln",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "先让窑进入部署"
+    },
+    {
+     "do": "play",
+     "card": "deckindex",
+     "n": 1,
+     "target": "none",
+     "slot": "any",
+     "note": "索引登场时强制结算①：洗回一张手牌，翻到该牌加入手牌，其余送墓"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "翻牌可能翻掉大半牌组",
+    "后续检索目标不足"
+   ],
+   "source": "灰烬索引"
+  },
+  {
+   "id": "vessel-harvester-clock",
+   "name": "容器喂收割者",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "ashvessel",
+     "ashharvester"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "none",
+     "note": "先部署容器"
+    },
+    {
+     "do": "play",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "再部署收割者"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "grave:ashvessel",
+     "note": "容器入墓除外自身，回收烬契魔法"
+    },
+    {
+     "do": "ability",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "收割者登场回卡组底涨攻回血"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "容器未进墓地"
+   ],
+   "covers": [
+    "ashvessel|ashharvester"
+   ]
+  },
+  {
+   "id": "furnace-harvester-burn",
+   "name": "熔炉收割烧血",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "furnace",
+     "ashharvester",
+     "ember"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "先部署熔炉"
+    },
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 1,
+     "target": "own_unit:furnace",
+     "note": "速燃减熔炉3秒，使其本回合完成"
+    },
+    {
+     "do": "play",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "再部署收割者"
+    },
+    {
+     "do": "wait",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "熔炉就位后，怪物入墓烧1"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 1,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "熔炉被破坏"
+   ],
+   "covers": [
+    "furnace|ashharvester"
+   ]
+  },
+  {
+   "id": "furnace-demon-burn",
+   "name": "熔炉执仪连烧",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "furnace",
+     "demon",
+     "ember",
+     "ember"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "先部署熔炉"
+    },
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 1,
+     "target": "own_unit:furnace",
+     "note": "速燃减熔炉3秒"
+    },
+    {
+     "do": "play",
+     "card": "ember",
+     "n": 2,
+     "target": "own_unit:furnace",
+     "note": "再减熔炉3秒，使其本回合完成"
+    },
+    {
+     "do": "play",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "部署执仪者"
+    },
+    {
+     "do": "wait",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "等待执仪者完成部署并触发送墓"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 11,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "执仪未登场",
+    "熔炉未完成部署"
+   ],
+   "covers": [
+    "furnace|demon"
+   ]
+  }
+ ],
+ "dropped": {
+  "lastchair-bounce": "除外区无三种不同名烬契，lastchair①无法弹敌怪；原线前提不成立。",
+  "harvester-gravevalue": "前提不现实：除外区无烬契牌，收割者9秒登场后无后续入墓触发，且被对手击杀。",
+  "pulse-clear-low": "脉冲只造成3点伤害，无法击杀4/5敌怪；原线收益估高，清场目标不成立。"
+ },
+ "diagnosis": {
+  "reignite-burn-engine": "余火再燃15秒未部署完，无法用其墓地②；献焰检索回手同名卡，除外区不足五张。",
+  "demon-borrowedshape-oneshot": "借形离场时把已登场的执仪者回手，导致送墓效果无法发动；且40秒部署未提前减时，收益估算错误。",
+  "lingeringchant-burst": "第5步误把同诵当可发动效果；其②是自然到期强制结算，且献焰检索错牌，导致第三墓未成、伤害仅8。",
+  "finalverse-burst": "请柬送墓的是祭徒和剑士，见证人未入墓故无法检索；终句部署5s但第4回合65.3才入场，70.3送墓未结算，且无已登场烬契怪可牺牲。",
+  "soulkiln-imp-early": "窑未在送墓前完成部署，其①未触发；仅拾灰祭徒入墓触发1点。需先减时让窑8秒前就位。",
+  "guard-protect-turn": "灰盾6秒才登场，第2回合30秒结束前未就位，故无法发动①；随后被敌方结点打死送墓，保护只到第4回合开始，未覆盖敌方第3回合攻击。",
+  "threshold-bodyguard": "门槛的①需除外墓地烬契魔法，但墓地只有速燃铭文是魔法？实际是献焰被误选；且门槛未保护成功，献焰被送墓。线写错目标与前提。",
+  "lastchair-bounce": "除外区无三种不同名烬契，lastchair①无法弹敌怪；原线前提不成立。",
+  "reverseseating-redeploy": "原线把墓地牌当作除外区目标，且未先制造除外；逆序归席需除外区低费怪才能重部署。",
+  "ashdraw-refill": "时机错：灰中取火是部署3秒的魔法，其①是倒计时结束时可发动，不是打出后立刻发动；原线在部署完成前就调用ability，故未提供。",
+  "harvester-gravevalue": "前提不现实：除外区无烬契牌，收割者9秒登场后无后续入墓触发，且被对手击杀。",
+  "ritual-marks": "刻写是倒计时结束自动检索并送墓，非可发动效果；原线多写了两个ability步骤，导致执行器找不到时点。",
+  "recall-sacrifice-loop": "余烬招还部署需支付手牌铭文，但手牌只有速燃/迟燃铭文，支付后无法再作为回收目标；且部署4s在回合末未结算，故play被拒。",
+  "anti-token-burn": "灰盾②需从场上送墓才触发保护，攻击后未送墓；且imp②选祭品后其送墓检索失败，保护未生效。",
+  "amulet-clock": "余时锚①需破坏未登场牌，但场上无部署中牌，代价无法支付，锚直接送墓；imp3需先送墓才可发动，手牌中无法触发。",
+  "deckindex-dig": "索引的①是登场时强制效果，不是可发动能力；且洗回手牌后翻到的是被洗回的牌，无法定向取献焰剑士。",
+  "pulse-clear-low": "脉冲只造成3点伤害，无法击杀4/5敌怪；原线收益估高，清场目标不成立。",
+  "vessel-harvester-clock": "容器6秒登场后未送墓，收割者9.3秒登场时除外区无烬契牌，①效果无合法目标故未提供；且容器入墓时点未触发。",
+  "furnace-harvester-burn": "熔炉10秒部署未完成即被结算送墓，收割者无墓可回；且收割者登场时除外区为空，①效果无法发动。",
+  "furnace-demon-burn": "熔炉10秒、执仪40秒均超出本回合剩余时间，未完成部署即被结算；执仪被除外无法发动送墓效果。"
+ }
+}

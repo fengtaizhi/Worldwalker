@@ -1,0 +1,165 @@
+{
+ "build": "80271a3aff0569a6a6f3c6b245fc4c7198a5a59df5f61eb9900ef0094f6de5df",
+ "patch": null,
+ "faction": "snowline",
+ "units": [
+  "踏雪斥候",
+  "接力骑手",
+  "随军医师",
+  "断后卫兵",
+  "雪线整备官",
+  "持盾卫士",
+  "折返传令兵",
+  "识坡侦骑"
+ ],
+ "base": 0.266304347826087,
+ "blank": 0.1956521739130435,
+ "n": 368,
+ "sec": 38,
+ "rows": [
+  {
+   "key": "breaker",
+   "name": "破阵魔剑士",
+   "rate": 0.43478260869565216,
+   "vsBlank": 0.2391,
+   "vsBase": 0.1685,
+   "castsPerGame": 1.26
+  },
+  {
+   "key": "relief",
+   "name": "换防号角",
+   "rate": 0.4266304347826087,
+   "vsBlank": 0.231,
+   "vsBase": 0.1603,
+   "castsPerGame": 1.38
+  },
+  {
+   "key": "lastsupply",
+   "name": "最后一辆补给车",
+   "rate": 0.421195652173913,
+   "vsBlank": 0.2255,
+   "vsBase": 0.1549,
+   "castsPerGame": 1.3
+  },
+  {
+   "key": "rallyhorn",
+   "name": "雪线集结号",
+   "rate": 0.3641304347826087,
+   "vsBlank": 0.1685,
+   "vsBase": 0.0978,
+   "castsPerGame": 0.91
+  },
+  {
+   "key": "vanguard",
+   "name": "踏雪斥候",
+   "rate": 0.3451086956521739,
+   "vsBlank": 0.1495,
+   "vsBase": 0.0788,
+   "castsPerGame": 1.79
+  },
+  {
+   "key": "medic",
+   "name": "随军医师",
+   "rate": 0.33967391304347827,
+   "vsBlank": 0.144,
+   "vsBase": 0.0734,
+   "castsPerGame": 1.93
+  },
+  {
+   "key": "lantern",
+   "name": "持灯者",
+   "rate": 0.3342391304347826,
+   "vsBlank": 0.1386,
+   "vsBase": 0.0679,
+   "castsPerGame": 1.43
+  },
+  {
+   "key": "bulwark",
+   "name": "持盾卫士",
+   "rate": 0.3070652173913043,
+   "vsBlank": 0.1114,
+   "vsBase": 0.0408,
+   "castsPerGame": 1.72
+  },
+  {
+   "key": "quartermaster",
+   "name": "雪线整备官",
+   "rate": 0.3016304347826087,
+   "vsBlank": 0.106,
+   "vsBase": 0.0353,
+   "castsPerGame": 1.74
+  },
+  {
+   "key": "relayrider",
+   "name": "接力骑手",
+   "rate": 0.28804347826086957,
+   "vsBlank": 0.0924,
+   "vsBase": 0.0217,
+   "castsPerGame": 1.91
+  },
+  {
+   "key": "rollcall",
+   "name": "归队点名",
+   "rate": 0.27445652173913043,
+   "vsBlank": 0.0788,
+   "vsBase": 0.0082,
+   "castsPerGame": 1.42
+  },
+  {
+   "key": "veteran",
+   "name": "久战剑士",
+   "rate": 0.2391304347826087,
+   "vsBlank": 0.0435,
+   "vsBase": -0.0272,
+   "castsPerGame": 1.29
+  },
+  {
+   "key": "snowdispatch",
+   "name": "轮换调令",
+   "rate": 0.21467391304347827,
+   "vsBlank": 0.019,
+   "vsBase": -0.0516,
+   "castsPerGame": 1.37
+  },
+  {
+   "key": "avalanche",
+   "name": "雪崩",
+   "rate": 0.21195652173913043,
+   "vsBlank": 0.0163,
+   "vsBase": -0.0543,
+   "castsPerGame": 0.98
+  },
+  {
+   "key": "frozenline",
+   "name": "冻线",
+   "rate": 0.20380434782608695,
+   "vsBlank": 0.0082,
+   "vsBase": -0.0625,
+   "castsPerGame": 1.24
+  },
+  {
+   "key": "leaveposition",
+   "name": "立刻放弃阵地",
+   "rate": 0.20108695652173914,
+   "vsBlank": 0.0054,
+   "vsBase": -0.0652,
+   "castsPerGame": 0.64
+  },
+  {
+   "key": "snowlinemandate",
+   "name": "接阵密令",
+   "rate": 0.19021739130434784,
+   "vsBlank": -0.0054,
+   "vsBase": -0.0761,
+   "castsPerGame": 0.08
+  },
+  {
+   "key": "casualtyroll",
+   "name": "前沿伤员册",
+   "rate": 0.16847826086956522,
+   "vsBlank": -0.0272,
+   "vsBase": -0.0978,
+   "castsPerGame": 0.95
+  }
+ ]
+}

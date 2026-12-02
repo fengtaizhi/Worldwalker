@@ -1,0 +1,30 @@
+[
+ [
+  "for(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;",
+  "for(const [k,s] of Object.entries({\"auroraimpact\":8,\"contract\":6,\"sundial\":5,\"sinkline\":4,\"warhunt\":3,\"leaveposition\":3,\"monument\":5,\"fracture\":3,\"gale\":4,\"nailedroad\":3,\"broker\":2}))if(CARDS[k])CARDS[k].deploy=s;\nfor(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;"
+ ],
+ [
+  "case'fracture1':if(t?.owner===1-o&&this.sourceOnField(t.id)&&t.kind==='unit'){this.damage(t,4);",
+  "case'fracture1':if(t?.owner===1-o&&this.sourceOnField(t.id)&&t.kind==='unit'){this.damage(t,5);"
+ ],
+ [
+  "case 'gale1':for(const enemy of ready(g,1-o))g.damage(enemy,1);",
+  "case 'gale1':for(const enemy of ready(g,1-o))g.damage(enemy,2);"
+ ],
+ [
+  "if(amount)this.damage(attacker,amount);",
+  "if(amount)this.damage(attacker,2*amount);"
+ ],
+ [
+  "monster +5 ATK.\"], \"atk\": 5}",
+  "monster +5 ATK.\"], \"atk\": 5, \"hp\": 2}"
+ ],
+ [
+  "monster +5 HP.\"], \"hp\": 5}",
+  "monster +5 HP.\"], \"hp\": 5, \"atk\": 2}"
+ ],
+ [
+  "\"haste\": 1}",
+  "\"haste\": 1, \"atk\": 2, \"hp\": 2}"
+ ]
+]

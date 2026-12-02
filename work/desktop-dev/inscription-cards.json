@@ -6,17 +6,17 @@
   },
   "hasteinscription": {
     "names": ["迅击刻印", "Inscription of Haste"],
-    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其攻击间隔和当前剩余冷却缩短1秒。攻击间隔最低0.25秒。", "① When deployment ends, you may shorten any deployed monster's attack interval and remaining cooldown by 1s. Minimum attack interval: 0.25s."],
-    "haste": 1
+    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其攻击和生命各增加2点，攻击间隔和当前剩余冷却缩短1秒。攻击间隔最低0.25秒。", "① When deployment ends, you may give any deployed monster +2 ATK and +2 HP and shorten its attack interval and remaining cooldown by 1s. Minimum attack interval: 0.25s."],
+    "haste": 1, "atk": 2, "hp": 2
   },
   "vigorinscription": {
     "names": ["铁脉刻印", "Inscription of Vigor"],
-    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其生命增加5点。", "① When deployment ends, you may give any deployed monster +5 HP."],
-    "hp": 5
+    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其攻击增加1点、生命增加5点。", "① When deployment ends, you may give any deployed monster +1 ATK and +5 HP."],
+    "hp": 5, "atk": 1
   },
   "edgeinscription": {
     "names": ["锐锋刻印", "Inscription of the Edge"],
-    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其攻击增加5点。", "① When deployment ends, you may give any deployed monster +5 ATK."],
-    "atk": 5
+    "texts": ["①倒计时结束时可发动，选择任一只已登场的怪物，使其攻击增加5点、生命增加2点。", "① When deployment ends, you may give any deployed monster +5 ATK and +2 HP."],
+    "atk": 5, "hp": 2
   }
 }

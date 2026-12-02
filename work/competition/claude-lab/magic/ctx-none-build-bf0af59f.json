@@ -1,0 +1,116 @@
+{
+ "build": "bf0af59f874dca3f1ef504732ebd50bf96ce4bf85489d1c4ce728b4b2d10fbc9",
+ "patch": null,
+ "faction": "none",
+ "units": [],
+ "base": 0.22282608695652173,
+ "blank": 0.13043478260869565,
+ "n": 368,
+ "sec": 29,
+ "rows": [
+  {
+   "key": "balanceinscription",
+   "name": "双衡刻印",
+   "rate": 0.296195652173913,
+   "vsBlank": 0.1658,
+   "vsBase": 0.0734,
+   "castsPerGame": 1.53
+  },
+  {
+   "key": "vigorinscription",
+   "name": "铁脉刻印",
+   "rate": 0.26902173913043476,
+   "vsBlank": 0.1386,
+   "vsBase": 0.0462,
+   "castsPerGame": 1.49
+  },
+  {
+   "key": "emptyboard",
+   "name": "空场协议",
+   "rate": 0.26902173913043476,
+   "vsBlank": 0.1386,
+   "vsBase": 0.0462,
+   "castsPerGame": 1.68
+  },
+  {
+   "key": "edgeinscription",
+   "name": "锐锋刻印",
+   "rate": 0.2608695652173913,
+   "vsBlank": 0.1304,
+   "vsBase": 0.038,
+   "castsPerGame": 1.48
+  },
+  {
+   "key": "sundial",
+   "name": "裂纹日晷",
+   "rate": 0.24728260869565216,
+   "vsBlank": 0.1168,
+   "vsBase": 0.0245,
+   "castsPerGame": 1.67
+  },
+  {
+   "key": "contract",
+   "name": "未完成的契约",
+   "rate": 0.2418478260869565,
+   "vsBlank": 0.1114,
+   "vsBase": 0.019,
+   "castsPerGame": 1.67
+  },
+  {
+   "key": "nailedroad",
+   "name": "钉路",
+   "rate": 0.2391304347826087,
+   "vsBlank": 0.1087,
+   "vsBase": 0.0163,
+   "castsPerGame": 0.78
+  },
+  {
+   "key": "auroraimpact",
+   "name": "极光冲击",
+   "rate": 0.22282608695652173,
+   "vsBlank": 0.0924,
+   "vsBase": 0,
+   "castsPerGame": 0.75
+  },
+  {
+   "key": "hasteinscription",
+   "name": "迅击刻印",
+   "rate": 0.21467391304347827,
+   "vsBlank": 0.0842,
+   "vsBase": -0.0082,
+   "castsPerGame": 1.44
+  },
+  {
+   "key": "gale",
+   "name": "狂风",
+   "rate": 0.20923913043478262,
+   "vsBlank": 0.0788,
+   "vsBase": -0.0136,
+   "castsPerGame": 0.66
+  },
+  {
+   "key": "warhunt",
+   "name": "战后追捕",
+   "rate": 0.19293478260869565,
+   "vsBlank": 0.0625,
+   "vsBase": -0.0299,
+   "castsPerGame": 0.73
+  },
+  {
+   "key": "fracture",
+   "name": "断章冲击",
+   "rate": 0.1875,
+   "vsBlank": 0.0571,
+   "vsBase": -0.0353,
+   "castsPerGame": 0.75
+  },
+  {
+   "key": "sinkline",
+   "name": "共沉线",
+   "rate": 0.18478260869565216,
+   "vsBlank": 0.0543,
+   "vsBase": -0.038,
+   "castsPerGame": 0.67
+  }
+ ]
+}

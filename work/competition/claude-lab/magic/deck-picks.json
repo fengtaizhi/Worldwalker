@@ -1,0 +1,1541 @@
+{
+ "1|battle|余火集会": {
+  "group": "1|battle|余火集会",
+  "chapter": 1,
+  "type": "battle",
+  "name": "余火集会",
+  "faction": "time",
+  "target": 10,
+  "k": -8,
+  "base": {
+   "ashharvester": 3,
+   "ashvessel": 5,
+   "cinderkeeper": 3,
+   "echo": 2,
+   "ember": 2,
+   "guard": 3,
+   "rebirth": 3,
+   "recall": 2,
+   "reignite": 3,
+   "sacrifice": 4
+  },
+  "deck": {
+   "ashharvester": 1,
+   "ashvessel": 5,
+   "cinderkeeper": 1,
+   "echo": 2,
+   "ember": 2,
+   "guard": 1,
+   "rebirth": 3,
+   "recall": 2,
+   "reignite": 3,
+   "sacrifice": 2,
+   "lantern": 4,
+   "wayfarer": 4
+  },
+  "now": {
+   "win": 0.6916666666666667,
+   "cost": 14.791666666666666
+  },
+  "pick": {
+   "win": 0.8,
+   "cost": 9.85
+  }
+ },
+ "1|battle|失控仪轨": {
+  "group": "1|battle|失控仪轨",
+  "chapter": 1,
+  "type": "battle",
+  "name": "失控仪轨",
+  "faction": "time",
+  "target": 10,
+  "k": -10,
+  "base": {
+   "broker": 3,
+   "cinderkeeper": 3,
+   "ember": 3,
+   "furnace": 3,
+   "guard": 3,
+   "hell": 3,
+   "imp": 4,
+   "rebirth": 2,
+   "sacrifice": 3,
+   "soulkiln": 3
+  },
+  "deck": {
+   "broker": 3,
+   "cinderkeeper": 2,
+   "ember": 3,
+   "furnace": 2,
+   "guard": 1,
+   "hell": 1,
+   "imp": 2,
+   "rebirth": 2,
+   "sacrifice": 2,
+   "soulkiln": 2,
+   "lantern": 5,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.8775510204081632,
+   "cost": 21.802721088435373
+  },
+  "pick": {
+   "win": 0.9251700680272109,
+   "cost": 16.598639455782312
+  }
+ },
+ "1|battle|开局:beat": {
+  "group": "1|battle|开局:beat",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:beat",
+  "faction": "beat",
+  "target": null,
+  "k": -5,
+  "base": {
+   "lantern": 8,
+   "medic": 1,
+   "mend": 2,
+   "rearguard": 2,
+   "relayrider": 3,
+   "relief": 3,
+   "snowdispatch": 3,
+   "vanguard": 1,
+   "wayfarer": 7
+  },
+  "deck": {
+   "lantern": 11,
+   "mend": 2,
+   "rearguard": 1,
+   "relayrider": 1,
+   "relief": 3,
+   "snowdispatch": 3,
+   "wayfarer": 9
+  },
+  "now": {
+   "win": 0.36666666666666664,
+   "cost": 23.9
+  },
+  "pick": {
+   "win": 0.8166666666666667,
+   "cost": 7.133333333333334
+  }
+ },
+ "1|battle|开局:spellcontrol": {
+  "group": "1|battle|开局:spellcontrol",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:spellcontrol",
+  "faction": "spellcontrol",
+  "target": null,
+  "k": -5,
+  "base": {
+   "arbiter": 1,
+   "archive": 2,
+   "delaynote": 1,
+   "fracture": 1,
+   "lantern": 8,
+   "mend": 2,
+   "patrol": 2,
+   "recorder": 3,
+   "scribe": 2,
+   "siegewalker": 1,
+   "wayfarer": 7
+  },
+  "deck": {
+   "archive": 2,
+   "delaynote": 1,
+   "fracture": 1,
+   "lantern": 11,
+   "mend": 2,
+   "patrol": 1,
+   "recorder": 1,
+   "scribe": 2,
+   "wayfarer": 9
+  },
+  "now": {
+   "win": 0.3968253968253968,
+   "cost": 22.952380952380953
+  },
+  "pick": {
+   "win": 0.8888888888888888,
+   "cost": 5.714285714285714
+  }
+ },
+ "1|battle|开局:time": {
+  "group": "1|battle|开局:time",
+  "chapter": 1,
+  "type": "battle",
+  "name": "开局:time",
+  "faction": "time",
+  "target": null,
+  "k": -12,
+  "base": {
+   "cinderkeeper": 4,
+   "echo": 2,
+   "ember": 3,
+   "guard": 2,
+   "hell": 1,
+   "imp": 5,
+   "lantern": 3,
+   "rebirth": 3,
+   "sacrifice": 3,
+   "soulkiln": 2,
+   "wayfarer": 2
+  },
+  "deck": {
+   "cinderkeeper": 1,
+   "echo": 2,
+   "ember": 3,
+   "hell": 1,
+   "imp": 1,
+   "lantern": 9,
+   "rebirth": 3,
+   "sacrifice": 1,
+   "soulkiln": 1,
+   "wayfarer": 8
+  },
+  "now": {
+   "win": 0.3333333333333333,
+   "cost": 29.17543859649123
+  },
+  "pick": {
+   "win": 0.8421052631578947,
+   "cost": 17.43859649122807
+  }
+ },
+ "1|battle|林间情报站": {
+  "group": "1|battle|林间情报站",
+  "chapter": 1,
+  "type": "battle",
+  "name": "林间情报站",
+  "faction": "spellcontrol",
+  "target": 8,
+  "k": -4,
+  "base": {
+   "arbiter": 3,
+   "archive": 3,
+   "delaynote": 3,
+   "fracture": 4,
+   "lantern": 5,
+   "recorder": 5,
+   "scribe": 2,
+   "seal": 3,
+   "siegewalker": 2
+  },
+  "deck": {
+   "arbiter": 2,
+   "archive": 3,
+   "delaynote": 3,
+   "fracture": 3,
+   "lantern": 7,
+   "recorder": 3,
+   "scribe": 2,
+   "seal": 3,
+   "siegewalker": 2,
+   "wayfarer": 2
+  },
+  "now": {
+   "win": 0.7982456140350878,
+   "cost": 12.587719298245615
+  },
+  "pick": {
+   "win": 0.8333333333333334,
+   "cost": 8.350877192982455
+  }
+ },
+ "1|battle|树影勘察组": {
+  "group": "1|battle|树影勘察组",
+  "chapter": 1,
+  "type": "battle",
+  "name": "树影勘察组",
+  "faction": "spellcontrol",
+  "target": 8,
+  "k": -10,
+  "base": {
+   "arbiter": 3,
+   "archive": 2,
+   "delaynote": 3,
+   "fracture": 4,
+   "lantern": 5,
+   "patrol": 3,
+   "recorder": 4,
+   "scribe": 2,
+   "seal": 2,
+   "siegewalker": 2
+  },
+  "deck": {
+   "arbiter": 1,
+   "archive": 2,
+   "delaynote": 3,
+   "fracture": 1,
+   "lantern": 10,
+   "patrol": 2,
+   "recorder": 1,
+   "scribe": 2,
+   "seal": 2,
+   "siegewalker": 1,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.7297297297297297,
+   "cost": 16.53153153153153
+  },
+  "pick": {
+   "win": 0.8558558558558559,
+   "cost": 7.747747747747748
+  }
+ },
+ "1|battle|残式追踪者": {
+  "group": "1|battle|残式追踪者",
+  "chapter": 1,
+  "type": "battle",
+  "name": "残式追踪者",
+  "faction": "spellcontrol",
+  "target": 8,
+  "k": -10,
+  "base": {
+   "arbiter": 2,
+   "archive": 2,
+   "delaynote": 2,
+   "edict": 1,
+   "fracture": 4,
+   "lantern": 3,
+   "patrol": 4,
+   "recorder": 5,
+   "rewinder": 3,
+   "scribe": 2,
+   "siegewalker": 2
+  },
+  "deck": {
+   "arbiter": 1,
+   "archive": 2,
+   "delaynote": 2,
+   "edict": 1,
+   "fracture": 2,
+   "lantern": 8,
+   "patrol": 2,
+   "recorder": 2,
+   "rewinder": 2,
+   "scribe": 2,
+   "siegewalker": 1,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.5,
+   "cost": 24.657894736842106
+  },
+  "pick": {
+   "win": 0.7807017543859649,
+   "cost": 11.289473684210526
+  }
+ },
+ "1|battle|流动补给队": {
+  "group": "1|battle|流动补给队",
+  "chapter": 1,
+  "type": "battle",
+  "name": "流动补给队",
+  "faction": "beat",
+  "target": 8,
+  "k": -8,
+  "base": {
+   "command": 2,
+   "lantern": 5,
+   "medic": 2,
+   "quartermaster": 2,
+   "rearguard": 3,
+   "relayrider": 4,
+   "relief": 4,
+   "snowdispatch": 3,
+   "vanguard": 1,
+   "wayfarer": 4
+  },
+  "deck": {
+   "command": 2,
+   "lantern": 9,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 1,
+   "relayrider": 1,
+   "relief": 4,
+   "snowdispatch": 3,
+   "wayfarer": 8
+  },
+  "now": {
+   "win": 0.5462962962962963,
+   "cost": 19.796296296296298
+  },
+  "pick": {
+   "win": 0.8888888888888888,
+   "cost": 4.861111111111111
+  }
+ },
+ "1|battle|灰烬搜寻者": {
+  "group": "1|battle|灰烬搜寻者",
+  "chapter": 1,
+  "type": "battle",
+  "name": "灰烬搜寻者",
+  "faction": "time",
+  "target": 10,
+  "k": -10,
+  "base": {
+   "ashvessel": 3,
+   "cinderkeeper": 5,
+   "ember": 2,
+   "guard": 3,
+   "hell": 2,
+   "imp": 4,
+   "mend": 3,
+   "rebirth": 2,
+   "sacrifice": 3,
+   "soulkiln": 3
+  },
+  "deck": {
+   "ashvessel": 3,
+   "cinderkeeper": 2,
+   "ember": 2,
+   "guard": 1,
+   "hell": 1,
+   "imp": 2,
+   "mend": 3,
+   "rebirth": 2,
+   "sacrifice": 2,
+   "soulkiln": 2,
+   "lantern": 5,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.5614035087719298,
+   "cost": 27.140350877192983
+  },
+  "pick": {
+   "win": 0.631578947368421,
+   "cost": 23.605263157894736
+  }
+ },
+ "1|battle|雪线巡逻队": {
+  "group": "1|battle|雪线巡逻队",
+  "chapter": 1,
+  "type": "battle",
+  "name": "雪线巡逻队",
+  "faction": "beat",
+  "target": 8,
+  "k": -8,
+  "base": {
+   "breaker": 2,
+   "bulwark": 2,
+   "lantern": 6,
+   "medic": 2,
+   "quartermaster": 1,
+   "rearguard": 2,
+   "relayrider": 4,
+   "relief": 3,
+   "snowdispatch": 3,
+   "vanguard": 1,
+   "wayfarer": 4
+  },
+  "deck": {
+   "breaker": 1,
+   "bulwark": 1,
+   "lantern": 10,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 1,
+   "relayrider": 1,
+   "relief": 3,
+   "snowdispatch": 3,
+   "wayfarer": 8
+  },
+  "now": {
+   "win": 0.42735042735042733,
+   "cost": 23.435897435897434
+  },
+  "pick": {
+   "win": 0.7777777777777778,
+   "cost": 9.350427350427351
+  }
+ },
+ "1|battle|驻防哨卡": {
+  "group": "1|battle|驻防哨卡",
+  "chapter": 1,
+  "type": "battle",
+  "name": "驻防哨卡",
+  "faction": "beat",
+  "target": 8,
+  "k": -8,
+  "base": {
+   "breaker": 3,
+   "bulwark": 2,
+   "command": 2,
+   "lantern": 3,
+   "medic": 2,
+   "quartermaster": 1,
+   "rearguard": 5,
+   "relief": 3,
+   "snowdispatch": 3,
+   "veteran": 3,
+   "wayfarer": 3
+  },
+  "deck": {
+   "breaker": 1,
+   "bulwark": 1,
+   "command": 2,
+   "lantern": 7,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 2,
+   "relief": 3,
+   "snowdispatch": 3,
+   "veteran": 2,
+   "wayfarer": 7
+  },
+  "now": {
+   "win": 0.580952380952381,
+   "cost": 17.580952380952382
+  },
+  "pick": {
+   "win": 0.8095238095238095,
+   "cost": 8.676190476190476
+  }
+ },
+ "1|boss|余烬主祭": {
+  "group": "1|boss|余烬主祭",
+  "chapter": 1,
+  "type": "boss",
+  "name": "余烬主祭",
+  "faction": "time",
+  "target": 18,
+  "k": -1,
+  "base": {
+   "amulet": 2,
+   "ashharvester": 1,
+   "ashvessel": 2,
+   "cinderkeeper": 2,
+   "demon": 1,
+   "echo": 2,
+   "ember": 3,
+   "furnace": 2,
+   "guard": 2,
+   "hell": 3,
+   "imp": 2,
+   "rebirth": 2,
+   "recall": 1,
+   "reignite": 1,
+   "sacrifice": 2,
+   "soulkiln": 2
+  },
+  "deck": {
+   "amulet": 2,
+   "ashharvester": 1,
+   "ashvessel": 2,
+   "cinderkeeper": 2,
+   "demon": 1,
+   "echo": 2,
+   "ember": 3,
+   "furnace": 2,
+   "guard": 2,
+   "hell": 2,
+   "imp": 2,
+   "rebirth": 2,
+   "recall": 1,
+   "reignite": 1,
+   "sacrifice": 2,
+   "soulkiln": 2,
+   "lantern": 1
+  },
+  "now": {
+   "win": 0.9,
+   "cost": 16.85
+  },
+  "pick": {
+   "win": 0.8666666666666667,
+   "cost": 18.166666666666668
+  }
+ },
+ "1|boss|封锁区统领": {
+  "group": "1|boss|封锁区统领",
+  "chapter": 1,
+  "type": "boss",
+  "name": "封锁区统领",
+  "faction": "beat",
+  "target": 16,
+  "k": -7,
+  "base": {
+   "auroraimpact": 1,
+   "breaker": 4,
+   "bulwark": 2,
+   "command": 1,
+   "fracture": 2,
+   "lantern": 2,
+   "medic": 2,
+   "offbeat": 2,
+   "quartermaster": 1,
+   "relayrider": 3,
+   "relief": 3,
+   "snowdispatch": 2,
+   "vanguard": 2,
+   "veteran": 3
+  },
+  "deck": {
+   "auroraimpact": 1,
+   "breaker": 2,
+   "bulwark": 1,
+   "command": 1,
+   "fracture": 2,
+   "lantern": 6,
+   "medic": 1,
+   "offbeat": 2,
+   "quartermaster": 1,
+   "relayrider": 2,
+   "relief": 3,
+   "snowdispatch": 2,
+   "vanguard": 1,
+   "veteran": 2,
+   "wayfarer": 3
+  },
+  "now": {
+   "win": 0.2857142857142857,
+   "cost": 28.142857142857142
+  },
+  "pick": {
+   "win": 0.6031746031746031,
+   "cost": 17.61904761904762
+  }
+ },
+ "1|boss|终刻观测者": {
+  "group": "1|boss|终刻观测者",
+  "chapter": 1,
+  "type": "boss",
+  "name": "终刻观测者",
+  "faction": "spellcontrol",
+  "target": 16,
+  "k": 10,
+  "base": {
+   "arbiter": 3,
+   "archive": 2,
+   "borrowed": 3,
+   "ceasefire": 2,
+   "delaynote": 3,
+   "fracture": 6,
+   "recorder": 5,
+   "seal": 3,
+   "siegewalker": 3
+  },
+  "deck": {
+   "arbiter": 7,
+   "borrowed": 3,
+   "delaynote": 3,
+   "recorder": 8,
+   "seal": 3,
+   "siegewalker": 3,
+   "patrol": 3
+  },
+  "now": {
+   "win": 1,
+   "cost": 2.0526315789473686
+  },
+  "pick": {
+   "win": 0.7543859649122807,
+   "cost": 12
+  }
+ },
+ "1|elite|封缄执行官": {
+  "group": "1|elite|封缄执行官",
+  "chapter": 1,
+  "type": "elite",
+  "name": "封缄执行官",
+  "faction": "spellcontrol",
+  "target": 12,
+  "k": -3,
+  "base": {
+   "arbiter": 4,
+   "archive": 3,
+   "delaynote": 3,
+   "edict": 2,
+   "fracture": 5,
+   "recorder": 4,
+   "scribe": 3,
+   "seal": 3,
+   "siegewalker": 3
+  },
+  "deck": {
+   "arbiter": 3,
+   "archive": 3,
+   "delaynote": 3,
+   "edict": 2,
+   "fracture": 3,
+   "recorder": 4,
+   "scribe": 3,
+   "seal": 3,
+   "siegewalker": 3,
+   "lantern": 2,
+   "wayfarer": 1
+  },
+  "now": {
+   "win": 0.8111111111111111,
+   "cost": 12.5
+  },
+  "pick": {
+   "win": 0.8,
+   "cost": 11.8
+  }
+ },
+ "1|elite|树影监察组": {
+  "group": "1|elite|树影监察组",
+  "chapter": 1,
+  "type": "elite",
+  "name": "树影监察组",
+  "faction": "spellcontrol",
+  "target": 12,
+  "k": -7,
+  "base": {
+   "arbiter": 4,
+   "archive": 3,
+   "delaynote": 3,
+   "fracture": 4,
+   "recorder": 4,
+   "reprieve": 2,
+   "rewinder": 3,
+   "scribe": 4,
+   "siegewalker": 3
+  },
+  "deck": {
+   "arbiter": 2,
+   "archive": 3,
+   "delaynote": 3,
+   "fracture": 2,
+   "recorder": 2,
+   "reprieve": 2,
+   "rewinder": 3,
+   "scribe": 4,
+   "siegewalker": 2,
+   "lantern": 4,
+   "wayfarer": 3
+  },
+  "now": {
+   "win": 0.7192982456140351,
+   "cost": 15.12280701754386
+  },
+  "pick": {
+   "win": 0.7894736842105263,
+   "cost": 12.280701754385966
+  }
+ },
+ "1|elite|残炉执仪官": {
+  "group": "1|elite|残炉执仪官",
+  "chapter": 1,
+  "type": "elite",
+  "name": "残炉执仪官",
+  "faction": "time",
+  "target": 14,
+  "k": 0,
+  "base": {
+   "ashharvester": 4,
+   "ashvessel": 3,
+   "cinderkeeper": 4,
+   "ember": 3,
+   "furnace": 2,
+   "hell": 4,
+   "rebirth": 2,
+   "reignite": 2,
+   "sacrifice": 3,
+   "soulkiln": 3
+  },
+  "deck": {
+   "ashharvester": 4,
+   "ashvessel": 3,
+   "cinderkeeper": 4,
+   "ember": 3,
+   "furnace": 2,
+   "hell": 4,
+   "rebirth": 2,
+   "reignite": 2,
+   "sacrifice": 3,
+   "soulkiln": 3
+  },
+  "now": {
+   "win": 0.8333333333333334,
+   "cost": 16.363636363636363
+  },
+  "pick": {
+   "win": 0.8333333333333334,
+   "cost": 16.363636363636363
+  }
+ },
+ "1|elite|灰垒指挥官": {
+  "group": "1|elite|灰垒指挥官",
+  "chapter": 1,
+  "type": "elite",
+  "name": "灰垒指挥官",
+  "faction": "beat",
+  "target": 12,
+  "k": -7,
+  "base": {
+   "breaker": 4,
+   "command": 3,
+   "lantern": 2,
+   "medic": 2,
+   "quartermaster": 1,
+   "relayrider": 3,
+   "relief": 4,
+   "snowdispatch": 3,
+   "vanguard": 1,
+   "veteran": 4,
+   "wayfarer": 3
+  },
+  "deck": {
+   "breaker": 1,
+   "command": 3,
+   "lantern": 6,
+   "medic": 1,
+   "quartermaster": 1,
+   "relayrider": 2,
+   "relief": 4,
+   "snowdispatch": 3,
+   "vanguard": 1,
+   "veteran": 2,
+   "wayfarer": 6
+  },
+  "now": {
+   "win": 0.5256410256410257,
+   "cost": 21.23076923076923
+  },
+  "pick": {
+   "win": 0.7692307692307693,
+   "cost": 12.153846153846153
+  }
+ },
+ "1|elite|焚身守仪者": {
+  "group": "1|elite|焚身守仪者",
+  "chapter": 1,
+  "type": "elite",
+  "name": "焚身守仪者",
+  "faction": "time",
+  "target": 14,
+  "k": -10,
+  "base": {
+   "ashvessel": 2,
+   "cinderkeeper": 3,
+   "ember": 3,
+   "furnace": 3,
+   "guard": 3,
+   "hell": 4,
+   "imp": 4,
+   "rebirth": 2,
+   "sacrifice": 3,
+   "soulkiln": 3
+  },
+  "deck": {
+   "ashvessel": 2,
+   "cinderkeeper": 2,
+   "ember": 3,
+   "furnace": 2,
+   "guard": 1,
+   "hell": 2,
+   "imp": 2,
+   "rebirth": 2,
+   "sacrifice": 2,
+   "soulkiln": 2,
+   "lantern": 5,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.8412698412698413,
+   "cost": 21.49206349206349
+  },
+  "pick": {
+   "win": 0.8253968253968254,
+   "cost": 19.714285714285715
+  }
+ },
+ "1|elite|雪线重装队": {
+  "group": "1|elite|雪线重装队",
+  "chapter": 1,
+  "type": "elite",
+  "name": "雪线重装队",
+  "faction": "beat",
+  "target": 12,
+  "k": -10,
+  "base": {
+   "breaker": 4,
+   "bulwark": 2,
+   "lantern": 3,
+   "medic": 2,
+   "quartermaster": 1,
+   "rearguard": 5,
+   "relief": 3,
+   "snowdispatch": 3,
+   "veteran": 4,
+   "wayfarer": 3
+  },
+  "deck": {
+   "breaker": 1,
+   "bulwark": 1,
+   "lantern": 8,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 2,
+   "relief": 3,
+   "snowdispatch": 3,
+   "veteran": 2,
+   "wayfarer": 8
+  },
+  "now": {
+   "win": 0.31666666666666665,
+   "cost": 26.216666666666665
+  },
+  "pick": {
+   "win": 0.6666666666666666,
+   "cost": 13.55
+  }
+ },
+ "2|c2-N02": {
+  "group": "2|c2-N02",
+  "chapter": 2,
+  "type": "battle",
+  "name": "拦截命令",
+  "encounter": "c2-N02",
+  "faction": "beat",
+  "target": 8,
+  "k": -10,
+  "base": {
+   "balanceinscription": 2,
+   "fracture": 4,
+   "lantern": 2,
+   "medic": 1,
+   "quartermaster": 2,
+   "rearguard": 4,
+   "relayrider": 3,
+   "relief": 3,
+   "siegewalker": 2,
+   "snowdispatch": 2,
+   "snowlinecourier": 1,
+   "vanguard": 4
+  },
+  "deck": {
+   "balanceinscription": 2,
+   "fracture": 4,
+   "lantern": 7,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 1,
+   "relayrider": 1,
+   "relief": 3,
+   "siegewalker": 2,
+   "snowdispatch": 2,
+   "snowlinecourier": 1,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.21782178217821782,
+   "cost": 30.6006600660066
+  },
+  "pick": {
+   "win": 0.8976897689768977,
+   "cost": 8.231023102310232
+  }
+ },
+ "2|c2-N04": {
+  "group": "2|c2-N04",
+  "chapter": 2,
+  "type": "battle",
+  "name": "树影调查员·先验小组",
+  "encounter": "c2-N04",
+  "faction": "spellcontrol",
+  "target": 8,
+  "k": 6,
+  "base": {
+   "archive": 1,
+   "ceasefire": 1,
+   "delaynote": 3,
+   "edict": 2,
+   "fracture": 3,
+   "lantern": 3,
+   "patrol": 3,
+   "pulse": 2,
+   "recorder": 3,
+   "seal": 1,
+   "shell": 3,
+   "siegewalker": 3,
+   "wayfarer": 2
+  },
+  "deck": {
+   "ceasefire": 1,
+   "delaynote": 3,
+   "edict": 2,
+   "fracture": 3,
+   "patrol": 5,
+   "pulse": 2,
+   "recorder": 5,
+   "seal": 1,
+   "shell": 3,
+   "siegewalker": 3,
+   "arbiter": 2
+  },
+  "now": {
+   "win": 0.953125,
+   "cost": 5.197916666666667
+  },
+  "pick": {
+   "win": 0.9010416666666666,
+   "cost": 7.197916666666667
+  }
+ },
+ "2|c2-N06": {
+  "group": "2|c2-N06",
+  "chapter": 2,
+  "type": "elite",
+  "name": "山侧伤员接替队",
+  "encounter": "c2-N06",
+  "faction": "beat",
+  "target": 12,
+  "k": -6,
+  "base": {
+   "balanceinscription": 1,
+   "casualtyroll": 1,
+   "fracture": 3,
+   "medic": 1,
+   "quartermaster": 2,
+   "rearguard": 5,
+   "relayrider": 2,
+   "relief": 3,
+   "siegewalker": 3,
+   "snowdispatch": 2,
+   "snowlinecourier": 1,
+   "snowlinemandate": 1,
+   "vanguard": 3,
+   "veteran": 2
+  },
+  "deck": {
+   "balanceinscription": 1,
+   "casualtyroll": 1,
+   "fracture": 3,
+   "medic": 1,
+   "quartermaster": 1,
+   "rearguard": 2,
+   "relayrider": 2,
+   "relief": 3,
+   "siegewalker": 3,
+   "snowdispatch": 2,
+   "snowlinecourier": 1,
+   "snowlinemandate": 1,
+   "vanguard": 1,
+   "veteran": 2,
+   "lantern": 3,
+   "wayfarer": 3
+  },
+  "now": {
+   "win": 0.47435897435897434,
+   "cost": 23.96153846153846
+  },
+  "pick": {
+   "win": 0.6538461538461539,
+   "cost": 16.128205128205128
+  }
+ },
+ "2|c2-N09": {
+  "group": "2|c2-N09",
+  "chapter": 2,
+  "type": "boss",
+  "name": "扣留线",
+  "encounter": "c2-N09",
+  "faction": "beat",
+  "target": 16,
+  "k": -4,
+  "base": {
+   "auroraimpact": 2,
+   "balanceinscription": 1,
+   "breaker": 3,
+   "bulwark": 1,
+   "fracture": 4,
+   "hasteinscription": 1,
+   "offbeat": 2,
+   "quartermaster": 1,
+   "rearguard": 3,
+   "relayrider": 2,
+   "relief": 3,
+   "siegewalker": 1,
+   "snowlinemandate": 2,
+   "vanguard": 2,
+   "veteran": 2
+  },
+  "deck": {
+   "auroraimpact": 2,
+   "balanceinscription": 1,
+   "breaker": 1,
+   "bulwark": 1,
+   "fracture": 4,
+   "hasteinscription": 1,
+   "offbeat": 2,
+   "quartermaster": 1,
+   "rearguard": 2,
+   "relayrider": 2,
+   "relief": 3,
+   "siegewalker": 1,
+   "snowlinemandate": 2,
+   "vanguard": 1,
+   "veteran": 2,
+   "lantern": 2,
+   "wayfarer": 2
+  },
+  "now": {
+   "win": 0.43333333333333335,
+   "cost": 23.127777777777776
+  },
+  "pick": {
+   "win": 0.6444444444444445,
+   "cost": 17.072222222222223
+  }
+ },
+ "2|c2-optional-ember-buyers": {
+  "group": "2|c2-optional-ember-buyers",
+  "chapter": 2,
+  "type": "battle",
+  "name": "带着余火的流亡买家",
+  "encounter": "c2-optional-ember-buyers",
+  "faction": "time",
+  "target": 10,
+  "k": -10,
+  "base": {
+   "ashharvester": 3,
+   "ashvessel": 2,
+   "broker": 1,
+   "cinderkeeper": 4,
+   "emptyinvitation": 2,
+   "guard": 2,
+   "hell": 1,
+   "imp": 3,
+   "lingeringchant": 1,
+   "mend": 2,
+   "namescribe": 2,
+   "reverseseating": 1,
+   "sacrifice": 3,
+   "soulkiln": 2,
+   "unansweredseat": 1
+  },
+  "deck": {
+   "ashharvester": 1,
+   "ashvessel": 2,
+   "broker": 1,
+   "cinderkeeper": 1,
+   "emptyinvitation": 2,
+   "guard": 1,
+   "hell": 1,
+   "imp": 1,
+   "lingeringchant": 1,
+   "mend": 2,
+   "namescribe": 2,
+   "reverseseating": 1,
+   "sacrifice": 2,
+   "soulkiln": 1,
+   "unansweredseat": 1,
+   "lantern": 5,
+   "wayfarer": 5
+  },
+  "now": {
+   "win": 0.7142857142857143,
+   "cost": 25.24867724867725
+  },
+  "pick": {
+   "win": 0.9629629629629629,
+   "cost": 16.423280423280424
+  }
+ },
+ "2|c2-optional-failed-echo": {
+  "group": "2|c2-optional-failed-echo",
+  "chapter": 2,
+  "type": "elite",
+  "name": "废仪名册的余响",
+  "encounter": "c2-optional-failed-echo",
+  "faction": "time",
+  "target": 14,
+  "k": -1,
+  "base": {
+   "ashharvester": 4,
+   "ashvessel": 2,
+   "cinderkeeper": 2,
+   "emptyinvitation": 3,
+   "finalverse": 1,
+   "fracture": 3,
+   "guard": 2,
+   "lantern": 2,
+   "misnamedwitness": 1,
+   "namescribe": 3,
+   "rearguard": 2,
+   "reverseseating": 1,
+   "siegewalker": 2,
+   "unansweredseat": 2
+  },
+  "deck": {
+   "ashharvester": 3,
+   "ashvessel": 2,
+   "cinderkeeper": 2,
+   "emptyinvitation": 3,
+   "finalverse": 1,
+   "fracture": 3,
+   "guard": 2,
+   "lantern": 3,
+   "misnamedwitness": 1,
+   "namescribe": 3,
+   "rearguard": 2,
+   "reverseseating": 1,
+   "siegewalker": 2,
+   "unansweredseat": 2
+  },
+  "now": {
+   "win": 0.8571428571428571,
+   "cost": 12.19047619047619
+  },
+  "pick": {
+   "win": 0.8095238095238095,
+   "cost": 13.833333333333334
+  }
+ },
+ "2|c2-optional-gray-crate": {
+  "group": "2|c2-optional-gray-crate",
+  "chapter": 2,
+  "type": "elite",
+  "name": "灰箱押运队",
+  "encounter": "c2-optional-gray-crate",
+  "faction": "warband",
+  "target": 12,
+  "k": -2,
+  "base": {
+   "bloodkindlevanguard": 3,
+   "brokencragguard": 4,
+   "challengebanner": 1,
+   "fracture": 3,
+   "lantern": 4,
+   "mend": 2,
+   "rearguard": 3,
+   "siegewalker": 2,
+   "temperedsteelblade": 3,
+   "temperedsteelshield": 2,
+   "traveler": 3
+  },
+  "deck": {
+   "bloodkindlevanguard": 3,
+   "brokencragguard": 2,
+   "challengebanner": 1,
+   "fracture": 3,
+   "lantern": 5,
+   "mend": 2,
+   "rearguard": 3,
+   "siegewalker": 2,
+   "temperedsteelblade": 3,
+   "temperedsteelshield": 2,
+   "traveler": 3,
+   "wayfarer": 1
+  },
+  "now": {
+   "win": 0.8,
+   "cost": 16.555555555555557
+  },
+  "pick": {
+   "win": 0.8888888888888888,
+   "cost": 11.622222222222222
+  }
+ },
+ "2|c2-orbit-conjunction": {
+  "group": "2|c2-orbit-conjunction",
+  "chapter": 2,
+  "type": "elite",
+  "name": "合轨观测站",
+  "encounter": "c2-orbit-conjunction",
+  "faction": "orbit",
+  "target": 12,
+  "k": 3,
+  "base": {
+   "aphelion": 2,
+   "armillary": 1,
+   "companionstar": 2,
+   "conjunctionofficer": 2,
+   "derail": 1,
+   "ephemeriskeeper": 2,
+   "fallingstar": 1,
+   "fixedchart": 1,
+   "lantern": 1,
+   "longcyclecolossus": 2,
+   "observatory": 2,
+   "offsetbeacon": 2,
+   "orbitaltide": 2,
+   "orbitapprentice": 3,
+   "orbitwatch": 3,
+   "shell": 1,
+   "siegewalker": 2
+  },
+  "deck": {
+   "aphelion": 2,
+   "armillary": 2,
+   "companionstar": 2,
+   "conjunctionofficer": 2,
+   "derail": 1,
+   "ephemeriskeeper": 3,
+   "fallingstar": 1,
+   "fixedchart": 1,
+   "longcyclecolossus": 3,
+   "offsetbeacon": 2,
+   "orbitaltide": 2,
+   "orbitapprentice": 3,
+   "orbitwatch": 3,
+   "shell": 1,
+   "siegewalker": 2
+  },
+  "now": {
+   "win": 0.9047619047619048,
+   "cost": 7
+  },
+  "pick": {
+   "win": 0.8333333333333334,
+   "cost": 11.404761904761905
+  }
+ },
+ "2|c2-orbit-survey": {
+  "group": "2|c2-orbit-survey",
+  "chapter": 2,
+  "type": "battle",
+  "name": "星轨测轨点",
+  "encounter": "c2-orbit-survey",
+  "faction": "orbit",
+  "target": 8,
+  "k": 2,
+  "base": {
+   "companionstar": 2,
+   "conjunctionofficer": 2,
+   "dephase": 1,
+   "eccentricring": 2,
+   "lantern": 2,
+   "longcyclecolossus": 1,
+   "offsetbeacon": 2,
+   "orbitapprentice": 3,
+   "orbitscribe": 2,
+   "orbitwatch": 4,
+   "perihelionsentry": 3,
+   "retrogradecomet": 3,
+   "siegewalker": 2,
+   "stalledastrolabe": 1
+  },
+  "deck": {
+   "companionstar": 2,
+   "conjunctionofficer": 2,
+   "dephase": 1,
+   "eccentricring": 2,
+   "longcyclecolossus": 2,
+   "offsetbeacon": 2,
+   "orbitapprentice": 3,
+   "orbitscribe": 2,
+   "orbitwatch": 4,
+   "perihelionsentry": 3,
+   "retrogradecomet": 3,
+   "siegewalker": 2,
+   "stalledastrolabe": 1,
+   "armillary": 1
+  },
+  "now": {
+   "win": 0.9333333333333333,
+   "cost": 7.213333333333333
+  },
+  "pick": {
+   "win": 0.9333333333333333,
+   "cost": 8.466666666666667
+  }
+ },
+ "2|c2-tide-ebbwatch": {
+  "group": "2|c2-tide-ebbwatch",
+  "chapter": 2,
+  "type": "battle",
+  "name": "落潮观测点",
+  "encounter": "c2-tide-ebbwatch",
+  "faction": "tide",
+  "target": 8,
+  "k": 0,
+  "base": {
+   "backtiderule": 2,
+   "dualtidemark": 2,
+   "ebbguard": 3,
+   "ebbwarden": 3,
+   "fracture": 2,
+   "fulltidecall": 2,
+   "mend": 1,
+   "sunkentider": 2,
+   "tidecolossus": 1,
+   "tidecut": 3,
+   "tidemark": 1,
+   "tidepicker": 3,
+   "tidewatch": 3,
+   "undertowdiver": 2
+  },
+  "deck": {
+   "backtiderule": 2,
+   "dualtidemark": 2,
+   "ebbguard": 3,
+   "ebbwarden": 3,
+   "fracture": 2,
+   "fulltidecall": 2,
+   "mend": 1,
+   "sunkentider": 2,
+   "tidecolossus": 1,
+   "tidecut": 3,
+   "tidemark": 1,
+   "tidepicker": 3,
+   "tidewatch": 3,
+   "undertowdiver": 2
+  },
+  "now": {
+   "win": 0.9166666666666666,
+   "cost": 7.907407407407407
+  },
+  "pick": {
+   "win": 0.9166666666666666,
+   "cost": 7.907407407407407
+  }
+ },
+ "2|c2-tide-verdict": {
+  "group": "2|c2-tide-verdict",
+  "chapter": 2,
+  "type": "elite",
+  "name": "满潮裁决庭",
+  "encounter": "c2-tide-verdict",
+  "faction": "tide",
+  "target": 12,
+  "k": 7,
+  "base": {
+   "backtiderule": 1,
+   "doubletide": 1,
+   "ebbcache": 2,
+   "ebbguard": 2,
+   "ebbhaul": 2,
+   "flowcall": 2,
+   "fulltidecall": 3,
+   "fulltideverdict": 1,
+   "sunkentider": 2,
+   "tidecolossus": 2,
+   "tidecutline": 2,
+   "tidegate": 2,
+   "tidepicker": 2,
+   "tidetable": 2,
+   "tidewatch": 2,
+   "undertowdiver": 2
+  },
+  "deck": {
+   "ebbcache": 2,
+   "ebbguard": 2,
+   "ebbhaul": 1,
+   "flowcall": 2,
+   "fulltidecall": 5,
+   "fulltideverdict": 1,
+   "sunkentider": 4,
+   "tidecolossus": 5,
+   "tidecutline": 2,
+   "tidepicker": 2,
+   "tidewatch": 2,
+   "undertowdiver": 2
+  },
+  "now": {
+   "win": 0.9629629629629629,
+   "cost": 3.617283950617284
+  },
+  "pick": {
+   "win": 0.7901234567901234,
+   "cost": 13.234567901234568
+  }
+ },
+ "2|ch2-shadow-blackbox": {
+  "group": "2|ch2-shadow-blackbox",
+  "chapter": 2,
+  "type": "elite",
+  "name": "黑箱转运组",
+  "encounter": "ch2-shadow-blackbox",
+  "faction": "spellcontrol",
+  "target": 12,
+  "k": 5,
+  "base": {
+   "auroraimpact": 1,
+   "balanceinscription": 2,
+   "ceasefire": 1,
+   "edgeinscription": 2,
+   "fracture": 3,
+   "lantern": 2,
+   "nailedroad": 2,
+   "offbeat": 1,
+   "recorder": 3,
+   "scribe": 1,
+   "seal": 1,
+   "shell": 3,
+   "siegewalker": 3,
+   "sinkline": 1,
+   "warhunt": 2,
+   "weaveanchor": 2
+  },
+  "deck": {
+   "auroraimpact": 1,
+   "balanceinscription": 2,
+   "edgeinscription": 2,
+   "fracture": 3,
+   "nailedroad": 2,
+   "recorder": 5,
+   "scribe": 1,
+   "seal": 1,
+   "shell": 3,
+   "siegewalker": 3,
+   "warhunt": 2,
+   "weaveanchor": 2,
+   "arbiter": 2,
+   "patrol": 1
+  },
+  "now": {
+   "win": 0.9444444444444444,
+   "cost": 6.962962962962963
+  },
+  "pick": {
+   "win": 0.7962962962962963,
+   "cost": 12.277777777777779
+  }
+ },
+ "2|ch2-shadow-seal": {
+  "group": "2|ch2-shadow-seal",
+  "chapter": 2,
+  "type": "elite",
+  "name": "封缄复核队",
+  "encounter": "ch2-shadow-seal",
+  "faction": "spellcontrol",
+  "target": 12,
+  "k": 8,
+  "base": {
+   "arbiter": 3,
+   "archive": 1,
+   "balanceinscription": 2,
+   "borrowed": 1,
+   "ceasefire": 1,
+   "delaynote": 3,
+   "fracture": 3,
+   "lantern": 3,
+   "recorder": 4,
+   "scribe": 1,
+   "seal": 3,
+   "shell": 2,
+   "siegewalker": 3
+  },
+  "deck": {
+   "arbiter": 6,
+   "balanceinscription": 2,
+   "borrowed": 1,
+   "delaynote": 3,
+   "recorder": 7,
+   "scribe": 1,
+   "seal": 3,
+   "shell": 2,
+   "siegewalker": 3,
+   "patrol": 2
+  },
+  "now": {
+   "win": 0.9393939393939394,
+   "cost": 7.46969696969697
+  },
+  "pick": {
+   "win": 0.803030303030303,
+   "cost": 12.227272727272727
+  }
+ }
+}

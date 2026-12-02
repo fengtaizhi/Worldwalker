@@ -9,7 +9,7 @@ function installTideCards(Game, cards, english, deckCounts) {
    '①登场时，涨潮：抽一张；落潮：获得1点护盾。此牌名的①效果每回合一次。',
    '① On arrival, flow: draw a card; ebb: gain 1 shield. Once per turn per name.'],
   backtiderule: ['逆流尺', 'Backtide Rule', 2, null,
-   '①结算时，涨潮：选择一张己方部署中的牌，其剩余部署−2秒；落潮：选择一张敌方部署中的牌，其剩余部署+2秒。此牌名的①效果每回合一次。',
+   '①结算时，涨潮：选择一张己方部署中的牌，其剩余部署−2秒；落潮：选择一只己方已登场怪物，获得2点护盾。此牌名的①效果每回合一次。',
    '① On completion, flow: choose a friendly deploying card; it loses 2s. Ebb: choose an enemy deploying card; it gains 2s. Once per turn per name.'],
   ebbwarden: ['落潮守望', 'Ebb Warden', 6, [2, 5],
    '①登场时，涨潮：使己方下一张从手牌部署的潮位牌部署−2秒，最低1秒；落潮：获得2点护盾。此牌名的①效果每回合一次。',
@@ -54,7 +54,7 @@ function installTideCards(Game, cards, english, deckCounts) {
    '①登场时，涨潮：己方所有部署中的潮位牌剩余−2秒；落潮：己方所有已登场潮位怪物攻击+1直到回合结束。此牌名的①效果每回合一次。',
    '① On arrival, flow: all friendly deploying Tide cards lose 2s; ebb: all deployed friendly Tide monsters gain +1 ATK until end of turn. Once per turn per name.'],
   tidecutline: ['潮线切断', 'Tide Cutline', 3, null,
-   '①结算时，涨潮：选择一张敌方部署中的牌，其剩余+3秒；落潮：选择一只敌方已登场怪物，其攻击预告+2秒。此牌名的①效果每回合一次。',
+   '①结算时，选择一只敌方已登场怪物；涨潮：其下次攻击预告+3秒；落潮：其下次攻击预告+2秒。若敌方没有已登场怪物，改为使己方下一张从手牌部署的潮位牌部署−2秒。此牌名的①效果每回合一次。',
    '① On completion, flow: choose an enemy deploying card; it gains 3s; ebb: choose a deployed enemy monster; its next attack windup gains 2s. Once per turn per name.'],
   dualtidemark: ['双相潮标', 'Dual Tide Mark', 4, null,
    '①结算时，选择一只己方已登场怪物；涨潮：它下次攻击+2；落潮：它下次攻击的预告−0.5秒，且命中后抽1张。此牌名的①效果每回合一次。',
@@ -67,7 +67,22 @@ function installTideCards(Game, cards, english, deckCounts) {
    '① On arrival, flow: gain 2 shields; ebb: deal 2 damage to the enemy hero. Once per turn per name.'],
   fulltideverdict: ['满潮裁决', 'Full Tide Verdict', 5, null,
    '①结算时，落潮：本回合每有一张己方潮位牌在落潮结算，对敌方角色造成2点伤害；涨潮：选择一只己方已登场怪物，本回合每有一张己方潮位牌在涨潮结算，其攻击+2，直到回合结束。计入此次结算。此牌名的①效果每场战斗一次。',
-   '① On completion, ebb: deal 2 damage to the enemy hero for each friendly Tide card that has resolved in ebb this turn. Flow: choose a deployed friendly monster. It gains 2 ATK until the turn ends for each friendly Tide card that has resolved in flow this turn. Include this resolution. Once per battle per name.']
+   '① On completion, ebb: deal 2 damage to the enemy hero for each friendly Tide card that has resolved in ebb this turn. Flow: choose a deployed friendly monster. It gains 2 ATK until the turn ends for each friendly Tide card that has resolved in flow this turn. Include this resolution. Once per battle per name.'],
+  tidescribe: ['抄潮录事', 'Tide Scribe', 4, [3, 5],
+   '①登场时，从牌组将一张潮位魔法加入手牌。此牌名的①效果每回合一次。',
+   '① On arrival, add a Tide spell from your deck to hand. Once per turn per name.'],
+  flowchronicle: ['涨潮编年录', 'Flow Chronicle', 3, 40,
+   '①留场期间，己方其他潮位牌每在涨潮结算一次，抽1张。此效果每回合最多抽2张。',
+   '① While in play, whenever another friendly Tide card resolves in flow, draw a card (at most 2 per turn).'],
+  ebbreaper: ['落潮收割者', 'Ebb Reaper', 6, [3, 6],
+   '①在场期间，己方潮位牌每在落潮结算一次（包括此牌），对敌方角色造成1点伤害，此牌攻击+1直到回合结束。',
+   '① While deployed, whenever a friendly Tide card resolves in ebb (including this), deal 1 damage to the enemy hero and this gains +1 ATK until end of turn.'],
+  tidechorus: ['潮信齐鸣', 'Tide Chorus', 3, null,
+   '①结算时，己方所有部署中的潮位牌剩余部署时间减至至多1秒。此牌名的①效果每回合一次。',
+   '① On completion, every friendly deploying Tide card has at most 1s remaining. Once per turn per name.'],
+  tideoath: ['潮岸守誓者', 'Tideshore Oathkeeper', 6, [2, 7],
+   '①登场时，落潮：获得2点护盾。②从场上进入墓地时，直到己方下回合开始，己方角色受到的伤害为0。此牌名的②效果每回合一次。',
+   '① On arrival, ebb: gain 2 shields. ② When this goes from the field to the graveyard, your hero takes no damage until your next turn starts. ② once per turn per name.']
  };
  const lore = {
   tidepicker: '潮水退下时，最先露出来的是还能用的东西。',
@@ -90,7 +105,12 @@ function installTideCards(Game, cards, english, deckCounts) {
   dualtidemark: '同一道标记，涨潮看伤害，落潮看时机。',
   undertowdiver: '水面之下，另一条路还在。',
   tidecolossus: '它只在潮水最高或最低时起身。',
-  fulltideverdict: '所有落潮都记在账上，最后一次结清。'
+  fulltideverdict: '所有落潮都记在账上，最后一次结清。',
+  tidescribe: '她抄下的不是潮汐，是下一次该出手的那一页。',
+  flowchronicle: '每一次涨潮，都在册子上多添一行。',
+  ebbreaper: '退下去的每一道浪，都替它磨一次刀。',
+  tidechorus: '岸上的钟一齐响起，所有人同时松开缆绳。',
+  tideoath: '它倒下的地方，潮水替它守到天亮。'
  };
  for (const [key, [zh, en, deploy, shape, cn, eng]] of Object.entries(specs)) {
   const name = tr(zh, en), unit = Array.isArray(shape), persistent = typeof shape === 'number';
@@ -103,8 +123,8 @@ function installTideCards(Game, cards, english, deckCounts) {
   deckCounts[key] = 0;
  }
  const KEYS = Object.keys(specs);
- const INSTANT = new Set(['backtiderule', 'flowcall', 'tidecut', 'ebbhaul', 'tidemark', 'flowrule', 'ebbcache', 'tidecutline', 'dualtidemark', 'fulltideverdict']);
- const REPEATABLE = new Set(['tidegate', 'doubletide', 'tidetable']);
+ const INSTANT = new Set(['backtiderule', 'flowcall', 'tidecut', 'ebbhaul', 'tidemark', 'flowrule', 'ebbcache', 'tidecutline', 'dualtidemark', 'fulltideverdict', 'tidechorus']);
+ const REPEATABLE = new Set(['tidegate', 'doubletide', 'tidetable', 'flowchronicle']);
  const board = (g, o) => g.p[o].board;
  const onBoard = (g, u) => !!u && g.locate(u.id)?.zone === 'board';
  const live = (g, u) => onBoard(g, u) && u.state === 'ready' && (u.kind !== 'unit' || u.hp > 0);
@@ -126,6 +146,21 @@ function installTideCards(Game, cards, english, deckCounts) {
   g[field] ??= {};
   const row = (g[field][g.turn] ??= [0, 0]);
   row[u.owner]++;
+  tideEngines(g, u, mode);
+ }
+ function tideEngines(g, u, mode) {
+  const o = u.owner;
+  if (mode === 'flow') {
+   for (const x of board(g, o)) {
+    if (x?.key !== 'flowchronicle' || x === u || !live(g, x)) continue;
+    g.tideChronicle ??= {};
+    const row = (g.tideChronicle[g.turn] ??= [0, 0]);
+    if (row[o] >= 2) break;
+    row[o]++; g.draw(o);
+   }
+  } else {
+   for (const x of deployed(g, o)) if (x.key === 'ebbreaper') { g.damage(g.p[1 - o], 1); buffAtk(g, x, 1); }
+  }
  }
  function once(g, u) {
   if (!g.canUse(u, 1, 'name')) return false;
@@ -196,8 +231,8 @@ function installTideCards(Game, cards, english, deckCounts) {
    }
   },
   tideShift: {
-   options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, u.owner) : deploying(g, 1 - u.owner),
-   apply: (g, c, u, t) => { if (c.data.mode === 'flow') t.readyAt = Math.max(g.now, t.readyAt - 2); else t.readyAt += 2; }
+   options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, u.owner) : deployed(g, u.owner),
+   apply: (g, c, u, t) => { if (c.data.mode === 'flow') t.readyAt = Math.max(g.now, t.readyAt - 2); else addShield(g, t, 2); }
   },
   tideTutor: {
    options: (g, c, u) => g.p[u.owner].deck.filter(x => x.kind === 'unit' && isTide(g, x)),
@@ -239,9 +274,9 @@ function installTideCards(Game, cards, english, deckCounts) {
    apply: (g, c, u, t) => moveToHand(g, t)
   },
   tideDelay: {
-   options: (g, c, u) => c.data.mode === 'flow' ? deploying(g, 1 - u.owner) : deployed(g, 1 - u.owner),
+   options: (g, c, u) => deployed(g, 1 - u.owner),
    apply: (g, c, u, t) => {
-    if (c.data.mode === 'flow') t.readyAt += 3;
+    if (c.data.mode === 'flow') t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 3;
     else t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 2;
    }
   },
@@ -281,7 +316,7 @@ function installTideCards(Game, cards, english, deckCounts) {
   if (!list.length) return null;
   const best = score => [...list].sort((a, b) => score(b) - score(a) || a.id - b.id)[0];
   switch (c.code) {
-   case 'tideShift': return c.data.mode === 'flow' ? best(x => x.readyAt) : best(x => -x.readyAt);
+   case 'tideShift': return c.data.mode === 'flow' ? best(x => x.readyAt) : best(x => (x.shieldTurn === g.turn ? -(x.shield || 0) : 0) + x.atk + x.hp / 3);
    case 'tideCut': {
     const damage = c.data.mode === 'flow' ? 2 : 4;
     return best(x => {
@@ -293,7 +328,7 @@ function installTideCards(Game, cards, english, deckCounts) {
    }
    case 'tideMark': case 'tideDual': return best(x => x.atk || 0);
    case 'tideBuff': return best(x => (canAttackAfter(g, x, g.now) ? 100 : 0) + x.atk);
-   case 'tideDelay': return c.data.mode === 'flow' ? best(x => -x.readyAt) : best(x => x.atk || 0);
+   case 'tideDelay': return best(x => x.atk || 0);
    default: return list[0];
   }
  }
@@ -342,8 +377,15 @@ function installTideCards(Game, cards, english, deckCounts) {
    case 'ebbcache':
     if (mode === 'flow') return offer(g, u, 'tideHandDown');
     return offer(g, u, 'tideGrave');
-   case 'tidecutline': return offer(g, u, 'tideDelay', { mode });
+   case 'tidecutline': {
+    const c = offer(g, u, 'tideDelay', { mode });
+    if (!c) g.tideNextDiscount = { ...(g.tideNextDiscount || {}), [o]: Math.max(2, g.tideNextDiscount?.[o] || 0) };
+    return c;
+   }
    case 'dualtidemark': return offer(g, u, 'tideDual', { mode });
+   case 'tidechorus':
+    for (const x of deploying(g, o)) if (isTide(g, x) && x !== u) x.readyAt = Math.min(x.readyAt, g.now + 1);
+    return null;
    case 'fulltideverdict':
     if (mode === 'flow') {
      const count = g.tideFlow[g.turn][o];
@@ -383,6 +425,16 @@ function installTideCards(Game, cards, english, deckCounts) {
     break;
    case 'undertowdiver':
     offer(g, u, 'tideDiver', { mode });
+    break;
+   case 'tidescribe': {
+    const want = ['tidechorus', 'flowcall', 'flowchronicle', 'fulltideverdict', 'tidecut', 'ebbcache', 'ebbhaul', 'dualtidemark'];
+    const pool = g.p[o].deck.filter(x => x.kind !== 'unit' && isTide(g, x));
+    const t = pool.sort((a, b) => (want.indexOf(a.key) + 1 || 99) - (want.indexOf(b.key) + 1 || 99))[0];
+    if (t) g.search(o, t.key, g.c.cards[u.key].short, t.id);
+    break;
+   }
+   case 'tideoath':
+    if (mode === 'ebb') addShield(g, u, 2);
     break;
    case 'tidecolossus':
     if (mode === 'flow') addShield(g, u, 2); else g.damage(g.p[1 - o], 2);
@@ -467,6 +519,18 @@ function installTideCards(Game, cards, english, deckCounts) {
   if (out && u && u.tideNextDiscount) {
    u.readyAt = Math.max(this.now + 1, u.readyAt - u.tideNextDiscount);
    delete u.tideNextDiscount;
+  }
+  return out;
+ };
+ const baseSendGrave = p.sendGrave;
+ p.sendGrave = function (u, ...rest) {
+  const fromField = u?.key === 'tideoath' && u.kind === 'unit' && this.locate(u.id)?.zone === 'board';
+  const out = baseSendGrave.call(this, u, ...rest);
+  if (fromField && this.canUse(u, 2, 'name')) {
+   this.spend(u, 2, 'name');
+   const o = u.owner;
+   this.p[o].guardUntilTurn = Math.max(this.p[o].guardUntilTurn || 0, this.turn + (this.active === o ? 2 : 1));
+   this.log(tr('潮岸守誓者：直到己方下回合开始，己方角色受到的伤害为0', 'Tideshore Oathkeeper: your hero takes no damage until your next turn'));
   }
   return out;
  };
@@ -599,7 +663,7 @@ function installTideCards(Game, cards, english, deckCounts) {
    }
    switch (key) {
    case 'backtiderule': {
-    const other = deploying(this, foe);
+    const other = deployed(this, o);
     const targets = mode === 'flow' ? pending.filter(u => u.readyAt > at) : other;
     return plan(targets.length ? 7 : -5, pending.length || other.length ? 7 : 3);
    }
@@ -628,9 +692,16 @@ function installTideCards(Game, cards, english, deckCounts) {
     return plan((mode === 'flow' ? hand.length > 1 : grave.length) ? 7 : -5, mode === 'flow' ? hand.length ? 6 : 3 : grave.length ? 7 : 2);
    }
    case 'tidecutline': {
-    const other = deploying(this, foe), enemies = deployed(this, foe);
-    return plan((mode === 'flow' ? other : enemies).length ? 7 : -5, other.length || enemies.length ? 7 : 2);
+    const enemies = deployed(this, foe);
+    return plan(enemies.length ? 7 : 5, 6);
    }
+   case 'tidechorus': {
+    const tide = pending.filter(u => isTide(this, u) && u.readyAt > at + 2);
+    const reaper = deployed(this, o).some(u => u.key === 'ebbreaper') && mode === 'ebb';
+    return plan(tide.length ? 6 + 2 * tide.length + (reaper ? 3 : 0) : -5);
+   }
+   case 'flowchronicle':
+    return plan(mode === 'flow' && slots >= 2 && !board(this, o).some(u => u?.key === key) ? 8 : -5);
    case 'doubletide': return plan(pending.some(u => isTide(this, u)) && slots >= 2 ? 6 : -5, pending.some(u => isTide(this, u)) ? 5 : 1);
    case 'tidetable': return plan(verdict ? -5 : mineUnits.length ? 6 : -5, mineUnits.length ? 6 : 2);
    }

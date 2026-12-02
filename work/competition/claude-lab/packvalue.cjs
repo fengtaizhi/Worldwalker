@@ -60,7 +60,7 @@ if (mode === 'harvest') {
 } else {
   const J = require('./judgecore.cjs');
   const CARDS = J.CARDS;
-  const cv = require('./cardvalues.json');
+  const cv = require('./' + (process.env.CV_IN || 'cardvalues.json'));
   const single = Object.fromEntries(cv.rows.map(r => [r.key, r.delta / 4]));
   const STARTER = J.C.create(1).deck;
   const t0 = Date.now();
@@ -110,7 +110,7 @@ if (mode === 'harvest') {
     const base = byId.starter.rate;
     const rows = jobs.map(j => ({ ...j, deck: undefined, rate: byId[j.id]?.rate, error: byId[j.id]?.error, delta: byId[j.id]?.rate - base })).filter(r => r.rate !== undefined);
     for (const r of rows) r.synergy = r.delta - r.predicted;
-    fs.writeFileSync(path.join(__dirname, 'packvalues.json'), JSON.stringify({ starter: base, n: byId.starter.n, offered: offered.length, rows }, null, 1));
+    fs.writeFileSync(path.join(__dirname, process.env.PV_OUT || 'packvalues.json'), JSON.stringify({ starter: base, n: byId.starter.n, offered: offered.length, rows }, null, 1));
     const avg = (xs, f) => xs.length ? xs.reduce((a, x) => a + f(x), 0) / xs.length : NaN;
     const pp = x => (x >= 0 ? '+' : '') + (x * 100).toFixed(1);
     console.log('starter', base, 'sec', Math.round((Date.now() - t0) / 1000));

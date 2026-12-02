@@ -1,0 +1,181 @@
+{
+ "build": "7bbfac203a2d8e2b762ad8634d581e03efa590d4b4c449ee26ea3f343dc76e32",
+ "patch": null,
+ "faction": "orbit",
+ "units": [
+  "测轨学徒",
+  "轨钟守望",
+  "轨迹抄手",
+  "时差信标",
+  "合轨星官",
+  "伴星",
+  "长周期巨像",
+  "近日点哨兵"
+ ],
+ "base": 0.4157608695652174,
+ "blank": 0.29891304347826086,
+ "n": 368,
+ "sec": 40,
+ "rows": [
+  {
+   "key": "longcyclecolossus",
+   "name": "长周期巨像",
+   "rate": 0.6875,
+   "vsBlank": 0.3886,
+   "vsBase": 0.2717,
+   "castsPerGame": 1.77
+  },
+  {
+   "key": "armillary",
+   "name": "天穹仪",
+   "rate": 0.595108695652174,
+   "vsBlank": 0.2962,
+   "vsBase": 0.1793,
+   "castsPerGame": 1.38
+  },
+  {
+   "key": "ephemeriskeeper",
+   "name": "星历编纂官",
+   "rate": 0.5706521739130435,
+   "vsBlank": 0.2717,
+   "vsBase": 0.1549,
+   "castsPerGame": 1.42
+  },
+  {
+   "key": "orbitwatch",
+   "name": "轨钟守望",
+   "rate": 0.5434782608695652,
+   "vsBlank": 0.2446,
+   "vsBase": 0.1277,
+   "castsPerGame": 1.9
+  },
+  {
+   "key": "conjunctionofficer",
+   "name": "合轨星官",
+   "rate": 0.5353260869565217,
+   "vsBlank": 0.2364,
+   "vsBase": 0.1196,
+   "castsPerGame": 1.8
+  },
+  {
+   "key": "perihelionsentry",
+   "name": "近日点哨兵",
+   "rate": 0.5271739130434783,
+   "vsBlank": 0.2283,
+   "vsBase": 0.1114,
+   "castsPerGame": 1.76
+  },
+  {
+   "key": "companionstar",
+   "name": "伴星",
+   "rate": 0.5054347826086957,
+   "vsBlank": 0.2065,
+   "vsBase": 0.0897,
+   "castsPerGame": 1.76
+  },
+  {
+   "key": "offsetbeacon",
+   "name": "时差信标",
+   "rate": 0.5,
+   "vsBlank": 0.2011,
+   "vsBase": 0.0842,
+   "castsPerGame": 1.88
+  },
+  {
+   "key": "orbitapprentice",
+   "name": "测轨学徒",
+   "rate": 0.49184782608695654,
+   "vsBlank": 0.1929,
+   "vsBase": 0.0761,
+   "castsPerGame": 1.66
+  },
+  {
+   "key": "orbitscribe",
+   "name": "轨迹抄手",
+   "rate": 0.4891304347826087,
+   "vsBlank": 0.1902,
+   "vsBase": 0.0734,
+   "castsPerGame": 1.68
+  },
+  {
+   "key": "retrogradecomet",
+   "name": "逆行彗芒",
+   "rate": 0.38315217391304346,
+   "vsBlank": 0.0842,
+   "vsBase": -0.0326,
+   "castsPerGame": 1.32
+  },
+  {
+   "key": "derail",
+   "name": "断轨",
+   "rate": 0.36684782608695654,
+   "vsBlank": 0.0679,
+   "vsBase": -0.0489,
+   "castsPerGame": 0.99
+  },
+  {
+   "key": "fallingstar",
+   "name": "坠星",
+   "rate": 0.33967391304347827,
+   "vsBlank": 0.0408,
+   "vsBase": -0.0761,
+   "castsPerGame": 1.14
+  },
+  {
+   "key": "observatory",
+   "name": "观星塔",
+   "rate": 0.328804347826087,
+   "vsBlank": 0.0299,
+   "vsBase": -0.087,
+   "castsPerGame": 1.48
+  },
+  {
+   "key": "stalledastrolabe",
+   "name": "停摆星盘",
+   "rate": 0.3233695652173913,
+   "vsBlank": 0.0245,
+   "vsBase": -0.0924,
+   "castsPerGame": 1.33
+  },
+  {
+   "key": "aphelion",
+   "name": "远日点",
+   "rate": 0.3179347826086957,
+   "vsBlank": 0.019,
+   "vsBase": -0.0978,
+   "castsPerGame": 0.9
+  },
+  {
+   "key": "dephase",
+   "name": "失相",
+   "rate": 0.31521739130434784,
+   "vsBlank": 0.0163,
+   "vsBase": -0.1005,
+   "castsPerGame": 0.82
+  },
+  {
+   "key": "fixedchart",
+   "name": "锚定星图",
+   "rate": 0.31521739130434784,
+   "vsBlank": 0.0163,
+   "vsBase": -0.1005,
+   "castsPerGame": 1.2
+  },
+  {
+   "key": "eccentricring",
+   "name": "偏心环",
+   "rate": 0.30978260869565216,
+   "vsBlank": 0.0109,
+   "vsBase": -0.106,
+   "castsPerGame": 0.98
+  },
+  {
+   "key": "orbitaltide",
+   "name": "轨道潮汐",
+   "rate": 0.3070652173913043,
+   "vsBlank": 0.0082,
+   "vsBase": -0.1087,
+   "castsPerGame": 1.45
+  }
+ ]
+}

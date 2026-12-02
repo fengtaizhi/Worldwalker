@@ -1,0 +1,35 @@
+{"lines":[
+ {"id":"owner-reverseseating-recycle","name":"逆序归席回收除外资源（所有者）","goal":"value",
+  "when":{"exiled":["sacrifice","rebirth"],"hand":["reverseseating"],"board":["cinderkeeper"],"deck":["finalverse","mend"]},
+  "steps":[
+   {"do":"play","card":"reverseseating","target":"exiled:sacrifice","note":"把除外区的献焰剑士与续脉医者按基础时间重新部署"},
+   {"do":"ability","card":"reverseseating","n":1,"target":"exiled:rebirth","note":"第二个目标"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":0,"cardsDrawn":0,"turnsProtected":0},"source":"owner"},
+ {"id":"owner-reverseseating-finalverse","name":"逆序归席给终句上子弹（所有者）","goal":"burn",
+  "when":{"exiled":["sacrifice","rebirth"],"hand":["reverseseating","finalverse"]},
+  "steps":[
+   {"do":"play","card":"reverseseating","target":"exiled:sacrifice","note":"3 秒后两只在空格按基础时间部署（续脉 3 秒、献焰 5 秒）"},
+   {"do":"delay","seconds":4.3,"note":"等归席结算（3 秒，约 4 秒开始部署）；终句要在献焰登场（约 9.05 秒）之后结算"},
+   {"do":"play","card":"finalverse","target":"own_unit:sacrifice","note":"5 秒后结算，此时两只都已登场，同时送墓"},
+   {"do":"ability","card":"finalverse","n":1,"target":"own_unit:rebirth","note":"两种卡名入墓，各 3 点"}],
+  "payoff":{"heroDamage":6,"enemyUnitsRemoved":0,"cardsDrawn":0,"turnsProtected":0},"source":"owner"},
+ {"id":"owner-reverseseating-keepbreath","name":"逆序归席给留一口活气当回手对象（所有者）","goal":"value",
+  "when":{"exiled":["sacrifice","rebirth","imp"],"hand":["reverseseating","keepbreath"]},
+  "steps":[
+   {"do":"play","card":"reverseseating","target":"exiled:rebirth","note":"续脉医者 3 秒、献焰 5 秒重新部署"},
+   {"do":"delay","seconds":3.5},
+   {"do":"play","card":"keepbreath","target":"own_unit:rebirth","note":"5 秒后把已登场的续脉回手，再把除外区洗回牌组并抽两张"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":0,"cardsDrawn":2,"turnsProtected":0},"source":"owner"},
+ {"id":"lastchair-bounce-exiled3","name":"三种除外后撤椅弹回敌怪","goal":"tempo",
+  "when":{"exiled":["sacrifice","rebirth","imp"],"hand":["lastchair"]},
+  "steps":[
+   {"do":"play","card":"lastchair","target":"enemy_unit_best","note":"除外区已有三种不同名烬契，封存己方一格，使一只敌怪回手"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":1,"cardsDrawn":0,"turnsProtected":0},"source":"claude"},
+ {"id":"threshold-guard-harvester","name":"门槛替收割者挡伤","goal":"protect",
+  "when":{"board":["ashharvester"],"grave":["ember"],"hand":["thresholdkeeper"]},
+  "steps":[
+   {"do":"play","card":"thresholdkeeper","target":"none","note":"6 秒登场"},
+   {"do":"ability","card":"thresholdkeeper","n":1,"target":"own_unit:ashharvester","note":"除外墓地速燃铭文，替收割者承受伤害"},
+   {"do":"wait","note":"敌方回合攻击收割者的伤害由门槛承受"}],
+  "payoff":{"heroDamage":0,"enemyUnitsRemoved":0,"cardsDrawn":0,"turnsProtected":0},"source":"claude"}
+]}

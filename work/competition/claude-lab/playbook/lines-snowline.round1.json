@@ -1,0 +1,1789 @@
+{
+ "lines": [
+  {
+   "id": "casualty-roll-signoff",
+   "name": "伤员签收册",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "casualtyroll",
+     "rearguard",
+     "medic",
+     "relief"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "casualtyroll",
+     "target": "none",
+     "slot": "any",
+     "note": "前沿伤员册先留场，赶在回手前完成部署"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵站场，必要时承受超过护盾的伤害并存活以成为伤员"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "换防号角撤回负伤卫兵，触发伤员册标记该实体"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "等己方下个行动回合结束前"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "让被标记的卫兵再次登场，兑现抽一张并回复角色2点生命"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "伤员册未在回手前完成部署",
+    "断后卫兵未受伤或未存活",
+    "再次登场超过下个行动回合结束前"
+   ],
+   "source": "伤员签收册"
+  },
+  {
+   "id": "second-banner",
+   "name": "第二班旗手",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "rallyhorn",
+     "snowlinecourier",
+     "quartermaster"
+    ],
+    "deck": [
+     "rearguard",
+     "vanguard",
+     "relayrider"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rallyhorn",
+     "target": "none",
+     "slot": "any",
+     "note": "雪线集结号结算时需至少三个己方空格"
+    },
+    {
+     "do": "ability",
+     "card": "rallyhorn",
+     "n": 1,
+     "target": "deck:rearguard",
+     "note": "从牌组同时部署至多三只不同名雪线怪兽，各减4秒最低1秒"
+    },
+    {
+     "do": "play",
+     "card": "quartermaster",
+     "target": "hand:snowlinecourier",
+     "slot": "any",
+     "note": "整备官缩短手中雪线怪物下次部署"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "target": "none",
+     "slot": "any",
+     "note": "折返传令兵负责之后的回手轮换"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "集结号一局限一次且从牌组挑牌",
+    "已抽到手里的成员须自己部署",
+    "局面缺格时先靠号角与接力骑手调防"
+   ],
+   "source": "第二班旗手"
+  },
+  {
+   "id": "leeward-logistics",
+   "name": "背风后勤站",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "command",
+     "relayrider",
+     "relief",
+     "lastsupply"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "command",
+     "target": "none",
+     "slot": "any",
+     "note": "指挥中心先入场，持续15秒，己方卡牌每次回手减5秒"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:command",
+     "slot": "any",
+     "note": "接力骑手制造回手，给指挥中心减时；注意回手太早无法用于减时"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:relayrider",
+     "slot": "any",
+     "note": "换防号角再安排一次回手，继续给指挥中心减时"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "target": "deck:rearguard",
+     "slot": "any",
+     "note": "最后一辆补给车查看牌顶5张，选与己方已登场怪兽不同名的牌加入手牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "指挥中心本身占格且基础部署30秒",
+    "回手发生太早便无法用于减时",
+    "检索时手牌已满"
+   ],
+   "source": "背风后勤站"
+  },
+  {
+   "id": "last-handover",
+   "name": "最后一趟交接",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "lastsupply",
+     "vanguard",
+     "relief",
+     "leafcourier"
+    ],
+    "deck": [
+     "lastsupply"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "斥候检索换防号角"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:vanguard",
+     "slot": "any",
+     "note": "补给车还在牌组时，用换防号角从牌组接替已登场的斥候"
+    },
+    {
+     "do": "play",
+     "card": "leafcourier",
+     "target": "none",
+     "slot": "any",
+     "note": "留页的信差整理牌顶，赶在补给车登场前把目标牌置顶"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "target": "deck:lastsupply",
+     "slot": "any",
+     "note": "补给车查看牌顶5张，选与己方已登场怪兽不同名的牌加入手牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "补给车只看牌顶五张且不能选同名",
+    "先换走唯一前排可能留下空窗"
+   ],
+   "source": "最后一趟交接"
+  },
+  {
+   "id": "frozen-line-rotation",
+   "name": "冻线轮换",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "frozenline",
+     "rollcall",
+     "relayrider",
+     "relief"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "frozenline",
+     "target": "none",
+     "slot": "any",
+     "note": "冻线延长敌方直攻预告1秒，己方雪线怪回手时此牌减2秒"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:frozenline",
+     "slot": "any",
+     "note": "接力骑手制造回手，同时给冻线减时"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:relayrider",
+     "slot": "any",
+     "note": "换防号角再制造一次回手"
+    },
+    {
+     "do": "play",
+     "card": "rollcall",
+     "target": "none",
+     "slot": "any",
+     "note": "归队点名结算，抽等同于本回合回手次数的牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 3,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "冻线只延长直攻不阻止怪物交换",
+    "回手次数不够时归队点名只抽一张"
+   ],
+   "source": "冻线轮换"
+  },
+  {
+   "id": "rollcall-burst-draw",
+   "name": "归队点名爆发抽牌",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "rollcall",
+     "relayrider",
+     "relief",
+     "rearguard"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵站场"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "接力骑手制造第一次回手"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:relayrider",
+     "slot": "any",
+     "note": "换防号角制造第二次回手"
+    },
+    {
+     "do": "play",
+     "card": "rollcall",
+     "target": "none",
+     "slot": "any",
+     "note": "归队点名结算，抽等同于本回合回手次数的牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 2,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "回手次数不够时只抽一张",
+    "归队点名①每回合一次"
+   ],
+   "source": "冻线轮换"
+  },
+  {
+   "id": "command-breaker-courier",
+   "name": "指挥魔剑传令",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "command",
+     "breaker",
+     "snowlinecourier"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "command",
+     "n": 1,
+     "target": "none",
+     "note": "持续魔法减费并检索雪线怪"
+    },
+    {
+     "do": "play",
+     "card": "breaker",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "note": "加速登场破坏敌方关键牌"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "回手加速雪线部署，洗回魔法"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌方无关键牌"
+   ],
+   "covers": [
+    "command|breaker",
+    "command|snowlinecourier"
+   ]
+  },
+  {
+   "id": "quartermaster-veteran-supply",
+   "name": "整备剑士补给",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "quartermaster",
+     "veteran",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "quartermaster",
+     "n": 1,
+     "target": "none",
+     "note": "减费手牌雪线怪"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场积累战意"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场检索不同名牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "手牌无雪线怪"
+   ],
+   "covers": [
+    "quartermaster|breaker",
+    "quartermaster|lastsupply",
+    "quartermaster|veteran"
+   ]
+  },
+  {
+   "id": "relief-mandate-veteran",
+   "name": "换防密令剑士",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "relief",
+     "snowlinemandate",
+     "veteran"
+    ],
+    "board": [
+     "veteran"
+    ],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "relief",
+     "n": 1,
+     "target": "own_unit:veteran",
+     "note": "剑士回手，换防加速再登场"
+    },
+    {
+     "do": "play",
+     "card": "snowlinemandate",
+     "n": 1,
+     "target": "own_unit:veteran",
+     "note": "换防加速剑士积累战意"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "剑士未在场"
+   ],
+   "covers": [
+    "relief|veteran",
+    "snowlinemandate|veteran"
+   ]
+  },
+  {
+   "id": "courier-veteran-supply",
+   "name": "传令剑士补给",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "snowlinecourier",
+     "veteran",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "洗回墓地即时魔法"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场积累战意"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场检索"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "墓地无低费即时魔法"
+   ],
+   "covers": [
+    "snowlinecourier|lastsupply",
+    "snowlinecourier|veteran",
+    "snowlinemandate|lastsupply"
+   ]
+  },
+  {
+   "id": "shield-lock-then-aoe",
+   "name": "盾卫封攻转魔剑清场",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "bulwark",
+     "breaker",
+     "sinkline"
+    ],
+    "deck": [
+     "avalanche",
+     "snowlinemandate"
+    ],
+    "enemyUnitsAtLeast": 3,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "breaker",
+     "target": "none",
+     "slot": "any",
+     "note": "先下魔剑士，登场时破坏敌方一只关键怪"
+    },
+    {
+     "do": "ability",
+     "card": "breaker",
+     "n": 2,
+     "target": "deck:snowlinemandate",
+     "note": "魔剑士下方无魔法，盖放接阵密令"
+    },
+    {
+     "do": "play",
+     "card": "sinkline",
+     "target": "none",
+     "slot": "any",
+     "note": "共沉线结算，破坏双方所有未满血已登场怪物"
+    },
+    {
+     "do": "play",
+     "card": "avalanche",
+     "target": "none",
+     "slot": "any",
+     "note": "雪崩倒计时回手双方已登场怪兽，清理残余"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "进入对方回合；盾卫保留在手牌，待对方回合从手牌丢弃封攻"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 4,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "手牌没有盾卫且对方本回合可直攻",
+    "魔剑士登场前对方已把关键怪换走",
+    "共沉线结算时己方伤员未撤离"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "breaker-mandate-relay",
+   "name": "剑士接防密令轮换",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "breaker",
+     "snowlinemandate",
+     "snowlinecourier",
+     "relief"
+    ],
+    "deck": [
+     "vanguard",
+     "rearguard"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "breaker",
+     "target": "none",
+     "slot": "any",
+     "note": "先部署魔剑士，登场破坏敌方一张牌"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "target": "none",
+     "slot": "any",
+     "note": "折返传令兵提前开始部署，压缩到本回合内登场"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "none",
+     "slot": "any",
+     "note": "换防号角2秒即时魔法，为后续回手与换防做准备"
+    },
+    {
+     "do": "ability",
+     "card": "snowlinecourier",
+     "n": 2,
+     "target": "own_unit:breaker",
+     "note": "折返传令兵回手时，使魔剑士下方部署中的接阵密令减2秒"
+    },
+    {
+     "do": "ability",
+     "card": "snowlinemandate",
+     "n": 1,
+     "target": "own_unit:breaker",
+     "note": "接阵密令结算：魔剑士回手，从手牌选不同名雪线怪在原格部署并减2秒"
+    },
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "踏雪斥候入场检索换防号角"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "魔剑士未在接阵密令结算前登场",
+    "手牌没有不同名雪线怪物可接替",
+    "折返传令兵未在本回合内登场"
+   ],
+   "source": "剑士的接防密令"
+  },
+  {
+   "id": "vanguard-relief-rearguard",
+   "name": "林口交班",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "vanguard",
+     "relief",
+     "rearguard",
+     "bulwark"
+    ],
+    "deck": [
+     "rearguard",
+     "bulwark"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "踏雪斥候入场检索换防号角"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:vanguard",
+     "slot": "any",
+     "note": "换防号角将斥候回手，从卡组选断后卫兵在原格部署，部署减2秒"
+    },
+    {
+     "do": "ability",
+     "card": "vanguard",
+     "n": 2,
+     "target": "deck:rearguard",
+     "note": "斥候回手时从卡组检索雪线怪物，补充后续接替者"
+    },
+    {
+     "do": "play",
+     "card": "bulwark",
+     "target": "none",
+     "slot": "any",
+     "note": "持盾卫士守住换班空窗，对方回合可丢弃封攻"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "没有魔法格留给换防号角",
+    "换防对象未登场",
+    "接替者部署期间被直攻突破"
+   ],
+   "source": "林口交班"
+  },
+  {
+   "id": "river-valley-watch",
+   "name": "河谷值哨",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "rearguard",
+     "relayrider",
+     "medic",
+     "quartermaster"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "quartermaster",
+     "target": "hand:rearguard",
+     "slot": "any",
+     "note": "整备官先登场，①使手中断后卫兵下次部署减2秒"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵登场获得2护盾"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "接力骑手①使断后卫兵回手，触发卫兵②回复3点生命；同时触发整备官②给场上怪物护盾"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "grave:rearguard",
+     "slot": "any",
+     "note": "随军医师登场回收墓地断后卫兵"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "先撤再补导致暂时失去盾墙",
+    "场上没有给法术留位"
+   ],
+   "source": "河谷值哨"
+  },
+  {
+   "id": "short-horn-courier",
+   "name": "短号传令",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "relief",
+     "vanguard",
+     "snowlinecourier",
+     "medic"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "斥候检索换防号角"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:vanguard",
+     "slot": "any",
+     "note": "换防号角令斥候回手，原位接替部署"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "target": "none",
+     "slot": "any",
+     "note": "传令兵登场，洗回墓地短即时魔法"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "none",
+     "slot": "any",
+     "note": "医师登场回收墓地低费雪线怪"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "手牌与场格不足",
+    "医师部署超时"
+   ],
+   "source": "短号传令"
+  },
+  {
+   "id": "winter-watch",
+   "name": "封哨守夜",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "bulwark",
+     "winter",
+     "relief",
+     "rearguard"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "bulwark",
+     "target": "none",
+     "slot": "any",
+     "note": "先下持盾卫士，对方回合可从手牌丢弃封住攻击宣言"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵补阻挡并获得护盾"
+    },
+    {
+     "do": "play",
+     "card": "winter",
+     "target": "none",
+     "slot": "any",
+     "note": "寒冬结算后共享攻击计数，拖慢后续攻击预告"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "等寒冬与断后卫兵就位，进入下个己方回合"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "持盾卫士只放一张且无法取消已宣言攻击",
+    "封攻只保护一轮，下一轮仍需实际建立场面",
+    "寒冬结算前对方已打完攻击"
+   ],
+   "source": "封哨守夜"
+  },
+  {
+   "id": "gate-evacuation",
+   "name": "关口疏散线",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "leaveposition",
+     "rearguard",
+     "snowlinecourier"
+    ],
+    "enemyUnitsAtLeast": 1,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "先下卫兵，等其7s登场"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "等卫兵就位后再结算放弃阵地"
+    },
+    {
+     "do": "play",
+     "card": "leaveposition",
+     "target": "none",
+     "slot": "any",
+     "note": "倒计时结束将卫兵回手，并回手正对敌怪"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "target": "none",
+     "slot": "any",
+     "note": "传令兵接替，回手时给部署中的雪线卡减2秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌怪未登场或不在正对格",
+    "对方没有合适目标时改用接力骑手或换防号角正常运转"
+   ],
+   "source": "关口疏散线"
+  },
+  {
+   "id": "avalanche-alert",
+   "name": "雪崩警报",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "avalanche",
+     "slopesurveyor",
+     "relayrider",
+     "medic",
+     "rearguard"
+    ],
+    "deck": [
+     "avalanche"
+    ],
+    "enemyUnitsAtLeast": 2,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "slopesurveyor",
+     "target": "deck:avalanche",
+     "slot": "any",
+     "note": "侦骑登场检索雪崩"
+    },
+    {
+     "do": "play",
+     "card": "avalanche",
+     "target": "none",
+     "slot": "any",
+     "note": "雪崩开始部署，倒计时结束清场"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:slopesurveyor",
+     "slot": "any",
+     "note": "接力骑手撤回侦骑，触发侦骑②自动使雪崩减5秒"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "none",
+     "slot": "any",
+     "note": "医师重新布防"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵补场"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 4,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "雪崩会一并卷走己方已登场怪物",
+    "清场后敌方仍可能重新铺场",
+    "仍在部署的牌会留在场上"
+   ],
+   "source": "雪崩警报"
+  },
+  {
+   "id": "low-wall-three-horns",
+   "name": "矮墙后三声号",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "rallyhorn",
+     "rearguard",
+     "bulwark"
+    ],
+    "deck": [
+     "quartermaster",
+     "relayrider",
+     "relief"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rallyhorn",
+     "target": "none",
+     "slot": "any",
+     "note": "集结号结算时至少留三个空格"
+    },
+    {
+     "do": "ability",
+     "card": "rallyhorn",
+     "n": 1,
+     "target": "deck:rearguard",
+     "note": "按所需速度挑三只不同名雪线怪物开始部署"
+    },
+    {
+     "do": "play",
+     "card": "bulwark",
+     "target": "none",
+     "slot": "any",
+     "note": "持盾卫士先补阻挡，对方回合可丢弃封攻"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "用号角将断后卫兵回手并在原位换防，保留防线"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "集结号一局限一次且从牌组挑牌",
+    "已抽到手里的成员须自己部署",
+    "局面缺格时先靠号角与接力骑手调防"
+   ],
+   "source": "矮墙后三声号"
+  },
+  {
+   "id": "frostbite-settlement",
+   "name": "冻伤清算",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "sinkline",
+     "casualtyroll",
+     "relayrider",
+     "relief"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "casualtyroll",
+     "target": "none",
+     "slot": "any",
+     "note": "先准备伤员册"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:casualtyroll",
+     "slot": "any",
+     "note": "接力骑手把伤员册回手，触发回手收益"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:relayrider",
+     "slot": "any",
+     "note": "换防号角撤离骑手并触发回手"
+    },
+    {
+     "do": "play",
+     "card": "sinkline",
+     "target": "none",
+     "slot": "any",
+     "note": "共沉线结算，破坏双方未满血怪物"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌方初生结点满血，共沉线无法破坏",
+    "回手收益不足以清场"
+   ],
+   "source": "冻伤清算"
+  },
+  {
+   "id": "iron-vein-rearguard",
+   "name": "铁脉后卫",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "vigorinscription",
+     "veteran",
+     "rearguard",
+     "medic"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵先登场获得2护盾"
+    },
+    {
+     "do": "play",
+     "card": "vigorinscription",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "铁脉刻印强化后卫"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "target": "none",
+     "slot": "any",
+     "note": "久战剑士积累战意"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "none",
+     "slot": "any",
+     "note": "随军医师守住前排"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "刻印结算时需有已登场目标",
+    "增加生命不会消除原有伤势",
+    "被强化怪物回手后失去加成"
+   ],
+   "source": "铁脉后卫"
+  },
+  {
+   "id": "shield-lock-vs-flood",
+   "name": "盾卫封攻应对铺满白板",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "bulwark",
+     "breaker",
+     "sinkline"
+    ],
+    "enemyUnitsAtLeast": 4,
+    "myTurn": false
+   },
+   "steps": [
+    {
+     "do": "ability",
+     "card": "bulwark",
+     "target": "none",
+     "note": "对方回合从手牌丢弃盾卫，立即封住本回合双方攻击宣言"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "敌方本回合无法攻击，安全过渡到我方回合"
+    },
+    {
+     "do": "play",
+     "card": "breaker",
+     "target": "enemy_unit_best",
+     "slot": "any",
+     "note": "我方回合登场魔剑士，破坏敌方一只关键怪"
+    },
+    {
+     "do": "play",
+     "card": "sinkline",
+     "target": "none",
+     "slot": "any",
+     "note": "共沉线结算，破坏双方所有未满血怪物，清理白板"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 2,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "手牌没有盾卫",
+    "对方在封攻前已宣言攻击",
+    "共沉线结算时己方伤员未撤离"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "late-game-breaker-tutor",
+   "name": "大后期魔剑士调度",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "relief",
+     "vanguard"
+    ],
+    "deck": [
+     "breaker"
+    ],
+    "enemyUnitsAtLeast": 2,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "斥候检索换防号角"
+    },
+    {
+     "do": "play",
+     "card": "relief",
+     "target": "own_unit:vanguard",
+     "slot": "any",
+     "note": "号角将斥候回手，并从卡组在原格部署魔剑士；魔剑士25s需提前开始，本回合0秒起可完成"
+    },
+    {
+     "do": "ability",
+     "card": "breaker",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "slot": "any",
+     "note": "魔剑士登场破坏敌方一张牌"
+    },
+    {
+     "do": "ability",
+     "card": "breaker",
+     "n": 2,
+     "target": "deck:snowlinemandate",
+     "note": "下方无魔法时盖放接阵密令"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "换防对象未登场",
+    "魔剑士不在卡组",
+    "没有魔法格留给号角"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "relay-rider-draw-engine",
+   "name": "接力骑手抽牌引擎",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "relayrider",
+     "rearguard",
+     "medic"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵站场获得护盾"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "接力骑手①登场时使卫兵回手，触发卫兵②回血"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "grave:rearguard",
+     "slot": "any",
+     "note": "随军医师回收墓地低部署雪线怪，补回防线"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "接力骑手①每回合一次",
+    "回手后场上暂时失去阻挡"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "quartermaster-shield-engine",
+   "name": "整备官补盾引擎",
+   "goal": "protect",
+   "when": {
+    "hand": [
+     "quartermaster",
+     "relayrider",
+     "rearguard"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "quartermaster",
+     "target": "hand:rearguard",
+     "slot": "any",
+     "note": "整备官①缩短断后卫兵部署"
+    },
+    {
+     "do": "play",
+     "card": "rearguard",
+     "target": "none",
+     "slot": "any",
+     "note": "断后卫兵登场获得2护盾"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "等待整备官与断后卫兵部署完成"
+    },
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "own_unit:rearguard",
+     "slot": "any",
+     "note": "接力骑手登场使断后卫兵回手，触发整备官②"
+    },
+    {
+     "do": "wait",
+     "target": "none",
+     "note": "等待接力骑手部署完成并结算回手与护盾"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "整备官①②每回合各一次",
+    "回手后场上暂时失去阻挡"
+   ],
+   "source": "owner"
+  },
+  {
+   "id": "snowline-mandate-chain",
+   "name": "接阵密令连锁轮换",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "snowlinemandate",
+     "vanguard",
+     "relief",
+     "breaker"
+    ],
+    "deck": [
+     "snowlinemandate"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "vanguard",
+     "target": "deck:relief",
+     "slot": "any",
+     "note": "斥候检索换防号角"
+    },
+    {
+     "do": "play",
+     "card": "breaker",
+     "target": "none",
+     "slot": "any",
+     "note": "先部署魔剑士，保证其登场后可盖放接阵密令"
+    },
+    {
+     "do": "ability",
+     "card": "breaker",
+     "n": 2,
+     "target": "deck:snowlinemandate",
+     "note": "魔剑士下方盖放接阵密令"
+    },
+    {
+     "do": "ability",
+     "card": "snowlinemandate",
+     "n": 1,
+     "target": "own_unit:breaker",
+     "note": "接阵密令结算：魔剑士回手，从手牌选不同名雪线怪在原格部署；从魔剑士下方结算则减2秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "手牌没有不同名雪线怪物可接替",
+    "魔剑士未登场导致无法从下方结算"
+   ],
+   "source": "剑士的接防密令"
+  },
+  {
+   "id": "avalanche-tempo-reset",
+   "name": "雪崩重置节奏",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "avalanche",
+     "slopesurveyor",
+     "medic"
+    ],
+    "deck": [
+     "avalanche"
+    ],
+    "enemyUnitsAtLeast": 2,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "slopesurveyor",
+     "target": "deck:avalanche",
+     "slot": "any",
+     "note": "识坡侦骑检索雪崩"
+    },
+    {
+     "do": "play",
+     "card": "avalanche",
+     "target": "none",
+     "slot": "any",
+     "note": "雪崩部署，倒计时结束同时回手双方已登场怪兽"
+    },
+    {
+     "do": "play",
+     "card": "medic",
+     "target": "none",
+     "slot": "any",
+     "note": "随军医师重新布防"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 2,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "雪崩会一并卷走己方已登场怪物",
+    "提前结算可能漏掉稍晚登场的敌怪"
+   ],
+   "source": "雪崩警报"
+  },
+  {
+   "id": "veteran-iron-vein-finisher",
+   "name": "久战剑士铁脉终结",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "veteran",
+     "vigorinscription",
+     "relayrider"
+    ],
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "relayrider",
+     "target": "none",
+     "slot": "any",
+     "note": "先下骑手，避免其登场效果误回手剑士"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "target": "none",
+     "slot": "any",
+     "note": "剑士留场积累战意"
+    },
+    {
+     "do": "play",
+     "card": "vigorinscription",
+     "target": "own_unit:veteran",
+     "slot": "any",
+     "note": "铁脉刻印强化剑士"
+    },
+    {
+     "do": "ability",
+     "card": "veteran",
+     "n": 2,
+     "target": "own_unit:veteran",
+     "note": "消耗战意加攻"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "剑士战意最多3",
+    "被强化怪物回手后失去加成",
+    "剑士15秒部署，回合结束前无法发动②"
+   ],
+   "source": "铁脉后卫"
+  },
+  {
+   "id": "bulwark-courier-recycle",
+   "name": "盾卫传令回收",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "bulwark",
+     "snowlinecourier"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "先部署4s传令兵，确保本回合完成"
+    },
+    {
+     "do": "play",
+     "card": "bulwark",
+     "n": 1,
+     "target": "none",
+     "note": "低费站场，准备下个对方回合弃墓封攻"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "无即时魔法在墓地"
+   ],
+   "covers": [
+    "bulwark|snowlinecourier"
+   ]
+  },
+  {
+   "id": "traveler-accelerate-core",
+   "name": "旅人加速核心",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "traveler",
+     "breaker",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "breaker",
+     "n": 1,
+     "target": "none",
+     "note": "先部署魔剑士，确保本回合内登场"
+    },
+    {
+     "do": "play",
+     "card": "traveler",
+     "n": 1,
+     "target": "none",
+     "note": "旅人登场后加速魔剑士"
+    },
+    {
+     "do": "ability",
+     "card": "traveler",
+     "n": 1,
+     "target": "own_unit:breaker",
+     "note": "加速魔剑士剩余部署时间"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "补给车检索"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "无部署中的关键卡"
+   ],
+   "covers": [
+    "traveler|breaker",
+    "traveler|lastsupply",
+    "traveler|veteran"
+   ]
+  },
+  {
+   "id": "sinkline-courier-clean",
+   "name": "共沉传令清场",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "sinkline",
+     "snowlinecourier",
+     "breaker"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "breaker",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "note": "登场破坏敌方一张牌，减少场面"
+    },
+    {
+     "do": "play",
+     "card": "sinkline",
+     "n": 1,
+     "target": "none",
+     "note": "破坏双方受伤怪物"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "洗回墓地即时魔法再利用"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌方无已登场怪物"
+   ],
+   "covers": [
+    "sinkline|snowlinecourier",
+    "breaker|sinkline"
+   ]
+  }
+ ],
+ "dropped": {},
+ "diagnosis": {
+  "shield-lock-then-aoe": "盾卫需在对方回合从手牌丢弃才封攻，原线却在自己回合打出并等待，导致未封攻且被击杀；魔剑与共沉线也未执行。",
+  "breaker-mandate-relay": "魔剑士25秒才登场，接阵密令未盖放；折返传令兵69秒才登场，无法当回合结算。长部署未减时，线不成立。",
+  "vanguard-relief-rearguard": "换防号角把斥候回手后，斥候重新部署占用了回合时间，导致断后卫兵未能在回合结束前打出；且持盾卫士因手牌/费用或时机被拒。",
+  "river-valley-watch": "整备官②需另一张己方牌回手时触发，但接力骑手①回手的是断后卫兵，非整备官自身；且步骤4时机已过，故未提供。",
+  "short-horn-courier": "步骤4把回手时点效果写成主动ability，传令兵未回手故未触发；且斥候未回手、医师部署超时。",
+  "winter-watch": "寒冬10秒才结算，换防号角2.9秒先结算时断后卫兵尚未登场，无法回手；且敌方4只已登场，单靠持盾无法封住两轮攻击。",
+  "gate-evacuation": "leaveposition倒计时3s先于rearguard登场7s结算，卫兵未在场无法回手，故②回手效果不触发；且回手目标缺失。",
+  "avalanche-alert": "步骤4把侦骑②当可发动能力，实际是回手时自动结算；且雪崩12.3秒才结算，清场后敌方又铺6只，收益估高。",
+  "low-wall-three-horns": "集结号结算时未留三空格，且换防号角误将断后卫兵换成破阵魔剑士，导致防线未成形、保护回合为0。",
+  "frostbite-settlement": "共沉线只破坏未满血怪物，敌方初生结点4/5满血不受影响；且伤员册未结算，回手收益未触发。",
+  "iron-vein-rearguard": "刻印目标被自动选成医师而非后卫，后卫未获强化；且无回手/清场，无法保护一回合。",
+  "shield-lock-vs-flood": "盾卫是对方回合从手牌丢弃才封攻，原线却先打出并等它5秒登场，错过时点；封攻未生效，敌方铺场后击杀。",
+  "late-game-breaker-tutor": "换防号角把斥候回手后，魔剑士只是加入手牌，并未在原格部署；且魔剑士部署25s，本回合剩余不足，无法登场发动效果。",
+  "relay-rider-draw-engine": "接力骑手①需在登场时发动，原线误用ability步骤；且其回手抽牌②未触发。改为登场时回手卫兵，再让骑手自身回手抽牌。",
+  "quartermaster-shield-engine": "接力骑手未就位就发动回手，整备官②未触发；且部署超时被清场，护盾引擎不成立。",
+  "snowline-mandate-chain": "换防号角把斥候回手后，魔剑士未在原位部署，导致后续无法从魔剑士下方结算；且长部署未提前减时。",
+  "avalanche-tempo-reset": "侦骑已回手，无法发动其回手效果；雪崩清场后敌方继续铺场，未达成清场收益。",
+  "veteran-iron-vein-finisher": "接力骑手未回手剑士，剑士无战意；铁脉刻印误选骑手；剑士15秒才登场，回合结束前无法发动②。",
+  "bulwark-courier-recycle": "盾卫弃墓封攻是对方回合时点效果，我方回合无法发动；且传令兵4s部署因回合结束被结算，需提前部署。",
+  "traveler-accelerate-core": "旅人6秒才登场，当回合无法发动加速；魔剑士未提前部署，且30秒结算时被清掉，导致无破坏收益。",
+  "sinkline-courier-clean": "共沉线只破坏已受伤怪物，敌方初生结点满血4/5，故清场0；需先造成伤害或改用直接破坏。"
+ }
+}

@@ -1,0 +1,377 @@
+{
+ "lines": [
+  {
+   "id": "bulwark-courier-recycle",
+   "name": "盾卫传令回收",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "bulwark",
+     "snowlinecourier"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "bulwark",
+     "n": 1,
+     "target": "none",
+     "note": "低费站场，准备弃墓封攻"
+    },
+    {
+     "do": "ability",
+     "card": "bulwark",
+     "n": 1,
+     "target": "none",
+     "note": "对方回合弃墓封攻保场"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "洗回墓地即时魔法再利用"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 1
+   },
+   "abortIf": [
+    "无即时魔法在墓地"
+   ],
+   "covers": [
+    "bulwark|snowlinecourier"
+   ]
+  },
+  {
+   "id": "command-breaker-courier",
+   "name": "指挥魔剑传令",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "command",
+     "breaker",
+     "snowlinecourier"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "command",
+     "n": 1,
+     "target": "none",
+     "note": "持续魔法减费并检索雪线怪"
+    },
+    {
+     "do": "play",
+     "card": "breaker",
+     "n": 1,
+     "target": "enemy_unit_best",
+     "note": "加速登场破坏敌方关键牌"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "回手加速雪线部署，洗回魔法"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌方无关键牌"
+   ],
+   "covers": [
+    "command|breaker",
+    "command|snowlinecourier"
+   ]
+  },
+  {
+   "id": "quartermaster-veteran-supply",
+   "name": "整备剑士补给",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "quartermaster",
+     "veteran",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "quartermaster",
+     "n": 1,
+     "target": "none",
+     "note": "减费手牌雪线怪"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场积累战意"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场检索不同名牌"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "手牌无雪线怪"
+   ],
+   "covers": [
+    "quartermaster|breaker",
+    "quartermaster|lastsupply",
+    "quartermaster|veteran"
+   ]
+  },
+  {
+   "id": "relief-mandate-veteran",
+   "name": "换防密令剑士",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "relief",
+     "snowlinemandate",
+     "veteran"
+    ],
+    "board": [
+     "veteran"
+    ],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "relief",
+     "n": 1,
+     "target": "own_unit:veteran",
+     "note": "剑士回手，换防加速再登场"
+    },
+    {
+     "do": "play",
+     "card": "snowlinemandate",
+     "n": 1,
+     "target": "own_unit:veteran",
+     "note": "换防加速剑士积累战意"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "剑士未在场"
+   ],
+   "covers": [
+    "relief|veteran",
+    "snowlinemandate|veteran"
+   ]
+  },
+  {
+   "id": "traveler-accelerate-core",
+   "name": "旅人加速核心",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "traveler",
+     "breaker",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "traveler",
+     "n": 1,
+     "target": "none",
+     "note": "调度部署中的关键卡"
+    },
+    {
+     "do": "ability",
+     "card": "traveler",
+     "n": 1,
+     "target": "own_unit:breaker",
+     "note": "加速魔剑士登场破坏"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "加速补给车检索"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "无部署中的关键卡"
+   ],
+   "covers": [
+    "traveler|breaker",
+    "traveler|lastsupply",
+    "traveler|veteran"
+   ]
+  },
+  {
+   "id": "courier-veteran-supply",
+   "name": "传令剑士补给",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "snowlinecourier",
+     "veteran",
+     "lastsupply"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "洗回墓地即时魔法"
+    },
+    {
+     "do": "play",
+     "card": "veteran",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场积累战意"
+    },
+    {
+     "do": "play",
+     "card": "lastsupply",
+     "n": 1,
+     "target": "none",
+     "note": "加速登场检索"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 1,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "墓地无低费即时魔法"
+   ],
+   "covers": [
+    "snowlinecourier|lastsupply",
+    "snowlinecourier|veteran",
+    "snowlinemandate|lastsupply"
+   ]
+  },
+  {
+   "id": "sinkline-courier-clean",
+   "name": "共沉传令清场",
+   "goal": "clear",
+   "when": {
+    "hand": [
+     "sinkline",
+     "snowlinecourier"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 1,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "sinkline",
+     "n": 1,
+     "target": "none",
+     "note": "破坏双方受伤怪物"
+    },
+    {
+     "do": "play",
+     "card": "snowlinecourier",
+     "n": 1,
+     "target": "none",
+     "note": "洗回墓地即时魔法再利用"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 1,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "敌方无受伤怪物"
+   ],
+   "covers": [
+    "sinkline|snowlinecourier",
+    "veteran|snowlinecourier"
+   ]
+  }
+ ]
+}

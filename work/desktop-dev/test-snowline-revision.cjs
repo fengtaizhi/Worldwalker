@@ -181,9 +181,11 @@ for(const lang of ['zh','en']){
  {
   const g=newGame(),spell=add(g,'hand','auroraimpact'),enemy=add(g,'board','shell',1);
   assert(g.play(0,spell.id));
-  assert.equal(spell.readyAt-g.now,15);
+  // 2026-11-29 neutral buff: 极光冲击 deploys in 8s (was 15s) and deals 4 (was 3).
+  assert.equal(spell.readyAt-g.now,CARDS.auroraimpact.deploy*g.c.deployScale);
+  assert.equal(CARDS.auroraimpact.deploy,8);
   g.now=spell.readyAt;g.drain();resolveQueue(g);
-  assert.equal(enemy.hp,CARDS.shell.hp-3);
+  assert.equal(enemy.hp,CARDS.shell.hp-4);
   assert.equal(g.locate(spell.id).zone,'grave');
  }
  {

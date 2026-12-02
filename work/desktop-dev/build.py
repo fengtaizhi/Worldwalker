@@ -20,8 +20,17 @@ orbit_keys=('orbitapprentice orbitwatch offsetbeacon conjunctionofficer longcycl
  'eccentricring stalledastrolabe derail retrogradecomet observatory aphelion dephase orbitaltide fixedchart fallingstar').split()
 tide=read('work/desktop-dev/tide-cards.js')
 tide_keys=('tidepicker backtiderule ebbwarden flowcall tidecut doubletide ebbhaul tidemark sunkentider tidetable '
- 'tidewatch flowrule ebbcache tidegate ebbguard fulltidecall tidecutline dualtidemark undertowdiver tidecolossus fulltideverdict').split()
+ 'tidewatch flowrule ebbcache tidegate ebbguard fulltidecall tidecutline dualtidemark undertowdiver tidecolossus fulltideverdict '
+ # 2026-11-29 tide system completion: tutor, flow/ebb engines, burst and guard (see work/competition/claude-lab/magic/).
+ 'tidescribe flowchronicle ebbreaper tidechorus tideoath').split()
 verdict=read('work/desktop-dev/final-verdict.js')
+# 2026-11-29 树影 revision: 伏期 (Ambush) fallback for effects that had no target in alternating turns.
+shadow_revision=read('work/desktop-dev/shadow-revision.js')
+neutral_buff=json.loads(read('work/desktop-dev/neutral-buff-20261129.json'))
+neutral_revision=read('work/desktop-dev/neutral-revision.js')
+# 2026-11-28 full-buff pass: measured stat buffs applied after every card module (see the module header).
+full_buff=read('work/desktop-dev/full-buff-20261128.js')
+full_buff_table=json.loads(read('work/desktop-dev/full-buff-20261128.json'))
 pack_groups=json.loads(read('work/desktop-dev/fixed-pack-titles-en.json'))
 fixed_packs=[]
 for group,titles in pack_groups.items():
@@ -219,7 +228,13 @@ window.addEventListener('pointerup',e=>{if(!drag)return;""")
  attack_ai=re.search(r"const ranked=this\.aiPick\(this\.attackTargets\(o\),ref=>\{[^\n]*?\}\);if\(ranked&&ranked\.score>0\)this\.attack",h)
  assert attack_ai
  patch(attack_ai.group(),"const ranked=this.aiPick(this.attackTargets(o),ref=>this.aiAttackScore(o,u,ref));if(ranked&&ranked.score>0)this.attack")
- patch(marker,snowline+"\ninstallSnowlineRevision(Game,CARDS,"+js(lang=='en')+","+js(inscriptions)+",DECK_COUNTS);\n"+arms+"\ninstallArmsAndWarband(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+web_ai+"\ninstallWebCombatAI(Game,"+js(duel_presets)+");\n"+selected+"\ninstallSelectedCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+batch+"\ninstallBatchCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+orbit+"\ninstallOrbitCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+tide+"\ninstallTideCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\nfor(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;if(row[0]==='matchSeconds')row[2]=300;if(row[0]==='drawInterval')row[2]=10;}DEFAULT.turnSeconds=30;DEFAULT.matchSeconds=300;DEFAULT.drawInterval=10;"+marker)
+ patch(marker,snowline+"\ninstallSnowlineRevision(Game,CARDS,"+js(lang=='en')+","+js(inscriptions)+",DECK_COUNTS);\n"+arms+"\ninstallArmsAndWarband(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+web_ai+"\ninstallWebCombatAI(Game,"+js(duel_presets)+");\n"+selected+"\ninstallSelectedCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+batch+"\ninstallBatchCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+orbit+"\ninstallOrbitCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+tide+"\ninstallTideCards(Game,CARDS,"+js(lang=='en')+",DECK_COUNTS);\n"+shadow_revision+"\ninstallShadowRevision(Game,CARDS,"+js(lang=='en')+");\n"+neutral_revision+"\ninstallNeutralRevision(Game,CARDS,"+js(lang=='en')+");\n"+full_buff+"\ninstallFullBuff(CARDS,"+js(lang=='en')+","+js(full_buff_table['cards'])+");\nfor(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;if(row[0]==='matchSeconds')row[2]=300;if(row[0]==='drawInterval')row[2]=10;}DEFAULT.turnSeconds=30;DEFAULT.matchSeconds=300;DEFAULT.drawInterval=10;"+marker)
+ # 2026-11-29 neutral spell buff: effect numbers, then deploy seconds and card text (after every card module).
+ for old,new in neutral_buff['effects']:
+  assert h.count(old)==1,(lang,'neutral buff',old)
+  patch(old,new)
+ nb_anchor="for(const row of SCHEMA){if(row[0]==='turnSeconds')row[2]=30;"
+ patch(nb_anchor,"for(const [k,s] of Object.entries("+js(neutral_buff['deploy'])+"))if(CARDS[k])CARDS[k].deploy=s;for(const [k,t] of Object.entries("+js(neutral_buff['text'][lang])+"))if(CARDS[k])CARDS[k].text=t;"+nb_anchor)
  # No automatic match timeout. The spell owns a fixed battle-relative deadline.
  h=h.replace('this.c.matchSeconds','this.matchDeadline()').replace('game.c.matchSeconds)-game.now','game.matchDeadline())-game.now')
  patch(marker,verdict+'\ninstallFinalVerdict(Game,CARDS,'+js(lang=='en')+',DECK_COUNTS);\n'+
@@ -291,6 +306,19 @@ window.addEventListener('pointerup',e=>{if(!drag)return;""")
  caption='Covered spells without a host: ' if lang=='en' else '独立盖放倒计时：'
  queue_notice="const orphaned=game.p.flatMap(p=>(p.coveredSpells||[]).filter(u=>!game.sourceOnField(u.coverHost)));if(orphaned.length)$('telegraphs').insertAdjacentHTML('beforeend','<div class=\"telegraph\">'+ "+js(caption)+"+orphaned.map(u=>esc(game.p[u.owner].name)+' '+seconds(game.remaining(u))).join(' · ')+'</div>');"
  patch('renderEffects();renderHandActions();',queue_notice+'renderEffects();renderHandActions();')
+ # 2026-11-29: saved settings carried a full copy of every card's atk/hp/deploy (game.c.cards) and config() let it
+ # override CARDS, so balance changes never reached a browser that had saved settings once (the owner's 11-29
+ # playtest still ran the pre-11-28 stats). Stamp the card stats; a saved copy from other card data is ignored.
+ stamp_fn="function cardStatStamp(){let h=0;for(const [k,d] of Object.entries(CARDS)){const s=k+':'+d.atk+'/'+d.hp+'/'+d.deploy+';';for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))|0;}return 'cs'+(h>>>0).toString(36);}"
+ patch('function config(raw={}){',stamp_fn+'function config(raw={}){if(raw&&raw.cards&&raw.cardStamp!==cardStatStamp()){raw={...raw};delete raw.cards;}')
+ patch('c.deckCounts[k]=n;}return c;}','c.deckCounts[k]=n;}c.cardStamp=cardStatStamp();return c;}')
+ patch('campaignBattleRules={...parent.parent.campaignBattleRules,cards:structuredClone(game.c.cards)}','campaignBattleRules={...parent.parent.campaignBattleRules,cards:structuredClone(game.c.cards),cardStamp:game.c.cardStamp}')
+ # The settings form is filled from the current game, so its card values belong to the current card data.
+ patch('function readSettings(){const c={cards:{},','function readSettings(){const c={cardStamp:game.c.cardStamp,cards:{},')
+ # 2026-11-29: battle record export (developer build; inert in the player edition, which defines playerStorage).
+ patch('</body>','<script>'+read('work/desktop-dev/battle-record.js').replace('</script','<\\/script')+'</script></body>')
+ # 2026-12-01: battle feedback (banner / hero marker / card marker); first event: 伏期 (Ambush).
+ patch('</body>','<script>'+read('work/desktop-dev/battle-feedback.js').replace('</script','<\\/script')+'</script></body>')
  pages[lang]=h
  (BASE/'pages').mkdir(exist_ok=True)
  (BASE/'pages'/f'{lang}.html').write_text(h,encoding='utf8')
@@ -450,6 +478,7 @@ def campaign_script(f):
   source+='\n'+read('work/desktop-dev/relic-expansion-campaign-ui.js')
   source+='\nif(!endlessMode){\n'+read('work/desktop-dev/campaign-route-events-ui.js')+'\n}'
   source+='\nif(!endlessMode)initCampaignOverview();'
+  source+='\n'+read('work/desktop-dev/battle-record-campaign.js')
  return source.replace('</script','<\\/script')
 with (BASE/'campaign.html').open('w',encoding='utf8') as file:
  parts=re.split(r'<script src="([\w.-]+)"></script>',campaign)

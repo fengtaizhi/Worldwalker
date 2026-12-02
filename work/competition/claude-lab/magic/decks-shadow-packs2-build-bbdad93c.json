@@ -1,0 +1,60 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": null,
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.24456521739130435,
+   "burnPerGame": 12.1,
+   "hpLeftOnWin": 23.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:封山巡查簿",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3695652173913043,
+   "burnPerGame": 15.19,
+   "hpLeftOnWin": 28.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:静哨交接",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2826086956521739,
+   "burnPerGame": 13.26,
+   "hpLeftOnWin": 28,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:越线取证",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.31521739130434784,
+   "burnPerGame": 13.58,
+   "hpLeftOnWin": 28.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.529891304347826,
+   "burnPerGame": 20.49,
+   "hpLeftOnWin": 30.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:全部七包",
+   "deck": 72,
+   "n": 368,
+   "rate": 0.5597826086956522,
+   "burnPerGame": 20.95,
+   "hpLeftOnWin": 31.9,
+   "tideCasts": {}
+  }
+ ]
+}

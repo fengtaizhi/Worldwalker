@@ -1,0 +1,28 @@
+{
+ "note": "2026-11-29 neutral spell buff (level 2 in work/competition/claude-lab/magic/neutral-buff.cjs). build.py applies 'effects' to the engine after the card modules are injected (each 'old' must occur exactly once), then sets deploy seconds and card text per language. Inscriptions are changed in inscription-cards.json. Revised the same day on the owner's flavor notes: 共沉线 keeps destroying injured monsters on both sides; 未完成的契约 keeps putting one card back (now draws 3); 断章冲击's hero targeting and text live in neutral-revision.js.",
+ "effects": [
+  ["case'fracture1':if(t?.owner===1-o&&this.sourceOnField(t.id)&&t.kind==='unit'){this.damage(t,4);", "case'fracture1':if(t?.owner===1-o&&this.sourceOnField(t.id)&&t.kind==='unit'){this.damage(t,7);"],
+  ["case 'gale1':for(const enemy of ready(g,1-o))g.damage(enemy,1);", "case 'gale1':for(const enemy of ready(g,1-o))g.damage(enemy,3);"],
+  ["for(const target of enemyCards(this,e.owner))if(target.kind==='unit')this.damage(target,3);", "for(const target of enemyCards(this,e.owner))if(target.kind==='unit')this.damage(target,4);"],
+  ["if(amount)this.damage(attacker,amount);", "if(amount)this.damage(attacker,2*amount);"],
+  ["if(e.code==='contract1')this.draw(o);", "if(e.code==='contract1'){this.draw(o);this.draw(o);}"],
+  ["x.readyAt=Math.max(this.now,x.readyAt-1);this.draw(o);", "x.readyAt=Math.max(this.now,x.readyAt-1);this.draw(o);this.draw(o);"]
+ ],
+ "deploy": { "auroraimpact": 8, "contract": 6, "sundial": 5, "sinkline": 4, "warhunt": 3, "leaveposition": 3, "monument": 5, "fracture": 3, "gale": 4, "nailedroad": 3, "broker": 2 },
+ "text": {
+  "zh": {
+   "gale": "①倒计时结束时，对所有已登场的敌方怪物造成3点伤害。",
+   "auroraimpact": "①倒计时结束时发动，对所有敌方怪物造成4点伤害。",
+   "nailedroad": "①倒计时结束后，直到敌方下个行动回合结束，敌方每有怪物在攻击中越过中轴线，对该怪物造成2点伤害。若攻击者失去合法性，按正常流程取消攻击。",
+   "contract": "此牌名的①②效果每回合各只能使用一次。①此牌倒计时结束时，抽三张牌，再将一张手牌放回卡组底。②此牌因回合结束被除外时可发动，抽一张牌，再将一张手牌放回卡组底。",
+   "sundial": "此牌名的①②效果每回合各只能使用一次。①倒计时结束时，使其他己方部署中的牌剩余部署时间各减少1s，然后抽两张牌。②因回合结束被除外时，抽一张牌。"
+  },
+  "en": {
+   "gale": "① On completion, deal 3 damage to all deployed enemy monsters.",
+   "auroraimpact": "① When deployment ends, deal 4 damage to all enemy monsters.",
+   "nailedroad": "① Until the end of the enemy’s next action turn, deal 2 damage to each enemy monster each time it crosses the center line during an attack. If its attack is no longer legal, cancel it as usual.",
+   "contract": "Each of ①② is once per turn per name. ① When the countdown ends: draw three cards, then put one hand card on the bottom of your deck. ② If banished at turn end: you may draw one card, then put one hand card on the bottom of your deck.",
+   "sundial": "Each effect is once per turn per name. ① At countdown end: reduce all other friendly deployments by 1s, then draw two cards. ② If banished at turn end: draw a card."
+  }
+ }
+}

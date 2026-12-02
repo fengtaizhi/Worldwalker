@@ -163,12 +163,14 @@ for (const locale of ['zh', 'en']) {
    foe=add(g,'shell','board',1);
   assert(g.useAbility(0,guard.id,1));
   pick(g,'thresholdkeeper1',cost);pick(g,'thresholdkeeper1',ally);settle(g);
-  assert.equal(guard.atk,1);assert.equal(guard.hp,6);
+  // Base stats come from the card table (横在门槛的人 is 2/8 since the 2026-11-28 full-buff pass).
+  const base=g.c.cards.thresholdkeeper;
+  assert.equal(guard.atk,base.atk);assert.equal(guard.hp,base.hp);
   const hp=ally.hp;
   g.damage(ally,2);
-  assert.equal(ally.hp,hp);assert.equal(guard.hp,4);
+  assert.equal(ally.hp,hp);assert.equal(guard.hp,base.hp-2);
   g.battleDamage(ally,1,foe);
-  assert.equal(ally.hp,hp);assert.equal(guard.hp,3);
+  assert.equal(ally.hp,hp);assert.equal(guard.hp,base.hp-3);
   assert(g.attack(0,ally.id,g.ref(1,foe)));
   assert.equal(g.events[0].source.id,ally.id);
   g.sendGrave(guard);
@@ -179,7 +181,7 @@ for (const locale of ['zh', 'en']) {
   const g=create(),readyEnemy=add(g,'shell','board',1),pendingEnemy=add(g,'shell','board',1);
   pendingEnemy.state='deploying';pendingEnemy.readyAt=60;
   play(g,'gale');settle(g);
-  assert.equal(readyEnemy.hp,readyEnemy.maxHp-1);
+  assert.equal(readyEnemy.hp,readyEnemy.maxHp-3); // 3 since the 2026-11-29 neutral buff (was 1)
   assert.equal(pendingEnemy.hp,pendingEnemy.maxHp);
  }
  {

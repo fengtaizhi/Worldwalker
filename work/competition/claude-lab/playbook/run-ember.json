@@ -1,0 +1,1362 @@
+[
+ {
+  "id": "furnace-vessel-recycle",
+  "name": "熔炉送容器回收魔法",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 1,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 0
+  },
+  "shortfalls": [],
+  "log": [
+   "play furnace (ready at 10.0)",
+   "play ashvessel (ready at 6.3)",
+   "ability furnace1",
+   "  choice ashvessel1 -> 速燃铭文 #73",
+   "ability ashvessel1 (already fired)",
+   "ability ashvessel2 (already fired)"
+  ],
+  "engineLog": [
+   "0 我方入场「残响熔炉」",
+   "0.3 我方入场「藏烬容器」",
+   "0.6 我方发动「残响熔炉」1",
+   "1.6 结算「残响熔炉」1",
+   "1.6 我方「藏烬容器」送墓",
+   "1.6 我方发动「残响熔炉」2",
+   "1.6 我方「藏烬容器」除外",
+   "1.6 我方发动「藏烬容器」2",
+   "1.6 我方发动「藏烬容器」1",
+   "2.6 结算「残响熔炉」2",
+   "2.6 藏烬容器 2",
+   "2.6 藏烬容器 1",
+   "2.6 速燃铭文回到手牌",
+   "6 我方「残响熔炉」送墓"
+  ]
+ },
+ {
+  "id": "keepbreath-finisher",
+  "name": "留一口气收尾补牌",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 4
+  },
+  "shortfalls": [],
+  "log": [
+   "play namescribe (ready at 4.0)",
+   "  choice namescribe1 -> 留一口活气 #78",
+   "ability namescribe1",
+   "play keepbreath (ready at 12.0)",
+   "  choice keepbreath1 -> 抄名侍祭 #74",
+   "ability keepbreath1",
+   "  choice keepbreath1 -> 完成选择"
+  ],
+  "engineLog": [
+   "0 我方入场「抄名侍祭」",
+   "4 我方「抄名侍祭」登场",
+   "4 我方发动「抄名侍祭」1",
+   "5 我方「抄名侍祭」检索成功：「留一口活气」加入手牌",
+   "7 我方入场「留一口活气」",
+   "12 我方发动「留一口活气」1",
+   "13 我方「抄名侍祭」返回手牌",
+   "13 我方「留一口活气」送墓"
+  ]
+ },
+ {
+  "id": "namescribe-invitation",
+  "name": "抄名找请柬送席",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 4
+  },
+  "shortfalls": [],
+  "log": [
+   "play namescribe (ready at 4.0)",
+   "  choice namescribe1 -> 发至空席的请柬 #75",
+   "ability namescribe1",
+   "play emptyinvitation (ready at 10.0)",
+   "  choice emptyinvitation1 -> 无应的席位 #78",
+   "ability emptyinvitation1",
+   "  choice emptyinvitation1 -> 藏烬容器 #82"
+  ],
+  "engineLog": [
+   "0 我方入场「抄名侍祭」",
+   "4 我方「抄名侍祭」登场",
+   "4 我方发动「抄名侍祭」1",
+   "5 我方「抄名侍祭」检索成功：「发至空席的请柬」加入手牌",
+   "7 我方入场「发至空席的请柬」",
+   "10 我方发动「发至空席的请柬」1",
+   "11 我方「无应的席位」送墓",
+   "11 我方「藏烬容器」送墓",
+   "11 我方「发至空席的请柬」送墓"
+  ]
+ },
+ {
+  "id": "broker-filter",
+  "name": "记忆易货滤牌",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 2
+  },
+  "shortfalls": [],
+  "log": [
+   "play broker (ready at 2.0)",
+   "  choice broker1 -> 献焰剑士 #74",
+   "ability broker1",
+   "  choice sacrifice2 -> 余时锚"
+  ],
+  "engineLog": [
+   "0 我方入场「记忆易货」",
+   "2 我方「献焰剑士」送墓",
+   "2 我方发动「记忆易货」1",
+   "2 我方「献焰剑士」除外",
+   "2 我方发动「献焰剑士」2",
+   "3 记忆易货 1",
+   "3 我方「记忆易货」送墓",
+   "3 结算「献焰剑士」2",
+   "3 我方「献焰剑士」检索失败：卡组没有「余时锚」"
+  ]
+ },
+ {
+  "id": "mend-sustain",
+  "name": "回流缝合续航",
+  "goal": "protect",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 1,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 4,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 1
+  },
+  "shortfalls": [],
+  "log": [
+   "play mend (ready at 4.0)",
+   "ability mend1"
+  ],
+  "engineLog": [
+   "0 我方入场「回流缝合」",
+   "4 我方发动「回流缝合」1",
+   "5 我方「回流缝合」送墓"
+  ]
+ },
+ {
+  "id": "vessel-demon-clock",
+  "name": "容器催执仪",
+  "goal": "tempo",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play ashvessel (ready at 6.0)",
+   "play demon (ready at 40.3)",
+   "ability ashvessel1"
+  ],
+  "engineLog": [
+   "0 我方入场「藏烬容器」",
+   "0.3 我方入场「焚身执仪者」",
+   "6 我方「藏烬容器」登场",
+   "6 我方发动「藏烬容器」1",
+   "7 藏烬容器 1",
+   "30 我方「焚身执仪者」除外",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先"
+  ]
+ },
+ {
+  "id": "reignite-burn-engine",
+  "name": "余火再燃烧血引擎",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 1,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 4
+  },
+  "shortfalls": [],
+  "log": [
+   "play imp (ready at 4.0)",
+   "  choice imp2 -> 献焰剑士",
+   "ability imp2",
+   "  choice sacrifice2 -> 余火再燃",
+   "ability sacrifice2 (already fired)",
+   "play reignite (ready at 22.0)"
+  ],
+  "engineLog": [
+   "0 我方入场「引火学徒」",
+   "0 我方发动「引火学徒」1",
+   "1 结算「引火学徒」1",
+   "1 我方获得「速燃铭文」",
+   "4 我方「引火学徒」登场",
+   "4 我方发动「引火学徒」2",
+   "5 结算「引火学徒」2",
+   "5 我方「献焰剑士」送墓",
+   "5 我方「献焰剑士」除外",
+   "5 我方发动「献焰剑士」2",
+   "6 结算「献焰剑士」2",
+   "6 我方「献焰剑士」检索成功：「余火再燃」加入手牌",
+   "7 我方入场「余火再燃」",
+   "22 我方「余火再燃」送墓"
+  ]
+ },
+ {
+  "id": "guard-protect-turn",
+  "name": "灰盾送墓保命回合",
+  "goal": "protect",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 1
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 6,
+   "turnsProtected": 1,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play guard (ready at 6.0)",
+   "  choice imp3 -> 除外学徒，获得迟燃铭文",
+   "wait -> turn 4, my hp 30→30"
+  ],
+  "engineLog": [
+   "0 我方入场「灰盾守誓者」",
+   "6 我方「灰盾守誓者」登场",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "30 对手入场「初生结点」",
+   "31 对手入场「初生结点」",
+   "31.5 我方「引火学徒」送墓",
+   "31.5 我方「灰盾守誓者」送墓",
+   "31.5 我方发动「灰盾守誓者」2",
+   "31.5 我方「引火学徒」除外",
+   "31.5 我方发动「引火学徒」3",
+   "32.5 结算「灰盾守誓者」2",
+   "32.5 我方获得灰盾护誓：直到己方下回合开始，角色受到的伤害为0",
+   "32.5 结算「引火学徒」3",
+   "32.5 我方获得「迟燃铭文」",
+   "33.5 我方灰盾护誓：角色伤害降为0",
+   "39 对手「初生结点」登场",
+   "39 对手发动「初生结点」1",
+   "40 对手「初生结点」登场",
+   "40 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "ashdraw-refill",
+  "name": "灰中取火补牌",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 1,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 1,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 76,
+   "cardsDrawn": 5
+  },
+  "shortfalls": [],
+  "log": [
+   "play ashdraw (ready at 3.0)",
+   "  choice batchAshdraw -> 引火学徒 #73",
+   "wait -> turn 4, my hp 99→23"
+  ],
+  "engineLog": [
+   "0 我方入场「灰中取火」",
+   "3 我方「引火学徒」除外",
+   "3 我方「灰中取火」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "ritual-marks",
+  "name": "双轨刻写找铭文",
+  "goal": "tempo",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 2
+  },
+  "shortfalls": [],
+  "log": [
+   "play ritual (ready at 6.0)"
+  ],
+  "engineLog": [
+   "0 我方入场「双轨刻写」",
+   "6 我方发动「双轨刻写」",
+   "7 结算「双轨刻写」",
+   "7 我方「双轨刻写」检索成功：「速燃铭文」加入手牌",
+   "7 我方「双轨刻写」检索成功：「迟燃铭文」加入手牌",
+   "7 我方「双轨刻写」送墓"
+  ]
+ },
+ {
+  "id": "deckindex-dig",
+  "name": "索引定向翻牌",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 2
+  },
+  "shortfalls": [],
+  "log": [
+   "play soulkiln (ready at 8.0)",
+   "play deckindex (ready at 5.3)",
+   "  choice soulkiln2 -> 献焰剑士 #75",
+   "  choice sacrifice2 -> 余时锚"
+  ],
+  "engineLog": [
+   "0 我方入场「余魂窑」",
+   "0.3 我方入场「索引」",
+   "8 我方发动「余魂窑」2",
+   "9 余魂窑 2",
+   "9 我方「献焰剑士」送墓",
+   "9 我方「余魂窑」送墓",
+   "9 我方「献焰剑士」除外",
+   "9 我方发动「献焰剑士」2",
+   "10 结算「献焰剑士」2",
+   "10 我方「献焰剑士」检索失败：卡组没有「余时锚」"
+  ]
+ },
+ {
+  "id": "demon-borrowedshape-oneshot",
+  "name": "借形执仪一回合斩杀",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 76,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play demon (ready at 40.0)",
+   "play ember (ready at 1.3)",
+   "play borrowedshape (ready at 6.6)",
+   "  choice borrowedshape1 -> 焚身执仪者 #73",
+   "wait -> turn 4, my hp 99→23"
+  ],
+  "engineLog": [
+   "0 我方入场「焚身执仪者」",
+   "0.3 我方入场「速燃铭文」",
+   "0.3 我方发动「速燃铭文」",
+   "0.6 我方入场「借得的形体」",
+   "1.3 我方「速燃铭文」送墓",
+   "1.3 结算「速燃铭文」",
+   "6.6 我方发动「借得的形体」1",
+   "8.6 我方「焚身执仪者」登场",
+   "20.6 我方「焚身执仪者」返回手牌",
+   "20.6 我方「借得的形体」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "lingeringchant-burst",
+  "name": "同诵三墓爆发",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 8,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 8,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 76,
+   "cardsDrawn": 6
+  },
+  "shortfalls": [],
+  "log": [
+   "play lingeringchant (ready at 4.0)",
+   "play emptyinvitation (ready at 3.3)",
+   "  choice emptyinvitation1 -> 献焰剑士 #75",
+   "ability emptyinvitation1",
+   "  choice emptyinvitation1 -> 拾灰祭徒 #76",
+   "  choice sacrifice2 -> 余时锚",
+   "wait -> turn 4, my hp 99→23"
+  ],
+  "engineLog": [
+   "0 我方入场「仍在同诵的人」",
+   "0.3 我方入场「发至空席的请柬」",
+   "3.3 我方发动「发至空席的请柬」1",
+   "4.3 我方「献焰剑士」送墓",
+   "4.3 我方发动「仍在同诵的人」1",
+   "4.3 我方「拾灰祭徒」送墓",
+   "4.3 我方发动「拾灰祭徒」2",
+   "4.3 我方发动「仍在同诵的人」1",
+   "4.3 我方「发至空席的请柬」送墓",
+   "4.3 我方「献焰剑士」除外",
+   "4.3 我方发动「献焰剑士」2",
+   "5.3 拾灰祭徒 2",
+   "5.3 结算「献焰剑士」2",
+   "5.3 我方「献焰剑士」检索成功：「余时锚」加入手牌",
+   "26 我方「仍在同诵的人」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "finalverse-burst",
+  "name": "终句多墓斩杀",
+  "goal": "burn",
+  "status": "fail",
+  "errors": [
+   "step 4: ability finalverse1 never offered (card grave)"
+  ],
+  "claim": {
+   "heroDamage": 12,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 76,
+   "cardsDrawn": 6
+  },
+  "shortfalls": [
+   "heroDamage"
+  ],
+  "log": [
+   "play emptyinvitation (ready at 3.0)",
+   "play ember (ready at 1.3)",
+   "play finalverse (ready at 5.6)",
+   "  choice emptyinvitation1 -> 拾灰祭徒 #77",
+   "  choice emptyinvitation1 -> 献焰剑士 #78",
+   "  choice sacrifice2 -> 余时锚"
+  ],
+  "engineLog": [
+   "0 我方入场「发至空席的请柬」",
+   "0.3 我方入场「速燃铭文」",
+   "0.3 我方发动「速燃铭文」",
+   "0.6 我方入场「无人应答的终句」",
+   "1.3 我方「速燃铭文」送墓",
+   "1.3 结算「速燃铭文」",
+   "1.35 我方发动「发至空席的请柬」1",
+   "2.35 我方「拾灰祭徒」送墓",
+   "2.35 我方发动「拾灰祭徒」2",
+   "2.35 我方「献焰剑士」送墓",
+   "2.35 我方「发至空席的请柬」送墓",
+   "2.35 我方「献焰剑士」除外",
+   "2.35 我方发动「献焰剑士」2",
+   "3.35 拾灰祭徒 2",
+   "3.35 结算「献焰剑士」2",
+   "3.35 我方「献焰剑士」检索成功：「余时锚」加入手牌",
+   "5.6 我方「无人应答的终句」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "soulkiln-imp-early",
+  "name": "窑门余温早期并行",
+  "goal": "burn",
+  "status": "partial",
+  "errors": [],
+  "claim": {
+   "heroDamage": 2,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 2
+  },
+  "shortfalls": [
+   "heroDamage"
+  ],
+  "log": [
+   "play soulkiln (ready at 8.0)",
+   "play ember (ready at 1.3)",
+   "play imp (ready at 4.6)",
+   "  choice imp2 -> 拾灰祭徒",
+   "ability imp2",
+   "  choice soulkiln2 -> 藏烬容器 #77",
+   "  choice ashvessel1 -> 速燃铭文 #75",
+   "ability soulkiln2 (already fired)"
+  ],
+  "engineLog": [
+   "0 我方入场「余魂窑」",
+   "0.3 我方入场「速燃铭文」",
+   "0.3 我方发动「速燃铭文」",
+   "0.6 我方入场「引火学徒」",
+   "0.6 我方发动「引火学徒」1",
+   "1.3 我方「速燃铭文」送墓",
+   "1.3 结算「速燃铭文」",
+   "1.6 结算「引火学徒」1",
+   "1.6 我方获得「速燃铭文」",
+   "4.6 我方「引火学徒」登场",
+   "4.6 我方发动「引火学徒」2",
+   "5 我方发动「余魂窑」2",
+   "5.6 结算「引火学徒」2",
+   "5.6 我方「拾灰祭徒」送墓",
+   "5.6 我方发动「拾灰祭徒」2",
+   "6 余魂窑 2",
+   "6 我方「藏烬容器」送墓",
+   "6 我方「余魂窑」送墓",
+   "6 我方「藏烬容器」除外",
+   "6 我方发动「藏烬容器」2",
+   "6 我方发动「藏烬容器」1",
+   "6.6 拾灰祭徒 2",
+   "7 藏烬容器 2",
+   "7 藏烬容器 1",
+   "7 速燃铭文回到手牌"
+  ]
+ },
+ {
+  "id": "recall-sacrifice-loop",
+  "name": "余烬招还回收祭品",
+  "goal": "value",
+  "status": "fail",
+  "errors": [
+   "step 3: play recall refused"
+  ],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 6,
+   "turnsProtected": 0,
+   "ended": "I died",
+   "myHpLoss": 100,
+   "cardsDrawn": 7
+  },
+  "shortfalls": [],
+  "log": [
+   "play sacrifice (ready at 5.0)",
+   "  choice sacrifice2 -> 借得的形体",
+   "wait -> turn 4, my hp 99→31",
+   "wait -> turn 5, my hp 31→-1"
+  ],
+  "engineLog": [
+   "0 我方入场「献焰剑士」",
+   "5 我方「献焰剑士」登场",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「献焰剑士」送墓",
+   "31.5 我方「献焰剑士」除外",
+   "31.5 我方发动「献焰剑士」2",
+   "32.5 结算「献焰剑士」2",
+   "32.5 我方「献焰剑士」检索成功：「借得的形体」加入手牌",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先",
+   "90 第 4 回合结束 · 结算未完成部署",
+   "90 第 5 回合 · 对手优先",
+   "90 对手入场「初生结点」",
+   "97.5 对手获胜"
+  ]
+ },
+ {
+  "id": "anti-token-burn",
+  "name": "对铺场白板烧血",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 3,
+   "turnsProtected": 1
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 1,
+   "enemyOnBoard": 4,
+   "turnsProtected": 1,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 5
+  },
+  "shortfalls": [],
+  "log": [
+   "play guard (ready at 6.0)",
+   "play reignite (ready at 15.3)",
+   "play imp (ready at 4.6)",
+   "  choice imp2 -> 献焰剑士",
+   "ability imp2",
+   "  choice sacrifice2 -> 余时锚",
+   "  choice imp3 -> 除外学徒，获得迟燃铭文",
+   "wait -> turn 4, my hp 99→99"
+  ],
+  "engineLog": [
+   "0 我方入场「灰盾守誓者」",
+   "0.3 我方入场「余火再燃」",
+   "0.6 我方入场「引火学徒」",
+   "0.6 我方发动「引火学徒」1",
+   "1.6 结算「引火学徒」1",
+   "1.6 我方获得「速燃铭文」",
+   "4.6 我方「引火学徒」登场",
+   "4.6 我方发动「引火学徒」2",
+   "5.6 结算「引火学徒」2",
+   "5.6 我方「献焰剑士」送墓",
+   "5.6 我方「献焰剑士」除外",
+   "5.6 我方发动「余火再燃」1",
+   "5.6 我方发动「献焰剑士」2",
+   "6 我方「灰盾守誓者」登场",
+   "6.6 结算「余火再燃」1",
+   "6.6 结算「献焰剑士」2",
+   "6.6 我方「献焰剑士」检索失败：卡组没有「余时锚」",
+   "15.3 我方「余火再燃」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「引火学徒」送墓",
+   "31.5 我方「引火学徒」除外",
+   "31.5 我方发动「引火学徒」3",
+   "32.5 结算「引火学徒」3",
+   "32.5 我方获得「迟燃铭文」",
+   "35.5 对手「初生结点」送墓",
+   "35.5 我方「灰盾守誓者」送墓",
+   "35.5 我方发动「灰盾守誓者」2",
+   "36.5 结算「灰盾守誓者」2",
+   "36.5 我方获得灰盾护誓：直到己方下回合开始，角色受到的伤害为0",
+   "37.5 我方灰盾护誓：角色伤害降为0",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "amulet-clock",
+  "name": "余时锚补时钟",
+  "goal": "tempo",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 4,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 4
+  },
+  "shortfalls": [],
+  "log": [
+   "play amulet (ready at 5.0)",
+   "play echo (ready at 1.3)",
+   "ability amulet1",
+   "play imp (ready at 7.6)",
+   "  choice imp2 -> 归灰收割者",
+   "  choice imp3 -> 除外学徒，获得迟燃铭文",
+   "ability imp3"
+  ],
+  "engineLog": [
+   "0 我方入场「余时锚」",
+   "0.3 我方入场「迟燃铭文」",
+   "0.3 我方发动「迟燃铭文」",
+   "0.6 我方「迟燃铭文」送墓",
+   "0.6 我方发动「余时锚」1",
+   "1.3 结算「迟燃铭文」",
+   "1.6 结算「余时锚」1",
+   "3.6 我方入场「引火学徒」",
+   "3.6 我方发动「引火学徒」1",
+   "4.6 结算「引火学徒」1",
+   "4.6 我方获得「速燃铭文」",
+   "7.6 我方「引火学徒」登场",
+   "7.6 我方发动「引火学徒」2",
+   "8.6 结算「引火学徒」2",
+   "8.6 我方「归灰收割者」送墓",
+   "11 我方「余时锚」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「引火学徒」送墓",
+   "31.5 我方「引火学徒」除外",
+   "31.5 我方发动「引火学徒」3",
+   "32.5 结算「引火学徒」3",
+   "32.5 我方获得「迟燃铭文」"
+  ]
+ },
+ {
+  "id": "vessel-harvester-clock",
+  "name": "容器喂收割者",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 1,
+   "enemyOnBoard": 4,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 16,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play ashvessel (ready at 6.0)",
+   "play ashharvester (ready at 9.3)",
+   "wait -> turn 4, my hp 99→83"
+  ],
+  "engineLog": [
+   "0 我方入场「藏烬容器」",
+   "0.3 我方入场「归灰收割者」",
+   "6 我方「藏烬容器」登场",
+   "6 我方发动「藏烬容器」1",
+   "7 藏烬容器 1",
+   "9.3 我方「归灰收割者」登场",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「藏烬容器」送墓",
+   "31.5 我方发动「归灰收割者」2",
+   "32.5 归灰收割者 2",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "52.5 对手「初生结点」送墓",
+   "52.5 我方「归灰收割者」送墓",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "furnace-harvester-burn",
+  "name": "熔炉收割烧血",
+  "goal": "burn",
+  "status": "partial",
+  "errors": [],
+  "claim": {
+   "heroDamage": 1,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 68,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [
+   "heroDamage"
+  ],
+  "log": [
+   "play ashharvester (ready at 9.0)",
+   "play furnace (ready at 10.3)",
+   "play ember (ready at 1.6)",
+   "wait -> turn 4, my hp 99→31"
+  ],
+  "engineLog": [
+   "0 我方入场「归灰收割者」",
+   "0.3 我方入场「残响熔炉」",
+   "0.6 我方入场「速燃铭文」",
+   "0.6 我方发动「速燃铭文」",
+   "1.6 我方「速燃铭文」送墓",
+   "1.6 结算「速燃铭文」",
+   "6 我方「归灰收割者」登场",
+   "10.3 我方「残响熔炉」送墓",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「归灰收割者」送墓",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "furnace-demon-burn",
+  "name": "熔炉执仪连烧",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 5,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 76,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play furnace (ready at 10.0)",
+   "play ember (ready at 1.3)",
+   "play ember (ready at 1.6)",
+   "play demon (ready at 40.9)",
+   "wait -> turn 4, my hp 99→23"
+  ],
+  "engineLog": [
+   "0 我方入场「残响熔炉」",
+   "0.3 我方入场「速燃铭文」",
+   "0.3 我方发动「速燃铭文」",
+   "0.6 我方入场「速燃铭文」",
+   "0.6 我方发动「速燃铭文」",
+   "0.9 我方入场「焚身执仪者」",
+   "1.3 我方「速燃铭文」送墓",
+   "1.3 结算「速燃铭文」",
+   "1.6 我方「速燃铭文」送墓",
+   "1.6 结算「速燃铭文」",
+   "4 我方「残响熔炉」送墓",
+   "30 我方「焚身执仪者」除外",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ },
+ {
+  "id": "owner-reverseseating-recycle",
+  "name": "逆序归席回收除外资源（所有者）",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 0
+  },
+  "shortfalls": [],
+  "log": [
+   "play reverseseating (ready at 3.0)",
+   "  choice reverseseating1 -> 续脉医者 #75",
+   "ability reverseseating1",
+   "  choice reverseseating1 -> 献焰剑士 #74"
+  ],
+  "engineLog": [
+   "0 我方入场「逆序归席」",
+   "3 我方发动「逆序归席」1",
+   "4 我方 · 续脉医者开始部署",
+   "4 我方 · 献焰剑士开始部署",
+   "4 我方「逆序归席」送墓",
+   "7 我方「续脉医者」登场",
+   "9 我方「献焰剑士」登场"
+  ]
+ },
+ {
+  "id": "owner-reverseseating-finalverse",
+  "name": "逆序归席给终句上子弹（所有者）",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 6,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 6,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play reverseseating (ready at 3.0)",
+   "  choice reverseseating1 -> 献焰剑士 #73",
+   "  choice reverseseating1 -> 续脉医者 #74",
+   "delay 4.3s -> 4.6",
+   "play finalverse (ready at 9.6)",
+   "  choice finalverse1 -> 续脉医者 #74",
+   "ability finalverse1",
+   "  choice finalverse1 -> 献焰剑士 #73",
+   "  choice rebirth2 -> 归灰收割者",
+   "  choice sacrifice2 -> 灰中取火"
+  ],
+  "engineLog": [
+   "0 我方入场「逆序归席」",
+   "3.05 我方发动「逆序归席」1",
+   "4.05 我方 · 献焰剑士开始部署",
+   "4.05 我方 · 续脉医者开始部署",
+   "4.05 我方「逆序归席」送墓",
+   "4.6 我方入场「无人应答的终句」",
+   "7.05 我方「续脉医者」登场",
+   "9.05 我方「献焰剑士」登场",
+   "9.6 我方发动「无人应答的终句」1",
+   "10.6 我方「续脉医者」送墓",
+   "10.6 我方「献焰剑士」送墓",
+   "10.6 我方「无人应答的终句」送墓",
+   "10.6 我方「续脉医者」除外",
+   "10.6 我方发动「续脉医者」2",
+   "10.6 我方「献焰剑士」除外",
+   "10.6 我方发动「献焰剑士」2",
+   "11.6 结算「续脉医者」2",
+   "11.6 我方「续脉医者」检索成功：「归灰收割者」加入手牌",
+   "11.6 结算「献焰剑士」2",
+   "11.6 我方「献焰剑士」检索成功：「灰中取火」加入手牌"
+  ]
+ },
+ {
+  "id": "owner-reverseseating-keepbreath",
+  "name": "逆序归席给留一口活气当回手对象（所有者）",
+  "goal": "value",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 2,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 2,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 1
+  },
+  "shortfalls": [],
+  "log": [
+   "play reverseseating (ready at 3.0)",
+   "  choice reverseseating1 -> 续脉医者 #74",
+   "  choice reverseseating1 -> 献焰剑士 #73",
+   "delay 3.5s -> 3.8",
+   "play keepbreath (ready at 8.8)",
+   "  choice keepbreath1 -> 续脉医者 #74",
+   "  choice keepbreath1 -> 引火学徒 #75"
+  ],
+  "engineLog": [
+   "0 我方入场「逆序归席」",
+   "3.05 我方发动「逆序归席」1",
+   "3.8 我方入场「留一口活气」",
+   "4.05 我方 · 续脉医者开始部署",
+   "4.05 我方 · 献焰剑士开始部署",
+   "4.05 我方「逆序归席」送墓",
+   "7.05 我方「续脉医者」登场",
+   "8.85 我方发动「留一口活气」1",
+   "9.05 我方「献焰剑士」登场",
+   "9.85 我方「续脉医者」返回手牌",
+   "9.85 我方「留一口活气」送墓"
+  ]
+ },
+ {
+  "id": "lastchair-bounce-exiled3",
+  "name": "三种除外后撤椅弹回敌怪",
+  "goal": "tempo",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 1,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 1,
+   "enemyOnBoard": 1,
+   "turnsProtected": 0,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 0
+  },
+  "shortfalls": [],
+  "log": [
+   "play lastchair (ready at 3.0)",
+   "  choice lastchair1 -> 封存第 2 格",
+   "  choice lastchair1 -> 初生结点 #61"
+  ],
+  "engineLog": [
+   "0 我方入场「撤去最后一把椅子」",
+   "3.05 我方发动「撤去最后一把椅子」1",
+   "4.05 对手「初生结点」返回手牌",
+   "4.05 我方「撤去最后一把椅子」送墓"
+  ]
+ },
+ {
+  "id": "threshold-guard-harvester",
+  "name": "门槛替收割者挡伤",
+  "goal": "protect",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 0,
+   "turnsProtected": 0
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "enemyOnBoard": 6,
+   "turnsProtected": 0,
+   "ended": "I died",
+   "myHpLoss": 32,
+   "cardsDrawn": 3
+  },
+  "shortfalls": [],
+  "log": [
+   "play thresholdkeeper (ready at 6.0)",
+   "  activated thresholdkeeper1 at 6.0s",
+   "  choice thresholdkeeper1 -> 速燃铭文 #78",
+   "ability thresholdkeeper1",
+   "  choice thresholdkeeper1 -> 归灰收割者 #77",
+   "wait -> turn 3, my hp 30→-2"
+  ],
+  "engineLog": [
+   "0 我方入场「横在门槛的人」",
+   "6 我方「横在门槛的人」登场",
+   "6.05 我方发动「横在门槛的人」1",
+   "7.05 我方「速燃铭文」除外",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "30 对手入场「初生结点」",
+   "31 对手入场「初生结点」",
+   "31.5 我方「横在门槛的人」送墓",
+   "31.5 我方发动「归灰收割者」2",
+   "32.5 归灰收割者 2",
+   "35.5 我方「归灰收割者」送墓",
+   "39 对手「初生结点」登场",
+   "39 对手发动「初生结点」1",
+   "40 对手「初生结点」登场",
+   "40 对手发动「初生结点」1",
+   "42.5 对手获胜"
+  ]
+ },
+ {
+  "id": "owner-ram-into-board",
+  "name": "主动撞怪送墓（所有者）",
+  "goal": "burn",
+  "status": "ok",
+  "errors": [],
+  "claim": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 0,
+   "cardsDrawn": 1,
+   "turnsProtected": 1
+  },
+  "result": {
+   "heroDamage": 0,
+   "enemyUnitsRemoved": 2,
+   "enemyOnBoard": 3,
+   "turnsProtected": 1,
+   "ended": null,
+   "myHpLoss": 0,
+   "cardsDrawn": 5
+  },
+  "shortfalls": [],
+  "log": [
+   "play soulkiln (ready at 8.0)",
+   "attack cinderkeeper",
+   "attack sacrifice",
+   "attack guard",
+   "  choice soulkiln2 -> 引火学徒 #77",
+   "  choice imp3 -> 除外学徒，获得迟燃铭文",
+   "  choice sacrifice2 -> 余时锚",
+   "wait -> turn 4, my hp 99→99"
+  ],
+  "engineLog": [
+   "0 我方入场「余魂窑」",
+   "4.8 对手「初生结点」送墓",
+   "8 我方发动「余魂窑」2",
+   "9 余魂窑 2",
+   "9 我方「引火学徒」送墓",
+   "9 我方「余魂窑」送墓",
+   "9 我方「引火学徒」除外",
+   "9 我方发动「引火学徒」3",
+   "10 结算「引火学徒」3",
+   "10 我方获得「迟燃铭文」",
+   "30 第 2 回合结束 · 结算未完成部署",
+   "30 第 3 回合 · 对手优先",
+   "31.5 我方「灰盾守誓者」送墓",
+   "31.5 我方发动「灰盾守誓者」2",
+   "32.5 结算「灰盾守誓者」2",
+   "32.5 我方获得灰盾护誓：直到己方下回合开始，角色受到的伤害为0",
+   "35.5 对手「初生结点」送墓",
+   "35.5 我方「拾灰祭徒」送墓",
+   "35.5 我方发动「拾灰祭徒」2",
+   "36.5 拾灰祭徒 2",
+   "40 对手入场「初生结点」",
+   "49 对手「初生结点」登场",
+   "49 对手发动「初生结点」1",
+   "50 对手入场「初生结点」",
+   "51 对手入场「初生结点」",
+   "51.5 我方「献焰剑士」送墓",
+   "51.5 我方「献焰剑士」除外",
+   "51.5 我方发动「献焰剑士」2",
+   "52.5 结算「献焰剑士」2",
+   "52.5 我方「献焰剑士」检索成功：「余时锚」加入手牌",
+   "59 对手「初生结点」登场",
+   "59 对手发动「初生结点」1",
+   "60 对手「初生结点」登场",
+   "60 对手发动「初生结点」1",
+   "60 第 3 回合结束 · 结算未完成部署",
+   "60 第 4 回合 · 我方优先"
+  ]
+ }
+]

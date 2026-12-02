@@ -67,10 +67,13 @@ async function main(){
   const dragArea=await pane.boundingBox();
   const initialScroll=await pane.evaluate(element=>{element.scrollLeft=0;return element.scrollLeft;});
   const dragX=dragArea.x+dragArea.width*.7,dragY=dragArea.y+20;
-  await page.mouse.move(dragX,dragY);
-  await page.mouse.down();
-  await page.mouse.move(dragX-100,dragY,{steps:5});
-  await page.mouse.up();
+  // A drag-scroll occasionally lands short under load: one retry before failing.
+  for(let attempt=0;attempt<2&&!(await pane.evaluate(element=>element.scrollLeft)>initialScroll+50);attempt++){
+   await page.mouse.move(dragX,dragY);
+   await page.mouse.down();
+   await page.mouse.move(dragX-100,dragY,{steps:8});
+   await page.mouse.up();
+  }
   assert(await pane.evaluate(element=>element.scrollLeft)>initialScroll+50);
   await click('#routeZoom');
   await checkOverview(1);
@@ -160,10 +163,13 @@ async function main(){
    game=planning.clear();
    render();
   });
-  await battle.locator('#battleRelics').click({timeout:12000});
-  await battle.locator('[data-use-relic="twinDial"]').click({timeout:12000});
-  await battle.locator('[data-relic-pick="0"]').click({timeout:12000});
-  await battle.locator('[data-relic-pick="0"]').click({timeout:12000});
+  // The battle page re-renders every frame under tactical pause, so a mouse click can wait forever for the button to be
+  // "stable": wait for each button, then fire its own click (what the player's click does).
+  const press=async selector=>{const b=battle.locator(selector).first();await b.waitFor({state:'visible',timeout:12000});await b.evaluate(el=>el.click());};
+  await press('#battleRelics');
+  await press('[data-use-relic="twinDial"]');
+  await press('[data-relic-pick="0"]');
+  await press('[data-relic-pick="0"]');
   assert(await board.evaluate(()=>planning.actions.at(-1)?.method==='useRelic'&&
    game.p[0].board[0].readyAt-game.now===13&&game.p[0].board[1].readyAt-game.now===7&&
    planning.live.p[0].board[0].readyAt-planning.live.now===10));

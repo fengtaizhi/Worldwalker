@@ -94,6 +94,8 @@ class RulesBridge extends godot.Node {
       case "ability_pick": ctl.abilityPick(c.source, c.n); break;
       case "choice_pick": ctl.choicePick(c.id); break;
       case "trigger_pick": return ctl.triggerPick(c.ids || [], !!c.skip);
+      // Returns JSON {blocked: [ids], note}: rows to grey out for the current checks (no state change).
+      case "trigger_blocked": return JSON.stringify(ctl.triggerBlocked((c.ids || []).map(Number)));
       case "recall_pick": ctl.recallPick(c.id); break;
       case "recycle_pick": ctl.recyclePick(c.id); break;
       case "picker_choose": ctl.pickerChoose(c.value); break;

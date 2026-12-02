@@ -1,0 +1,226 @@
+[
+  {
+    "id": "shadow_boundary_ledger",
+    "name": "封山巡查簿",
+    "theme": "树影·软延迟",
+    "tier": "早期",
+    "cards": [
+      "recorder",
+      "patrol",
+      "delaynote",
+      "edict",
+      "archive",
+      "shell"
+    ],
+    "combo": "影尺执录者检索封条或裁定，巡痕使在敌方回合拖慢新入场的怪物。敌方场上空着时，封条和迟滞裁定改为伏期，让敌方下一只入场的怪物本回合无法完成部署；残式回录回收用过的封条。",
+    "risk": "伏期只拦下一只怪物，且到敌方回合结束失效；敌方场上有怪物时封条仍按原效果延后攻击，不会伏期。"
+  },
+  {
+    "id": "shadow_last_watch",
+    "name": "静哨交接",
+    "theme": "树影·护送与减压",
+    "tier": "早期",
+    "cards": [
+      "scribe",
+      "ceasefire",
+      "delaynote",
+      "borrowed",
+      "shell",
+      "lantern"
+    ],
+    "combo": "校律书记在己方效果拖慢敌方时回血，空壳载体和持灯者稳住场面。三息挪借与封条在敌方没有目标时改为伏期；止戈界幕结算后留在墓地，等敌方宣告攻击时取消关键一击。",
+    "risk": "墓地取消攻击要除外两张魔法，只能针对已经宣告的一击；三息挪借有目标时会先拖慢自己的一张树影魔法。"
+  },
+  {
+    "id": "shadow_borrowed_signal",
+    "name": "借时传令",
+    "theme": "树影·双向改时",
+    "tier": "中期",
+    "cards": [
+      "borrowed",
+      "delaynote",
+      "seal",
+      "recorder",
+      "filament",
+      "evacuate"
+    ],
+    "combo": "先铺终刻封缄或封条，再由三息挪借牺牲己方完成时间换取敌方延迟。用牵丝微灵把剩余时间最长的牌拉回可用窗口，来不及时用紧急撤离止损。",
+    "risk": "通常先评估所选魔法还能否赶在截止前落地。加速和撤退各只带一张。"
+  },
+  {
+    "id": "shadow_redrawn_route",
+    "name": "改签撤路",
+    "theme": "树影·有限重部署",
+    "tier": "后期",
+    "cards": [
+      "scribe",
+      "rewinder",
+      "recorder",
+      "delaynote",
+      "lantern",
+      "fracture"
+    ],
+    "combo": "先让持灯者补牌、影尺执录者备好封条，再选一只值得打乱的敌怪重入部署。返式执行官需要另外一张场上树影牌支付除外。",
+    "risk": "两个重部署来源各一张，避免复刻多份。不要同时把停止攻击和回合末除外当作默认收益。"
+  },
+  {
+    "id": "shadow_ledger_reopened",
+    "name": "封档复查",
+    "theme": "树影·回收与保全",
+    "tier": "中期",
+    "cards": [
+      "recorder",
+      "archive",
+      "delaynote",
+      "seal",
+      "traveler",
+      "weaveloom"
+    ],
+    "combo": "执录者先登场，再让封条等魔法正常结算积攒刻度。临近截止时通过旅人提前结算一项重要效果，或保留刻度将尚在部署的树影魔法带回手牌。",
+    "risk": "回收与保护各有区域和刻度条件。交掉执录者会丢失已积累的刻度。"
+  },
+  {
+    "id": "shadow_crossing_evidence",
+    "name": "越线取证",
+    "theme": "树影·攻击预告",
+    "tier": "中期",
+    "cards": [
+      "arbiter",
+      "rewinder",
+      "ceasefire",
+      "delaynote",
+      "seal",
+      "shell"
+    ],
+    "combo": "终刻封缄和止戈界幕延后敌方已登场怪物的攻击，返式执行官让一只敌怪以15秒重新部署。敌方场上空着时，封缄、封条和裁定官改为伏期；被伏期拦下的怪物在回合结束超时，裁定官借此加攻。",
+    "risk": "返式执行官要除外一张己方场上树影牌作代价；裁定官部署10秒，太晚下会赶不上本回合的伏期。"
+  },
+  {
+    "id": "shadow_deadline_verdict",
+    "name": "封山前的裁定",
+    "theme": "树影·截止线",
+    "tier": "后期",
+    "cards": [
+      "patrol",
+      "edict",
+      "arbiter",
+      "meshling",
+      "mend",
+      "evacuate"
+    ],
+    "combo": "巡痕使检索迟滞裁定，等待对方投入来不及完成的部署。裁定官负责最后一次有限干预，并把造成的除外转成身材或回收。织线幼灵和撤离用于自保。",
+    "risk": "尾段延迟能把投入变成直接除外。建议限精英奖励，并避免与其他控制包连续发放。"
+  },
+  {
+    "id": "arms_first_fitting",
+    "name": "第一副重装",
+    "theme": "赤脉与武装·首装",
+    "tier": "早期",
+    "cards": [
+      "bloodkindlevanguard",
+      "brokencragguard",
+      "temperedsteelblade",
+      "unquenchedblade",
+      "temperedsteelshield",
+      "bloodtax"
+    ],
+    "combo": "未淬的胚刃登场时找一件武装，本身就是五攻宿主；先锋或护卫燃脉后也能达到五攻。钢剑和钢盾分给两名宿主，血税官再给攻击者加两攻。",
+    "risk": "两件装备都需要五攻宿主，燃脉要付生命。早期档是赤脉与武装开放后的早期。"
+  },
+  {
+    "id": "arms_shield_delivery",
+    "name": "护盾过隘",
+    "theme": "赤脉与武装·保住前线",
+    "tier": "中期",
+    "cards": [
+      "brokencragguard",
+      "siegewalker",
+      "temperedsteelshield",
+      "unquenchedblade",
+      "bloodkindlevanguard",
+      "challengebanner"
+    ],
+    "combo": "破城者凭基础攻击达标，胚刃登场即可检索武装；护卫燃脉也能较早接盾。决斗战旗把对手的攻击引到持盾的宿主身上。",
+    "risk": "只发一面护盾且占用一格。慢速宿主在盾完成前可能被拆。"
+  },
+  {
+    "id": "arms_blood_debt_repaid",
+    "name": "还血一程",
+    "theme": "赤脉与武装·低血逆转",
+    "tier": "中期",
+    "cards": [
+      "bloodkindlevanguard",
+      "brokencragguard",
+      "siphonblade",
+      "temperedsteelshield",
+      "unquenchedblade",
+      "bloodtax"
+    ],
+    "combo": "血量下降时让汲生刃随宿主完成攻击回血，或用钢盾降低保场风险。胚刃提供稳定的五攻宿主，血税官在低血时补牌。决定是在15点附近先抽空补血，还是把这一段血量转换成一次武装进攻。",
+    "risk": "己方角色生命超过15时汲生刃送墓；血税官与燃脉都要付生命，注意别把自己送进斩杀线。"
+  },
+  {
+    "id": "arms_banners_at_gate",
+    "name": "阵旗挡路",
+    "theme": "赤脉与武装·指定前线",
+    "tier": "后期",
+    "cards": [
+      "bloodkindlevanguard",
+      "brokencragguard",
+      "challengebanner",
+      "temperedsteelshield",
+      "siegewalker",
+      "unquenchedblade"
+    ],
+    "combo": "破城者或胚刃作为宿主，先准备挡招再立战旗，把对手的下一次攻击引到它身上，钢盾减轻这一击。先锋燃脉可作为第二名宿主。",
+    "risk": "战旗仅一张，只限制新的攻击宣告。不要与同关其他整回合禁攻包同时发。"
+  },
+  {
+    "id": "arms_borrowed_parade",
+    "name": "借甲出阵",
+    "theme": "赤脉与武装·限时冠军",
+    "tier": "后期",
+    "cards": [
+      "armschampion",
+      "brokencragguard",
+      "temperedsteelblade",
+      "temperedsteelshield",
+      "traveler",
+      "bloodkindlevanguard"
+    ],
+    "combo": "以旅人温和加速冠军，再让一件武装绑定，衔接冠军从牌组部署其余装备的效果。燃脉先锋在冠军登场前顶住前线。",
+    "risk": "冠军部署时间长，早期要先靠先锋和护卫站场。只放两件武装，且不给可反复抽牌的军徽。"
+  },
+  {
+    "id": "arms_unquenched_blade",
+    "name": "未淬的胚刃",
+    "theme": "武装",
+    "tier": "中期",
+    "cards": [
+      "unquenchedblade",
+      "temperedsteelblade",
+      "temperedsteelshield",
+      "brokencragguard",
+      "bloodkindlevanguard",
+      "siegewalker"
+    ],
+    "combo": "未淬的胚刃四秒登场即可检索一张武装；燃脉先锋和断岩护卫用生命把攻击推到五，负钟破城者本身就能直接装备。",
+    "risk": "胚刃只有两点生命，检索后还会再掉一点；先手、护盾或决斗战旗才能让它活到武装结算。"
+  },
+  {
+    "id": "arms_blood_tax",
+    "name": "血税官",
+    "theme": "赤脉战团",
+    "tier": "中期",
+    "cards": [
+      "bloodtax",
+      "bloodkindlevanguard",
+      "brokencragguard",
+      "challengebanner",
+      "temperedsteelshield",
+      "unquenchedblade"
+    ],
+    "combo": "血税官每回合用三点生命给另一只怪物加两攻；燃脉先锋、断岩护卫和未淬的胚刃负责铺出可攻击的宿主，决斗战旗与钢盾保护投资。",
+    "risk": "血税官自己血量不高，反复支付会进入敌方直攻线；生命低于十五时它才补一张，别为了抽牌先把自己打到危险线。"
+  }
+]

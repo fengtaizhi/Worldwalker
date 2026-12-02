@@ -1,0 +1,105 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": null,
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.28804347826086957,
+   "burnPerGame": 13.24,
+   "hpLeftOnWin": 27.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "v2:星轨前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.49728260869565216,
+   "burnPerGame": 18.83,
+   "hpLeftOnWin": 30.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "v2:初次测轨",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.31521739130434784,
+   "burnPerGame": 13.8,
+   "hpLeftOnWin": 29.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "v2:合轨夜观",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.39945652173913043,
+   "burnPerGame": 16.32,
+   "hpLeftOnWin": 29.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "v2:长周期观测",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.33967391304347827,
+   "burnPerGame": 15.43,
+   "hpLeftOnWin": 28.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "v2:坠星之夜",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.30978260869565216,
+   "burnPerGame": 14.84,
+   "hpLeftOnWin": 31.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "v3:星轨前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5461956521739131,
+   "burnPerGame": 20.57,
+   "hpLeftOnWin": 30.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "v3:初次测轨",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.31521739130434784,
+   "burnPerGame": 13.8,
+   "hpLeftOnWin": 29.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "v3:合轨夜观",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.45108695652173914,
+   "burnPerGame": 18.1,
+   "hpLeftOnWin": 29.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "v3:长周期观测",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.33967391304347827,
+   "burnPerGame": 15.43,
+   "hpLeftOnWin": 28.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "v3:坠星之夜",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.30978260869565216,
+   "burnPerGame": 14.84,
+   "hpLeftOnWin": 31.4,
+   "tideCasts": {}
+  }
+ ]
+}

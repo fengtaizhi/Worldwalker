@@ -74,12 +74,15 @@
     "First Orbit Reading",
     "Night Watch for a Conjunction",
     "Long-Cycle Observation",
-    "Night of the Falling Star"
+    "Night of the Falling Star",
+    "Orbits Out of Phase"
   ],
   "tide": [
     "First Reading",
     "Ebb Watch",
     "Full Tide Call",
-    "Full Tide Verdict"
+    "Full Tide Verdict",
+    "Rewriting the Tide",
+    "Marks on the Shore"
   ]
 }

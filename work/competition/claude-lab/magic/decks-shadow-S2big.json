@@ -1,0 +1,96 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": "magic/patch-shadow-big.json",
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.266304347826087,
+   "burnPerGame": 12.68,
+   "hpLeftOnWin": 23.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "封山巡查簿",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22554347826086957,
+   "burnPerGame": 11.04,
+   "hpLeftOnWin": 25.3,
+   "tideCasts": {}
+  },
+  {
+   "label": "静哨交接",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23369565217391305,
+   "burnPerGame": 10.71,
+   "hpLeftOnWin": 26.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "借时传令",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.20652173913043478,
+   "burnPerGame": 10.37,
+   "hpLeftOnWin": 27.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "改签撤路",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.27445652173913043,
+   "burnPerGame": 12.98,
+   "hpLeftOnWin": 25,
+   "tideCasts": {}
+  },
+  {
+   "label": "封档复查",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23641304347826086,
+   "burnPerGame": 11.42,
+   "hpLeftOnWin": 25.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "越线取证",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.20652173913043478,
+   "burnPerGame": 10.11,
+   "hpLeftOnWin": 24.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "封山前的裁定",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2717391304347826,
+   "burnPerGame": 12.4,
+   "hpLeftOnWin": 26.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.2391304347826087,
+   "burnPerGame": 11.06,
+   "hpLeftOnWin": 26.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "全部七包",
+   "deck": 72,
+   "n": 368,
+   "rate": 0.1358695652173913,
+   "burnPerGame": 6.86,
+   "hpLeftOnWin": 21.9,
+   "tideCasts": {}
+  }
+ ]
+}

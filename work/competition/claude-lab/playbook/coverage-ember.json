@@ -1,0 +1,284 @@
+{
+ "faction": "ember",
+ "pool": 34,
+ "lines": 27,
+ "cardsCovered": 34,
+ "uncoveredCards": [],
+ "edges": 376,
+ "edgesCovered": 376,
+ "edgesJudged": 0,
+ "generic": [
+  "grave",
+  "banish"
+ ],
+ "genericPayoffsMissing": {
+  "grave": [],
+  "banish": []
+ },
+ "openEdges": [],
+ "roles": {
+  "amulet": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": []
+  },
+  "ashdraw": {
+   "prov": [
+    "grave",
+    "banish",
+    "damage"
+   ],
+   "pay": [
+    "grave",
+    "banish"
+   ]
+  },
+  "ashharvester": {
+   "prov": [
+    "banish"
+   ],
+   "pay": [
+    "grave",
+    "banish",
+    "speed"
+   ]
+  },
+  "ashvessel": {
+   "prov": [
+    "grave",
+    "banish",
+    "speed"
+   ],
+   "pay": [
+    "grave",
+    "banish"
+   ]
+  },
+  "borrowedshape": {
+   "prov": [
+    "bounce"
+   ],
+   "pay": []
+  },
+  "broker": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "cinderkeeper": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "deckindex": {
+   "prov": [
+    "grave"
+   ],
+   "pay": []
+  },
+  "demon": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": [
+    "speed"
+   ]
+  },
+  "echo": {
+   "prov": [
+    "grave"
+   ],
+   "pay": []
+  },
+  "ember": {
+   "prov": [
+    "grave",
+    "damage"
+   ],
+   "pay": []
+  },
+  "emptyinvitation": {
+   "prov": [
+    "grave"
+   ],
+   "pay": []
+  },
+  "finalverse": {
+   "prov": [
+    "grave",
+    "damage"
+   ],
+   "pay": []
+  },
+  "furnace": {
+   "prov": [
+    "grave",
+    "damage",
+    "speed"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "guard": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "hell": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "imp": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "keepbreath": {
+   "prov": [
+    "bounce",
+    "banish"
+   ],
+   "pay": [
+    "banish"
+   ]
+  },
+  "lantern": {
+   "prov": [],
+   "pay": []
+  },
+  "lastchair": {
+   "prov": [
+    "bounce",
+    "banish"
+   ],
+   "pay": [
+    "banish"
+   ]
+  },
+  "lingeringchant": {
+   "prov": [
+    "banish"
+   ],
+   "pay": [
+    "banish"
+   ]
+  },
+  "mend": {
+   "prov": [],
+   "pay": []
+  },
+  "misnamedwitness": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "namescribe": {
+   "prov": [],
+   "pay": []
+  },
+  "pulse": {
+   "prov": [
+    "damage"
+   ],
+   "pay": []
+  },
+  "rebirth": {
+   "prov": [
+    "grave",
+    "banish",
+    "search"
+   ],
+   "pay": []
+  },
+  "recall": {
+   "prov": [
+    "grave",
+    "bounce",
+    "banish"
+   ],
+   "pay": []
+  },
+  "reignite": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": [
+    "grave",
+    "banish"
+   ]
+  },
+  "reverseseating": {
+   "prov": [
+    "banish"
+   ],
+   "pay": [
+    "banish"
+   ]
+  },
+  "ritual": {
+   "prov": [
+    "grave",
+    "search"
+   ],
+   "pay": []
+  },
+  "sacrifice": {
+   "prov": [
+    "grave",
+    "banish",
+    "damage",
+    "search"
+   ],
+   "pay": []
+  },
+  "soulkiln": {
+   "prov": [
+    "grave"
+   ],
+   "pay": [
+    "grave"
+   ]
+  },
+  "thresholdkeeper": {
+   "prov": [
+    "banish"
+   ],
+   "pay": []
+  },
+  "unansweredseat": {
+   "prov": [
+    "grave",
+    "banish"
+   ],
+   "pay": [
+    "grave"
+   ]
+  }
+ }
+}

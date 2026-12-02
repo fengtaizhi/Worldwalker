@@ -1,0 +1,1 @@
+[["['startHp','我方初始生命 / 上限',36,", "['startHp','我方初始生命 / 上限',72,"], ["['restHeal','回复地点治疗量',14,", "['restHeal','回复地点治疗量',28,"], ["(n.type==='boss'?44:n.type==='elite'?34:n.faction==='time'||n.depth===0?20:28)", "(n.type==='boss'?88:n.type==='elite'?68:n.faction==='time'||n.depth===0?40:56)"]]

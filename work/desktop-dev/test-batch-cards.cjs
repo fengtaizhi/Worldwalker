@@ -39,7 +39,7 @@ const pick = (g, code, value) => {
 assert.equal(CARDS.lineweaver.faction, 'weave');
 assert.equal(CARDS.frozenline.duration, 12);
 assert.equal(CARDS.unquenchedblade.atk, 5);
-assert.equal(CARDS.unquenchedblade.hp, 2);
+assert.equal(CARDS.unquenchedblade.hp, 3); // full-buff 2026-11-28: 2→3
 assert.equal(CARDS.bloodtax.deploy, 4);
 assert.equal(CARDS.rollcall.deploy, 3);
 
@@ -107,7 +107,7 @@ assert.equal(CARDS.rollcall.deploy, 3);
   const unit = play(g, 'unquenchedblade');
   pick(g, 'batchUnquenched', arms);
   assert(g.p[0].hand.includes(arms));
-  assert.equal(unit.hp, 1);
+  assert.equal(unit.hp, CARDS.unquenchedblade.hp - 1);
 }
 
 {

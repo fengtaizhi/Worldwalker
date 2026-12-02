@@ -1,0 +1,237 @@
+{
+ "lines": [
+  {
+   "id": "vessel-harvester-clock",
+   "name": "容器喂收割者",
+   "goal": "value",
+   "when": {
+    "hand": [
+     "ashvessel",
+     "ashharvester"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "none",
+     "note": "先部署容器"
+    },
+    {
+     "do": "play",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "再部署收割者"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "grave:ashvessel",
+     "note": "容器入墓除外自身，回收烬契魔法"
+    },
+    {
+     "do": "ability",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "收割者登场回卡组底涨攻回血"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "容器未进墓地"
+   ],
+   "covers": [
+    "ashvessel|ashharvester"
+   ]
+  },
+  {
+   "id": "furnace-harvester-burn",
+   "name": "熔炉收割烧血",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "furnace",
+     "ashharvester"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "先部署熔炉"
+    },
+    {
+     "do": "play",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "再部署收割者"
+    },
+    {
+     "do": "ability",
+     "card": "ashharvester",
+     "n": 1,
+     "target": "none",
+     "note": "收割者登场回卡组底涨攻"
+    },
+    {
+     "do": "wait",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "怪物入墓时熔炉烧1"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 1,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "熔炉被破坏"
+   ],
+   "covers": [
+    "furnace|ashharvester"
+   ]
+  },
+  {
+   "id": "vessel-demon-clock",
+   "name": "容器催执仪",
+   "goal": "tempo",
+   "when": {
+    "hand": [
+     "ashvessel",
+     "demon"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "none",
+     "note": "先部署容器"
+    },
+    {
+     "do": "play",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "再部署执仪者"
+    },
+    {
+     "do": "ability",
+     "card": "ashvessel",
+     "n": 1,
+     "target": "grave:ashvessel",
+     "note": "容器入墓除外自身，减最长部署2秒"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 0,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "容器未进墓地"
+   ],
+   "covers": [
+    "ashvessel|demon"
+   ]
+  },
+  {
+   "id": "furnace-demon-burn",
+   "name": "熔炉执仪连烧",
+   "goal": "burn",
+   "when": {
+    "hand": [
+     "furnace",
+     "demon"
+    ],
+    "board": [],
+    "grave": [],
+    "deck": [],
+    "enemyUnitsAtLeast": 0,
+    "enemyHpAtMost": 99,
+    "myHpAtMost": 99,
+    "myTurn": true
+   },
+   "steps": [
+    {
+     "do": "play",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "先部署熔炉"
+    },
+    {
+     "do": "play",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "再部署执仪者"
+    },
+    {
+     "do": "ability",
+     "card": "demon",
+     "n": 1,
+     "target": "none",
+     "note": "执仪送墓自身造成攻+血伤害"
+    },
+    {
+     "do": "wait",
+     "card": "furnace",
+     "n": 1,
+     "target": "none",
+     "note": "执仪入墓触发熔炉烧1"
+    }
+   ],
+   "payoff": {
+    "heroDamage": 11,
+    "enemyUnitsRemoved": 0,
+    "cardsDrawn": 0,
+    "turnsProtected": 0
+   },
+   "abortIf": [
+    "执仪未登场"
+   ],
+   "covers": [
+    "furnace|demon"
+   ]
+  }
+ ]
+}

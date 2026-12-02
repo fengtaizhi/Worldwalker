@@ -1,0 +1,267 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": null,
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.28804347826086957,
+   "burnPerGame": 13.24,
+   "hpLeftOnWin": 27.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:林口交班",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.33695652173913043,
+   "burnPerGame": 14,
+   "hpLeftOnWin": 28,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:林口交班",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3967391304347826,
+   "burnPerGame": 15.6,
+   "hpLeftOnWin": 26.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:河谷值哨",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.28532608695652173,
+   "burnPerGame": 12.77,
+   "hpLeftOnWin": 29.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:河谷值哨",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3125,
+   "burnPerGame": 13.44,
+   "hpLeftOnWin": 29.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:短号传令",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2608695652173913,
+   "burnPerGame": 12.12,
+   "hpLeftOnWin": 30.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:短号传令",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.33967391304347827,
+   "burnPerGame": 14.58,
+   "hpLeftOnWin": 29.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:伤员签收册",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22282608695652173,
+   "burnPerGame": 10.65,
+   "hpLeftOnWin": 31.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:伤员签收册",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3804347826086957,
+   "burnPerGame": 16.08,
+   "hpLeftOnWin": 27.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:封哨守夜",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.25815217391304346,
+   "burnPerGame": 12.29,
+   "hpLeftOnWin": 30.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:封哨守夜",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.34782608695652173,
+   "burnPerGame": 14.28,
+   "hpLeftOnWin": 29.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:关口疏散线",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.21467391304347827,
+   "burnPerGame": 10.74,
+   "hpLeftOnWin": 31.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:关口疏散线",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23097826086956522,
+   "burnPerGame": 11.06,
+   "hpLeftOnWin": 31.2,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:第二班旗手",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.23097826086956522,
+   "burnPerGame": 10.96,
+   "hpLeftOnWin": 30.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:第二班旗手",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2798913043478261,
+   "burnPerGame": 13.5,
+   "hpLeftOnWin": 28.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:雪崩警报",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.21739130434782608,
+   "burnPerGame": 13.2,
+   "hpLeftOnWin": 28.6,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:雪崩警报",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.25271739130434784,
+   "burnPerGame": 13.9,
+   "hpLeftOnWin": 28.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:背风后勤站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.21467391304347827,
+   "burnPerGame": 10.61,
+   "hpLeftOnWin": 31.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:背风后勤站",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3342391304347826,
+   "burnPerGame": 13.92,
+   "hpLeftOnWin": 29,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:矮墙后三声号",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.2554347826086957,
+   "burnPerGame": 12.49,
+   "hpLeftOnWin": 29.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:矮墙后三声号",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.28532608695652173,
+   "burnPerGame": 13.44,
+   "hpLeftOnWin": 30.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:冻伤清算",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.25271739130434784,
+   "burnPerGame": 11.96,
+   "hpLeftOnWin": 29.4,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:冻伤清算",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.25815217391304346,
+   "burnPerGame": 11.94,
+   "hpLeftOnWin": 29.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:铁脉后卫",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.22282608695652173,
+   "burnPerGame": 11.14,
+   "hpLeftOnWin": 31,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:铁脉后卫",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.28804347826086957,
+   "burnPerGame": 12.45,
+   "hpLeftOnWin": 29.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:最后一趟交接",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.3125,
+   "burnPerGame": 13.92,
+   "hpLeftOnWin": 29.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:最后一趟交接",
+   "deck": 36,
+   "n": 368,
+   "rate": 0.36684782608695654,
+   "burnPerGame": 15.01,
+   "hpLeftOnWin": 27.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "旧:前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.32608695652173914,
+   "burnPerGame": 12.86,
+   "hpLeftOnWin": 27.7,
+   "tideCasts": {}
+  },
+  {
+   "label": "新:前四包",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5190217391304348,
+   "burnPerGame": 18.03,
+   "hpLeftOnWin": 28.1,
+   "tideCasts": {}
+  }
+ ]
+}

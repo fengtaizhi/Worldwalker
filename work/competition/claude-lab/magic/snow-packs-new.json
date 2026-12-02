@@ -1,0 +1,106 @@
+{
+ "snow_outpost_handover": [
+  "vanguard",
+  "relief",
+  "relayrider",
+  "medic",
+  "rearguard",
+  "bulwark"
+ ],
+ "snow_valley_watch": [
+  "rearguard",
+  "relayrider",
+  "medic",
+  "quartermaster",
+  "relief",
+  "lantern"
+ ],
+ "snow_short_horn_correspondence": [
+  "relief",
+  "vanguard",
+  "quartermaster",
+  "snowlinecourier",
+  "medic",
+  "bulwark"
+ ],
+ "snow_first_aid_registry": [
+  "casualtyroll",
+  "rearguard",
+  "medic",
+  "relief",
+  "vanguard",
+  "quartermaster"
+ ],
+ "snow_keep_watch": [
+  "bulwark",
+  "rearguard",
+  "medic",
+  "relief",
+  "quartermaster",
+  "mend"
+ ],
+ "snow_pass_evacuation": [
+  "leaveposition",
+  "rearguard",
+  "snowlinecourier",
+  "medic",
+  "relayrider",
+  "relief"
+ ],
+ "snow_second_watch": [
+  "rallyhorn",
+  "snowlinecourier",
+  "quartermaster",
+  "relayrider",
+  "vanguard",
+  "rearguard"
+ ],
+ "snow_avalanche_window": [
+  "avalanche",
+  "slopesurveyor",
+  "relayrider",
+  "relief",
+  "medic",
+  "rearguard"
+ ],
+ "snow_logistics_hub": [
+  "command",
+  "vanguard",
+  "relief",
+  "lastsupply",
+  "relayrider",
+  "snowlinecourier"
+ ],
+ "snow_rally_behind_wall": [
+  "rallyhorn",
+  "rearguard",
+  "quartermaster",
+  "bulwark",
+  "relayrider",
+  "relief"
+ ],
+ "snow_frostline_clearance": [
+  "sinkline",
+  "casualtyroll",
+  "medic",
+  "rearguard",
+  "relayrider",
+  "relief"
+ ],
+ "snow_iron_blood_watch": [
+  "vigorinscription",
+  "veteran",
+  "rearguard",
+  "relayrider",
+  "bulwark",
+  "medic"
+ ],
+ "snow_last_convoy": [
+  "lastsupply",
+  "vanguard",
+  "relief",
+  "medic",
+  "leafcourier",
+  "rearguard"
+ ]
+}

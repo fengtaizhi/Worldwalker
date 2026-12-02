@@ -32,8 +32,11 @@ async function main(){
     return {attacker:attacker.id,defender:defender?.id};
    },{owner,blocker,paused});
   }
+  // The board is re-rendered every frame, so the element found by the locator can be replaced before its box is read
+  // (boundingBox() then returns null). Retry a few frames before failing.
   const center=async selector=>{
-   const box=await view.locator(selector).boundingBox();
+   let box=null;
+   for(let i=0;i<10&&!box;i++){box=await view.locator(selector).boundingBox().catch(()=>null);if(!box)await page.waitForTimeout(50);}
    assert(box,selector);
    return [box.x+box.width/2,box.y+box.height/2];
   };

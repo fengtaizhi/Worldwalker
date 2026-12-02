@@ -1,0 +1,78 @@
+[
+ [
+  "flowcall: ['涨潮号', 'Flow Call', 4, null,",
+  "flowcall: ['涨潮号', 'Flow Call', 3, null,"
+ ],
+ [
+  "doubletide: ['双潮', 'Double Tide', 5, 15,",
+  "doubletide: ['双潮', 'Double Tide', 3, 15,"
+ ],
+ [
+  "tidetable: ['潮汐表', 'Tide Table', 4, 12,",
+  "tidetable: ['潮汐表', 'Tide Table', 2, 12,"
+ ],
+ [
+  "apply: (g, c, u, t) => g.damage(t, c.data.mode === 'flow' ? 2 : 4)",
+  "apply: (g, c, u, t) => g.damage(t, c.data.mode === 'flow' ? 3 : 5)"
+ ],
+ [
+  "const damage = c.data.mode === 'flow' ? 2 : 4;",
+  "const damage = c.data.mode === 'flow' ? 3 : 5;"
+ ],
+ [
+  "const damage = mode === 'ebb' ? 4 : 2;",
+  "const damage = mode === 'ebb' ? 5 : 3;"
+ ],
+ [
+  "if (c.data.mode === 'flow') buffAtk(g, t, 2);\n    else t.tideWindup = (t.tideWindup || 0) + 0.5;",
+  "if (c.data.mode === 'flow') buffAtk(g, t, 3);\n    else t.tideWindup = (t.tideWindup || 0) + 0.7;"
+ ],
+ [
+  "if (c.data.mode === 'flow') buffAtk(g, t, 2);\n    else { t.tideWindup = (t.tideWindup || 0) + 0.5; t.tideDrawOnHit = 1; }",
+  "if (c.data.mode === 'flow') buffAtk(g, t, 3);\n    else { t.tideWindup = (t.tideWindup || 0) + 0.7; t.tideDrawOnHit = 1; }"
+ ],
+ [
+  "g.damage(g.p[1 - o], 2 * x);",
+  "g.damage(g.p[1 - o], 2 * x + 2);"
+ ],
+ [
+  "const damage = 2 * (accumulated + ebbBefore(this, o, at) + 1);",
+  "const damage = 2 * (accumulated + ebbBefore(this, o, at) + 1) + 2;"
+ ],
+ [
+  "return { score: damage >= 6 && gap <= wait ? 24 : -100 };",
+  "return { score: damage >= 4 && gap <= wait ? 24 : -100 };"
+ ],
+ [
+  "case 'ebbhaul': return offer(g, u, 'tideHaul', { mode });",
+  "case 'ebbhaul': { const c = offer(g, u, 'tideHaul', { mode }); if (!c) g.draw(o); return c; }"
+ ],
+ [
+  "if (mode === 'flow') return offer(g, u, 'tideHandDown');\n    return offer(g, u, 'tideGrave');",
+  "if (mode === 'flow') { g.draw(o); return null; }\n    return offer(g, u, 'tideGrave');"
+ ],
+ [
+  "t.tideNextDiscount = (t.tideNextDiscount || 0) + 3;",
+  "t.tideNextDiscount = (t.tideNextDiscount || 0) + 4;"
+ ],
+ [
+  "return offer(g, u, 'tideBuff', { amount: 1 });",
+  "return offer(g, u, 'tideBuff', { amount: 2 });"
+ ],
+ [
+  "if (c.data.mode === 'flow') t.readyAt += 3;\n    else t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 2;",
+  "if (c.data.mode === 'flow') t.readyAt += 4;\n    else t.tideWindupPenalty = (t.tideWindupPenalty || 0) + 3;"
+ ],
+ [
+  "t.readyAt = Math.max(g.now, t.readyAt - 2); else t.readyAt += 2;",
+  "t.readyAt = Math.max(g.now, t.readyAt - 3); else t.readyAt += 3;"
+ ],
+ [
+  "x.tideMode === 'flow').length;",
+  "x.tideMode === 'flow').length * 2;"
+ ],
+ [
+  "x.tideMode === 'ebb')) addShield(g, u, 1);",
+  "x.tideMode === 'ebb')) addShield(g, u, 2);"
+ ]
+]

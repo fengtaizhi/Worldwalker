@@ -1,0 +1,389 @@
+{
+ "starter": {
+  "packs": []
+ },
+ "旧:初次测轨": {
+  "packs": [
+   [
+    "orbitapprentice",
+    "orbitwatch",
+    "orbitscribe",
+    "eccentricring",
+    "dephase",
+    "stalledastrolabe"
+   ]
+  ]
+ },
+ "新:初次测轨": {
+  "packs": [
+   [
+    "orbitapprentice",
+    "orbitwatch",
+    "orbitscribe",
+    "companionstar",
+    "offsetbeacon",
+    "eccentricring"
+   ]
+  ]
+ },
+ "旧:合轨夜观": {
+  "packs": [
+   [
+    "offsetbeacon",
+    "conjunctionofficer",
+    "companionstar",
+    "orbitwatch",
+    "orbitapprentice",
+    "aphelion"
+   ]
+  ]
+ },
+ "新:合轨夜观": {
+  "packs": [
+   [
+    "offsetbeacon",
+    "conjunctionofficer",
+    "companionstar",
+    "orbitwatch",
+    "orbitapprentice",
+    "ephemeriskeeper"
+   ]
+  ]
+ },
+ "旧:长周期观测": {
+  "packs": [
+   [
+    "longcyclecolossus",
+    "observatory",
+    "retrogradecomet",
+    "perihelionsentry",
+    "derail",
+    "orbitapprentice"
+   ]
+  ]
+ },
+ "新:长周期观测": {
+  "packs": [
+   [
+    "longcyclecolossus",
+    "observatory",
+    "retrogradecomet",
+    "perihelionsentry",
+    "orbitwatch",
+    "orbitapprentice"
+   ]
+  ]
+ },
+ "旧:坠星之夜": {
+  "packs": [
+   [
+    "fallingstar",
+    "armillary",
+    "ephemeriskeeper",
+    "orbitaltide",
+    "fixedchart",
+    "orbitwatch"
+   ]
+  ]
+ },
+ "新:坠星之夜": {
+  "packs": [
+   [
+    "fallingstar",
+    "armillary",
+    "ephemeriskeeper",
+    "conjunctionofficer",
+    "perihelionsentry",
+    "orbitwatch"
+   ]
+  ]
+ },
+ "旧:星轨前四包": {
+  "packs": [
+   [
+    "orbitapprentice",
+    "orbitwatch",
+    "orbitscribe",
+    "eccentricring",
+    "dephase",
+    "stalledastrolabe"
+   ],
+   [
+    "offsetbeacon",
+    "conjunctionofficer",
+    "companionstar",
+    "orbitwatch",
+    "orbitapprentice",
+    "aphelion"
+   ],
+   [
+    "longcyclecolossus",
+    "observatory",
+    "retrogradecomet",
+    "perihelionsentry",
+    "derail",
+    "orbitapprentice"
+   ],
+   [
+    "fallingstar",
+    "armillary",
+    "ephemeriskeeper",
+    "orbitaltide",
+    "fixedchart",
+    "orbitwatch"
+   ]
+  ]
+ },
+ "新:星轨前四包": {
+  "packs": [
+   [
+    "orbitapprentice",
+    "orbitwatch",
+    "orbitscribe",
+    "companionstar",
+    "offsetbeacon",
+    "eccentricring"
+   ],
+   [
+    "offsetbeacon",
+    "conjunctionofficer",
+    "companionstar",
+    "orbitwatch",
+    "orbitapprentice",
+    "ephemeriskeeper"
+   ],
+   [
+    "longcyclecolossus",
+    "observatory",
+    "retrogradecomet",
+    "perihelionsentry",
+    "orbitwatch",
+    "orbitapprentice"
+   ],
+   [
+    "fallingstar",
+    "armillary",
+    "ephemeriskeeper",
+    "conjunctionofficer",
+    "perihelionsentry",
+    "orbitwatch"
+   ]
+  ]
+ },
+ "旧:第一副重装": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "temperedsteelblade",
+    "filament",
+    "mend",
+    "shell"
+   ]
+  ]
+ },
+ "新:第一副重装": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "temperedsteelblade",
+    "unquenchedblade",
+    "temperedsteelshield",
+    "bloodtax"
+   ]
+  ]
+ },
+ "旧:护盾过隘": {
+  "packs": [
+   [
+    "brokencragguard",
+    "siegewalker",
+    "temperedsteelshield",
+    "pulse",
+    "mend",
+    "shell"
+   ]
+  ]
+ },
+ "新:护盾过隘": {
+  "packs": [
+   [
+    "brokencragguard",
+    "siegewalker",
+    "temperedsteelshield",
+    "unquenchedblade",
+    "bloodkindlevanguard",
+    "challengebanner"
+   ]
+  ]
+ },
+ "旧:还血一程": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "siphonblade",
+    "temperedsteelshield",
+    "warhunt",
+    "mend"
+   ]
+  ]
+ },
+ "新:还血一程": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "siphonblade",
+    "temperedsteelshield",
+    "unquenchedblade",
+    "bloodtax"
+   ]
+  ]
+ },
+ "旧:阵旗挡路": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "fracture",
+    "warhunt"
+   ]
+  ]
+ },
+ "新:阵旗挡路": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "siegewalker",
+    "unquenchedblade"
+   ]
+  ]
+ },
+ "旧:借甲出阵": {
+  "packs": [
+   [
+    "armschampion",
+    "brokencragguard",
+    "temperedsteelblade",
+    "temperedsteelshield",
+    "borrowedshape",
+    "traveler"
+   ]
+  ]
+ },
+ "新:借甲出阵": {
+  "packs": [
+   [
+    "armschampion",
+    "brokencragguard",
+    "temperedsteelblade",
+    "temperedsteelshield",
+    "tacticalinsignia",
+    "bloodkindlevanguard"
+   ]
+  ]
+ },
+ "旧:血税官": {
+  "packs": [
+   [
+    "bloodtax",
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "mend"
+   ]
+  ]
+ },
+ "新:血税官": {
+  "packs": [
+   [
+    "bloodtax",
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "unquenchedblade"
+   ]
+  ]
+ },
+ "旧:武装前四包": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "temperedsteelblade",
+    "filament",
+    "mend",
+    "shell"
+   ],
+   [
+    "brokencragguard",
+    "siegewalker",
+    "temperedsteelshield",
+    "pulse",
+    "mend",
+    "shell"
+   ],
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "siphonblade",
+    "temperedsteelshield",
+    "warhunt",
+    "mend"
+   ],
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "fracture",
+    "warhunt"
+   ]
+  ]
+ },
+ "新:武装前四包": {
+  "packs": [
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "temperedsteelblade",
+    "unquenchedblade",
+    "temperedsteelshield",
+    "bloodtax"
+   ],
+   [
+    "brokencragguard",
+    "siegewalker",
+    "temperedsteelshield",
+    "unquenchedblade",
+    "bloodkindlevanguard",
+    "challengebanner"
+   ],
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "siphonblade",
+    "temperedsteelshield",
+    "unquenchedblade",
+    "bloodtax"
+   ],
+   [
+    "bloodkindlevanguard",
+    "brokencragguard",
+    "challengebanner",
+    "temperedsteelshield",
+    "siegewalker",
+    "unquenchedblade"
+   ]
+  ]
+ }
+}

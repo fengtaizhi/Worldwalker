@@ -1,0 +1,222 @@
+[
+ {
+  "id": "mesh-first-aid",
+  "cards": [
+   "shell",
+   "weaveanchor",
+   "mend",
+   "lineweaver",
+   "leafcourier",
+   "knot"
+  ]
+ },
+ {
+  "id": "mesh-quickstart",
+  "cards": [
+   "meshling",
+   "filament",
+   "weaveanchor",
+   "knot",
+   "lineweaver",
+   "shell"
+  ]
+ },
+ {
+  "id": "mesh-pulse",
+  "cards": [
+   "spark",
+   "pulse",
+   "filament",
+   "knot",
+   "sundial",
+   "leafcourier"
+  ]
+ },
+ {
+  "id": "mesh-return",
+  "cards": [
+   "weaveseed",
+   "weaveanchor",
+   "weaveloom",
+   "monument",
+   "contract",
+   "wayfarer"
+  ]
+ },
+ {
+  "id": "mesh-shape",
+  "cards": [
+   "borrowedshape",
+   "shell",
+   "knot",
+   "weaveseed",
+   "understudy",
+   "lineweaver"
+  ]
+ },
+ {
+  "id": "mesh-fullwatch",
+  "cards": [
+   "fate",
+   "fullsupport",
+   "fullsortie",
+   "leafcourier",
+   "filament",
+   "weaveanchor"
+  ]
+ },
+ {
+  "id": "neutral-courier",
+  "cards": [
+   "courier",
+   "traveler",
+   "filament",
+   "evacuate",
+   "shell",
+   "leafcourier"
+  ]
+ },
+ {
+  "id": "neutral-watchline",
+  "cards": [
+   "nailedroad",
+   "warhunt",
+   "fracture",
+   "lantern",
+   "shell",
+   "understudy"
+  ]
+ },
+ {
+  "id": "neutral-sinkline",
+  "cards": [
+   "sinkline",
+   "sinkline",
+   "vanguard",
+   "shell",
+   "weaveanchor",
+   "wayfarer"
+  ]
+ },
+ {
+  "id": "neutral-line-exchange",
+  "cards": [
+   "leaveposition",
+   "leaveposition",
+   "relayrider",
+   "rearguard",
+   "shell",
+   "lantern"
+  ]
+ },
+ {
+  "id": "neutral-borrowed-clock",
+  "cards": [
+   "tomorrow",
+   "traveler",
+   "sundial",
+   "auroraimpact",
+   "knot",
+   "lantern"
+  ]
+ },
+ {
+  "id": "neutral-withdrawal",
+  "cards": [
+   "evacuate",
+   "evacuate",
+   "siegewalker",
+   "traveler",
+   "lantern",
+   "contract"
+  ]
+ },
+ {
+  "id": "neutral_understudy_relay",
+  "cards": [
+   "understudy",
+   "breaker",
+   "fullsortie",
+   "leafcourier",
+   "weaveanchor",
+   "lineweaver"
+  ]
+ },
+ {
+  "id": "neutral_splitbeat_breach",
+  "cards": [
+   "offbeat",
+   "auroraimpact",
+   "warhunt",
+   "nailedroad",
+   "shell",
+   "lantern"
+  ]
+ },
+ {
+  "id": "neutral_final_watch",
+  "cards": [
+   "finalverdict",
+   "shell",
+   "mend",
+   "rearguard",
+   "leaveposition",
+   "weaveseed"
+  ]
+ },
+ {
+  "id": "neutral_dual_tempo_marks",
+  "cards": [
+   "balanceinscription",
+   "hasteinscription",
+   "weaveanchor",
+   "knot",
+   "filament",
+   "fracture"
+  ]
+ },
+ {
+  "id": "neutral_edge_at_crossing",
+  "cards": [
+   "edgeinscription",
+   "leaveposition",
+   "knot",
+   "shell",
+   "rearguard",
+   "lantern"
+  ]
+ },
+ {
+  "id": "neutral_wayfarer_return",
+  "cards": [
+   "wayfarer",
+   "wayfarer",
+   "rebirth",
+   "guard",
+   "broker",
+   "shell"
+  ]
+ },
+ {
+  "id": "neutral_empty_board",
+  "cards": [
+   "emptyboard",
+   "fracture",
+   "lantern",
+   "traveler",
+   "broker",
+   "contract"
+  ]
+ },
+ {
+  "id": "weave_parallel_lines",
+  "cards": [
+   "lineweaver",
+   "filament",
+   "weaveanchor",
+   "knot",
+   "shell",
+   "leafcourier"
+  ]
+ }
+]

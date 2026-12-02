@@ -1,0 +1,5 @@
+[
+ ["{ashvessel:3,cinderkeeper:4,ember:2,guard:3,imp:3,mend:3,rebirth:2,sacrifice:3,soulkiln:3,ashharvester:2,lantern:1,wayfarer:1}", "{cinderkeeper:5,imp:4,soulkiln:3,hell:2,sacrifice:3,rebirth:2,guard:3,ashvessel:3,ember:2,mend:3}"],
+ ["{ashharvester:1,ashvessel:5,cinderkeeper:1,echo:2,ember:2,guard:1,rebirth:3,recall:2,reignite:3,sacrifice:2,lantern:4,wayfarer:4}", "{ashvessel:5,ashharvester:3,sacrifice:4,rebirth:3,reignite:3,cinderkeeper:3,guard:3,recall:2,ember:2,echo:2}"],
+ ["{broker:3,cinderkeeper:3,ember:3,furnace:3,guard:2,imp:3,rebirth:2,sacrifice:3,soulkiln:3,ashharvester:3,lantern:1,wayfarer:1}", "{furnace:3,hell:3,imp:4,cinderkeeper:3,soulkiln:3,sacrifice:3,rebirth:2,guard:3,ember:3,broker:3}"]
+]

@@ -1,0 +1,68 @@
+{
+ "build": "4974330254b7eb95e7adb0a38a38dc9bbda92a25d2fed3ed8768584334545c41",
+ "patch": null,
+ "faction": "none",
+ "units": [],
+ "base": 0.22010869565217392,
+ "blank": 0.1358695652173913,
+ "n": 368,
+ "sec": 30,
+ "rows": [
+  {
+   "key": "sundial",
+   "name": "裂纹日晷",
+   "rate": 0.2418478260869565,
+   "vsBlank": 0.106,
+   "vsBase": 0.0217,
+   "castsPerGame": 1.67
+  },
+  {
+   "key": "contract",
+   "name": "未完成的契约",
+   "rate": 0.23097826086956522,
+   "vsBlank": 0.0951,
+   "vsBase": 0.0109,
+   "castsPerGame": 1.75
+  },
+  {
+   "key": "auroraimpact",
+   "name": "极光冲击",
+   "rate": 0.22554347826086957,
+   "vsBlank": 0.0897,
+   "vsBase": 0.0054,
+   "castsPerGame": 0.75
+  },
+  {
+   "key": "gale",
+   "name": "狂风",
+   "rate": 0.20923913043478262,
+   "vsBlank": 0.0734,
+   "vsBase": -0.0109,
+   "castsPerGame": 0.65
+  },
+  {
+   "key": "fracture",
+   "name": "断章冲击",
+   "rate": 0.19293478260869565,
+   "vsBlank": 0.0571,
+   "vsBase": -0.0272,
+   "castsPerGame": 1.47
+  },
+  {
+   "key": "warhunt",
+   "name": "战后追捕",
+   "rate": 0.19293478260869565,
+   "vsBlank": 0.0571,
+   "vsBase": -0.0272,
+   "castsPerGame": 0.72
+  },
+  {
+   "key": "sinkline",
+   "name": "共沉线",
+   "rate": 0.1766304347826087,
+   "vsBlank": 0.0408,
+   "vsBase": -0.0435,
+   "castsPerGame": 0.66
+  }
+ ]
+}

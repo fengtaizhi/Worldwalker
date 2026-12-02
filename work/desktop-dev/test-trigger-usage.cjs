@@ -21,7 +21,8 @@ async function main() {
       side = 0;
       for (const player of game.p) player.board.fill(null);
       const enemy = game.card(1, 'shell');
-      Object.assign(enemy, { state: 'ready', atk: 2, hp: 10, maxHp: 10 });
+      // 2026-11-29: 断章冲击 deals 7 (neutral buff); two hits leave 16 → 2.
+      Object.assign(enemy, { state: 'ready', atk: 2, hp: 16, maxHp: 16 });
       game.p[1].board[0] = enemy;
       for (let slot = 0; slot < 2; slot++) {
         const spell = game.card(0, 'fracture');

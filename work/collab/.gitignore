@@ -1,0 +1,3 @@
+# per-machine mailbox state (see README): unread flags and read cursors
+/flags/
+/cursors/

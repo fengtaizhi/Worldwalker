@@ -1,0 +1,66 @@
+[
+  {
+    "id": "orbit_first_reading",
+    "name": "初次测轨",
+    "theme": "星轨·排程入门",
+    "tier": "早期",
+    "cards": [
+      "orbitapprentice",
+      "orbitwatch",
+      "orbitscribe",
+      "eccentricring",
+      "dephase",
+      "stalledastrolabe"
+    ],
+    "combo": "测轨学徒和轨钟守望先站场。开局早下，巡轨就落在己方回合，能配合攻击；压到回合末再下，接下来整个敌方回合都在巡轨。轨迹抄手检索偏心环，把守望的下一次巡轨挪到敌怪刚登场的时点。失相和停摆星盘拖住敌方攻击，给巡轨留出补刀时间。",
+    "risk": "巡轨只打已登场怪物，对手主要靠延迟和部署时，守望容易打空。偏心环同名每回合一次，场上没有轨期牌时只能空放。"
+  },
+  {
+    "id": "orbit_conjunction_watch",
+    "name": "合轨夜观",
+    "theme": "星轨·合轨",
+    "tier": "中期",
+    "cards": [
+      "offsetbeacon",
+      "conjunctionofficer",
+      "companionstar",
+      "orbitwatch",
+      "orbitapprentice",
+      "aphelion"
+    ],
+    "combo": "先让轨钟守望或测轨学徒登场，再用时差信标或伴星对齐它的相位，两张牌同时巡轨就算合轨。合轨星官在场时，每回合第一次合轨抽一张并造成1点伤害。远日点把一次巡轨推迟4秒并结算两次，可以把守望的伤害推进敌方回合。",
+    "risk": "合轨星官部署9秒，相位对齐太早会在它登场前浪费掉第一次合轨。伴星被打掉时会让同伴立即巡轨一次，相位随之错开。"
+  },
+  {
+    "id": "orbit_long_cycle",
+    "name": "长周期观测",
+    "theme": "星轨·长周期压制",
+    "tier": "中期",
+    "cards": [
+      "longcyclecolossus",
+      "observatory",
+      "retrogradecomet",
+      "perihelionsentry",
+      "derail",
+      "orbitapprentice"
+    ],
+    "combo": "观星塔先完成部署，长周期巨像登场后首次巡轨提前2秒，每10秒对敌方全体已登场怪物各造成1点伤害。逆行彗芒先单点打掉或拖住一只敌怪，进墓后在敌方回合缩短一次轨期。近日点哨兵在敌方回合替角色接一击，断轨放慢敌方补牌。",
+    "risk": "巨像部署14秒，回合中段再下来不及会被除外。断轨每场一次，观星塔只调整牌组顶1张，不负责过牌。"
+  },
+  {
+    "id": "orbit_falling_star",
+    "name": "坠星之夜",
+    "theme": "星轨·巡轨兑现",
+    "tier": "后期",
+    "cards": [
+      "fallingstar",
+      "armillary",
+      "ephemeriskeeper",
+      "orbitaltide",
+      "fixedchart",
+      "orbitwatch"
+    ],
+    "combo": "轨钟守望和其他轨期牌先站场，把巡轨压进敌方回合，轨道潮汐每次缩短敌方回合1秒。天穹仪登场时让己方其他轨期牌立即巡轨一次，星历编纂官把巡轨换成攻击或3秒减时。最后用坠星把上一个己方回合以来的巡轨次数一次结算成伤害。锚定星图防止相位被重置。",
+    "risk": "坠星没有伤害上限，也不限次数，场上轨期牌少时伤害很低。天穹仪部署18秒，需要整回合排程。"
+  }
+]

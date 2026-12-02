@@ -1,0 +1,98 @@
+{
+ "build": "outputs/行走异度-电脑开发版-长战役.html",
+ "patch": "magic/patch-snow-r025.json",
+ "rows": [
+  {
+   "label": "starter",
+   "deck": 30,
+   "n": 368,
+   "rate": 0.3179347826086957,
+   "burnPerGame": 15.14,
+   "hpLeftOnWin": 28.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "orbit",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.46467391304347827,
+   "burnPerGame": 19.16,
+   "hpLeftOnWin": 32.1,
+   "tideCasts": {}
+  },
+  {
+   "label": "snowline",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.38858695652173914,
+   "burnPerGame": 14.82,
+   "hpLeftOnWin": 29.5,
+   "tideCasts": {}
+  },
+  {
+   "label": "ember",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.5543478260869565,
+   "burnPerGame": 21.91,
+   "hpLeftOnWin": 32.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "shadow",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.657608695652174,
+   "burnPerGame": 24.38,
+   "hpLeftOnWin": 33.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "arms",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.41304347826086957,
+   "burnPerGame": 18.13,
+   "hpLeftOnWin": 24.9,
+   "tideCasts": {}
+  },
+  {
+   "label": "weave-neutral",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.4076086956521739,
+   "burnPerGame": 17.06,
+   "hpLeftOnWin": 29.8,
+   "tideCasts": {}
+  },
+  {
+   "label": "tide",
+   "deck": 54,
+   "n": 368,
+   "rate": 0.6304347826086957,
+   "burnPerGame": 22.62,
+   "hpLeftOnWin": 28.3,
+   "tideCasts": {
+    "抄潮录事": 0.58,
+    "潮下潜者": 0.37,
+    "落潮匣": 0.45,
+    "观汐学徒": 0.25,
+    "落潮收割者": 0.9,
+    "涨潮编年录": 0.29,
+    "涨潮号": 0.52,
+    "退潮守卫": 0.61,
+    "涨落巨像": 0.54,
+    "满潮号": 0.29,
+    "拾潮人": 0.39,
+    "潮信齐鸣": 0.21,
+    "沉潮者": 0.31,
+    "落潮守望": 0.35,
+    "逆流尺": 0.27,
+    "退潮搬运": 0.2,
+    "潮线切口": 0.14,
+    "满潮裁决": 0.15,
+    "潮岸守誓者": 0.35
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "opening": {
+  "beat": {
+   "relayrider": 3,
+   "vanguard": 1,
+   "medic": 1,
+   "rearguard": 2,
+   "relief": 3,
+   "snowdispatch": 3,
+   "lantern": 8,
+   "wayfarer": 7,
+   "mend": 2
+  },
+  "spellcontrol": {
+   "patrol": 2,
+   "recorder": 3,
+   "scribe": 2,
+   "delaynote": 1,
+   "fracture": 1,
+   "archive": 2,
+   "lantern": 8,
+   "wayfarer": 7,
+   "mend": 2,
+   "siegewalker": 1,
+   "arbiter": 1
+  },
+  "time": {
+   "imp": 4,
+   "cinderkeeper": 3,
+   "sacrifice": 3,
+   "rebirth": 2,
+   "guard": 2,
+   "soulkiln": 2,
+   "hell": 1,
+   "ember": 3,
+   "echo": 2,
+   "lantern": 4,
+   "wayfarer": 4
+  }
+ },
+ "profiles": {
+  "spellcontrol": {
+   "残式追踪者": {
+    "rewinder": 3,
+    "patrol": 4,
+    "arbiter": 2,
+    "edict": 1,
+    "delaynote": 2,
+    "fracture": 4,
+    "recorder": 5,
+    "siegewalker": 5,
+    "archive": 2,
+    "scribe": 2
+   }
+  },
+  "beat": {
+   "雪线巡逻队": {
+    "relayrider": 4,
+    "vanguard": 1,
+    "breaker": 2,
+    "relief": 3,
+    "snowdispatch": 3,
+    "quartermaster": 1,
+    "medic": 2,
+    "bulwark": 2,
+    "rearguard": 2,
+    "lantern": 6,
+    "wayfarer": 4
+   },
+   "驻防哨卡": {
+    "rearguard": 5,
+    "bulwark": 2,
+    "medic": 2,
+    "relief": 3,
+    "quartermaster": 1,
+    "veteran": 3,
+    "snowdispatch": 3,
+    "breaker": 3,
+    "command": 2,
+    "lantern": 3,
+    "wayfarer": 3
+   },
+   "流动补给队": {
+    "quartermaster": 2,
+    "relayrider": 4,
+    "command": 2,
+    "relief": 4,
+    "vanguard": 1,
+    "medic": 2,
+    "rearguard": 3,
+    "snowdispatch": 3,
+    "lantern": 5,
+    "wayfarer": 4
+   },
+   "灰垒指挥官": {
+    "command": 3,
+    "relief": 4,
+    "veteran": 4,
+    "vanguard": 1,
+    "quartermaster": 1,
+    "relayrider": 3,
+    "breaker": 4,
+    "medic": 2,
+    "snowdispatch": 3,
+    "lantern": 2,
+    "wayfarer": 3
+   },
+   "雪线重装队": {
+    "rearguard": 5,
+    "bulwark": 2,
+    "veteran": 4,
+    "breaker": 4,
+    "medic": 2,
+    "quartermaster": 1,
+    "relief": 3,
+    "snowdispatch": 3,
+    "lantern": 3,
+    "wayfarer": 3
+   },
+   "封锁区统领": {
+    "vanguard": 2,
+    "bulwark": 2,
+    "medic": 2,
+    "veteran": 3,
+    "breaker": 4,
+    "relief": 3,
+    "command": 1,
+    "quartermaster": 1,
+    "relayrider": 3,
+    "snowdispatch": 2,
+    "offbeat": 2,
+    "fracture": 2,
+    "auroraimpact": 1,
+    "lantern": 2
+   }
+  }
+ }
+}

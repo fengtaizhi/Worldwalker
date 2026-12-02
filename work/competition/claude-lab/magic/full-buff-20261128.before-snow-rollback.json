@@ -1,0 +1,166 @@
+{
+ "note": "2026-11-28 full-buff pass. Values from work/competition/claude-lab/buffsearch.cjs (target +3 pp card value). Starter deck cards excluded.",
+ "cards": {
+  "companionstar": {
+   "atk": 3,
+   "hp": 5,
+   "deploy": 2
+  },
+  "leafcourier": {
+   "atk": 3,
+   "hp": 5
+  },
+  "namescribe": {
+   "atk": 3,
+   "hp": 5
+  },
+  "snowlinecourier": {
+   "atk": 3,
+   "hp": 5
+  },
+  "orbitscribe": {
+   "atk": 3,
+   "hp": 5
+  },
+  "imp": {
+   "atk": 4,
+   "hp": 4,
+   "deploy": 4
+  },
+  "tidewatch": {
+   "atk": 3,
+   "hp": 5
+  },
+  "cinderkeeper": {
+   "atk": 3,
+   "hp": 5
+  },
+  "unansweredseat": {
+   "atk": 4,
+   "hp": 4
+  },
+  "medic": {
+   "atk": 3,
+   "hp": 6,
+   "deploy": 3
+  },
+  "slopesurveyor": {
+   "atk": 4,
+   "hp": 4
+  },
+  "scribe": {
+   "atk": 2,
+   "hp": 6
+  },
+  "patrol": {
+   "atk": 3,
+   "hp": 5
+  },
+  "understudy": {
+   "atk": 3,
+   "hp": 7
+  },
+  "bulwark": {
+   "atk": 3,
+   "hp": 7
+  },
+  "orbitapprentice": {
+   "atk": 2,
+   "hp": 5
+  },
+  "thresholdkeeper": {
+   "atk": 2,
+   "hp": 8
+  },
+  "offsetbeacon": {
+   "atk": 3,
+   "hp": 5
+  },
+  "bloodtax": {
+   "atk": 3,
+   "hp": 5
+  },
+  "traveler": {
+   "atk": 3,
+   "hp": 5
+  },
+  "undertowdiver": {
+   "atk": 3,
+   "hp": 5
+  },
+  "veteran": {
+   "atk": 3,
+   "hp": 5
+  },
+  "rewinder": {
+   "atk": 3,
+   "hp": 5
+  },
+  "tidepicker": {
+   "atk": 2,
+   "hp": 5
+  },
+  "bloodkindlevanguard": {
+   "atk": 3,
+   "hp": 5
+  },
+  "misnamedwitness": {
+   "atk": 3,
+   "hp": 5
+  },
+  "lineweaver": {
+   "atk": 2,
+   "hp": 5
+  },
+  "courier": {
+   "atk": 3,
+   "hp": 4
+  },
+  "rebirth": {
+   "atk": 5,
+   "hp": 5,
+   "deploy": 3
+  },
+  "ashvessel": {
+   "atk": 3,
+   "hp": 5
+  },
+  "recorder": {
+   "atk": 3
+  },
+  "ebbwarden": {
+   "atk": 3
+  },
+  "ebbguard": {
+   "atk": 3
+  },
+  "guard": {
+   "atk": 2
+  },
+  "unquenchedblade": {
+   "hp": 3
+  },
+  "perihelionsentry": {
+   "atk": 3
+  },
+  "quartermaster": {
+   "atk": 3,
+   "hp": 8
+  },
+  "vanguard": {
+   "atk": 4,
+   "hp": 5
+  },
+  "relayrider": {
+   "atk": 3,
+   "hp": 4
+  },
+  "sacrifice": {
+   "atk": 3,
+   "hp": 5
+  },
+  "rearguard": {
+   "atk": 3
+  }
+ }
+}

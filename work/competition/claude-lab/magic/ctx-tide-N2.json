@@ -1,0 +1,101 @@
+{
+ "build": "26026718f32423901c1e916fc8a62a0df789e6ea28a436722287c1c4b48bbbdc",
+ "patch": null,
+ "faction": "tide",
+ "units": [
+  "拾潮人",
+  "观汐学徒",
+  "退潮守卫",
+  "涨落巨像",
+  "落潮守望",
+  "满潮号",
+  "沉潮者",
+  "潮下潜者"
+ ],
+ "base": 0.41032608695652173,
+ "blank": 0.32065217391304346,
+ "n": 368,
+ "sec": 28,
+ "rows": [
+  {
+   "key": "tideoath",
+   "name": "潮岸守誓者",
+   "rate": 0.5597826086956522,
+   "vsBlank": 0.2391,
+   "vsBase": 0.1495,
+   "castsPerGame": 1.48
+  },
+  {
+   "key": "sunkentider",
+   "name": "沉潮者",
+   "rate": 0.5380434782608695,
+   "vsBlank": 0.2174,
+   "vsBase": 0.1277,
+   "castsPerGame": 1.58
+  },
+  {
+   "key": "ebbreaper",
+   "name": "落潮收割者",
+   "rate": 0.532608695652174,
+   "vsBlank": 0.212,
+   "vsBase": 0.1223,
+   "castsPerGame": 1.3
+  },
+  {
+   "key": "ebbguard",
+   "name": "退潮守卫",
+   "rate": 0.5190217391304348,
+   "vsBlank": 0.1984,
+   "vsBase": 0.1087,
+   "castsPerGame": 1.58
+  },
+  {
+   "key": "tidescribe",
+   "name": "抄潮录事",
+   "rate": 0.5081521739130435,
+   "vsBlank": 0.1875,
+   "vsBase": 0.0978,
+   "castsPerGame": 1.31
+  },
+  {
+   "key": "tidepicker",
+   "name": "拾潮人",
+   "rate": 0.5081521739130435,
+   "vsBlank": 0.1875,
+   "vsBase": 0.0978,
+   "castsPerGame": 1.63
+  },
+  {
+   "key": "flowchronicle",
+   "name": "涨潮编年录",
+   "rate": 0.38858695652173914,
+   "vsBlank": 0.0679,
+   "vsBase": -0.0217,
+   "castsPerGame": 0.98
+  },
+  {
+   "key": "tidechorus",
+   "name": "潮信齐鸣",
+   "rate": 0.3233695652173913,
+   "vsBlank": 0.0027,
+   "vsBase": -0.087,
+   "castsPerGame": 0.27
+  },
+  {
+   "key": "backtiderule",
+   "name": "逆流尺",
+   "rate": 0.3179347826086957,
+   "vsBlank": -0.0027,
+   "vsBase": -0.0924,
+   "castsPerGame": 1.47
+  },
+  {
+   "key": "tidecutline",
+   "name": "潮线切断",
+   "rate": 0.31521739130434784,
+   "vsBlank": -0.0054,
+   "vsBase": -0.0951,
+   "castsPerGame": 1.45
+  }
+ ]
+}

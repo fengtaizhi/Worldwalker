@@ -3,7 +3,7 @@ const C=Campaign,$=id=>document.getElementById(id),STORE='worldwalker-adventure-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function valid(r){if(!r||r.version!==1||!['map','battle','reward','rest','chest','camp','shop','won','lost'].includes(r.phase)||!Array.isArray(r.deck)||r.deck.length<C.settings(r).deckMin||r.deck.length>C.settings(r).deckMax||!Array.isArray(r.collection)||r.collection.length>10000||![...r.deck,...r.collection].every(k=>CARD_DATA[k])||!Array.isArray(r.visited)||!Array.isArray(r.frontier)||![...r.visited,...r.frontier].every(id=>C.node(id,r))||!Number.isFinite(r.hp)||r.hp<0||r.hp>r.maxHp||!Number.isFinite(r.gold)||r.gold<0||!Number.isFinite(r.rng))throw Error('旅程存档无效');return r;}
 try{run=valid(JSON.parse(localStorage.getItem(STORE)));}catch{run=C.create(Date.now(),loadCampaignSettings());}
-function loadCampaignSettings(){try{return CampaignConfig.normalize(JSON.parse(localStorage.getItem('worldwalker-campaign-config')||'{}'));}catch{return CampaignConfig.defaults();}}
+function loadCampaignSettings(){try{return CampaignConfig.normalize((CampaignConfig.fromStorage||(x=>x))(JSON.parse(localStorage.getItem('worldwalker-campaign-config')||'{}')));}catch{return CampaignConfig.defaults();}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(run));}catch{toast('无法自动保存；请用“导出旅程”保留进度。');}}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500);}
 const ICON={battle:'⚔',elite:'♜',boss:'✺',rest:'♨',chest:'◇',camp:'⌘',shop:'¤'},TYPE={battle:'遭遇战',elite:'精英战',boss:'章末首领',rest:'回复地点',chest:'宝箱',camp:'卡组调整',shop:'商店'};

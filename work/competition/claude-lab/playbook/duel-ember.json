@@ -1,0 +1,1246 @@
+[
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 4,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 8,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 15,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 3,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 11,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 10,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 7,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 2,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 5,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 6,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 14,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 12,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 13,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 16,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 1,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "deck": "sacrifice,imp,ember,ashvessel,rebirth,cinderkeeper,demon,finalverse,ashharvester,echo,emptyinvitation,furnace,guard,reverseseating,soulkiln"
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 9,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 17,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 18,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 20,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 1,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "deck": "sacrifice,imp,ember,ashvessel,rebirth,cinderkeeper,demon,finalverse,ashharvester,echo,emptyinvitation,furnace,guard,reverseseating,soulkiln"
+ },
+ {
+  "bot": "engine",
+  "opp": "knots",
+  "seed": 19,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 5,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 3,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 11,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 10,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 4,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 2,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 7,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 6,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 8,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 12,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 9,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 13,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 15,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 14,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 16,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 17,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 19,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 20,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "engine",
+  "opp": "weave",
+  "seed": 18,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 5,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 6,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 3,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 4,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 8,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 7,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 2,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 1,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  },
+  "deck": "sacrifice,imp,ember,ashvessel,rebirth,cinderkeeper,demon,finalverse,ashharvester,echo,emptyinvitation,furnace,guard,reverseseating,soulkiln"
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 9,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 10,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 12,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 11,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 14,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 15,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 16,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 13,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 18,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 17,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 19,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 3,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 1,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  },
+  "deck": "sacrifice,imp,ember,ashvessel,rebirth,cinderkeeper,demon,finalverse,ashharvester,echo,emptyinvitation,furnace,guard,reverseseating,soulkiln"
+ },
+ {
+  "bot": "playbook",
+  "opp": "knots",
+  "seed": 20,
+  "win": 0,
+  "hp": [
+   0,
+   16
+  ],
+  "turns": 4,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 2,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 4,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 5,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 7,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 11,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 9,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 6,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 10,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 12,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 8,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 13,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 17,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 15,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 14,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 19,
+  "win": 0,
+  "hp": [
+   0,
+   21
+  ],
+  "turns": 5,
+  "error": null,
+  "stats": {
+   "decisions": 1,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 18,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 16,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ },
+ {
+  "bot": "playbook",
+  "opp": "weave",
+  "seed": 20,
+  "win": 0,
+  "hp": [
+   0,
+   30
+  ],
+  "turns": 8,
+  "error": null,
+  "stats": {
+   "decisions": 2,
+   "committed": 0,
+   "completed": 0,
+   "aborted": 0,
+   "byLine": {}
+  }
+ }
+]

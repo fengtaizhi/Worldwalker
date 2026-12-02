@@ -410,8 +410,46 @@ class BattleController {
     const task = this.pickerSpec(c);
     if (task?.options.length) this.pickerBegin([task], { kind: 'choice', id });
   }
+  // Dry run of the engine's own confirmTriggers check on a copy of the game: can these trigger choices all be activated
+  // together? Covers every usage limit (once per name, per turn, per battle) without knowing which one applies.
+  // The first legal option stands in for the target, since usage limits do not depend on it.
+  triggerFeasible(ids) {
+    const g = this.game, r = g.triggerRequest; if (!r) return false;
+    let trial;
+    try { trial = Object.assign(Object.create(Object.getPrototypeOf(g)), JSON.parse(JSON.stringify(g))); } catch { return true; }
+    trial.used = new Set(g.used);
+    if (trial.graveLedger) trial.graveLedger[trial.turn] = trial.graveCount;
+    trial.confirmingTriggers = true; trial.running = true; trial.triggerRequest = null;
+    try {
+      for (const id of ids) {
+        const c = trial.choices.find(x => x.id === id), opt = c && trial.choiceOptions(c)[0];
+        if (!opt || !trial.choose(r.owner, id, opt.value)) return false;
+      }
+    } catch { return true; }
+    return true;
+  }
+  // Rows of the trigger window that can no longer be checked together with the checked ones (the page greyed out a
+  // second copy of a once-per-name effect; this generalises it). A row is only greyed when it works alone and the
+  // checked set works, but not both, so a dry-run limitation never blocks a legal choice.
+  triggerBlocked(checkedIds) {
+    const g = this.game, r = g.triggerRequest; if (!r) return { blocked: [], note: '' };
+    const required = id => !!g.choices.find(c => c.id === id)?.data?.required;
+    const base = r.ids.filter(id => checkedIds.includes(id) || required(id));
+    const blocked = base.length && this.triggerFeasible(base)
+      ? r.ids.filter(id => !base.includes(id) && this.triggerFeasible([id]) && !this.triggerFeasible([...base, id])) : [];
+    return { blocked, note: this.t('与已勾选的效果不能同时发动（同名一回合一次或每场一次）。取消另一个的勾选后可改选这个。',
+      'Cannot be activated together with a checked effect (once per turn or per battle by name). Uncheck the other to choose this one.') };
+  }
   triggerPick(checkedIds, skip) {
     const g = this.game, r = g.triggerRequest; if (!r) return '';
+    // Never enter target selection with a set that confirmTriggers will refuse: that sent players back to the trigger
+    // window after picking every target, in a loop.
+    if (!skip) {
+      const required = id => !!g.choices.find(c => c.id === id)?.data?.required;
+      const chosen = r.ids.filter(id => checkedIds.includes(id) || required(id));
+      if (chosen.length > 1 && chosen.every(id => this.triggerFeasible([id])) && !this.triggerFeasible(chosen))
+        return this.t('所选效果不能同时发动（例如同名一回合一次），请取消其中一个的勾选。', 'These effects cannot activate together (for example once per turn by name). Uncheck one of them.');
+    }
     const ids = r.ids.filter(id => skip ? g.choices.find(c => c.id === id)?.data?.required : checkedIds.includes(id) || g.choices.find(c => c.id === id)?.data?.required);
     const tasks = ids.map(id => this.pickerSpec(g.choices.find(c => c.id === id))).filter(x => x?.options.length);
     if (!tasks.length) { if (skip) this.triggerSkip({}); else return this.triggerConfirm([]); return ''; }

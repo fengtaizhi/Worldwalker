@@ -1,0 +1,21 @@
+{
+ "starter": { "packs": [] },
+ "old:初潮": { "packs": [["tidepicker", "tidewatch", "flowrule", "tidegate", "ebbguard", "backtiderule"]] },
+ "old:落潮守望": { "packs": [["ebbwarden", "ebbcache", "tidecut", "tidemark", "dualtidemark", "ebbhaul"]] },
+ "old:满潮号": { "packs": [["fulltidecall", "flowcall", "doubletide", "tidetable", "sunkentider", "undertowdiver"]] },
+ "old:满潮裁决": { "packs": [["fulltideverdict", "tidecolossus", "tidecutline", "ebbguard", "tidewatch", "dualtidemark"]] },
+ "old:全部四包": { "packs": [
+   ["tidepicker", "tidewatch", "flowrule", "tidegate", "ebbguard", "backtiderule"],
+   ["ebbwarden", "ebbcache", "tidecut", "tidemark", "dualtidemark", "ebbhaul"],
+   ["fulltidecall", "flowcall", "doubletide", "tidetable", "sunkentider", "undertowdiver"],
+   ["fulltideverdict", "tidecolossus", "tidecutline", "ebbguard", "tidewatch", "dualtidemark"]] },
+ "new:初潮": { "packs": [["tidepicker", "tidewatch", "tidescribe", "flowchronicle", "flowrule", "backtiderule"]] },
+ "new:落潮守望": { "packs": [["ebbwarden", "ebbreaper", "ebbcache", "tidecut", "tidemark", "ebbhaul"]] },
+ "new:满潮号": { "packs": [["fulltidecall", "flowcall", "tidechorus", "doubletide", "sunkentider", "undertowdiver"]] },
+ "new:满潮裁决": { "packs": [["fulltideverdict", "tidecolossus", "tideoath", "ebbreaper", "tidescribe", "tidetable"]] },
+ "new:全部四包": { "packs": [
+   ["tidepicker", "tidewatch", "tidescribe", "flowchronicle", "flowrule", "backtiderule"],
+   ["ebbwarden", "ebbreaper", "ebbcache", "tidecut", "tidemark", "ebbhaul"],
+   ["fulltidecall", "flowcall", "tidechorus", "doubletide", "sunkentider", "undertowdiver"],
+   ["fulltideverdict", "tidecolossus", "tideoath", "ebbreaper", "tidescribe", "tidetable"]] }
+}

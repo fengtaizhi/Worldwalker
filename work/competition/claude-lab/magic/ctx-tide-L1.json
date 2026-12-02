@@ -1,0 +1,125 @@
+{
+ "build": "26026718f32423901c1e916fc8a62a0df789e6ea28a436722287c1c4b48bbbdc",
+ "patch": null,
+ "faction": "tide",
+ "units": [
+  "拾潮人",
+  "观汐学徒",
+  "退潮守卫",
+  "涨落巨像",
+  "落潮守望",
+  "满潮号",
+  "沉潮者",
+  "潮下潜者"
+ ],
+ "base": 0.41304347826086957,
+ "blank": 0.32065217391304346,
+ "n": 368,
+ "sec": 27,
+ "rows": [
+  {
+   "key": "flowcall",
+   "name": "涨潮号",
+   "rate": 0.4375,
+   "vsBlank": 0.1168,
+   "vsBase": 0.0245,
+   "castsPerGame": 1.52
+  },
+  {
+   "key": "ebbhaul",
+   "name": "退潮搬运",
+   "rate": 0.4320652173913043,
+   "vsBlank": 0.1114,
+   "vsBase": 0.019,
+   "castsPerGame": 1.57
+  },
+  {
+   "key": "ebbcache",
+   "name": "落潮匣",
+   "rate": 0.42391304347826086,
+   "vsBlank": 0.1033,
+   "vsBase": 0.0109,
+   "castsPerGame": 1.61
+  },
+  {
+   "key": "tidecut",
+   "name": "潮线切口",
+   "rate": 0.37228260869565216,
+   "vsBlank": 0.0516,
+   "vsBase": -0.0408,
+   "castsPerGame": 1.06
+  },
+  {
+   "key": "dualtidemark",
+   "name": "双相潮标",
+   "rate": 0.36141304347826086,
+   "vsBlank": 0.0408,
+   "vsBase": -0.0516,
+   "castsPerGame": 1.41
+  },
+  {
+   "key": "tidemark",
+   "name": "潮位标记",
+   "rate": 0.33695652173913043,
+   "vsBlank": 0.0163,
+   "vsBase": -0.0761,
+   "castsPerGame": 1.41
+  },
+  {
+   "key": "fulltideverdict",
+   "name": "满潮裁决",
+   "rate": 0.33152173913043476,
+   "vsBlank": 0.0109,
+   "vsBase": -0.0815,
+   "castsPerGame": 0.55
+  },
+  {
+   "key": "flowrule",
+   "name": "涨潮尺",
+   "rate": 0.32065217391304346,
+   "vsBlank": 0,
+   "vsBase": -0.0924,
+   "castsPerGame": 1.41
+  },
+  {
+   "key": "tidecutline",
+   "name": "潮线切断",
+   "rate": 0.3179347826086957,
+   "vsBlank": -0.0027,
+   "vsBase": -0.0951,
+   "castsPerGame": 1.41
+  },
+  {
+   "key": "backtiderule",
+   "name": "逆流尺",
+   "rate": 0.3125,
+   "vsBlank": -0.0082,
+   "vsBase": -0.1005,
+   "castsPerGame": 1.45
+  },
+  {
+   "key": "doubletide",
+   "name": "双潮",
+   "rate": 0.30434782608695654,
+   "vsBlank": -0.0163,
+   "vsBase": -0.1087,
+   "castsPerGame": 1.37
+  },
+  {
+   "key": "tidetable",
+   "name": "潮汐表",
+   "rate": 0.30434782608695654,
+   "vsBlank": -0.0163,
+   "vsBase": -0.1087,
+   "castsPerGame": 1.37
+  },
+  {
+   "key": "tidegate",
+   "name": "潮门",
+   "rate": 0.3016304347826087,
+   "vsBlank": -0.019,
+   "vsBase": -0.1114,
+   "castsPerGame": 1.38
+  }
+ ]
+}
